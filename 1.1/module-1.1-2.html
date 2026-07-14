@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Chapter 2: Data Types & Operators — C Programming for Embedded Systems. Master data types, variables, type conversion, and all C operators.">
+<title>Chapter 2 — Data Types &amp; Operators | C for Embedded Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+<style>
+:root{
+  --deep:#07101E;--dark:#0C1828;--mid:#192A3D;--page:#F1F5FA;--card:#FFFFFF;
+  --cyan:#00C6FF;--cA:rgba(0,198,255,.12);--cAb:rgba(0,198,255,.25);
+  --amber:#F59E0B;--aA:rgba(245,158,11,.10);--aAb:rgba(245,158,11,.25);
+  --green:#10B981;--gA:rgba(16,185,129,.10);--gAb:rgba(16,185,129,.25);
+  --red:#EF4444;--rA:rgba(239,68,68,.08);
+  --purple:#8B5CF6;--pA:rgba(139,92,246,.12);--pAb:rgba(139,92,246,.25);
+  --teal:#06B6D4;--teA:rgba(6,182,212,.10);
+  --t1:#111827;--t2:#374151;--t3:#6B7280;--t4:#9CA3AF;
+  --br:#E5E7EB;--br2:#F3F4F6;
+  --ff:'Space Grotesk',system-ui,sans-serif;
+  --fb:'Inter',system-ui,sans-serif;
+  --fm:'JetBrains Mono','Fira Code',monospace;
+  --sw:272px;--r:12px;--rs:8px;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shm:0 4px 16px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.04);
+  --shL:0 8px 32px rgba(0,0,0,.10);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--fb);background:var(--page);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+#pgbar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--amber),var(--purple));z-index:2000;box-shadow:0 0 8px rgba(245,158,11,.55);transition:width .1s linear}
+/* NAV */
+.tnav{position:fixed;top:0;left:0;right:0;height:52px;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;padding:0 20px;z-index:1000;gap:10px}
+.tnav-brand{font-family:var(--ff);font-size:14px;font-weight:700;color:var(--amber);letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
+.tnav-sep{color:rgba(255,255,255,.18);font-size:12px;flex-shrink:0}
+.tnav-page{font-size:12px;color:rgba(255,255,255,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnav-sp{flex:1}
+.tnav-sbox{position:relative;flex-shrink:0}
+.tnav-si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.22);font-size:12px;pointer-events:none}
+.tnav-s{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:6px;color:rgba(255,255,255,.8);font-size:12.5px;font-family:var(--fb);padding:5px 10px 5px 30px;outline:none;width:180px;transition:border-color .2s,background .2s}
+.tnav-s::placeholder{color:rgba(255,255,255,.22)}
+.tnav-s:focus{border-color:var(--amber);background:rgba(245,158,11,.05)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:rgba(255,255,255,.55);font-size:15px;padding:5px 8px;cursor:pointer;flex-shrink:0;line-height:1}
+.burger:hover{background:rgba(255,255,255,.07);color:#fff}
+/* LAYOUT */
+.wrap{display:flex;padding-top:52px;min-height:100vh}
+/* SIDEBAR */
+.sb{position:fixed;top:52px;left:0;bottom:0;width:var(--sw);background:var(--dark);overflow-y:auto;overflow-x:hidden;z-index:900;border-right:1px solid rgba(255,255,255,.04);transition:transform .3s cubic-bezier(.25,.46,.45,.94);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.07) transparent}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.07)}
+.sbi{padding:14px 0 80px}
+.tg{margin-bottom:2px}
+.tgl{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.18);padding:14px 16px 4px;display:block}
+.ta{display:flex;align-items:center;gap:7px;padding:6px 16px;font-size:12px;color:rgba(255,255,255,.42);text-decoration:none;border-left:2px solid transparent;transition:color .15s,background .15s,border-color .15s;line-height:1.35}
+.ta:hover{color:rgba(255,255,255,.75);background:rgba(255,255,255,.04)}
+.ta.active{color:var(--amber);border-left-color:var(--amber);background:rgba(245,158,11,.06)}
+.tn{font-size:9px;font-weight:800;font-family:var(--fm);color:rgba(255,255,255,.15);min-width:20px;flex-shrink:0}
+.ta.active .tn{color:rgba(245,158,11,.55)}
+.tt{line-height:1.35}
+/* OVERLAY */
+.ov{display:none;position:fixed;inset:52px 0 0 0;background:rgba(7,16,30,.75);z-index:850;backdrop-filter:blur(2px)}
+.ov.show{display:block}
+/* MAIN */
+.main{margin-left:var(--sw);flex:1;min-width:0}
+/* HERO */
+.hero{background:var(--deep);position:relative;overflow:hidden;padding:72px 72px 66px}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:radial-gradient(circle at top right, rgba(245,158,11,.08), transparent 40%),linear-gradient(180deg,#07101E,#0C1828)}
+.hero-c{position:relative}
+.htags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.htag{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ht-ch{background:var(--aA);color:var(--amber);border:1px solid var(--aAb)}
+.ht-bg{background:var(--gA);color:#34D399;border:1px solid var(--gAb)}
+.ht-cl{background:var(--cA);color:var(--cyan);border:1px solid var(--cAb)}
+.hero-h1{font-family:var(--ff);font-size:clamp(1.9rem,4vw,3.1rem);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.03em;margin-bottom:13px}
+.hero-h1 em{color:var(--amber);font-style:normal}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.42);max-width:500px;margin-bottom:34px;line-height:1.65}
+.hero-obj{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:20px 24px;max-width:640px}
+.obj-lbl{font-family:var(--ff);font-size:10.5px;font-weight:700;color:var(--amber);letter-spacing:.10em;text-transform:uppercase;margin-bottom:12px}
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 22px}
+.obj-i{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.4}
+.obj-arr{color:var(--amber);flex-shrink:0;font-weight:700;margin-top:1px}
+/* CONTENT */
+.ca{padding:54px 72px 70px;max-width:960px}
+.ds{margin-bottom:60px;scroll-margin-top:70px}
+.dsh{margin-bottom:22px}
+.dsey{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--amber);letter-spacing:.10em;text-transform:uppercase;margin-bottom:7px}
+.eyn{background:var(--amber);color:var(--deep);width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:900}
+.dsh2{font-family:var(--ff);font-size:1.8rem;font-weight:800;color:var(--t1);line-height:1.15;letter-spacing:-.02em}
+h3.sh{font-family:var(--ff);font-size:1.1rem;font-weight:700;color:var(--t1);margin:24px 0 10px}
+h4.mh{font-family:var(--ff);font-size:.97rem;font-weight:700;color:var(--t2);margin:18px 0 7px}
+p{font-size:15px;color:var(--t2);margin-bottom:13px;line-height:1.72}
+strong{color:var(--t1);font-weight:600}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);margin:32px 0}
+/* CALLOUTS */
+.cl{display:flex;gap:13px;padding:14px 17px;border-radius:var(--rs);margin:16px 0;border:1px solid;border-left-width:3px}
+.cl-ic{flex-shrink:0;font-size:16px;margin-top:1px}
+.cl-b{flex:1}
+.cl-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.cl-t{font-size:13.5px;line-height:1.6;color:var(--t2)}
+.ci{background:rgba(0,198,255,.06);border-color:rgba(0,198,255,.18);border-left-color:var(--cyan)}.ci .cl-h{color:#0284C7}
+.ct{background:var(--gA);border-color:rgba(16,185,129,.18);border-left-color:var(--green)}.ct .cl-h{color:#059669}
+.cw{background:var(--aA);border-color:rgba(245,158,11,.20);border-left-color:var(--amber)}.cw .cl-h{color:#B45309}
+.cd{background:var(--rA);border-color:rgba(239,68,68,.15);border-left-color:var(--red)}.cd .cl-h{color:#DC2626}
+.cp{background:var(--pA);border-color:rgba(139,92,246,.18);border-left-color:var(--purple)}.cp .cl-h{color:#7C3AED}
+/* CODE */
+.cblk{position:relative;margin:16px 0;border-radius:var(--rs);overflow:hidden;box-shadow:var(--shm)}
+.cbar{background:#18273D;padding:8px 13px;display:flex;align-items:center;justify-content:space-between}
+.clang{font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:rgba(255,255,255,.28);font-family:var(--fm)}
+.cpbtn{font-size:11px;font-family:var(--fb);font-weight:600;padding:3px 9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:4px;color:rgba(255,255,255,.38);cursor:pointer;transition:all .2s}
+.cpbtn:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+pre[class*="language-"]{margin:0!important;border-radius:0!important;font-size:13px!important;line-height:1.7!important;background:#101C2D!important;padding:16px 18px!important}
+code[class*="language-"]{font-family:var(--fm)!important}
+code:not([class]){font-family:var(--fm);font-size:.83em;background:#EEF2FF;color:#3B30CC;padding:1.5px 6px;border-radius:4px;font-weight:500}
+/* OUTPUT */
+.owrap{margin:10px 0 16px;border-radius:var(--rs);overflow:hidden;border:1px solid var(--br)}
+.olbl{background:var(--br2);padding:5px 13px;font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--br)}
+.obody{background:#fff;padding:12px 15px;font-family:var(--fm);font-size:13px;color:var(--t2);white-space:pre;overflow-x:auto;line-height:1.65}
+/* TABLES */
+.tw{overflow-x:auto;margin:16px 0;border-radius:var(--rs);box-shadow:var(--shm);border:1px solid var(--br)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
+thead tr{background:var(--dark)}
+th{padding:10px 15px;text-align:left;font-family:var(--ff);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65);white-space:nowrap}
+td{padding:10px 15px;color:var(--t2);border-bottom:1px solid var(--br2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#FAFAFA}
+td code{font-size:.80em}
+.yes{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}
+.hi{background:rgba(245,158,11,.06)!important}
+/* DIAGRAMS */
+.diag{background:#fff;border:1px solid var(--br);border-radius:var(--r);padding:26px 22px 18px;margin:20px 0;box-shadow:var(--shm);overflow-x:auto}
+.diag-cap{text-align:center;font-size:11.5px;color:var(--t4);margin-top:12px;font-style:italic}
+/* FEATURE CARDS */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:13px;margin:18px 0}
+.fcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:18px;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.fcard:hover{transform:translateY(-2px);box-shadow:var(--shm)}
+.ficon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:17px}
+.fic{background:var(--cA)}.fig{background:var(--gA)}.fia{background:var(--aA)}.fip{background:var(--pA)}.fir{background:var(--rA)}.fit{background:var(--teA)}
+.fcard h4{font-family:var(--ff);font-size:13.5px;font-weight:700;margin-bottom:4px}
+.fcard p{font-size:12.5px;color:var(--t3);margin:0;line-height:1.5}
+/* APP CARDS */
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:11px;margin:18px 0}
+.acard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:16px;text-align:center;box-shadow:var(--sh)}
+.aemj{font-size:24px;margin-bottom:7px}
+.aname{font-family:var(--ff);font-size:13px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.aex{font-size:11px;color:var(--t4);line-height:1.4}
+/* PRO/CON */
+.pcgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:18px 0}
+.pcbox{background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;box-shadow:var(--sh)}
+.pch{padding:11px 17px;font-family:var(--ff);font-size:12.5px;font-weight:700;border-bottom:1px solid var(--br2)}
+.prh{background:rgba(16,185,129,.08);color:#059669}.cnh{background:rgba(239,68,68,.06);color:#DC2626}
+.pcl{list-style:none;padding:10px 0}
+.pcl li{padding:5.5px 17px 5.5px 36px;font-size:13px;color:var(--t2);position:relative;border-bottom:1px solid var(--br2)}
+.pcl li:last-child{border-bottom:none}
+.prl li::before{content:"✓";position:absolute;left:15px;color:var(--green);font-weight:700}
+.cnl li::before{content:"✗";position:absolute;left:15px;color:var(--red);font-weight:700}
+/* MEMORY CARD / TYPE CARD */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:18px 0}
+.tcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;box-shadow:var(--sh)}
+.tc-hd{padding:13px 16px 10px;border-bottom:1px solid var(--br2)}
+.tc-kw{font-family:var(--fm);font-size:1.2rem;font-weight:700;color:var(--purple)}
+.tc-nm{font-size:11.5px;color:var(--t3);margin-top:1px}
+.tc-bd{padding:10px 16px 13px}
+.tc-row{display:flex;justify-content:space-between;align-items:center;padding:3px 0;font-size:12.5px;color:var(--t2)}
+.tc-lbl{color:var(--t4);font-size:11px}
+.tc-val{font-family:var(--fm);font-weight:700;color:var(--t1);font-size:12px}
+.tc-bar{height:6px;border-radius:3px;margin-top:7px;background:var(--br)}
+.tc-fill{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--amber),var(--purple))}
+/* MEMORY VIZ */
+.mviz{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:20px;margin:16px 0;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.mc{border:2px solid var(--amber);border-radius:8px;padding:13px 18px;text-align:center;background:rgba(245,158,11,.04)}
+.mc-n{font-family:var(--fm);font-size:11.5px;font-weight:700;color:var(--amber);margin-bottom:3px}
+.mc-v{font-family:var(--fm);font-size:21px;font-weight:700;color:var(--t1)}
+.mc-t{font-size:10px;color:var(--t4);margin-top:2px}
+.varr{font-size:20px;color:var(--t4)}
+.vsn{font-family:var(--fm);font-size:14px;color:var(--t2);background:var(--br2);padding:9px 13px;border-radius:6px}
+/* MEMORY TABLE (address) */
+.memtbl{font-family:var(--fm);font-size:12.5px;background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;margin:14px 0;box-shadow:var(--sh)}
+.memtbl th{background:var(--dark);color:rgba(255,255,255,.6);padding:7px 16px;text-align:left;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase}
+.memtbl td{padding:9px 16px;border-bottom:1px solid var(--br2);color:var(--t2)}
+.memtbl tr:last-child td{border-bottom:none}
+.memtbl .addr{color:var(--purple);font-weight:700}
+.memtbl .val{color:var(--amber);font-weight:700}
+/* OPERATOR TABLE */
+.optbl{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:9px;margin:14px 0}
+.opcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:13px 15px;box-shadow:var(--sh)}
+.opsym{font-family:var(--fm);font-size:1.4rem;font-weight:700;color:var(--amber);margin-bottom:4px}
+.opname{font-size:12.5px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.opex{font-family:var(--fm);font-size:10.5px;color:var(--t3)}
+.opres{font-size:11px;color:var(--t4);margin-top:2px}
+/* TRUTH TABLE */
+.ttbl{display:inline-block;border-radius:var(--rs);overflow:hidden;border:1px solid var(--br);box-shadow:var(--sh);margin:12px 0}
+.ttbl table{font-size:13px;background:#fff}
+.ttbl th{background:#0C1828;text-align:center;padding:7px 16px}
+.ttbl td{text-align:center;padding:7px 16px;border-bottom:1px solid var(--br2)}
+.ttbl .t1{color:var(--green);font-weight:700}.ttbl .t0{color:var(--red);font-weight:700}
+/* BIT VIZ */
+.bitviz{background:#0C1828;border-radius:var(--rs);padding:16px 18px;margin:14px 0;font-family:var(--fm)}
+.bv-row{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.bv-row:last-child{margin-bottom:0}
+.bv-lbl{font-size:11px;color:rgba(255,255,255,.35);min-width:42px;text-align:right}
+.bv-bits{display:flex;gap:3px}
+.bit{width:24px;height:24px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700}
+.b1{background:rgba(0,198,255,.22);color:#7EC8E3;border:1px solid rgba(0,198,255,.35)}
+.b0{background:rgba(255,255,255,.05);color:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.08)}
+.br-lbl{font-size:11.5px;color:rgba(255,255,255,.45);padding-left:6px}
+.bv-divider{height:1px;background:rgba(255,255,255,.07);margin:8px 0}
+/* PREC TABLE */
+.prectbl{border-radius:var(--rs);overflow:hidden;border:1px solid var(--br);margin:16px 0;box-shadow:var(--shm)}
+.prectbl table{width:100%;background:#fff;font-size:13px}
+.prectbl th{background:var(--dark);color:rgba(255,255,255,.65);padding:9px 15px;font-family:var(--ff);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.prectbl td{padding:9px 15px;border-bottom:1px solid var(--br2);color:var(--t2)}
+.prectbl tr:last-child td{border-bottom:none}
+.prectbl .pn{font-weight:800;font-family:var(--ff);color:var(--amber);text-align:center;width:32px}
+.prectbl .ops code{background:#F5F3FF;color:#5B21B6;border-radius:3px;padding:1px 5px;font-size:.85em;margin-right:3px;display:inline-block;margin-bottom:2px}
+.prectbl .assoc{font-size:11.5px;color:var(--t3)}
+/* GOOD/BAD */
+.gbg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:13px 0}
+.gbb{border-radius:var(--rs);overflow:hidden}
+.gb-lbl{padding:6px 13px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.bad-l{background:rgba(239,68,68,.08);color:#DC2626}.gd-l{background:rgba(16,185,129,.08);color:#059669}
+.gb-code{font-family:var(--fm);font-size:12.5px;padding:11px 13px;background:#fff;border:1px solid var(--br);border-top:none;color:var(--t1);white-space:pre-wrap;border-radius:0 0 var(--rs) var(--rs);line-height:1.55}
+.bad-c{border-left:3px solid var(--red)}.gd-c{border-left:3px solid var(--green)}
+/* RULES GRID */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}
+.rcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:13px 15px;display:flex;gap:11px;box-shadow:var(--sh)}
+.rnb{width:24px;height:24px;border-radius:50%;background:var(--dark);color:var(--amber);display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:11.5px;font-weight:800;flex-shrink:0}
+.rb h5{font-size:12.5px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.rb p{font-size:11.5px;color:var(--t3);margin:0;line-height:1.4}
+/* SUMMARY BOX */
+.sbox{background:var(--dark);border-radius:var(--r);padding:26px 30px;margin:26px 0;position:relative}
+.sbox::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(90deg,var(--amber),var(--purple))}
+.sbox-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+.slist{list-style:none}
+.slist li{font-size:13.5px;color:rgba(255,255,255,.62);padding:6.5px 0 6.5px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.5}
+.slist li:last-child{border-bottom:none}
+.slist li::before{content:"✓";position:absolute;left:0;color:var(--amber);font-weight:800;font-size:11px;top:9px}
+/* FAQ */
+.faq{background:#fff;border:1px solid var(--br);border-radius:var(--rs);margin-bottom:8px;overflow:hidden}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:13px 17px;cursor:pointer;user-select:none;font-family:var(--ff);font-size:14px;font-weight:600;color:var(--t1);transition:background .15s}
+.faq-q:hover{background:var(--br2)}
+.faq-v{color:var(--t4);transition:transform .3s;flex-shrink:0;font-size:11px}
+.faq.open .faq-v{transform:rotate(180deg);color:var(--amber)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq.open .faq-a{max-height:700px}
+.faq-ai{padding:12px 17px 15px;border-top:1px solid var(--br2);font-size:14px;color:var(--t2);line-height:1.65}
+/* INTERVIEW */
+.iqc{background:#fff;border:1px solid var(--br);border-radius:var(--rs);margin-bottom:9px}
+.iq-qr{display:flex;align-items:flex-start;gap:9px;padding:13px 17px 0}
+.iq-b{background:var(--amber);color:var(--deep);font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:4px;flex-shrink:0;margin-top:2px;font-family:var(--fm)}
+.iq-q{font-size:14px;font-weight:600;color:var(--t1);line-height:1.45;padding-bottom:9px}
+.iq-a{padding:9px 17px 13px;border-top:1px solid var(--br2);font-size:13.5px;color:var(--t2);line-height:1.62}
+.iq-a ul{margin-top:5px;list-style:none;padding:0}
+.iq-a ul li{padding:3px 0 3px 16px;position:relative}
+.iq-a ul li::before{content:"→";position:absolute;left:0;color:var(--amber);font-weight:700}
+/* PRACTICE */
+.pbox{background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;margin-bottom:13px;box-shadow:var(--sh)}
+.px-h{padding:10px 17px;background:var(--br2);font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--br)}
+.pxl{list-style:none;padding:8px 0;counter-reset:pq}
+.pxl li{counter-increment:pq;padding:6.5px 17px 6.5px 42px;position:relative;font-size:13.5px;color:var(--t2);border-bottom:1px solid var(--br2);line-height:1.5}
+.pxl li:last-child{border-bottom:none}
+.pxl li::before{content:counter(pq)".";position:absolute;left:17px;font-weight:700;color:var(--amber);font-family:var(--ff)}
+/* MNEMONIC */
+.mbox{background:linear-gradient(135deg,#2E1065 0%,#1E1B4B 50%,#0D1928 100%);border:1px solid rgba(139,92,246,.3);border-radius:var(--r);padding:26px;margin:18px 0;text-align:center}
+.mltrs{font-family:var(--ff);font-size:2.5rem;font-weight:800;color:var(--purple);letter-spacing:.18em;margin-bottom:16px;text-shadow:0 0 30px rgba(139,92,246,.45)}
+.mgrid{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-bottom:15px}
+.mitm{text-align:center}
+.ml{font-size:1.2rem;font-weight:800;color:#fff;display:block}
+.mw{font-size:9.5px;color:rgba(255,255,255,.32);font-family:var(--fm);display:block;margin-top:1px}
+.mph{font-style:italic;color:rgba(255,255,255,.38);font-size:13.5px}
+/* MEMORY TIP */
+.mtip{background:linear-gradient(135deg,#0B1929 0%,#1A2A40 100%);border:1px solid rgba(245,158,11,.15);border-radius:var(--r);padding:26px;margin:22px 0;text-align:center}
+.mtip-c{font-family:var(--ff);font-size:1.1rem;font-weight:700;color:var(--amber);margin-bottom:9px}
+.mtip p{color:rgba(255,255,255,.42);font-size:13px;margin:0}
+/* WHAT'S NEXT */
+.nxbox{background:linear-gradient(135deg,#0B1929 0%,#1A2A40 100%);border:1px solid rgba(245,158,11,.14);border-radius:var(--r);padding:30px;margin:22px 0}
+.nx-h{font-family:var(--ff);font-size:16px;font-weight:800;color:#fff;margin-bottom:5px;display:flex;align-items:center;gap:9px}
+.nx-s{font-size:12.5px;color:rgba(255,255,255,.38);margin-bottom:18px}
+.nxtps{display:flex;flex-wrap:wrap;gap:7px}
+.nxpill{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.17);border-radius:20px;padding:4.5px 12px;font-size:12px;color:rgba(255,255,255,.58)}
+/* CHAPTER NAV */
+.chnav{display:flex;gap:13px;padding:30px 72px 44px;border-top:1px solid var(--br)}
+.chn{display:flex;align-items:center;gap:11px;padding:14px 20px;border:1px solid var(--br);border-radius:var(--rs);text-decoration:none;background:#fff;transition:border-color .2s,box-shadow .2s;box-shadow:var(--sh)}
+.chn-nxt{margin-left:auto;text-align:right}
+.chn:hover{border-color:var(--amber);box-shadow:0 0 0 3px rgba(245,158,11,.08)}
+.chn-dir{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t4);margin-bottom:2px}
+.chn-t{font-family:var(--ff);font-size:13.5px;font-weight:700;color:var(--t1)}
+.chn-ar{font-size:18px;color:var(--t4);transition:color .2s;flex-shrink:0}
+.chn:hover .chn-ar{color:var(--amber)}
+/* BULLET LIST */
+ul.bl{list-style:none;padding:0;margin:10px 0}
+ul.bl li{font-size:14.5px;color:var(--t2);padding:4.5px 0 4.5px 18px;position:relative;line-height:1.6}
+ul.bl li::before{content:"–";position:absolute;left:0;color:var(--amber);font-weight:700}
+/* ASCII TABLE */
+.ascii-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:7px;margin:14px 0}
+.ascii-c{background:#fff;border:1px solid var(--br);border-radius:6px;padding:9px 12px;display:flex;align-items:center;gap:9px;box-shadow:var(--sh)}
+.ascii-ch{font-family:var(--fm);font-size:1.1rem;font-weight:800;color:var(--purple);min-width:18px;text-align:center}
+.ascii-val{font-size:11.5px;color:var(--t3)}
+/* INLINE COMPARE */
+.ic-wrap{display:flex;gap:12px;flex-wrap:wrap;margin:13px 0}
+.ic-box{flex:1;min-width:180px;background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;box-shadow:var(--sh)}
+.ic-hd{padding:8px 14px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ic-hd-a{background:var(--cA);color:#0284C7}
+.ic-hd-b{background:var(--aA);color:#B45309}
+.ic-hd-c{background:var(--gA);color:#059669}
+.ic-body{padding:11px 14px;font-family:var(--fm);font-size:12.5px;color:var(--t1);line-height:1.55}
+/* RESPONSIVE */
+@media(max-width:1100px){.sb{transform:translateX(-100%)}.sb.open{transform:translateX(0)}.main{margin-left:0}.burger{display:block}.hero{padding:58px 36px 54px}.ca{padding:46px 36px 62px}.chnav{padding:26px 36px 40px}}
+@media(max-width:680px){.hero{padding:44px 20px 40px}.ca{padding:34px 20px 50px}.chnav{padding:22px 20px 34px;flex-direction:column}.chn-nxt{margin-left:0;text-align:left}.pcgrid,.rgrid,.gbg{grid-template-columns:1fr}.obj-grid{grid-template-columns:1fr}.tnav-page,.tnav-sbox{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head><body>
+<div id="pgbar"></div>
+<nav class="tnav">
+  <span class="tnav-brand">C for Embedded Systems</span>
+  <span class="tnav-sep">/</span>
+  <span class="tnav-page">Chapter 2 — Data Types &amp; Operators</span>
+  <div class="tnav-sp"></div>
+  <div class="tnav-sbox">
+    <span class="tnav-si">&#128269;</span>
+    <input class="tnav-s" id="tocSearch" type="text" placeholder="Search sections&#8230;" oninput="filterTOC(this.value)">
+  </div>
+  <button class="burger" onclick="toggleSB()" aria-label="Toggle menu">&#9776;</button>
+</nav>
+<div class="ov" id="ov" onclick="toggleSB()"></div>
+<div class="wrap">
+<aside class="sb" id="sb">
+<div class="sbi" id="toc-list">
+  <div class="tg"><span class="tgl">Foundations</span>
+    <a class="ta active" href="#s1"><span class="tn">1</span><span class="tt">Introduction &amp; Data</span></a>
+    <a class="ta" href="#s2"><span class="tn">2</span><span class="tt">What is a Data Type?</span></a>
+    <a class="ta" href="#s3"><span class="tn">3</span><span class="tt">Why Data Types Exist</span></a>
+    <a class="ta" href="#s4"><span class="tn">4</span><span class="tt">Classification</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Built-in Data Types</span>
+    <a class="ta" href="#s5"><span class="tn">5</span><span class="tt">char — Character</span></a>
+    <a class="ta" href="#s6"><span class="tn">6</span><span class="tt">int — Integer</span></a>
+    <a class="ta" href="#s7"><span class="tn">7</span><span class="tt">float — Decimal</span></a>
+    <a class="ta" href="#s8"><span class="tn">8</span><span class="tt">double — High Precision</span></a>
+    <a class="ta" href="#s9"><span class="tn">9</span><span class="tt">Type Comparison</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Modifiers &amp; Memory</span>
+    <a class="ta" href="#s10"><span class="tn">10</span><span class="tt">Type Modifiers</span></a>
+    <a class="ta" href="#s11"><span class="tn">11</span><span class="tt">Memory Representation</span></a>
+    <a class="ta" href="#s12"><span class="tn">12</span><span class="tt">sizeof Operator</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Variables &amp; Literals</span>
+    <a class="ta" href="#s13"><span class="tn">13</span><span class="tt">Variable Declaration</span></a>
+    <a class="ta" href="#s14"><span class="tn">14</span><span class="tt">Variables in Detail</span></a>
+    <a class="ta" href="#s15"><span class="tn">15</span><span class="tt">Literals</span></a>
+  </div>
+  <div class="tg"><span class="tgl">ASCII &amp; Conversion</span>
+    <a class="ta" href="#s16"><span class="tn">16</span><span class="tt">ASCII Character Set</span></a>
+    <a class="ta" href="#s17"><span class="tn">17</span><span class="tt">Type Conversion</span></a>
+    <a class="ta" href="#s18"><span class="tn">18</span><span class="tt">Type Casting</span></a>
+    <a class="ta" href="#s19"><span class="tn">19</span><span class="tt">Integer Overflow &amp; Ranges</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Operators</span>
+    <a class="ta" href="#s20"><span class="tn">20</span><span class="tt">What is an Operator?</span></a>
+    <a class="ta" href="#s21"><span class="tn">21</span><span class="tt">Arithmetic Operators</span></a>
+    <a class="ta" href="#s22"><span class="tn">22</span><span class="tt">Relational Operators</span></a>
+    <a class="ta" href="#s23"><span class="tn">23</span><span class="tt">Logical Operators</span></a>
+    <a class="ta" href="#s24"><span class="tn">24</span><span class="tt">Assignment Operators</span></a>
+    <a class="ta" href="#s25"><span class="tn">25</span><span class="tt">Increment &amp; Decrement</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Advanced Operators</span>
+    <a class="ta" href="#s26"><span class="tn">26</span><span class="tt">Bitwise Operators</span></a>
+    <a class="ta" href="#s27"><span class="tn">27</span><span class="tt">Conditional Operator</span></a>
+    <a class="ta" href="#s28"><span class="tn">28</span><span class="tt">sizeof &amp; Comma Operator</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Expressions</span>
+    <a class="ta" href="#s29"><span class="tn">29</span><span class="tt">Operator Precedence</span></a>
+    <a class="ta" href="#s30"><span class="tn">30</span><span class="tt">Associativity &amp; Precedence Table</span></a>
+    <a class="ta" href="#s31"><span class="tn">31</span><span class="tt">Short-Circuit Evaluation</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Review</span>
+    <a class="ta" href="#s32"><span class="tn">32</span><span class="tt">Common Mistakes</span></a>
+    <a class="ta" href="#s33"><span class="tn">33</span><span class="tt">Best Practices</span></a>
+    <a class="ta" href="#s34"><span class="tn">34</span><span class="tt">Interview Questions</span></a>
+    <a class="ta" href="#s35"><span class="tn">35</span><span class="tt">Practice Programs</span></a>
+    <a class="ta" href="#s36"><span class="tn">36</span><span class="tt">Chapter Summary</span></a>
+  </div>
+</div>
+</aside>
+<main class="main">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-c">
+    <div class="htags">
+      <span class="htag ht-ch">&#128218; Chapter 2</span>
+      <span class="htag ht-bg">&#128994; Beginner &#8594; Intermediate</span>
+      <span class="htag ht-cl">&#9201; 45&#8211;60 min</span>
+    </div>
+    <h1 class="hero-h1">Data Types, Variables<br>&amp; <em>Operators</em></h1>
+    <p class="hero-sub">From raw bytes in memory to the full algebra of C expressions&#8202;&#8212;&#8202;everything the compiler needs to know about your data and how to manipulate it.</p>
+    <div class="hero-obj">
+      <div class="obj-lbl">&#127919; Learning Objectives</div>
+      <div class="obj-grid">
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Select correct data type for any value</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Understand memory size and ranges</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Use sizeof() for portable code</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Explain implicit vs explicit conversion</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Use all seven categories of operators</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Apply bitwise ops to hardware registers</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="ca">
+<!-- §1 INTRODUCTION & DATA -->
+<section id="s1" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">1</span>Foundations</div><h2 class="dsh2">Introduction &amp; What is Data?</h2></div>
+<p>Programs exist to solve problems by processing <strong>data</strong>. Every number you calculate, every name you look up, every sensor reading you sample&#8202;&#8212;&#8202;all of it is data. Before you can write a useful program, you must understand how data is represented and stored in memory.</p>
+<div class="agrid">
+  <div class="acard"><div class="aemj">&#128100;</div><div class="aname">Student Age</div><div class="aex">A whole number like 20</div></div>
+  <div class="acard"><div class="aemj">&#128181;</div><div class="aname">Salary</div><div class="aex">A decimal like 45000.50</div></div>
+  <div class="acard"><div class="aemj">&#127777;</div><div class="aname">Temperature</div><div class="aex">A float like 37.5&#8451;</div></div>
+  <div class="acard"><div class="aemj">&#127279;</div><div class="aname">Grade</div><div class="aex">A character like &#8216;A&#8217;</div></div>
+  <div class="acard"><div class="aemj">&#127979;</div><div class="aname">Student Name</div><div class="aex">A string like &#8220;Satwik&#8221;</div></div>
+  <div class="acard"><div class="aemj">&#128268;</div><div class="aname">Register Value</div><div class="aex">Binary like 0b00001111</div></div>
+</div>
+<p>These different kinds of data are stored and processed differently. An age needs 4 bytes; a single grade needs only 1. A string needs a whole array. This is precisely why programming languages provide <strong>data types</strong>&#8202;&#8212;&#8202;to give the compiler all the information it needs to handle each value correctly.</p>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Data is Everything</div><div class="cl-t">At the hardware level, everything a computer stores is binary &#8212; sequences of 0s and 1s. Data types are the agreement between you and the compiler about <em>how</em> to interpret those bits.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §2 WHAT IS A DATA TYPE -->
+<section id="s2" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">2</span>Foundations</div><h2 class="dsh2">What is a Data Type?</h2></div>
+<p>A <strong>data type</strong> tells the compiler three critical things about a value:</p>
+<div class="rgrid">
+  <div class="rcard"><div class="rnb">1</div><div class="rb"><h5>What kind of value is stored</h5><p>Is this a whole number? A decimal? A single character? Text?</p></div></div>
+  <div class="rcard"><div class="rnb">2</div><div class="rb"><h5>How much memory to allocate</h5><p>Should the compiler reserve 1 byte, 4 bytes, or 8 bytes?</p></div></div>
+  <div class="rcard"><div class="rnb">3</div><div class="rb"><h5>What operations are permitted</h5><p>Can you multiply two characters? Add a float to an int?</p></div></div>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Data type in action</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int age = 20;</code></pre></div>
+<p>When the compiler reads <code>int</code>, it knows: <em>&#8220;Reserve 4 bytes of memory, treat the contents as a signed whole number, and allow arithmetic operations.&#8221;</em></p>
+<h3 class="sh">The Container Analogy</h3>
+<p>Think of data types as different containers. Each is designed to hold a specific kind of content:</p>
+<div class="diag">
+<svg viewBox="0 0 680 170" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:0 auto" role="img" aria-label="Data type containers: char (1 cup), int (1 jar), float (1 bottle), double (1 tank)">
+  <defs><filter id="dsC" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity=".07"/></filter></defs>
+  <rect width="680" height="170" rx="10" fill="#F8FAFC"/>
+  <defs><pattern id="dpC" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#0f172a" opacity=".025"/></pattern></defs>
+  <rect width="680" height="170" rx="10" fill="url(#dpC)"/>
+  <!-- char -->
+  <g filter="url(#dsC)"><rect x="28" y="30" width="128" height="108" rx="9" fill="#fff" stroke="#D1FAE5" stroke-width="1.5"/></g>
+  <rect x="28" y="30" width="128" height="38" rx="9" fill="#10B981" style="clip-path:inset(0 0 50% 0 round 9px 9px 0 0)"/>
+  <rect x="28" y="54" width="128" height="14" fill="#10B981"/>
+  <text x="92" y="50" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="800" fill="#fff">char</text>
+  <text x="92" y="80" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#065F46">1 Byte</text>
+  <text x="92" y="97" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#374151">Holds: &#8216;A&#8217; &#8216;Z&#8217; &#8216;9&#8217;</text>
+  <text x="92" y="113" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#374151">8 bits</text>
+  <text x="92" y="129" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#9CA3AF">Single character</text>
+  <!-- int -->
+  <g filter="url(#dsC)"><rect x="174" y="30" width="128" height="108" rx="9" fill="#fff" stroke="#FDE68A" stroke-width="1.5"/></g>
+  <rect x="174" y="30" width="128" height="38" rx="9" fill="#F59E0B" style="clip-path:inset(0 0 50% 0 round 9px 9px 0 0)"/>
+  <rect x="174" y="54" width="128" height="14" fill="#F59E0B"/>
+  <text x="238" y="50" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="800" fill="#fff">int</text>
+  <text x="238" y="80" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#92400E">4 Bytes</text>
+  <text x="238" y="97" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#374151">Holds: 10, &#8722;20, 5000</text>
+  <text x="238" y="113" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#374151">32 bits</text>
+  <text x="238" y="129" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#9CA3AF">Whole numbers</text>
+  <!-- float -->
+  <g filter="url(#dsC)"><rect x="320" y="30" width="128" height="108" rx="9" fill="#fff" stroke="#C7D2FE" stroke-width="1.5"/></g>
+  <rect x="320" y="30" width="128" height="38" rx="9" fill="#6366F1" style="clip-path:inset(0 0 50% 0 round 9px 9px 0 0)"/>
+  <rect x="320" y="54" width="128" height="14" fill="#6366F1"/>
+  <text x="384" y="50" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="800" fill="#fff">float</text>
+  <text x="384" y="80" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#4338CA">4 Bytes</text>
+  <text x="384" y="97" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#374151">Holds: 3.14, &#8722;0.5</text>
+  <text x="384" y="113" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#374151">32 bits</text>
+  <text x="384" y="129" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#9CA3AF">Decimal numbers</text>
+  <!-- double -->
+  <g filter="url(#dsC)"><rect x="466" y="30" width="186" height="108" rx="9" fill="#fff" stroke="#BAE6FD" stroke-width="1.5"/></g>
+  <rect x="466" y="30" width="186" height="38" rx="9" fill="#0284C7" style="clip-path:inset(0 0 50% 0 round 9px 9px 0 0)"/>
+  <rect x="466" y="54" width="186" height="14" fill="#0284C7"/>
+  <text x="559" y="50" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="800" fill="#fff">double</text>
+  <text x="559" y="80" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#075985">8 Bytes</text>
+  <text x="559" y="97" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#374151">Holds: 3.14159265358...</text>
+  <text x="559" y="113" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#374151">64 bits</text>
+  <text x="559" y="129" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#9CA3AF">High precision decimals</text>
+  <!-- Width indicators -->
+  <line x1="28" y1="158" x2="155" y2="158" stroke="#10B981" stroke-width="1.5"/>
+  <line x1="174" y1="158" x2="301" y2="158" stroke="#F59E0B" stroke-width="1.5"/>
+  <line x1="320" y1="158" x2="447" y2="158" stroke="#6366F1" stroke-width="1.5"/>
+  <line x1="466" y1="158" x2="651" y2="158" stroke="#0284C7" stroke-width="2.5"/>
+</svg>
+<p class="diag-cap">Four containers, four sizes&#8202;&#8212;&#8202;each built for a specific kind of data. double is twice as wide as float, reflecting its 8-byte storage.</p>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §3 WHY DATA TYPES EXIST -->
+<section id="s3" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">3</span>Foundations</div><h2 class="dsh2">Why Data Types Exist</h2></div>
+<p>The most important reason for data types in C is <strong>memory efficiency</strong>. This is especially critical in embedded systems, where a microcontroller may have as little as <strong>2 KB of RAM</strong>.</p>
+<div class="cl cw"><span class="cl-ic">&#9889;</span><div class="cl-b"><div class="cl-h">Embedded Reality</div><div class="cl-t">An Arduino Uno has only 2 KB of SRAM. If you store a single-byte grade as a 4-byte <code>int</code> instead of a 1-byte <code>char</code>, you waste 3 bytes per student. For 100 students, that&#8217;s 300 wasted bytes &#8212; 15% of total RAM gone.</div></div></div>
+<h3 class="sh">Why Not Just Use int for Everything?</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Wasteful (int for a grade)</div><div class="gb-code bad-c">int grade = 'A';  /* 4 bytes used */
+/* Uses 4× more RAM than needed
+   for 100 grades = 400 bytes wasted */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Efficient (char for a grade)</div><div class="gb-code gd-c">char grade = 'A'; /* 1 byte used */
+/* For 100 grades = only 100 bytes
+   Right tool for the right job */</div></div>
+</div>
+<p>Data types also <strong>prevent invalid operations</strong>. The compiler can catch type mismatches at compile time before they cause hardware bugs at runtime in your embedded system.</p>
+</section>
+<div class="div"></div>
+
+<!-- §4 CLASSIFICATION -->
+<section id="s4" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">4</span>Foundations</div><h2 class="dsh2">Classification of Data Types</h2></div>
+<p>C data types fall into two broad categories: <strong>built-in types</strong> (provided by the language) and <strong>user-defined types</strong> (created by programmers to model complex structures).</p>
+<div class="diag">
+<svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:0 auto" role="img" aria-label="C data type classification tree">
+  <defs>
+    <filter id="dsD" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity=".07"/></filter>
+    <marker id="ahD" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="#94A3B8"/></marker>
+  </defs>
+  <rect width="680" height="260" rx="10" fill="#F8FAFC"/>
+  <defs><pattern id="dpD" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#0f172a" opacity=".025"/></pattern></defs>
+  <rect width="680" height="260" rx="10" fill="url(#dpD)"/>
+  <!-- Root: Data Types -->
+  <g filter="url(#dsD)"><rect x="255" y="14" width="170" height="44" rx="8" fill="#07101E" stroke="#F59E0B" stroke-width="1.8"/></g>
+  <text x="340" y="34" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="13" font-weight="800" fill="#F59E0B">Data Types</text>
+  <text x="340" y="50" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="rgba(255,255,255,.5)">in C</text>
+  <!-- Branch to Built-in -->
+  <line x1="280" y1="58" x2="180" y2="104" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#ahD)"/>
+  <!-- Branch to User-defined -->
+  <line x1="400" y1="58" x2="500" y2="104" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#ahD)"/>
+  <!-- Built-in box -->
+  <g filter="url(#dsD)"><rect x="80" y="106" width="200" height="44" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/></g>
+  <text x="180" y="126" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12.5" font-weight="700" fill="#065F46">Built-in (Primitive)</text>
+  <text x="180" y="141" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#059669">provided by the language</text>
+  <!-- User-defined box -->
+  <g filter="url(#dsD)"><rect x="400" y="106" width="200" height="44" rx="8" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.5"/></g>
+  <text x="500" y="126" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12.5" font-weight="700" fill="#4338CA">User-Defined</text>
+  <text x="500" y="141" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#6366F1">created by programmer</text>
+  <!-- Built-in children -->
+  <line x1="120" y1="150" x2="60" y2="192" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahD)"/>
+  <line x1="150" y1="150" x2="140" y2="192" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahD)"/>
+  <line x1="200" y1="150" x2="220" y2="192" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahD)"/>
+  <line x1="230" y1="150" x2="295" y2="192" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahD)"/>
+  <!-- Built-in leaf nodes -->
+  <g filter="url(#dsD)"><rect x="20" y="194" width="68" height="36" rx="7" fill="#fff" stroke="#D1FAE5" stroke-width="1.3"/></g>
+  <text x="54" y="210" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12.5" font-weight="700" fill="#10B981">char</text>
+  <text x="54" y="224" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#64748B">1 byte</text>
+  <g filter="url(#dsD)"><rect x="98" y="194" width="68" height="36" rx="7" fill="#fff" stroke="#FDE68A" stroke-width="1.3"/></g>
+  <text x="132" y="210" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12.5" font-weight="700" fill="#F59E0B">int</text>
+  <text x="132" y="224" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#64748B">4 bytes</text>
+  <g filter="url(#dsD)"><rect x="176" y="194" width="68" height="36" rx="7" fill="#fff" stroke="#C7D2FE" stroke-width="1.3"/></g>
+  <text x="210" y="210" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12.5" font-weight="700" fill="#6366F1">float</text>
+  <text x="210" y="224" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#64748B">4 bytes</text>
+  <g filter="url(#dsD)"><rect x="254" y="194" width="74" height="36" rx="7" fill="#fff" stroke="#BAE6FD" stroke-width="1.3"/></g>
+  <text x="291" y="210" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12.5" font-weight="700" fill="#0284C7">double</text>
+  <text x="291" y="224" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#64748B">8 bytes</text>
+  <!-- User-defined children -->
+  <line x1="450" y1="150" x2="410" y2="192" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahD)"/>
+  <line x1="500" y1="150" x2="500" y2="192" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahD)"/>
+  <line x1="550" y1="150" x2="580" y2="192" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahD)"/>
+  <g filter="url(#dsD)"><rect x="370" y="194" width="70" height="36" rx="7" fill="#fff" stroke="#E9D5FF" stroke-width="1.3"/></g>
+  <text x="405" y="215" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#7C3AED">struct</text>
+  <g filter="url(#dsD)"><rect x="450" y="194" width="70" height="36" rx="7" fill="#fff" stroke="#E9D5FF" stroke-width="1.3"/></g>
+  <text x="485" y="215" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#7C3AED">union</text>
+  <g filter="url(#dsD)"><rect x="530" y="194" width="72" height="36" rx="7" fill="#fff" stroke="#E9D5FF" stroke-width="1.3"/></g>
+  <text x="566" y="215" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#7C3AED">enum</text>
+  <text x="340" y="250" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#94A3B8">This chapter covers the built-in (primitive) types in depth. User-defined types are covered in later chapters.</text>
+</svg>
+<p class="diag-cap">C data types: four primitive built-in types and user-defined composite types. This chapter focuses on the primitive types.</p>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Focus of This Chapter</div><div class="cl-t">We focus entirely on the four primary built-in types in Part 1. <code>struct</code>, <code>union</code>, and <code>enum</code> are covered in dedicated later chapters.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §5 CHAR -->
+<section id="s5" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">5</span>Built-in Data Types</div><h2 class="dsh2">char &#8212; The Character Type</h2></div>
+<p>The <code>char</code> data type stores a <strong>single character</strong>. Internally, characters are stored as integers using the ASCII encoding standard (covered in §16). A <code>char</code> is the smallest standard data type in C, occupying exactly <strong>1 byte (8 bits)</strong> of memory.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Declaring and using char</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    char grade = 'A';
+
+    printf("Grade: %c\n", grade);
+    printf("ASCII: %d\n", grade);   /* 'A' = 65 in ASCII */
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">Grade: A
+ASCII: 65</div></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Single Quotes Only</div><div class="cl-t">Character literals use <strong>single quotes</strong>: <code>'A'</code>. Double quotes create a <em>string</em>: <code>"A"</code> is a different beast (a char array). Writing <code>char ch = "A";</code> is a type error.</div></div></div>
+<div class="mviz">
+  <div class="vsn">char grade = 'A';</div>
+  <div class="varr">&#8594;</div>
+  <div class="mc"><div class="mc-n">grade</div><div class="mc-v">'A'</div><div class="mc-t">char &#8226; 1 byte &#8226; ASCII 65</div></div>
+  <div style="font-family:var(--fm);font-size:12px;color:var(--t3);background:var(--br2);padding:8px 12px;border-radius:6px;line-height:1.6">Memory at addr 0x1000:<br><span style="color:var(--amber)">0100 0001</span> (binary for 65)</div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §6 INT -->
+<section id="s6" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">6</span>Built-in Data Types</div><h2 class="dsh2">int &#8212; The Integer Type</h2></div>
+<p>The <code>int</code> data type stores <strong>whole numbers</strong> (no decimal point). It is the most commonly used type in C for counting, indexing, and general-purpose integer arithmetic.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Integer examples</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int age    = 21;
+    int marks  = 95;
+    int temp   = -10;     /* Can be negative */
+    int big    = 2000000;
+
+    printf("Age:   %d\n", age);
+    printf("Marks: %d\n", marks);
+    printf("Temp:  %d\n", temp);
+    printf("Big:   %d\n", big);
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">Age:   21
+Marks: 95
+Temp:  -10
+Big:   2000000</div></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Implementation-Defined Size</div><div class="cl-t">On most modern 32-bit and 64-bit systems, <code>int</code> is <strong>4 bytes (32 bits)</strong>. However, the C standard only guarantees it is at least 16 bits. Always use <code>sizeof(int)</code> to verify, or use <code>int32_t</code> from <code>&lt;stdint.h&gt;</code> when you need exactly 32 bits.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §7 FLOAT -->
+<section id="s7" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">7</span>Built-in Data Types</div><h2 class="dsh2">float &#8212; Single-Precision Decimal</h2></div>
+<p>The <code>float</code> type stores <strong>decimal (real) numbers</strong> using single-precision floating-point format. It uses 4 bytes and provides about 6&#8211;7 significant decimal digits of precision.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; float examples</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    float pi    = 3.14f;    /* 'f' suffix marks float literal */
+    float temp  = 27.5f;
+    float price = 99.99f;
+
+    printf("Pi:    %f\n",   pi);
+    printf("Temp:  %.1f\n", temp);    /* .1 = 1 decimal place */
+    printf("Price: %.2f\n", price);   /* .2 = 2 decimal places */
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">Pi:    3.140000
+Temp:  27.5
+Price: 99.99</div></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Default printf Precision</div><div class="cl-t">By default, <code>printf("%f")</code> always prints 6 decimal places. Use the <code>.N</code> format specifier (e.g., <code>%.2f</code>) to control precision.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §8 DOUBLE -->
+<section id="s8" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">8</span>Built-in Data Types</div><h2 class="dsh2">double &#8212; Double-Precision Decimal</h2></div>
+<p>The <code>double</code> type also stores decimal numbers, but with <strong>double precision</strong>: 8 bytes and about 15&#8211;16 significant digits. Use <code>double</code> when precision matters more than memory.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; double example</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    double precise_pi = 3.14159265358979;
+
+    printf("Pi (float):  %.7f\n",  (float)3.14159265358979f);
+    printf("Pi (double): %.14f\n", precise_pi);
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">Pi (float):  3.1415927
+Pi (double): 3.14159265358979</div></div>
+<div class="cl cp"><span class="cl-ic">&#128296;</span><div class="cl-b"><div class="cl-h">scanf() and double</div><div class="cl-t">When using <code>scanf()</code> to read a <code>double</code>, always use <code>%lf</code> (&#8220;long float&#8221;), not <code>%f</code>. For <code>printf()</code>, both <code>%f</code> and <code>%lf</code> work for <code>double</code>.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §9 TYPE COMPARISON -->
+<section id="s9" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">9</span>Built-in Data Types</div><h2 class="dsh2">Type Comparison &amp; Selection Guide</h2></div>
+<div class="tgrid">
+  <div class="tcard">
+    <div class="tc-hd"><div class="tc-kw" style="color:#10B981">char</div><div class="tc-nm">Character type</div></div>
+    <div class="tc-bd">
+      <div class="tc-row"><span class="tc-lbl">Size</span><span class="tc-val">1 byte</span></div>
+      <div class="tc-row"><span class="tc-lbl">Range</span><span class="tc-val" style="font-size:10px">&#8722;128 to 127</span></div>
+      <div class="tc-row"><span class="tc-lbl">Format</span><span class="tc-val">%c / %d</span></div>
+      <div class="tc-row"><span class="tc-lbl">Use for</span><span class="tc-val" style="font-size:10px;color:var(--t3)">Letters, ASCII</span></div>
+      <div class="tc-bar"><div class="tc-fill" style="width:12.5%;background:#10B981"></div></div>
+    </div>
+  </div>
+  <div class="tcard">
+    <div class="tc-hd"><div class="tc-kw" style="color:#F59E0B">int</div><div class="tc-nm">Integer type</div></div>
+    <div class="tc-bd">
+      <div class="tc-row"><span class="tc-lbl">Size</span><span class="tc-val">4 bytes</span></div>
+      <div class="tc-row"><span class="tc-lbl">Range</span><span class="tc-val" style="font-size:10px">&#177;2.1 billion</span></div>
+      <div class="tc-row"><span class="tc-lbl">Format</span><span class="tc-val">%d</span></div>
+      <div class="tc-row"><span class="tc-lbl">Use for</span><span class="tc-val" style="font-size:10px;color:var(--t3)">Counts, index</span></div>
+      <div class="tc-bar"><div class="tc-fill" style="width:50%;background:#F59E0B"></div></div>
+    </div>
+  </div>
+  <div class="tcard">
+    <div class="tc-hd"><div class="tc-kw" style="color:#6366F1">float</div><div class="tc-nm">Single precision</div></div>
+    <div class="tc-bd">
+      <div class="tc-row"><span class="tc-lbl">Size</span><span class="tc-val">4 bytes</span></div>
+      <div class="tc-row"><span class="tc-lbl">Precision</span><span class="tc-val" style="font-size:10px">~7 digits</span></div>
+      <div class="tc-row"><span class="tc-lbl">Format</span><span class="tc-val">%f</span></div>
+      <div class="tc-row"><span class="tc-lbl">Use for</span><span class="tc-val" style="font-size:10px;color:var(--t3)">Decimals, sensor</span></div>
+      <div class="tc-bar"><div class="tc-fill" style="width:50%;background:#6366F1"></div></div>
+    </div>
+  </div>
+  <div class="tcard">
+    <div class="tc-hd"><div class="tc-kw" style="color:#0284C7">double</div><div class="tc-nm">Double precision</div></div>
+    <div class="tc-bd">
+      <div class="tc-row"><span class="tc-lbl">Size</span><span class="tc-val">8 bytes</span></div>
+      <div class="tc-row"><span class="tc-lbl">Precision</span><span class="tc-val" style="font-size:10px">~15 digits</span></div>
+      <div class="tc-row"><span class="tc-lbl">Format</span><span class="tc-val">%lf</span></div>
+      <div class="tc-row"><span class="tc-lbl">Use for</span><span class="tc-val" style="font-size:10px;color:var(--t3)">Science, finance</span></div>
+      <div class="tc-bar"><div class="tc-fill" style="width:100%;background:#0284C7"></div></div>
+    </div>
+  </div>
+</div>
+<h3 class="sh">Quick Decision Guide</h3>
+<div class="tw"><table>
+<thead><tr><th>You want to store</th><th>Best Type</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>A letter: <code>'A'</code></td><td><code>char</code></td><td>1 byte, exact fit</td></tr>
+<tr><td>A count or index: <code>100</code></td><td><code>int</code></td><td>Standard integer, 4 bytes</td></tr>
+<tr><td>A temperature: <code>37.5</code></td><td><code>float</code></td><td>Decimal, ~7 digit precision</td></tr>
+<tr><td>GPS coordinates</td><td><code>double</code></td><td>15+ digit precision needed</td></tr>
+<tr><td>A bit flag (0 or 1)</td><td><code>unsigned char</code></td><td>Smallest type, no sign bit wasted</td></tr>
+<tr><td>Port register on MCU</td><td><code>volatile uint8_t</code></td><td>Exact 8-bit, from &lt;stdint.h&gt;</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §10 TYPE MODIFIERS -->
+<section id="s10" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">10</span>Modifiers &amp; Memory</div><h2 class="dsh2">Type Modifiers</h2></div>
+<p>Type modifiers let you adjust the <strong>range, sign, or size</strong> of a basic type without changing its fundamental nature. C provides four modifiers: <code>short</code>, <code>long</code>, <code>signed</code>, and <code>unsigned</code>.</p>
+<h3 class="sh">The Four Modifiers</h3>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#8595;</div><h4>short</h4><p>Reduces the integer size. Commonly 2 bytes. Useful when you know values stay small and RAM is tight (embedded systems).</p></div>
+  <div class="fcard"><div class="ficon fia">&#8593;</div><h4>long</h4><p>Increases the integer size. On most systems, <code>long int</code> is 4&#8211;8 bytes. <code>long long</code> is at least 8 bytes.</p></div>
+  <div class="fcard"><div class="ficon fig">&#177;</div><h4>signed</h4><p>Allows both negative and positive values. Uses one bit for the sign. Default for <code>int</code>.</p></div>
+  <div class="fcard"><div class="ficon fip">&#43;</div><h4>unsigned</h4><p>Positive values only (zero included). The sign bit becomes a data bit, doubling the positive range.</p></div>
+</div>
+<h3 class="sh">Signed vs Unsigned Visualized</h3>
+<div class="diag">
+<svg viewBox="0 0 660 185" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:660px;display:block;margin:0 auto" role="img" aria-label="signed vs unsigned 8-bit comparison">
+  <defs><filter id="dsE" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter></defs>
+  <rect width="660" height="185" rx="10" fill="#F8FAFC"/>
+  <!-- signed int8 -->
+  <text x="24" y="28" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#374151">signed char (8 bits)</text>
+  <g filter="url(#dsE)">
+    <rect x="24" y="36" width="28" height="28" rx="5" fill="#EF4444"/>
+    <text x="38" y="54" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#fff">S</text>
+    <rect x="56" y="36" width="28" height="28" rx="5" fill="#fff" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="88" y="36" width="28" height="28" rx="5" fill="#fff" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="120" y="36" width="28" height="28" rx="5" fill="#fff" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="152" y="36" width="28" height="28" rx="5" fill="#fff" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="184" y="36" width="28" height="28" rx="5" fill="#fff" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="216" y="36" width="28" height="28" rx="5" fill="#fff" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="248" y="36" width="28" height="28" rx="5" fill="#fff" stroke="#E2E8F0" stroke-width="1.3"/>
+  </g>
+  <text x="38" y="80" text-anchor="middle" font-size="9" fill="#EF4444" font-family="Inter,sans-serif">sign</text>
+  <text x="152" y="80" text-anchor="middle" font-size="9" fill="#94A3B8" font-family="Inter,sans-serif">7 data bits</text>
+  <text x="24" y="100" font-family="Inter,sans-serif" font-size="11" fill="#374151">Range: <tspan font-family="JetBrains Mono,monospace" font-weight="700" fill="#EF4444">&#8722;128</tspan> to <tspan font-family="JetBrains Mono,monospace" font-weight="700" fill="#10B981">127</tspan></text>
+  <!-- unsigned int8 -->
+  <text x="360" y="28" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#374151">unsigned char (8 bits)</text>
+  <g filter="url(#dsE)">
+    <rect x="360" y="36" width="28" height="28" rx="5" fill="#10B981"/>
+    <text x="374" y="54" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#fff">D</text>
+    <rect x="392" y="36" width="28" height="28" rx="5" fill="#fff" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="424" y="36" width="28" height="28" rx="5" fill="#fff" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="456" y="36" width="28" height="28" rx="5" fill="#fff" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="488" y="36" width="28" height="28" rx="5" fill="#fff" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="520" y="36" width="28" height="28" rx="5" fill="#fff" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="552" y="36" width="28" height="28" rx="5" fill="#fff" stroke="#E2E8F0" stroke-width="1.3"/>
+    <rect x="584" y="36" width="28" height="28" rx="5" fill="#fff" stroke="#E2E8F0" stroke-width="1.3"/>
+  </g>
+  <text x="374" y="80" text-anchor="middle" font-size="9" fill="#10B981" font-family="Inter,sans-serif">data</text>
+  <text x="488" y="80" text-anchor="middle" font-size="9" fill="#94A3B8" font-family="Inter,sans-serif">all 8 bits are data</text>
+  <text x="360" y="100" font-family="Inter,sans-serif" font-size="11" fill="#374151">Range: <tspan font-family="JetBrains Mono,monospace" font-weight="700" fill="#374151">0</tspan> to <tspan font-family="JetBrains Mono,monospace" font-weight="700" fill="#10B981">255</tspan></text>
+  <!-- Divider -->
+  <line x1="330" y1="24" x2="330" y2="110" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Key insight -->
+  <rect x="24" y="120" width="612" height="52" rx="8" fill="#07101E"/>
+  <text x="36" y="140" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#F59E0B">Key insight:</text>
+  <text x="36" y="157" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,.6)">unsigned char doubles the positive range (0&#8211;255) by repurposing the sign bit as a data bit</text>
+</svg>
+<p class="diag-cap">Signed char uses bit 7 as a sign flag, limiting positive range to 127. Unsigned char uses all 8 bits for data, reaching 255.</p>
+</div>
+<h3 class="sh">Common Modified Types</h3>
+<div class="tw"><table>
+<thead><tr><th>Type</th><th>Typical Size</th><th>Typical Range</th><th>Use Case</th></tr></thead>
+<tbody>
+<tr><td><code>short int</code></td><td>2 bytes</td><td>&#8722;32,768 to 32,767</td><td>Small integers, saves RAM</td></tr>
+<tr><td><code>unsigned short</code></td><td>2 bytes</td><td>0 to 65,535</td><td>Port numbers, small counters</td></tr>
+<tr><td><code>long int</code></td><td>4&#8211;8 bytes</td><td>Platform-dependent</td><td>Large integers</td></tr>
+<tr><td><code>long long int</code></td><td>8 bytes</td><td>&#177;9.2 &#215; 10&#185;&#8313;</td><td>Very large numbers</td></tr>
+<tr><td><code>unsigned int</code></td><td>4 bytes</td><td>0 to 4,294,967,295</td><td>Counts, sizes, addresses</td></tr>
+<tr><td><code>unsigned char</code></td><td>1 byte</td><td>0 to 255</td><td>8-bit registers, byte buffers</td></tr>
+</tbody>
+</table></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Modified types in code</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">short int     small    = 120;
+long  int     bignum   = 800000000L;
+unsigned int  counter  = 4294967295U;
+unsigned char reg_val  = 0xFF;      /* Hardware register: 0-255 */
+
+signed int    balance  = -500;      /* Bank balance */
+unsigned char sensor   = 200;       /* ADC reading: 0-255 */</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- §11 MEMORY REPRESENTATION -->
+<section id="s11" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">11</span>Modifiers &amp; Memory</div><h2 class="dsh2">Memory Representation</h2></div>
+<p>Computers store everything in <strong>binary</strong>. When you write <code>char ch = 'A';</code>, the computer doesn&#8217;t store the letter &#8220;A&#8221;&#8202;&#8212;&#8202;it stores the number 65 (the ASCII code for A) in binary.</p>
+<div class="bitviz">
+  <div class="bv-row">
+    <div class="bv-lbl">decimal</div>
+    <div style="font-family:var(--fm);font-size:13px;color:#F59E0B;padding:4px 8px;background:rgba(245,158,11,.1);border-radius:5px">65</div>
+    <div class="br-lbl">= ASCII value of &#8216;A&#8217;</div>
+  </div>
+  <div class="bv-divider"></div>
+  <div class="bv-row">
+    <div class="bv-lbl">binary</div>
+    <div class="bv-bits">
+      <div class="bit b0">0</div><div class="bit b1">1</div><div class="bit b0">0</div><div class="bit b0">0</div>
+      <div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b1">1</div>
+    </div>
+    <div class="br-lbl">= stored in memory</div>
+  </div>
+  <div class="bv-divider"></div>
+  <div class="bv-row">
+    <div class="bv-lbl">hex</div>
+    <div style="font-family:var(--fm);font-size:13px;color:#8B5CF6;padding:4px 8px;background:rgba(139,92,246,.1);border-radius:5px">0x41</div>
+    <div class="br-lbl">= same value, hex notation</div>
+  </div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">The Computer Only Sees Bits</div><div class="cl-t">It is the data type that tells the CPU whether <code>01000001</code> should be interpreted as the integer 65, the character &#8216;A&#8217;, or something else. The bits themselves carry no inherent meaning.</div></div></div>
+<h3 class="sh">Multi-Byte Representation (int = 4 bytes)</h3>
+<div class="bitviz">
+  <div style="font-family:var(--fm);font-size:11px;color:rgba(255,255,255,.4);margin-bottom:8px">int x = 20;  →  stored as 4 bytes (little-endian)</div>
+  <div class="bv-row">
+    <div class="bv-lbl">byte 0</div>
+    <div class="bv-bits">
+      <div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b1">1</div>
+      <div class="bit b0">0</div><div class="bit b1">1</div><div class="bit b0">0</div><div class="bit b0">0</div>
+    </div>
+    <div class="br-lbl">= 20 (0x14)</div>
+  </div>
+  <div class="bv-row">
+    <div class="bv-lbl">byte 1</div>
+    <div class="bv-bits">
+      <div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div>
+      <div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div>
+    </div>
+    <div class="br-lbl">= 0 (padding)</div>
+  </div>
+  <div class="bv-row">
+    <div class="bv-lbl">byte 2</div>
+    <div class="bv-bits">
+      <div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div>
+      <div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div>
+    </div>
+    <div class="br-lbl">= 0 (padding)</div>
+  </div>
+  <div class="bv-row">
+    <div class="bv-lbl">byte 3</div>
+    <div class="bv-bits">
+      <div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div>
+      <div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div>
+    </div>
+    <div class="br-lbl">= 0 (padding)</div>
+  </div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §12 SIZEOF -->
+<section id="s12" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">12</span>Modifiers &amp; Memory</div><h2 class="dsh2">The sizeof Operator</h2></div>
+<p>The <code>sizeof</code> operator returns the <strong>size in bytes</strong> of a data type or variable. It is evaluated at compile time and returns a value of type <code>size_t</code> (printed with <code>%zu</code>).</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; sizeof all basic types</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    printf("char:        %zu bytes\n", sizeof(char));
+    printf("int:         %zu bytes\n", sizeof(int));
+    printf("float:       %zu bytes\n", sizeof(float));
+    printf("double:      %zu bytes\n", sizeof(double));
+    printf("short int:   %zu bytes\n", sizeof(short int));
+    printf("long int:    %zu bytes\n", sizeof(long int));
+    printf("long long:   %zu bytes\n", sizeof(long long));
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Typical Output (64-bit Linux / macOS)</div><div class="obody">char:        1 bytes
+int:         4 bytes
+float:       4 bytes
+double:      8 bytes
+short int:   2 bytes
+long int:    8 bytes
+long long:   8 bytes</div></div>
+<h3 class="sh">Why sizeof() Is Critical in Embedded Systems</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Assumes size (not portable)</div><div class="gb-code bad-c">/* Breaks on systems where int != 4 bytes */
+malloc(10 * 4);</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Uses sizeof (portable)</div><div class="gb-code gd-c">/* Works on any system automatically */
+malloc(10 * sizeof(int));</div></div>
+</div>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">sizeof on Variables Too</div><div class="cl-t"><code>sizeof</code> also works on variables: <code>sizeof(age)</code> returns the same as <code>sizeof(int)</code> if <code>age</code> is an <code>int</code>. On arrays: <code>sizeof(arr)</code> returns total array size (e.g., <code>sizeof(int[10])</code> = 40 bytes).</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §13 VARIABLE DECLARATION -->
+<section id="s13" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">13</span>Variables &amp; Literals</div><h2 class="dsh2">Variable Declaration &amp; Initialization</h2></div>
+<p>You must <strong>declare</strong> a variable before using it. Declaration tells the compiler to set aside memory and gives that memory a name and type.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Syntax</span></div><pre><code class="language-c">datatype variableName;          /* Declaration only   */
+datatype variableName = value;  /* Declaration + init  */</code></pre></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; All four variations</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/* 1. Declaration only */
+int age;
+
+/* 2. Initialize after declaration */
+age = 20;
+
+/* 3. Declaration + initialization in one line */
+int score = 95;
+
+/* 4. Multiple variables of the same type */
+int a = 10, b = 20, c = 30;</code></pre></div>
+<h3 class="sh">Declaration vs Initialization vs Assignment</h3>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Code</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><strong>Declaration</strong></td><td><code>int age;</code></td><td>Creates the variable in memory. Value is <em>undefined</em> (garbage).</td></tr>
+<tr><td><strong>Initialization</strong></td><td><code>int age = 20;</code></td><td>Gives the variable its first value at the point of declaration.</td></tr>
+<tr><td><strong>Assignment</strong></td><td><code>age = 25;</code></td><td>Changes the value of an existing variable.</td></tr>
+</tbody>
+</table></div>
+<div class="cl cd"><span class="cl-ic">&#10060;</span><div class="cl-b"><div class="cl-h">Never Use Uninitialized Variables</div><div class="cl-t">An uninitialized variable in C contains whatever bytes were previously at that memory address &#8212; garbage. Using it causes unpredictable behavior. In embedded systems, this can trigger hardware malfunctions. <strong>Always initialize.</strong></div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §14 VARIABLES IN DETAIL -->
+<section id="s14" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">14</span>Variables &amp; Literals</div><h2 class="dsh2">Variables in Depth</h2></div>
+<p>A <strong>variable</strong> is a named memory location. The name labels a specific address in RAM. When you change the variable, the old value at that address is overwritten with the new one&#8202;&#8212;&#8202;the <em>address itself</em> never changes during the variable&#8217;s lifetime.</p>
+<div class="memtbl">
+  <table><thead><tr><th>Memory Address</th><th>Variable Name</th><th>Value</th></tr></thead><tbody>
+    <tr><td class="addr">0x1000</td><td><code>age</code></td><td class="val">20</td></tr>
+  </tbody></table>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; After age = 25;</span></div><pre><code class="language-c">age = 25;  /* same address, new value */</code></pre></div>
+<div class="memtbl">
+  <table><thead><tr><th>Memory Address</th><th>Variable Name</th><th>Value</th></tr></thead><tbody>
+    <tr><td class="addr">0x1000</td><td><code>age</code></td><td class="val">25</td></tr>
+  </tbody></table>
+</div>
+<p>Notice: the address <code>0x1000</code> is the same. Only the value changed.</p>
+<h3 class="sh">Updating Variables</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int age = 20;
+
+age = 21;      /* now age = 21 */
+age = 22;      /* now age = 22 */
+
+printf("%d\n", age);   /* prints: 22 */</code></pre></div>
+<h3 class="sh">Variable Naming Best Practices</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Bad names (cryptic)</div><div class="gb-code bad-c">int x;
+float a1;
+char q;
+double zz;</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Good names (descriptive)</div><div class="gb-code gd-c">int studentAge;
+float examScore;
+char letterGrade;
+double preciseTemp;</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §15 LITERALS -->
+<section id="s15" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">15</span>Variables &amp; Literals</div><h2 class="dsh2">Literals</h2></div>
+<p>A <strong>literal</strong> is a fixed value written directly in the source code. It is not stored in a named variable&#8202;&#8212;&#8202;it is the value itself embedded in the program text.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Literals highlighted</span></div><pre><code class="language-c">int age = 20;         /* 20      is an integer literal  */
+float pi  = 3.14f;    /* 3.14f   is a float literal     */
+char  ch  = 'A';      /* 'A'     is a character literal */
+char  s[] = "Hello";  /* "Hello" is a string literal    */</code></pre></div>
+<div class="tgrid">
+  <div class="tcard">
+    <div class="tc-hd"><div class="tc-kw" style="color:#F59E0B">Integer</div><div class="tc-nm">Literal</div></div>
+    <div class="tc-bd">
+      <div class="tc-row"><span class="tc-lbl">Examples</span><span class="tc-val">10, &#8722;25, 0</span></div>
+      <div class="tc-row"><span class="tc-lbl">Decimal</span><span class="tc-val">100</span></div>
+      <div class="tc-row"><span class="tc-lbl">Octal</span><span class="tc-val">0144</span></div>
+      <div class="tc-row"><span class="tc-lbl">Hex</span><span class="tc-val">0x64</span></div>
+    </div>
+  </div>
+  <div class="tcard">
+    <div class="tc-hd"><div class="tc-kw" style="color:#6366F1">Floating</div><div class="tc-nm">Literal</div></div>
+    <div class="tc-bd">
+      <div class="tc-row"><span class="tc-lbl">float</span><span class="tc-val">3.14f</span></div>
+      <div class="tc-row"><span class="tc-lbl">double</span><span class="tc-val">3.14</span></div>
+      <div class="tc-row"><span class="tc-lbl">Scientific</span><span class="tc-val">3.14e2</span></div>
+    </div>
+  </div>
+  <div class="tcard">
+    <div class="tc-hd"><div class="tc-kw" style="color:#10B981">Character</div><div class="tc-nm">Literal</div></div>
+    <div class="tc-bd">
+      <div class="tc-row"><span class="tc-lbl">Examples</span><span class="tc-val">'A', 'Z', '9'</span></div>
+      <div class="tc-row"><span class="tc-lbl">Escape</span><span class="tc-val">'\n', '\t'</span></div>
+      <div class="tc-row"><span class="tc-lbl">Quotes</span><span class="tc-val">Single only</span></div>
+    </div>
+  </div>
+  <div class="tcard">
+    <div class="tc-hd"><div class="tc-kw" style="color:#0284C7">String</div><div class="tc-nm">Literal</div></div>
+    <div class="tc-bd">
+      <div class="tc-row"><span class="tc-lbl">Examples</span><span class="tc-val">"Hello"</span></div>
+      <div class="tc-row"><span class="tc-lbl">Empty</span><span class="tc-val">""</span></div>
+      <div class="tc-row"><span class="tc-lbl">Terminator</span><span class="tc-val">\0 (auto)</span></div>
+    </div>
+  </div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §16 ASCII -->
+<section id="s16" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">16</span>ASCII &amp; Conversion</div><h2 class="dsh2">ASCII Character Set</h2></div>
+<p>Computers don&#8217;t store characters&#8202;&#8212;&#8202;they store <strong>integers</strong>. The <strong>ASCII</strong> (American Standard Code for Information Interchange) standard maps every printable character to a unique integer value from 0 to 127.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; ASCII in action</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    char ch = 'A';
+    printf("Character: %c\n", ch);    /* Prints: A  */
+    printf("ASCII value: %d\n", ch);  /* Prints: 65 */
+
+    /* Can also go the other way */
+    char letter = 66;
+    printf("Letter: %c\n", letter);   /* Prints: B  */
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">Character: A
+ASCII value: 65
+Letter: B</div></div>
+<h3 class="sh">Essential ASCII Values</h3>
+<div class="ascii-grid">
+  <div class="ascii-c"><div class="ascii-ch">A&#8211;Z</div><div class="ascii-val">65 to 90</div></div>
+  <div class="ascii-c"><div class="ascii-ch">a&#8211;z</div><div class="ascii-val">97 to 122</div></div>
+  <div class="ascii-c"><div class="ascii-ch">0&#8211;9</div><div class="ascii-val">48 to 57</div></div>
+  <div class="ascii-c"><div class="ascii-ch">'A'</div><div class="ascii-val">65</div></div>
+  <div class="ascii-c"><div class="ascii-ch">'a'</div><div class="ascii-val">97</div></div>
+  <div class="ascii-c"><div class="ascii-ch">'0'</div><div class="ascii-val">48</div></div>
+  <div class="ascii-c"><div class="ascii-ch">Space</div><div class="ascii-val">32</div></div>
+  <div class="ascii-c"><div class="ascii-ch">'Z'</div><div class="ascii-val">90</div></div>
+  <div class="ascii-c"><div class="ascii-ch">'\n'</div><div class="ascii-val">10</div></div>
+  <div class="ascii-c"><div class="ascii-ch">'\t'</div><div class="ascii-val">9</div></div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Practical Insight</div><div class="cl-t">Because characters are integers, you can do arithmetic on them! <code>'A' + 32 = 'a'</code> (lowercase = uppercase + 32). This is how <code>toupper()</code> and <code>tolower()</code> work internally.</div></div></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Char arithmetic</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">char upper = 'A';
+char lower = upper + 32;     /* 65 + 32 = 97 = 'a' */
+printf("%c\n", lower);       /* Prints: a           */</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- §17 TYPE CONVERSION -->
+<section id="s17" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">17</span>ASCII &amp; Conversion</div><h2 class="dsh2">Type Conversion (Implicit)</h2></div>
+<p>When you assign a value of one data type to a variable of a different type, C may <strong>automatically convert</strong> the value. This is called <strong>implicit type conversion</strong> (or type coercion)&#8202;&#8212;&#8202;the compiler handles it silently.</p>
+<div class="diag">
+<svg viewBox="0 0 640 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:640px;display:block;margin:0 auto" role="img" aria-label="Implicit type promotion: char to int to long to float to double">
+  <defs>
+    <filter id="dsF" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter>
+    <marker id="ahF" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="#10B981"/></marker>
+  </defs>
+  <rect width="640" height="120" rx="10" fill="#F8FAFC"/>
+  <text x="320" y="20" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#374151">Implicit Promotion: smaller &#8594; larger (safe, automatic)</text>
+  <g filter="url(#dsF)"><rect x="18" y="38" width="80" height="52" rx="8" fill="#D1FAE5" stroke="#A7F3D0" stroke-width="1.3"/></g>
+  <text x="58" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#065F46">char</text>
+  <text x="58" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#059669">1 byte</text>
+  <line x1="100" y1="64" x2="128" y2="64" stroke="#10B981" stroke-width="1.5" marker-end="url(#ahF)"/>
+  <g filter="url(#dsF)"><rect x="130" y="38" width="80" height="52" rx="8" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1.3"/></g>
+  <text x="170" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#92400E">short</text>
+  <text x="170" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#B45309">2 bytes</text>
+  <line x1="212" y1="64" x2="240" y2="64" stroke="#10B981" stroke-width="1.5" marker-end="url(#ahF)"/>
+  <g filter="url(#dsF)"><rect x="242" y="38" width="80" height="52" rx="8" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.8"/></g>
+  <text x="282" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#92400E">int</text>
+  <text x="282" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#B45309">4 bytes</text>
+  <line x1="324" y1="64" x2="352" y2="64" stroke="#10B981" stroke-width="1.5" marker-end="url(#ahF)"/>
+  <g filter="url(#dsF)"><rect x="354" y="38" width="80" height="52" rx="8" fill="#C7D2FE" stroke="#A5B4FC" stroke-width="1.3"/></g>
+  <text x="394" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#4338CA">float</text>
+  <text x="394" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#4338CA">4 bytes</text>
+  <line x1="436" y1="64" x2="464" y2="64" stroke="#10B981" stroke-width="1.5" marker-end="url(#ahF)"/>
+  <g filter="url(#dsF)"><rect x="466" y="30" width="100" height="62" rx="8" fill="#07101E" stroke="#00C6FF" stroke-width="1.8"/></g>
+  <text x="516" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#00C6FF">double</text>
+  <text x="516" y="75" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="rgba(255,255,255,.6)">8 bytes</text>
+  <text x="516" y="89" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="rgba(255,255,255,.35)">widest</text>
+  <text x="320" y="112" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#94A3B8">When mixing types, C promotes the narrower type to match the wider &#8212; no precision is lost in this direction</text>
+</svg>
+<p class="diag-cap">Implicit promotion always goes from narrow to wide. Mixing types in an expression promotes the narrower operand.</p>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Implicit conversion examples</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int   x = 10;
+float y = x;          /* int promoted to float: 10 → 10.000000 */
+
+char  ch = 'A';
+int   val = ch;       /* char promoted to int: 'A' → 65        */
+
+int   a = 10;
+float b = 2.5f;
+float c = a + b;      /* a promoted to 10.0f before adding     */
+                      /* result: 12.5 */</code></pre></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Narrowing Conversion (Danger Zone)</div><div class="cl-t">Assigning a wider type to a narrower one is implicit too, but can <em>lose data</em>: <code>int x = 3.9;</code> silently truncates to <code>3</code>. The compiler may warn but will not error. Always check your intent.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §18 TYPE CASTING -->
+<section id="s18" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">18</span>ASCII &amp; Conversion</div><h2 class="dsh2">Type Casting (Explicit)</h2></div>
+<p>When you want a specific conversion&#8202;&#8212;&#8202;and don&#8217;t want to rely on the compiler&#8217;s implicit behavior&#8202;&#8212;&#8202;you use a <strong>cast</strong>. Casting tells the compiler exactly how to interpret the value.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Cast syntax</span></div><pre><code class="language-c">(datatype) expression</code></pre></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Common cast use case: integer division fix</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a = 10, b = 3;
+
+    /* Without cast: integer division */
+    float result1 = a / b;
+    printf("Without cast: %.4f\n", result1);    /* 3.0000 */
+
+    /* With cast: forces floating-point division */
+    float result2 = (float)a / b;
+    printf("With cast:    %.4f\n", result2);    /* 3.3333 */
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">Without cast: 3.0000
+With cast:    3.3333</div></div>
+<h3 class="sh">Implicit vs Explicit Comparison</h3>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-a">&#128260; Implicit (Automatic)</div>
+    <div class="ic-body">float y = 10; &#47;* compiler converts *&#47;
+&#47;* No cast operator used *&#47;
+&#47;* Compiler handles silently *&#47;</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-b">&#9997; Explicit (Type Cast)</div>
+    <div class="ic-body">float y = (float)10 / 3;
+&#47;* Programmer explicitly casts *&#47;
+&#47;* Forces float division *&#47;</div>
+  </div>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Aspect</th><th>Implicit Conversion</th><th>Explicit Cast</th></tr></thead>
+<tbody>
+<tr><td>Who decides?</td><td>Compiler</td><td>Programmer</td></tr>
+<tr><td>Syntax</td><td>None (automatic)</td><td><code>(type)value</code></td></tr>
+<tr><td>Can lose data?</td><td class="yes">Yes (narrowing)</td><td class="yes">Yes (truncation)</td></tr>
+<tr><td>Intent visible?</td><td class="no">No</td><td class="yes">Yes</td></tr>
+<tr><td>Best used when?</td><td>Safe promotions</td><td>Intentional conversion</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §19 OVERFLOW & RANGES -->
+<section id="s19" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">19</span>ASCII &amp; Conversion</div><h2 class="dsh2">Integer Overflow &amp; Numeric Ranges</h2></div>
+<p>Every integer type has a maximum and minimum value determined by its bit width. When a value exceeds the maximum, it <strong>wraps around</strong>&#8202;&#8212;&#8202;this is called <strong>integer overflow</strong>.</p>
+<div class="bitviz">
+  <div style="font-family:var(--fb);font-size:11px;color:rgba(255,255,255,.5);margin-bottom:10px">unsigned char wraps at 255+1:</div>
+  <div class="bv-row">
+    <div class="bv-lbl">253</div>
+    <div class="bv-bits">
+      <div class="bit b1">1</div><div class="bit b1">1</div><div class="bit b1">1</div><div class="bit b1">1</div>
+      <div class="bit b1">1</div><div class="bit b1">1</div><div class="bit b0">0</div><div class="bit b1">1</div>
+    </div>
+  </div>
+  <div class="bv-row">
+    <div class="bv-lbl">254</div>
+    <div class="bv-bits">
+      <div class="bit b1">1</div><div class="bit b1">1</div><div class="bit b1">1</div><div class="bit b1">1</div>
+      <div class="bit b1">1</div><div class="bit b1">1</div><div class="bit b1">1</div><div class="bit b0">0</div>
+    </div>
+  </div>
+  <div class="bv-row">
+    <div class="bv-lbl">255</div>
+    <div class="bv-bits">
+      <div class="bit b1">1</div><div class="bit b1">1</div><div class="bit b1">1</div><div class="bit b1">1</div>
+      <div class="bit b1">1</div><div class="bit b1">1</div><div class="bit b1">1</div><div class="bit b1">1</div>
+    </div>
+    <div class="br-lbl" style="color:#F59E0B">&#8592; maximum</div>
+  </div>
+  <div class="bv-divider"></div>
+  <div class="bv-row">
+    <div class="bv-lbl" style="color:#EF4444">0 !</div>
+    <div class="bv-bits">
+      <div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div>
+      <div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div>
+    </div>
+    <div class="br-lbl" style="color:#EF4444">&#8592; wraps to 0 (overflow!)</div>
+  </div>
+</div>
+<div class="cl cp"><span class="cl-ic">&#128268;</span><div class="cl-b"><div class="cl-h">Overflow in Embedded Systems</div><div class="cl-t">Embedded timers and counters use overflow intentionally. An 8-bit timer counting 0&#8211;255 wraps to 0 and triggers an interrupt&#8202;&#8212;&#8202;this is the heartbeat of timing in microcontrollers.</div></div></div>
+<h3 class="sh">Numeric Ranges Reference</h3>
+<div class="tw"><table>
+<thead><tr><th>Type</th><th>Size</th><th>Minimum</th><th>Maximum</th></tr></thead>
+<tbody>
+<tr><td><code>char</code></td><td>1 byte</td><td>&#8722;128</td><td>127</td></tr>
+<tr><td><code>unsigned char</code></td><td>1 byte</td><td>0</td><td>255</td></tr>
+<tr><td><code>short int</code></td><td>2 bytes</td><td>&#8722;32,768</td><td>32,767</td></tr>
+<tr><td><code>unsigned short</code></td><td>2 bytes</td><td>0</td><td>65,535</td></tr>
+<tr class="hi"><td><code>int</code></td><td>4 bytes</td><td>&#8722;2,147,483,648</td><td>2,147,483,647</td></tr>
+<tr class="hi"><td><code>unsigned int</code></td><td>4 bytes</td><td>0</td><td>4,294,967,295</td></tr>
+<tr><td><code>long long</code></td><td>8 bytes</td><td>&#8722;9.2&#215;10&#185;&#8313;</td><td>9.2&#215;10&#185;&#8313;</td></tr>
+</tbody>
+</table></div>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">Use &lt;stdint.h&gt; for Exact Sizes</div><div class="cl-t">In embedded systems, use <code>int8_t</code>, <code>uint8_t</code>, <code>int16_t</code>, <code>uint32_t</code> etc. from <code>&lt;stdint.h&gt;</code>. These guarantee exact bit widths regardless of the compiler and platform.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §20 OPERATORS INTRO -->
+<section id="s20" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">20</span>Operators</div><h2 class="dsh2">What is an Operator?</h2></div>
+<p>An <strong>operator</strong> is a symbol that instructs the compiler to perform a specific operation on one or more values (called <strong>operands</strong>). Operators are the verbs of the C language&#8202;&#8212;&#8202;they make things happen.</p>
+<div class="mviz">
+  <div class="vsn">result = a + b;</div>
+  <div class="varr">&#8594;</div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <div class="mc" style="border-color:var(--cyan)"><div class="mc-n" style="color:var(--cyan)">a</div><div class="mc-v">10</div><div class="mc-t">operand 1</div></div>
+    <div style="display:flex;align-items:center;font-family:var(--fm);font-size:1.8rem;color:var(--amber);font-weight:900">+</div>
+    <div class="mc" style="border-color:var(--cyan)"><div class="mc-n" style="color:var(--cyan)">b</div><div class="mc-v">20</div><div class="mc-t">operand 2</div></div>
+    <div style="display:flex;align-items:center;font-size:1.4rem;color:var(--t4)">=</div>
+    <div class="mc"><div class="mc-n">result</div><div class="mc-v">30</div><div class="mc-t">operand 3 (destination)</div></div>
+  </div>
+</div>
+<h3 class="sh">Classification of C Operators</h3>
+<div class="diag">
+<svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:0 auto" role="img" aria-label="C operator categories">
+  <defs><filter id="dsG" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter></defs>
+  <rect width="680" height="200" rx="10" fill="#F8FAFC"/>
+  <g filter="url(#dsG)"><rect x="265" y="12" width="150" height="40" rx="8" fill="#07101E" stroke="#F59E0B" stroke-width="1.8"/></g>
+  <text x="340" y="28" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="800" fill="#F59E0B">Operators in C</text>
+  <text x="340" y="44" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="rgba(255,255,255,.4)">7 major categories</text>
+  <defs><marker id="ahG" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#94A3B8"/></marker></defs>
+  <!-- Branches from center -->
+  <line x1="292" y1="52" x2="60" y2="88" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahG)"/>
+  <line x1="304" y1="52" x2="155" y2="88" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahG)"/>
+  <line x1="320" y1="52" x2="255" y2="88" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahG)"/>
+  <line x1="340" y1="52" x2="340" y2="88" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahG)"/>
+  <line x1="360" y1="52" x2="425" y2="88" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahG)"/>
+  <line x1="376" y1="52" x2="520" y2="88" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahG)"/>
+  <line x1="388" y1="52" x2="620" y2="88" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahG)"/>
+  <!-- Category labels -->
+  <g filter="url(#dsG)"><rect x="14" y="90" width="90" height="34" rx="7" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1.2"/></g>
+  <text x="59" y="103" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#92400E">Arithmetic</text>
+  <text x="59" y="117" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#B45309">+ &#8722; * / %</text>
+  <g filter="url(#dsG)"><rect x="110" y="90" width="90" height="34" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.2"/></g>
+  <text x="155" y="103" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#065F46">Relational</text>
+  <text x="155" y="117" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#059669">== != &gt; &lt;</text>
+  <g filter="url(#dsG)"><rect x="206" y="90" width="90" height="34" rx="7" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.2"/></g>
+  <text x="251" y="103" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#4338CA">Logical</text>
+  <text x="251" y="117" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#6366F1">&amp;&amp; || !</text>
+  <g filter="url(#dsG)"><rect x="302" y="90" width="76" height="34" rx="7" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.2"/></g>
+  <text x="340" y="103" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#075985">Assignment</text>
+  <text x="340" y="117" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#0284C7">= += -=</text>
+  <g filter="url(#dsG)"><rect x="384" y="90" width="82" height="34" rx="7" fill="#FDF4FF" stroke="#E9D5FF" stroke-width="1.2"/></g>
+  <text x="425" y="103" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#6B21A8">Incr/Decr</text>
+  <text x="425" y="117" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#7C3AED">++ --</text>
+  <g filter="url(#dsG)"><rect x="472" y="90" width="96" height="34" rx="7" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.2"/></g>
+  <text x="520" y="103" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#92400E">Bitwise</text>
+  <text x="520" y="117" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#B45309">&amp; | ^ ~ &lt;&lt; &gt;&gt;</text>
+  <g filter="url(#dsG)"><rect x="574" y="90" width="90" height="34" rx="7" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.2"/></g>
+  <text x="619" y="103" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#065F46">Others</text>
+  <text x="619" y="117" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#059669">?: sizeof ,</text>
+  <!-- §§ labels below -->
+  <text x="59" y="150" text-anchor="middle" font-size="9" fill="#94A3B8" font-family="Inter,sans-serif">21</text>
+  <text x="155" y="150" text-anchor="middle" font-size="9" fill="#94A3B8" font-family="Inter,sans-serif">22</text>
+  <text x="251" y="150" text-anchor="middle" font-size="9" fill="#94A3B8" font-family="Inter,sans-serif">23</text>
+  <text x="340" y="150" text-anchor="middle" font-size="9" fill="#94A3B8" font-family="Inter,sans-serif">24</text>
+  <text x="425" y="150" text-anchor="middle" font-size="9" fill="#94A3B8" font-family="Inter,sans-serif">25</text>
+  <text x="520" y="150" text-anchor="middle" font-size="9" fill="#94A3B8" font-family="Inter,sans-serif">26</text>
+  <text x="619" y="150" text-anchor="middle" font-size="9" fill="#94A3B8" font-family="Inter,sans-serif">27&#8211;28</text>
+</svg>
+<p class="diag-cap">Seven categories of C operators, each covered in detail in the sections that follow</p>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §21 ARITHMETIC OPERATORS -->
+<section id="s21" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">21</span>Operators</div><h2 class="dsh2">Arithmetic Operators</h2></div>
+<p>Arithmetic operators perform mathematical calculations on numeric operands.</p>
+<div class="optbl">
+  <div class="opcard"><div class="opsym">+</div><div class="opname">Addition</div><div class="opex">a + b</div><div class="opres">10 + 3 = 13</div></div>
+  <div class="opcard"><div class="opsym">&#8722;</div><div class="opname">Subtraction</div><div class="opex">a &#8722; b</div><div class="opres">10 &#8722; 3 = 7</div></div>
+  <div class="opcard"><div class="opsym">*</div><div class="opname">Multiplication</div><div class="opex">a * b</div><div class="opres">5 * 4 = 20</div></div>
+  <div class="opcard"><div class="opsym">/</div><div class="opname">Division</div><div class="opex">a / b</div><div class="opres">10 / 3 = 3</div></div>
+  <div class="opcard"><div class="opsym">%</div><div class="opname">Modulus</div><div class="opex">a % b</div><div class="opres">10 % 3 = 1</div></div>
+</div>
+<h3 class="sh">Integer Division vs Floating Division</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Division pitfall</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int a = 10, b = 3;
+
+printf("%d\n",   a / b);         /* Integer division:  3    */
+printf("%f\n",   10.0 / b);      /* Float division:    3.333333 */
+printf("%f\n",   (float)a / b);  /* Cast to float:     3.333333 */</code></pre></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Integer Division Truncates</div><div class="cl-t">When both operands are integers, division in C discards the fractional part&#8202;&#8212;&#8202;it does NOT round. <code>10/3</code> = <code>3</code>, not <code>3.33</code>. Cast at least one operand to <code>float</code> when you need the fractional result.</div></div></div>
+<h3 class="sh">Modulus (%) Operator</h3>
+<p>The modulus operator returns the <strong>remainder</strong> after integer division. It only works with integer operands.</p>
+<div class="tw"><table>
+<thead><tr><th>Expression</th><th>Result</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><code>10 % 3</code></td><td>1</td><td>10 = 3&#215;3 + <strong>1</strong></td></tr>
+<tr><td><code>8 % 2</code></td><td>0</td><td>8 = 4&#215;2 + <strong>0</strong> (even number)</td></tr>
+<tr><td><code>15 % 4</code></td><td>3</td><td>15 = 3&#215;4 + <strong>3</strong></td></tr>
+<tr><td><code>7 % 7</code></td><td>0</td><td>7 = 1&#215;7 + <strong>0</strong> (divisible)</td></tr>
+</tbody>
+</table></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Common modulus uses</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/* Check if even */
+if(number % 2 == 0)
+    printf("Even\n");
+
+/* Check if divisible by 5 */
+if(number % 5 == 0)
+    printf("Divisible by 5\n");
+
+/* Wrap a counter: 0,1,2,3,0,1,2,3,... */
+counter = (counter + 1) % 4;</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- §22 RELATIONAL OPERATORS -->
+<section id="s22" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">22</span>Operators</div><h2 class="dsh2">Relational Operators</h2></div>
+<p>Relational (comparison) operators compare two values. The result is always <strong>1 (true)</strong> or <strong>0 (false)</strong>&#8202;&#8212;&#8202;an integer in C, since C89/C90 has no dedicated boolean type (though <code>stdbool.h</code> adds <code>bool</code> in C99+).</p>
+<div class="optbl">
+  <div class="opcard"><div class="opsym">==</div><div class="opname">Equal to</div><div class="opex">a == b</div><div class="opres">10==10 → 1</div></div>
+  <div class="opcard"><div class="opsym">!=</div><div class="opname">Not equal</div><div class="opex">a != b</div><div class="opres">10!=20 → 1</div></div>
+  <div class="opcard"><div class="opsym">&gt;</div><div class="opname">Greater than</div><div class="opex">a &gt; b</div><div class="opres">10&gt;5 → 1</div></div>
+  <div class="opcard"><div class="opsym">&lt;</div><div class="opname">Less than</div><div class="opex">a &lt; b</div><div class="opres">5&lt;10 → 1</div></div>
+  <div class="opcard"><div class="opsym">&gt;=</div><div class="opname">Greater or equal</div><div class="opex">a &gt;= b</div><div class="opres">10&gt;=10 → 1</div></div>
+  <div class="opcard"><div class="opsym">&lt;=</div><div class="opname">Less or equal</div><div class="opex">a &lt;= b</div><div class="opres">9&lt;=10 → 1</div></div>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Relational operators example</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a = 10, b = 20;
+
+    printf("%d\n", a == b);  /* 0 (false) */
+    printf("%d\n", a != b);  /* 1 (true)  */
+    printf("%d\n", a &lt; b);   /* 1 (true)  */
+    printf("%d\n", b &gt;= a);  /* 1 (true)  */
+
+    /* Common use: eligibility check */
+    int age = 18;
+    if(age &gt;= 18)
+        printf("Eligible to vote\n");
+
+    return 0;
+}</code></pre></div>
+<div class="cl cd"><span class="cl-ic">&#10060;</span><div class="cl-b"><div class="cl-h">Most Common C Bug: = vs ==</div><div class="cl-t"><code>if(a = 5)</code> <em>assigns</em> 5 to a (always true, since 5 is non-zero). <code>if(a == 5)</code> <em>compares</em> a to 5. The single-equals version is legal C but almost certainly a logic bug. Some compilers warn; always double-check.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §23 LOGICAL OPERATORS -->
+<section id="s23" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">23</span>Operators</div><h2 class="dsh2">Logical Operators</h2></div>
+<p>Logical operators combine or negate boolean (true/false) conditions. They are essential for complex decision-making.</p>
+<div class="optbl">
+  <div class="opcard"><div class="opsym">&amp;&amp;</div><div class="opname">Logical AND</div><div class="opex">a &amp;&amp; b</div><div class="opres">Both must be true</div></div>
+  <div class="opcard"><div class="opsym">||</div><div class="opname">Logical OR</div><div class="opex">a || b</div><div class="opres">At least one true</div></div>
+  <div class="opcard"><div class="opsym">!</div><div class="opname">Logical NOT</div><div class="opex">!a</div><div class="opres">Reverses result</div></div>
+</div>
+<h3 class="sh">Truth Tables</h3>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin:14px 0">
+  <div class="ttbl"><table>
+    <thead><tr><th>A</th><th>B</th><th>A &amp;&amp; B</th></tr></thead>
+    <tbody>
+      <tr><td class="t0">0</td><td class="t0">0</td><td class="t0">0</td></tr>
+      <tr><td class="t0">0</td><td class="t1">1</td><td class="t0">0</td></tr>
+      <tr><td class="t1">1</td><td class="t0">0</td><td class="t0">0</td></tr>
+      <tr><td class="t1">1</td><td class="t1">1</td><td class="t1">1</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ttbl"><table>
+    <thead><tr><th>A</th><th>B</th><th>A || B</th></tr></thead>
+    <tbody>
+      <tr><td class="t0">0</td><td class="t0">0</td><td class="t0">0</td></tr>
+      <tr><td class="t0">0</td><td class="t1">1</td><td class="t1">1</td></tr>
+      <tr><td class="t1">1</td><td class="t0">0</td><td class="t1">1</td></tr>
+      <tr><td class="t1">1</td><td class="t1">1</td><td class="t1">1</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ttbl"><table>
+    <thead><tr><th>A</th><th>!A</th></tr></thead>
+    <tbody>
+      <tr><td class="t0">0</td><td class="t1">1</td></tr>
+      <tr><td class="t1">1</td><td class="t0">0</td></tr>
+    </tbody>
+  </table></div>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Logical operators in practice</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int age = 25, income = 50000;
+
+/* AND: both conditions must hold */
+if(age &gt;= 18 &amp;&amp; income &gt; 30000)
+    printf("Eligible for loan\n");
+
+/* OR: weekend detection */
+int day = 6; /* 0=Mon ... 5=Sat, 6=Sun */
+if(day == 5 || day == 6)
+    printf("Weekend!\n");
+
+/* NOT: toggle logic */
+int motor_on = 0;
+if(!motor_on)
+    printf("Motor is OFF\n");</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- §24 ASSIGNMENT OPERATORS -->
+<section id="s24" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">24</span>Operators</div><h2 class="dsh2">Assignment Operators</h2></div>
+<p>Assignment operators store values into variables. The basic assignment <code>=</code> copies the right-hand value into the left-hand variable. <strong>Compound assignment operators</strong> combine an arithmetic operation with assignment in a single step.</p>
+<div class="tw"><table>
+<thead><tr><th>Operator</th><th>Example</th><th>Equivalent to</th><th>Result (if x=10)</th></tr></thead>
+<tbody>
+<tr><td><code>=</code></td><td><code>x = 5</code></td><td>Assign 5 to x</td><td>x = 5</td></tr>
+<tr><td><code>+=</code></td><td><code>x += 5</code></td><td><code>x = x + 5</code></td><td>x = 15</td></tr>
+<tr><td><code>-=</code></td><td><code>x -= 3</code></td><td><code>x = x - 3</code></td><td>x = 7</td></tr>
+<tr><td><code>*=</code></td><td><code>x *= 2</code></td><td><code>x = x * 2</code></td><td>x = 20</td></tr>
+<tr><td><code>/=</code></td><td><code>x /= 4</code></td><td><code>x = x / 4</code></td><td>x = 2</td></tr>
+<tr><td><code>%=</code></td><td><code>x %= 3</code></td><td><code>x = x % 3</code></td><td>x = 1</td></tr>
+</tbody>
+</table></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Compound assignments</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int score = 100;
+
+score += 10;    /* score = 110 */
+score -= 5;     /* score = 105 */
+score *= 2;     /* score = 210 */
+score /= 3;     /* score = 70  */
+score %= 30;    /* score = 10  */
+
+printf("Final score: %d\n", score);   /* 10 */</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- §25 INCREMENT & DECREMENT -->
+<section id="s25" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">25</span>Operators</div><h2 class="dsh2">Increment &amp; Decrement Operators</h2></div>
+<p>These unary operators add or subtract 1 from a variable. They come in two forms: <strong>prefix</strong> (operate first, then use) and <strong>postfix</strong> (use first, then operate).</p>
+<div class="optbl">
+  <div class="opcard"><div class="opsym">++x</div><div class="opname">Pre-increment</div><div class="opex">Increment first,<br>then use value</div></div>
+  <div class="opcard"><div class="opsym">x++</div><div class="opname">Post-increment</div><div class="opex">Use value first,<br>then increment</div></div>
+  <div class="opcard"><div class="opsym">--x</div><div class="opname">Pre-decrement</div><div class="opex">Decrement first,<br>then use value</div></div>
+  <div class="opcard"><div class="opsym">x--</div><div class="opname">Post-decrement</div><div class="opex">Use value first,<br>then decrement</div></div>
+</div>
+<h3 class="sh">Pre vs Post &#8212; The Critical Difference</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Prefix vs Postfix</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int x = 5;
+
+    /* Post-increment: print THEN increment */
+    printf("x++ = %d\n", x++);   /* Prints 5, then x becomes 6 */
+    printf("x now = %d\n", x);   /* Prints 6                    */
+
+    x = 5;  /* reset */
+
+    /* Pre-increment: increment THEN print */
+    printf("++x = %d\n", ++x);   /* x becomes 6, then prints 6 */
+    printf("x now = %d\n", x);   /* Prints 6                    */
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">x++ = 5
+x now = 6
+++x = 6
+x now = 6</div></div>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-a">Pre-increment (++x)</div>
+    <div class="ic-body">Step 1: x = x + 1
+Step 2: use x in expression
+
+Think: "increment BEFORE use"</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-b">Post-increment (x++)</div>
+    <div class="ic-body">Step 1: use x in expression  
+Step 2: x = x + 1
+
+Think: "increment AFTER use"</div>
+  </div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §26 BITWISE OPERATORS -->
+<section id="s26" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">26</span>Advanced Operators</div><h2 class="dsh2">Bitwise Operators</h2></div>
+<p>Bitwise operators work directly on the <strong>binary representation</strong> of integers, manipulating individual bits. They are the most powerful tool in embedded systems programming for hardware register control.</p>
+<div class="cl cp"><span class="cl-ic">&#128268;</span><div class="cl-b"><div class="cl-h">Why Embedded Programmers Love Bitwise Ops</div><div class="cl-t">A hardware register is just a collection of bits. Each bit controls a specific hardware function (LED on/off, pin direction, interrupt enable, etc.). Arithmetic operators can&#8217;t target individual bits. Bitwise operators can.</div></div></div>
+<div class="tw"><table>
+<thead><tr><th>Operator</th><th>Name</th><th>Effect</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>&amp;</code></td><td>Bitwise AND</td><td>1 only if both bits are 1</td><td><code>12 &amp; 10 = 8</code></td></tr>
+<tr><td><code>|</code></td><td>Bitwise OR</td><td>1 if at least one bit is 1</td><td><code>12 | 10 = 14</code></td></tr>
+<tr><td><code>^</code></td><td>Bitwise XOR</td><td>1 if bits are different</td><td><code>12 ^ 10 = 6</code></td></tr>
+<tr><td><code>~</code></td><td>Bitwise NOT</td><td>Flips every bit</td><td><code>~0x0F = 0xF0</code></td></tr>
+<tr><td><code>&lt;&lt;</code></td><td>Left Shift</td><td>Shift bits left (&#215;2)</td><td><code>5 &lt;&lt; 1 = 10</code></td></tr>
+<tr><td><code>&gt;&gt;</code></td><td>Right Shift</td><td>Shift bits right (&#247;2)</td><td><code>20 &gt;&gt; 1 = 10</code></td></tr>
+</tbody>
+</table></div>
+<h3 class="sh">Bitwise AND, OR, XOR Visualized</h3>
+<div class="bitviz">
+  <div style="font-family:var(--fm);font-size:11px;color:rgba(255,255,255,.4);margin-bottom:10px">12 &amp; 10 | 12 ^ 10  (using 4 bits for clarity)</div>
+  <div class="bv-row">
+    <div class="bv-lbl">12 =</div>
+    <div class="bv-bits">
+      <div class="bit b1">1</div><div class="bit b1">1</div><div class="bit b0">0</div><div class="bit b0">0</div>
+    </div>
+    <div class="br-lbl">0b1100</div>
+  </div>
+  <div class="bv-row">
+    <div class="bv-lbl">10 =</div>
+    <div class="bv-bits">
+      <div class="bit b1">1</div><div class="bit b0">0</div><div class="bit b1">1</div><div class="bit b0">0</div>
+    </div>
+    <div class="br-lbl">0b1010</div>
+  </div>
+  <div class="bv-divider"></div>
+  <div class="bv-row">
+    <div class="bv-lbl">AND</div>
+    <div class="bv-bits">
+      <div class="bit b1">1</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div>
+    </div>
+    <div class="br-lbl">= 8 (both bits must be 1)</div>
+  </div>
+  <div class="bv-row">
+    <div class="bv-lbl">OR</div>
+    <div class="bv-bits">
+      <div class="bit b1">1</div><div class="bit b1">1</div><div class="bit b1">1</div><div class="bit b0">0</div>
+    </div>
+    <div class="br-lbl">= 14 (at least one bit is 1)</div>
+  </div>
+  <div class="bv-row">
+    <div class="bv-lbl">XOR</div>
+    <div class="bv-bits">
+      <div class="bit b0">0</div><div class="bit b1">1</div><div class="bit b1">1</div><div class="bit b0">0</div>
+    </div>
+    <div class="br-lbl">= 6 (bits differ)</div>
+  </div>
+</div>
+<h3 class="sh">Bit Manipulation Patterns for Embedded Systems</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Hardware register control (essential embedded patterns)</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/* Assume a GPIO port register for an LED on bit 5 */
+unsigned char reg = 0b00000000;
+
+/* Set bit 5 (turn LED ON) &#8212; use OR with a mask */
+reg |= (1 &lt;&lt; 5);           /* reg = 0b00100000 = 0x20 */
+
+/* Clear bit 5 (turn LED OFF) &#8212; AND with inverted mask */
+reg &amp;= ~(1 &lt;&lt; 5);          /* reg = 0b00000000 = 0x00 */
+
+/* Toggle bit 5 &#8212; XOR with mask */
+reg ^= (1 &lt;&lt; 5);           /* 0 → 1, 1 → 0 each call  */
+
+/* Check if bit 5 is set */
+if(reg &amp; (1 &lt;&lt; 5))
+{
+    /* Bit 5 is 1: LED is on */
+}
+
+/* Read only bits 3:0 (mask upper nibble) */
+unsigned char lower = reg &amp; 0x0F;</code></pre></div>
+<h3 class="sh">Left and Right Shift</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Shifts as multiply/divide by 2</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">unsigned int x = 5;       /* binary: 0101 */
+
+unsigned int left  = x &lt;&lt; 1;   /* 1010 = 10 (×2) */
+unsigned int right = x &gt;&gt; 1;   /* 0010 =  2 (÷2) */
+
+printf("%u\n", left);    /* 10 */
+printf("%u\n", right);   /* 2  */</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- §27 CONDITIONAL OPERATOR -->
+<section id="s27" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">27</span>Advanced Operators</div><h2 class="dsh2">Conditional Operator (?:)</h2></div>
+<p>The conditional operator (also called the ternary operator) is a concise way to write a simple <code>if&#8202;&#8202;else</code> expression. It evaluates a condition and returns one of two values.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Syntax</span></div><pre><code class="language-c">condition ? expression_if_true : expression_if_false</code></pre></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Ternary vs if-else</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int a = 10, b = 20;
+
+/* Using if-else */
+int max;
+if(a &gt; b)
+    max = a;
+else
+    max = b;
+printf("Max: %d\n", max);   /* 20 */
+
+/* Same logic with ternary (one line!) */
+int max2 = (a &gt; b) ? a : b;
+printf("Max2: %d\n", max2); /* 20 */</code></pre></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">When to Use Ternary</div><div class="cl-t">Use <code>?:</code> for simple, single-line conditionals where both branches are values. For complex logic with side effects or multiple statements, prefer <code>if&#8202;&#8202;else</code> for readability.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §28 SIZEOF & COMMA -->
+<section id="s28" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">28</span>Advanced Operators</div><h2 class="dsh2">sizeof (Advanced) &amp; Comma Operator</h2></div>
+<h3 class="sh">sizeof with Variables and Arrays</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; sizeof advanced usage</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int    age = 20;
+    int    arr[10];
+    double scores[5];
+
+    /* sizeof on a variable */
+    printf("sizeof(age):    %zu\n", sizeof(age));      /* 4  */
+
+    /* sizeof on an array: returns total bytes */
+    printf("sizeof(arr):    %zu\n", sizeof(arr));      /* 40 */
+    printf("sizeof(scores): %zu\n", sizeof(scores));   /* 40 */
+
+    /* Number of elements in an array */
+    int n = sizeof(arr) / sizeof(arr[0]);
+    printf("Array elements: %d\n", n);                 /* 10 */
+
+    return 0;
+}</code></pre></div>
+<h3 class="sh">The Comma Operator</h3>
+<p>The comma operator evaluates its left expression, discards the result, then evaluates and returns its right expression. Most commonly seen in <code>for</code> loop initializations.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Comma operator</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int x = (2, 4, 6);    /* x = 6 (rightmost value) */
+
+int a, b;
+a = 10;
+b = (a++, a + 5);     /* a becomes 11, b = 11+5 = 16 */
+
+/* Most common use: for loops with multiple init variables */
+for(int i = 0, j = 10; i &lt; 5; i++, j--)
+{
+    printf("i=%d j=%d\n", i, j);
+}</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- §29 OPERATOR PRECEDENCE -->
+<section id="s29" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">29</span>Expressions</div><h2 class="dsh2">Operator Precedence</h2></div>
+<p>When an expression contains multiple operators, <strong>precedence</strong> determines which operation is performed first. Operators with higher precedence bind more tightly to their operands.</p>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Just Like Math</div><div class="cl-t">In mathematics, multiplication before addition is a rule you already know. C formalizes this with a complete precedence table covering all operators.</div></div></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Precedence in action</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int result;
+
+result = 2 + 3 * 4;      /* 3*4=12 first, then 2+12=14 */
+printf("%d\n", result);  /* 14  — NOT 20 */
+
+result = (2 + 3) * 4;    /* Parens first: 5*4=20        */
+printf("%d\n", result);  /* 20 */
+
+result = 10 + 2 * 5;     /* 2*5=10 first, then 10+10=20 */
+printf("%d\n", result);  /* 20 */</code></pre></div>
+<h3 class="sh">Step-by-Step Expression Evaluation</h3>
+<div class="tw"><table>
+<thead><tr><th>Expression</th><th>Step 1</th><th>Step 2</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>5 + 3 * 2</code></td><td>3&#215;2 = 6</td><td>5+6</td><td>11</td></tr>
+<tr><td><code>(5+3) * 2</code></td><td>5+3 = 8</td><td>8&#215;2</td><td>16</td></tr>
+<tr><td><code>10 / 2 + 3</code></td><td>10&#247;2 = 5</td><td>5+3</td><td>8</td></tr>
+<tr><td><code>10 &gt; 5 &amp;&amp; 3 &lt; 7</code></td><td>10&gt;5=1, 3&lt;7=1</td><td>1&amp;&amp;1</td><td>1 (true)</td></tr>
+</tbody>
+</table></div>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">Best Practice: Use Parentheses Liberally</div><div class="cl-t">Even when you know the precedence rules, parentheses make your intent explicit and your code self-documenting. Write <code>(a + b) * c</code> instead of hoping readers remember the rules.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §30 ASSOCIATIVITY & PRECEDENCE TABLE -->
+<section id="s30" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">30</span>Expressions</div><h2 class="dsh2">Associativity &amp; Complete Precedence Table</h2></div>
+<p>When two operators have the <strong>same precedence</strong>, <strong>associativity</strong> determines the direction of evaluation&#8202;&#8212;&#8202;left-to-right or right-to-left.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Associativity examples</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/* Left-to-right: *, / have same precedence */
+20 / 5 * 2     /* (20/5)*2 = 4*2 = 8  (NOT 20/10) */
+
+/* Right-to-left: assignment */
+int a, b, c;
+a = b = c = 10;  /* c=10 first, then b=10, then a=10 */
+                 /* All three get value 10            */</code></pre></div>
+<h3 class="sh">Complete Precedence &amp; Associativity Table</h3>
+<div class="prectbl"><table>
+<thead><tr><th style="width:32px">&#8593;</th><th>Operators</th><th>Associativity</th></tr></thead>
+<tbody>
+<tr><td class="pn">1</td><td class="ops"><code>( )</code> <code>[ ]</code> <code>-&gt;</code> <code>.</code></td><td class="assoc">Left &#8594; Right</td></tr>
+<tr><td class="pn">2</td><td class="ops"><code>++</code> <code>--</code> (prefix) <code>!</code> <code>~</code> <code>+</code> <code>-</code> (unary) <code>(type)</code> <code>sizeof</code></td><td class="assoc">Right &#8594; Left</td></tr>
+<tr><td class="pn">3</td><td class="ops"><code>*</code> <code>/</code> <code>%</code></td><td class="assoc">Left &#8594; Right</td></tr>
+<tr><td class="pn">4</td><td class="ops"><code>+</code> <code>-</code></td><td class="assoc">Left &#8594; Right</td></tr>
+<tr><td class="pn">5</td><td class="ops"><code>&lt;&lt;</code> <code>&gt;&gt;</code></td><td class="assoc">Left &#8594; Right</td></tr>
+<tr><td class="pn">6</td><td class="ops"><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></td><td class="assoc">Left &#8594; Right</td></tr>
+<tr><td class="pn">7</td><td class="ops"><code>==</code> <code>!=</code></td><td class="assoc">Left &#8594; Right</td></tr>
+<tr><td class="pn">8</td><td class="ops"><code>&amp;</code> (bitwise AND)</td><td class="assoc">Left &#8594; Right</td></tr>
+<tr><td class="pn">9</td><td class="ops"><code>^</code> (XOR)</td><td class="assoc">Left &#8594; Right</td></tr>
+<tr><td class="pn">10</td><td class="ops"><code>|</code> (bitwise OR)</td><td class="assoc">Left &#8594; Right</td></tr>
+<tr><td class="pn">11</td><td class="ops"><code>&amp;&amp;</code></td><td class="assoc">Left &#8594; Right</td></tr>
+<tr><td class="pn">12</td><td class="ops"><code>||</code></td><td class="assoc">Left &#8594; Right</td></tr>
+<tr><td class="pn">13</td><td class="ops"><code>?:</code></td><td class="assoc">Right &#8594; Left</td></tr>
+<tr><td class="pn">14</td><td class="ops"><code>=</code> <code>+=</code> <code>-=</code> <code>*=</code> <code>/=</code> <code>%=</code> <code>&amp;=</code> <code>|=</code> <code>^=</code></td><td class="assoc">Right &#8594; Left</td></tr>
+<tr><td class="pn">15</td><td class="ops"><code>,</code></td><td class="assoc">Left &#8594; Right</td></tr>
+</tbody>
+</table></div>
+<div class="mtip">
+  <div class="mtip-c">()  &rarr;  Unary  &rarr;  * / %  &rarr;  + -  &rarr;  Shifts  &rarr;  Compare  &rarr;  Logic  &rarr;  Assignment</div>
+  <p>The key groups to memorize. Parentheses always win; assignment always loses.</p>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §31 SHORT-CIRCUIT -->
+<section id="s31" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">31</span>Expressions</div><h2 class="dsh2">Short-Circuit Evaluation</h2></div>
+<p>Logical operators <code>&amp;&amp;</code> and <code>||</code> use <strong>short-circuit evaluation</strong>&#8202;&#8212;&#8202;they stop evaluating as soon as the final result is determined. This is not just an optimization; it is a language-guaranteed behavior you can rely on.</p>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-a">&amp;&amp; Short-circuit</div>
+    <div class="ic-body">if(A &amp;&amp; B)
+
+If A is FALSE → B is NEVER evaluated.
+Result must be false anyway.
+
+Safe divide-by-zero guard:</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-b">|| Short-circuit</div>
+    <div class="ic-body">if(A || B)
+
+If A is TRUE → B is NEVER evaluated.
+Result must be true anyway.
+
+Use to skip expensive checks:</div>
+  </div>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Short-circuit prevents division by zero</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int x = 0;
+    int y = 10;
+
+    /* Safe: if x==0, second condition is never evaluated */
+    if(x != 0 &amp;&amp; y / x &gt; 2)
+    {
+        printf("Greater than 2\n");
+    }
+    else
+    {
+        printf("x is zero — avoided division by zero!\n");
+    }
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">x is zero — avoided division by zero!</div></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Don&#8217;t Rely on Side Effects in Short-Circuits</div><div class="cl-t">Never write code where a function call in the right operand has necessary side effects that must execute. If the left operand short-circuits the expression, the function won&#8217;t run: <code>if(ready &amp;&amp; send_data())</code> — if <code>ready</code> is false, <code>send_data()</code> never executes.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §32 COMMON MISTAKES -->
+<section id="s32" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">32</span>Review</div><h2 class="dsh2">Common Mistakes</h2></div>
+<p>These are the errors that trip up nearly every C beginner. Recognising them early will save hours of debugging.</p>
+
+<h3 class="sh">Mistake 1 &#8212; Using = instead of ==</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Assignment in a condition</div><div class="gb-code bad-c">if(a = 5)   /* assigns 5; always true */
+    printf("yes");</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Comparison</div><div class="gb-code gd-c">if(a == 5)  /* tests equality */
+    printf("yes");</div></div>
+</div>
+
+<h3 class="sh">Mistake 2 &#8212; Expecting float result from integer division</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Result is 2.000000, not 2.5</div><div class="gb-code bad-c">int a = 5, b = 2;
+float c = a / b;   /* integer division first */
+printf("%f", c);   /* 2.000000 */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Cast first, divide second</div><div class="gb-code gd-c">int a = 5, b = 2;
+float c = (float)a / b;
+printf("%f", c);   /* 2.500000 */</div></div>
+</div>
+
+<h3 class="sh">Mistake 3 &#8212; Wrong quotes for character literals</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Double quotes = string pointer</div><div class="gb-code bad-c">char ch = "A";   /* compiler error */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Single quotes = char literal</div><div class="gb-code gd-c">char ch = 'A';   /* correct */</div></div>
+</div>
+
+<h3 class="sh">Mistake 4 &#8212; Using % with floating-point numbers</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; % only works with integers</div><div class="gb-code bad-c">float x = 5.5 % 2;  /* compiler error */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Use fmod() for floats</div><div class="gb-code gd-c">#include &lt;math.h&gt;
+double r = fmod(5.5, 2.0);  /* 1.5 */</div></div>
+</div>
+
+<h3 class="sh">Mistake 5 &#8212; Confusing & with && and | with ||</h3>
+<div class="tw"><table>
+<thead><tr><th>Operator</th><th>Category</th><th>Operates on</th><th>Use case</th></tr></thead>
+<tbody>
+<tr><td><code>&amp;</code></td><td>Bitwise AND</td><td>Individual bits</td><td>Hardware register masking</td></tr>
+<tr><td><code>&amp;&amp;</code></td><td>Logical AND</td><td>True/false values</td><td>Combining conditions in <code>if</code></td></tr>
+<tr><td><code>|</code></td><td>Bitwise OR</td><td>Individual bits</td><td>Setting bits in a register</td></tr>
+<tr><td><code>||</code></td><td>Logical OR</td><td>True/false values</td><td>Alternative conditions in <code>if</code></td></tr>
+</tbody>
+</table></div>
+
+<h3 class="sh">Mistake 6 &#8212; Using uninitialized variables</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Garbage value — undefined behaviour</div><div class="gb-code bad-c">int x;
+printf("%d", x);   /* unpredictable output */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Always initialise</div><div class="gb-code gd-c">int x = 0;
+printf("%d", x);   /* prints 0 */</div></div>
+</div>
+
+<h3 class="sh">Mistake 7 &#8212; Assuming int is always 4 bytes</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Hard-coded size breaks portability</div><div class="gb-code bad-c">malloc(10 * 4);     /* breaks if int is 2 bytes */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; sizeof makes it portable</div><div class="gb-code gd-c">malloc(10 * sizeof(int));</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §33 BEST PRACTICES -->
+<section id="s33" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">33</span>Review</div><h2 class="dsh2">Best Practices</h2></div>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fig">&#9989;</div><h4>Always initialise variables</h4><p>Give every variable a sensible starting value at the point of declaration. In embedded systems, garbage values cause hardware bugs that are extremely hard to trace.</p></div>
+  <div class="fcard"><div class="ficon fia">&#9989;</div><h4>Use sizeof, not magic numbers</h4><p>Write <code>sizeof(int)</code> rather than <code>4</code>. Your code will compile and run correctly on 16-bit microcontrollers, 32-bit ARM, and 64-bit servers without changes.</p></div>
+  <div class="fcard"><div class="ficon fic">&#9989;</div><h4>Choose the right type</h4><p>A GPIO pin state needs a <code>uint8_t</code>, not a <code>double</code>. A salary needs a <code>float</code> or <code>double</code>, not an <code>int</code>. Matching type to data saves memory and prevents bugs.</p></div>
+  <div class="fcard"><div class="ficon fip">&#9989;</div><h4>Use meaningful names</h4><p><code>studentAge</code> is instantly understood. <code>x</code> requires a comment. Good names are free documentation that can never go out of date.</p></div>
+  <div class="fcard"><div class="ficon fig">&#9989;</div><h4>Cast explicitly when needed</h4><p>When you intend a conversion, write the cast. <code>(float)a / b</code> makes your intent visible to the compiler, to static analysers, and to future readers.</p></div>
+  <div class="fcard"><div class="ficon fir">&#9989;</div><h4>Use parentheses for clarity</h4><p>Don&#8217;t make readers memorise the full precedence table. <code>(a + b) * c</code> is unambiguous. Precedence rules exist as a fallback, not as a writing style.</p></div>
+  <div class="fcard"><div class="ficon fia">&#9989;</div><h4>Use &lt;stdint.h&gt; in embedded code</h4><p>Prefer <code>uint8_t</code>, <code>uint16_t</code>, <code>int32_t</code> etc. over <code>int</code> and <code>long</code> when exact bit widths matter &#8212; which in hardware control they almost always do.</p></div>
+  <div class="fcard"><div class="ficon fic">&#9989;</div><h4>Never write = inside if unintentionally</h4><p>If you mean to compare, use <code>==</code>. Some teams adopt the &#8220;Yoda condition&#8221; style <code>if(5 == x)</code> to make accidental <code>=</code> a compile error.</p></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §34 INTERVIEW QUESTIONS -->
+<section id="s34" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">34</span>Review</div><h2 class="dsh2">Interview Questions</h2></div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q1</span><div class="iq-q">What is a data type and why do data types exist in C?</div></div>
+  <div class="iq-a">A data type tells the compiler three things: what kind of value is stored, how much memory to allocate, and what operations are permitted. Data types exist because different values require different amounts of memory and different hardware operations. Without them, the compiler would not know whether a sequence of bytes should be interpreted as an integer, a decimal, a character, or a hardware address.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q2</span><div class="iq-q">What is the difference between implicit type conversion and type casting?</div></div>
+  <div class="iq-a">Implicit conversion is performed automatically by the compiler when types are mixed (e.g., assigning <code>int</code> to <code>float</code>). Type casting is an explicit instruction from the programmer using the <code>(type)</code> operator. Implicit conversion is silent and can hide bugs; explicit casting documents intent and is the preferred approach when conversion is intentional.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q3</span><div class="iq-q">What is integer overflow? Why does it matter in embedded systems?</div></div>
+  <div class="iq-a">Integer overflow occurs when a computation produces a value outside the representable range of the type. For unsigned integers, the value wraps around from the maximum back to zero. In embedded systems, this is used intentionally (hardware timers count 0&#8211;255 and wrap). Accidental overflow, however, causes subtle bugs: a safety counter that should stop at 255 silently resets to 0 and keeps running.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q4</span><div class="iq-q">What is the difference between = and ==?</div></div>
+  <div class="iq-a"><code>=</code> is the assignment operator — it stores a value into a variable. <code>==</code> is the equality comparison operator — it tests whether two values are equal and returns 1 or 0. Writing <code>if(a = 5)</code> instead of <code>if(a == 5)</code> is one of the most common C bugs: it assigns 5 to <code>a</code> and the condition is always true (5 is non-zero).</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q5</span><div class="iq-q">Why does 10/3 return 3 in C, not 3.333?</div></div>
+  <div class="iq-a">When both operands of <code>/</code> are integers, C performs integer division, which discards the fractional part (truncates toward zero). To get a decimal result, at least one operand must be a floating-point value: <code>10.0/3</code> or <code>(float)10/3</code> both yield <code>3.333...</code>.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q6</span><div class="iq-q">Explain the difference between ++x and x++.</div></div>
+  <div class="iq-a"><ul><li><code>++x</code> (prefix): increments first, then the new value is used in the expression.</li><li><code>x++</code> (postfix): the current value is used in the expression, then the variable is incremented.</li><li>When used as a standalone statement (<code>x++;</code>), both are identical — the difference only matters when used as part of a larger expression.</li></ul></div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q7</span><div class="iq-q">What is the difference between & and &&? Between | and ||?</div></div>
+  <div class="iq-a"><ul><li><code>&amp;</code> is bitwise AND — it operates on individual bits of integers. Used for hardware register masking.</li><li><code>&amp;&amp;</code> is logical AND — it compares boolean conditions and short-circuits.</li><li><code>|</code> is bitwise OR — sets bits in a register.</li><li><code>||</code> is logical OR — combines conditions and short-circuits.</li></ul></div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q8</span><div class="iq-q">What is short-circuit evaluation? Give a practical use case.</div></div>
+  <div class="iq-a">When the first operand of <code>&amp;&amp;</code> is false, the second is never evaluated (result is already false). When the first operand of <code>||</code> is true, the second is never evaluated (result is already true). Practical use: <code>if(x != 0 &amp;&amp; y / x &gt; 2)</code> — if <code>x</code> is zero, the division never executes, preventing a divide-by-zero crash.</div>
+</div>
+
+<h3 class="sh">Frequently Asked Questions</h3>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Why use unsigned types on microcontrollers? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">Microcontroller hardware registers always hold non-negative values (0&#8211;255 for 8-bit registers). Using <code>unsigned char</code> or <code>uint8_t</code> instead of <code>int</code> (a) matches the hardware semantics, (b) avoids the overhead of sign-extension on 8-bit CPUs, and (c) makes overflow behaviour well-defined (unsigned overflow wraps; signed overflow is undefined in C).</div></div>
+</div>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">When should I use float vs double? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">Use <code>float</code> when memory or speed matters and ~7 digits of precision is enough (sensor readings, graphics, embedded audio). Use <code>double</code> for scientific calculations, financial computations, or when rounding errors would compound over many iterations. On most embedded MCUs without an FPU, both are emulated in software, so <code>double</code> costs exactly twice as much RAM and often more CPU cycles than <code>float</code>.</div></div>
+</div>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Is there a boolean type in C? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">C89/C90 has no native boolean type — logical operators return <code>int</code> (0 or 1). C99 added <code>_Bool</code> and the header <code>&lt;stdbool.h&gt;</code> which provides <code>bool</code>, <code>true</code>, and <code>false</code> as convenient aliases. For portable embedded code, include <code>&lt;stdbool.h&gt;</code> and write <code>bool flag = true;</code> freely.</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §35 PRACTICE PROGRAMS -->
+<section id="s35" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">35</span>Review</div><h2 class="dsh2">Practice Programs</h2></div>
+
+<div class="pbox"><div class="px-h">&#128994; Easy</div><ul class="pxl">
+  <li>Print the size (in bytes) of all four basic data types using <code>sizeof()</code>.</li>
+  <li>Declare a <code>char</code> variable, assign a letter, then print both the character and its ASCII integer value.</li>
+  <li>Write a program that takes two integers and prints their sum, difference, product, quotient, and remainder.</li>
+  <li>Demonstrate that <code>int x = 3.9;</code> stores <code>3</code> (truncation, not rounding).</li>
+  <li>Use the modulus operator to check whether a number entered by the user is even or odd.</li>
+</ul></div>
+
+<div class="pbox"><div class="px-h">&#128309; Medium</div><ul class="pxl">
+  <li>Write a program that computes the average of three float marks and prints it to two decimal places.</li>
+  <li>Show the difference between pre-increment and post-increment: print the value of <code>x++</code> and <code>++x</code> in separate statements and observe the outputs.</li>
+  <li>Write a program that converts a float temperature in Celsius to Fahrenheit. Use explicit casting to confirm the formula works with integers too.</li>
+  <li>Using only bitwise operators, set bit 3, clear bit 1, and toggle bit 5 of an <code>unsigned char</code> variable. Print the result after each operation in binary (use a loop).</li>
+  <li>Use the ternary operator to print the maximum of three integers in a single expression.</li>
+</ul></div>
+
+<div class="pbox"><div class="px-h">&#128308; Challenge</div><ul class="pxl">
+  <li>Write a program that simulates an 8-bit timer. Start at 0, increment using <code>unsigned char</code>, and print every 10 values. The counter should wrap from 255 to 0 automatically. Count exactly three full cycles.</li>
+  <li>Predict the output of <code>printf("%d", 5++ + ++5);</code> before running it. Then explain why this expression has <em>undefined behaviour</em> in C (hint: sequence points) and why you should never write code like this.</li>
+  <li>Create a simple bit-field manipulation program: given an 8-bit register value read from the user, print which bits are set (1) and which are clear (0), from bit 7 down to bit 0.</li>
+</ul></div>
+</section>
+<div class="div"></div>
+
+<!-- §36 CHAPTER SUMMARY -->
+<section id="s36" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">36</span>Review</div><h2 class="dsh2">Chapter Summary</h2></div>
+
+<div class="sbox">
+  <div class="sbox-h">&#9989; What you mastered in Chapter 2</div>
+  <ul class="slist">
+    <li>Data types tell the compiler what kind of value is stored, how much memory to allocate, and what operations are permitted.</li>
+    <li>The four primitive types are <code>char</code> (1B), <code>int</code> (4B), <code>float</code> (4B), <code>double</code> (8B).</li>
+    <li>Modifiers <code>short</code>, <code>long</code>, <code>signed</code>, <code>unsigned</code> adjust range and size.</li>
+    <li>Internally, every value is stored as binary bits. ASCII maps characters to integers.</li>
+    <li>Always use <code>sizeof()</code> instead of hard-coded sizes to write portable code.</li>
+    <li>Variables are named memory locations. Always initialise them to avoid garbage values.</li>
+    <li>Literals are fixed values written directly in source code: integer, float, char, and string.</li>
+    <li>Implicit type conversion is automatic (narrower → wider); type casting is explicit with <code>(type)</code>.</li>
+    <li>Integer overflow wraps unsigned values; it is undefined behaviour for signed types.</li>
+    <li>Seven categories of operators: Arithmetic, Relational, Logical, Assignment, Increment/Decrement, Bitwise, Conditional and Others.</li>
+    <li>Integer division truncates; cast at least one operand to get a decimal result.</li>
+    <li>Bitwise operators (<code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code>) manipulate individual bits and are essential for embedded hardware control.</li>
+    <li>Operator precedence determines evaluation order; parentheses always override it.</li>
+    <li>Short-circuit evaluation: <code>&amp;&amp;</code> stops on first false; <code>||</code> stops on first true.</li>
+    <li>Use <code>&lt;stdint.h&gt;</code> types (<code>uint8_t</code>, <code>int32_t</code> etc.) in embedded systems for exact bit widths.</li>
+  </ul>
+</div>
+
+<div class="mbox">
+  <div class="mltrs">C I F D</div>
+  <div class="mgrid">
+    <div class="mitm"><span class="ml">C</span><span class="mw">char</span></div>
+    <div class="mitm"><span class="ml">I</span><span class="mw">int</span></div>
+    <div class="mitm"><span class="ml">F</span><span class="mw">float</span></div>
+    <div class="mitm"><span class="ml">D</span><span class="mw">double</span></div>
+  </div>
+  <p class="mph">&#8220;Cute Intelligent Fish Dive&#8221; &#8212; Remember the four basic types</p>
+</div>
+
+<div class="nxbox">
+  <div class="nx-h">&#128218; Chapter 3 &#8212; Control Statements</div>
+  <div class="nx-s">Building decision-making and repetition into your programs</div>
+  <div class="nxtps">
+    <div class="nxpill">if / if&#8202;&#8202;else</div>
+    <div class="nxpill">else if Ladder</div>
+    <div class="nxpill">Nested if</div>
+    <div class="nxpill">switch&#8202;&#8202;case</div>
+    <div class="nxpill">while Loop</div>
+    <div class="nxpill">do&#8202;&#8202;while</div>
+    <div class="nxpill">for Loop</div>
+    <div class="nxpill">Nested Loops</div>
+    <div class="nxpill">break &amp; continue</div>
+    <div class="nxpill">goto</div>
+    <div class="nxpill">Flowcharts</div>
+    <div class="nxpill">Interview Questions</div>
+  </div>
+</div>
+</section>
+
+</div><!-- end .ca -->
+
+<!-- CHAPTER NAVIGATION -->
+<nav class="chnav">
+  <a class="chn" href="index.html">
+    <span class="chn-ar">&#8592;</span>
+    <div><div class="chn-dir">Previous Chapter</div><div class="chn-t">Chapter 1 &#8212; Introduction to C</div></div>
+  </a>
+  <a class="chn chn-nxt" href="#">
+    <div><div class="chn-dir">Next Chapter</div><div class="chn-t">Chapter 3 &#8212; Control Statements</div></div>
+    <span class="chn-ar">&#8594;</span>
+  </a>
+</nav>
+
+</main>
+</div><!-- end .wrap -->
+<!-- ═══════════════ SCRIPTS ═══════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+<script>
+(function(){
+  /* ── Progress bar ── */
+  const pb = document.getElementById('pgbar');
+  function updPB(){
+    const el = document.documentElement;
+    pb.style.width = Math.min(100, el.scrollTop / (el.scrollHeight - el.clientHeight) * 100) + '%';
+  }
+  window.addEventListener('scroll', updPB, {passive:true});
+
+  /* ── Sidebar toggle (mobile) ── */
+  window.toggleSB = function(){
+    document.getElementById('sb').classList.toggle('open');
+    document.getElementById('ov').classList.toggle('show');
+  };
+
+  /* ── TOC search / filter ── */
+  window.filterTOC = function(val){
+    const q = val.toLowerCase();
+    document.querySelectorAll('#toc-list li, #toc-list a.ta').forEach(el => {
+      const txt = el.textContent.toLowerCase();
+      el.style.display = txt.includes(q) ? '' : 'none';
+    });
+  };
+  document.getElementById('tocSearch').addEventListener('input', function(){
+    filterTOC(this.value);
+  });
+
+  /* ── Active TOC link via IntersectionObserver ── */
+  const tocLinks = {};
+  document.querySelectorAll('#toc-list a.ta').forEach(a => {
+    const id = a.getAttribute('href').replace('#','');
+    if(id) tocLinks[id] = a;
+  });
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const a = tocLinks[e.target.id];
+      if(a){
+        if(e.isIntersecting){
+          document.querySelectorAll('#toc-list a.active').forEach(x => x.classList.remove('active'));
+          a.classList.add('active');
+        }
+      }
+    });
+  }, {rootMargin:'-8% 0px -82% 0px', threshold:0});
+
+  document.querySelectorAll('section.ds[id]').forEach(s => io.observe(s));
+
+  /* ── Copy code button ── */
+  window.copyCode = function(btn){
+    const pre = btn.closest('.cblk').querySelector('pre code');
+    if(!pre) return;
+    navigator.clipboard.writeText(pre.innerText).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.style.cssText = 'background:rgba(16,185,129,.22);border-color:#10b981;color:#10b981';
+      setTimeout(() => { btn.textContent = orig; btn.style.cssText = ''; }, 1800);
+    }).catch(() => {
+      const sel = window.getSelection(), range = document.createRange();
+      range.selectNodeContents(pre);
+      sel.removeAllRanges(); sel.addRange(range);
+    });
+  };
+
+  /* ── FAQ accordion ── */
+  window.toggleFAQ = function(el){
+    const isOpen = el.classList.contains('open');
+    el.parentElement && el.parentElement.querySelectorAll('.faq.open').forEach(o => {
+      if(o !== el) o.classList.remove('open');
+    });
+    el.classList.toggle('open', !isOpen);
+  };
+
+  /* ── Close sidebar when TOC link clicked ── */
+  document.querySelectorAll('#toc-list a.ta').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('sb').classList.remove('open');
+      document.getElementById('ov').classList.remove('show');
+    });
+  });
+
+  /* ── Smooth scroll with offset for fixed header ── */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e){
+      const id = this.getAttribute('href');
+      if(id === '#') return;
+      const target = document.querySelector(id);
+      if(target){
+        e.preventDefault();
+        window.scrollTo({top: target.getBoundingClientRect().top + window.pageYOffset - 72, behavior:'smooth'});
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+document.querySelectorAll('.tn').forEach((e,i)=>e.textContent=(i+1)+'.');
+const links=[...document.querySelectorAll('.ta')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function setActive(id){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')=='#'+id));}
+const io=new IntersectionObserver(es=>{let v=es.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(v)setActive(v.target.id);},{rootMargin:'-20% 0px -60% 0px',threshold:[0.2,0.5,0.8]});
+secs.forEach(s=>io.observe(s));
+links.forEach(a=>a.addEventListener('click',()=>setActive(a.hash.substring(1))));
+window.filterTOC=function(v){v=v.toLowerCase();let first=null;links.forEach(a=>{const ok=a.textContent.toLowerCase().includes(v);a.style.display=ok?'':'none';if(ok&&!first)first=a;});window._first=first;}
+document.getElementById('tocSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter'&&window._first){location.hash=window._first.hash;e.preventDefault();}});
+</script></body>
+</html>

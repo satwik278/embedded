@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Assessment — Module 0.2: Software to Install. Multiple choice, short answer, and scenario-based questions covering the embedded systems development toolchain.">
+<title>Assessment — Module 0.2: Software to Install</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+<style>
+:root{
+  --deep:#07101E;--dark:#0C1828;--mid:#192A3D;--page:#F1F5FA;--card:#FFFFFF;
+  --ch:#0EA5E9;--chA:rgba(14,165,233,.10);--chAb:rgba(14,165,233,.28);
+  --cyan:#00C6FF;--cA:rgba(0,198,255,.10);--cAb:rgba(0,198,255,.22);
+  --amber:#F59E0B;--aA:rgba(245,158,11,.10);--aAb:rgba(245,158,11,.25);
+  --green:#10B981;--gA:rgba(16,185,129,.10);--gAb:rgba(16,185,129,.25);
+  --red:#EF4444;--rA:rgba(239,68,68,.08);
+  --purple:#8B5CF6;--pA:rgba(139,92,246,.12);--pAb:rgba(139,92,246,.25);
+  --orange:#F97316;--orA:rgba(249,115,22,.10);
+  --t1:#111827;--t2:#374151;--t3:#6B7280;--t4:#9CA3AF;
+  --br:#E5E7EB;--br2:#F3F4F6;
+  --ff:'Space Grotesk',system-ui,sans-serif;
+  --fb:'Inter',system-ui,sans-serif;
+  --fm:'JetBrains Mono','Fira Code',monospace;
+  --sw:268px;--r:12px;--rs:8px;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shm:0 4px 16px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.04);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--fb);background:var(--page);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+#pgbar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--ch),var(--purple));z-index:2000;box-shadow:0 0 8px rgba(14,165,233,.55);transition:width .1s linear}
+.tnav{position:fixed;top:0;left:0;right:0;height:52px;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;padding:0 20px;z-index:1000;gap:10px}
+.tnav-brand{font-family:var(--ff);font-size:14px;font-weight:700;color:var(--ch);letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
+.tnav-sep{color:rgba(255,255,255,.18);font-size:12px;flex-shrink:0}
+.tnav-page{font-size:12px;color:rgba(255,255,255,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnav-sp{flex:1}
+.tnav-sbox{position:relative;flex-shrink:0}
+.tnav-si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.22);font-size:12px;pointer-events:none}
+.tnav-s{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:6px;color:rgba(255,255,255,.8);font-size:12.5px;font-family:var(--fb);padding:5px 10px 5px 30px;outline:none;width:170px;transition:border-color .2s}
+.tnav-s::placeholder{color:rgba(255,255,255,.22)}
+.tnav-s:focus{border-color:var(--ch);background:rgba(14,165,233,.05)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:rgba(255,255,255,.55);font-size:15px;padding:5px 8px;cursor:pointer;flex-shrink:0;line-height:1}
+.burger:hover{background:rgba(255,255,255,.07);color:#fff}
+.wrap{display:flex;padding-top:52px;min-height:100vh}
+.sb{position:fixed;top:52px;left:0;bottom:0;width:var(--sw);background:var(--dark);overflow-y:auto;overflow-x:hidden;z-index:900;border-right:1px solid rgba(255,255,255,.04);transition:transform .3s cubic-bezier(.25,.46,.45,.94);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.07) transparent}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.07)}
+.sbi{padding:14px 0 80px}
+.tg{margin-bottom:2px}
+.tgl{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.18);padding:14px 16px 4px;display:block}
+.ta{display:flex;align-items:center;gap:7px;padding:6px 16px;font-size:12px;color:rgba(255,255,255,.42);text-decoration:none;border-left:2px solid transparent;transition:color .15s,background .15s,border-color .15s;line-height:1.35}
+.ta:hover{color:rgba(255,255,255,.75);background:rgba(255,255,255,.04)}
+.ta.active{color:var(--ch);border-left-color:var(--ch);background:rgba(14,165,233,.06)}
+.tn{font-size:9px;font-weight:800;font-family:var(--fm);color:rgba(255,255,255,.15);min-width:20px;flex-shrink:0}
+.ta.active .tn{color:rgba(14,165,233,.55)}
+.tt{line-height:1.35}
+.ov{display:none;position:fixed;inset:52px 0 0 0;background:rgba(7,16,30,.75);z-index:850;backdrop-filter:blur(2px)}
+.ov.show{display:block}
+.main{margin-left:var(--sw);flex:1;min-width:0}
+.hero{background:linear-gradient(180deg,var(--deep),#102338);position:relative;overflow:hidden;padding:64px 72px 56px}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-c{position:relative}
+.htags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.htag{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ht-ch{background:var(--chA);color:var(--ch);border:1px solid var(--chAb)}
+.ht-bg{background:var(--orA);color:#F97316;border:1px solid rgba(249,115,22,.25)}
+.ht-cl{background:var(--cA);color:var(--cyan);border:1px solid var(--cAb)}
+.hero-h1{font-family:var(--ff);font-size:clamp(1.7rem,3.6vw,2.7rem);font-weight:800;color:#fff;line-height:1.15;letter-spacing:-.03em;margin-bottom:13px}
+.hero-h1 em{color:var(--ch);font-style:normal}
+.hero-sub{font-size:14.5px;color:rgba(255,255,255,.42);max-width:560px;margin-bottom:24px;line-height:1.65}
+.hero-meta{display:flex;flex-wrap:wrap;gap:22px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:16px 22px;max-width:680px}
+.hm-item{display:flex;flex-direction:column;gap:2px}
+.hm-lbl{font-family:var(--ff);font-size:9.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase}
+.hm-val{font-size:13px;color:rgba(255,255,255,.7)}
+.ca{padding:50px 72px 70px;max-width:980px}
+.ds{margin-bottom:56px;scroll-margin-top:70px}
+.dsh{margin-bottom:22px}
+.dsey{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase;margin-bottom:7px}
+.eyn{background:var(--ch);color:#fff;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:900}
+.dsh2{font-family:var(--ff);font-size:1.7rem;font-weight:800;color:var(--t1);line-height:1.15;letter-spacing:-.02em}
+.dssub{font-size:13.5px;color:var(--t3);margin-top:6px}
+h3.sh{font-family:var(--ff);font-size:1.05rem;font-weight:700;color:var(--t1);margin:22px 0 10px}
+p{font-size:15px;color:var(--t2);margin-bottom:13px;line-height:1.72}
+strong{color:var(--t1);font-weight:600}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);margin:30px 0}
+.cl{display:flex;gap:13px;padding:14px 17px;border-radius:var(--rs);margin:16px 0;border:1px solid;border-left-width:3px}
+.cl-ic{flex-shrink:0;font-size:16px;margin-top:1px}
+.cl-b{flex:1}
+.cl-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.cl-t{font-size:13.5px;line-height:1.6;color:var(--t2)}
+.ci{background:var(--chA);border-color:var(--chAb);border-left-color:var(--ch)}.ci .cl-h{color:#0369A1}
+.ct{background:var(--gA);border-color:var(--gAb);border-left-color:var(--green)}.ct .cl-h{color:#059669}
+.cw{background:var(--aA);border-color:rgba(245,158,11,.20);border-left-color:var(--amber)}.cw .cl-h{color:#B45309}
+.cd{background:var(--rA);border-color:rgba(239,68,68,.15);border-left-color:var(--red)}.cd .cl-h{color:#DC2626}
+.cp{background:var(--pA);border-color:var(--pAb);border-left-color:var(--purple)}.cp .cl-h{color:#7C3AED}
+.cblk{position:relative;margin:16px 0;border-radius:var(--rs);overflow:hidden;box-shadow:var(--shm)}
+.cbar{background:#18273D;padding:8px 13px;display:flex;align-items:center;justify-content:space-between}
+.clang{font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:rgba(255,255,255,.28);font-family:var(--fm)}
+.cpbtn{font-size:11px;font-family:var(--fb);font-weight:600;padding:3px 9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:4px;color:rgba(255,255,255,.38);cursor:pointer;transition:all .2s}
+.cpbtn:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+pre[class*="language-"]{margin:0!important;border-radius:0!important;font-size:13px!important;line-height:1.7!important;background:#101C2D!important;padding:16px 18px!important}
+code[class*="language-"]{font-family:var(--fm)!important}
+code:not([class]){font-family:var(--fm);font-size:.83em;background:#F0F9FF;color:#0369A1;padding:1.5px 6px;border-radius:4px;font-weight:500}
+.tw{overflow-x:auto;margin:16px 0;border-radius:var(--rs);box-shadow:var(--shm);border:1px solid var(--br)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
+thead tr{background:var(--dark)}
+th{padding:10px 15px;text-align:left;font-family:var(--ff);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65);white-space:nowrap}
+td{padding:10px 15px;color:var(--t2);border-bottom:1px solid var(--br2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#FAFAFA}
+td code{font-size:.80em}
+.vchk{color:var(--green);font-size:14px}
+.diag{background:#fff;border:1px solid var(--br);border-radius:var(--r);padding:26px 22px 18px;margin:20px 0;box-shadow:var(--shm);overflow-x:auto}
+.diag-cap{text-align:center;font-size:11.5px;color:var(--t4);margin-top:12px;font-style:italic}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:13px;margin:18px 0}
+.fcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:18px;box-shadow:var(--sh)}
+.ficon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:17px}
+.fic{background:var(--chA)}.fig{background:var(--gA)}.fia{background:var(--aA)}.fip{background:var(--pA)}
+.fcard h4{font-family:var(--ff);font-size:13.5px;font-weight:700;margin-bottom:4px}
+.fcard p{font-size:12.5px;color:var(--t3);margin:0;line-height:1.5}
+.sbox{background:var(--dark);border-radius:var(--r);padding:26px 30px;margin:26px 0;position:relative}
+.sbox::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(90deg,var(--ch),var(--purple))}
+.sbox-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--ch);margin-bottom:14px}
+.slist{list-style:none}
+.slist li{font-size:13.5px;color:rgba(255,255,255,.62);padding:6.5px 0 6.5px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.5}
+.slist li:last-child{border-bottom:none}
+.slist li::before{content:"✓";position:absolute;left:0;color:var(--ch);font-weight:800;font-size:11px;top:9px}
+/* Question / answer cards */
+.iqc{background:#fff;border:1px solid var(--br);border-radius:var(--rs);margin-bottom:11px;box-shadow:var(--sh)}
+.iq-qr{display:flex;align-items:flex-start;gap:10px;padding:15px 18px 0}
+.iq-b{background:var(--ch);color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:5px;flex-shrink:0;margin-top:1px;font-family:var(--fm)}
+.iq-q{font-size:14.5px;font-weight:600;color:var(--t1);line-height:1.5;padding-bottom:11px}
+.iq-a{padding:0 18px 16px;border-top:1px solid var(--br2);font-size:13.5px;color:var(--t2);line-height:1.65}
+.iq-a p:last-child{margin-bottom:0}
+.ans-box{display:flex;gap:10px;background:var(--chA);border:1px solid var(--chAb);border-left:3px solid var(--ch);border-radius:6px;padding:11px 14px;margin:13px 0 11px}
+.ans-ic{flex-shrink:0;font-size:14px;color:var(--ch);margin-top:1px}
+.ans-lbl{font-family:var(--ff);font-size:9.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#0369A1;margin-bottom:3px}
+.ans-txt{font-size:13.5px;color:var(--t1);font-weight:600;line-height:1.5}
+.exp-lbl{font-family:var(--ff);font-size:9.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--t4);margin:11px 0 4px}
+/* Inline compare */
+.ic-wrap{display:flex;gap:12px;flex-wrap:wrap;margin:13px 0}
+.ic-box{flex:1;min-width:180px;background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;box-shadow:var(--sh)}
+.ic-hd{padding:8px 14px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ic-hd-b{background:var(--chA);color:#0369A1}
+.ic-hd-g{background:var(--gA);color:#059669}
+.ic-body{padding:11px 14px;font-size:13px;color:var(--t1);line-height:1.55}
+/* Numbered steps (troubleshooting flow) */
+.fstep{display:flex;flex-direction:column;gap:0;margin:16px 0}
+.fst{display:flex;align-items:stretch;gap:12px}
+.fst-l{display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:30px}
+.fst-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:11px;font-weight:800;flex-shrink:0;background:var(--chA);border:2px solid var(--ch);color:#0369A1}
+.fst-line{flex:1;width:2px;background:var(--br);margin:0 auto}
+.fst-r{padding:3px 0 16px;flex:1}
+.fst-h{font-family:var(--ff);font-size:13px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.fst-t{font-size:12.5px;color:var(--t2);line-height:1.5}
+/* Verification checklist grid */
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:11px;margin:20px 0}
+.course-item{display:flex;align-items:flex-start;gap:11px;background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:13px 15px;box-shadow:var(--sh)}
+.course-check{width:24px;height:24px;border-radius:50%;background:var(--gA);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;margin-top:1px}
+.course-txt{font-size:12.5px;font-weight:600;color:var(--t1);line-height:1.4}
+ul.bl{list-style:none;padding:0;margin:10px 0}
+ul.bl li{font-size:14.5px;color:var(--t2);padding:4.5px 0 4.5px 18px;position:relative;line-height:1.6}
+ul.bl li::before{content:"–";position:absolute;left:0;color:var(--ch);font-weight:700}
+.foot{padding:30px 72px 50px;border-top:1px solid var(--br);text-align:center}
+.foot p{font-size:12.5px;color:var(--t4);margin:0}
+@media(max-width:1100px){.sb{transform:translateX(-100%)}.sb.open{transform:translateX(0)}.main{margin-left:0}.burger{display:block}.hero{padding:50px 36px 46px}.ca{padding:42px 36px 60px}.foot{padding:26px 36px 40px}}
+@media(max-width:680px){.hero{padding:40px 20px 36px}.ca{padding:32px 20px 50px}.ic-wrap{flex-direction:column}.tnav-page,.tnav-sbox{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head><body>
+<div id="pgbar"></div>
+<nav class="tnav">
+  <span class="tnav-brand">Embedded Systems Foundations</span>
+  <span class="tnav-sep">/</span>
+  <span class="tnav-page">Assessment &#8212; Module 0.2</span>
+  <div class="tnav-sp"></div>
+  <div class="tnav-sbox">
+    <span class="tnav-si">&#128269;</span>
+    <input class="tnav-s" id="tocSearch" type="text" placeholder="Search&#8230;" oninput="filterTOC(this.value)">
+  </div>
+  <button class="burger" onclick="toggleSB()" aria-label="Toggle menu">&#9776;</button>
+</nav>
+<div class="ov" id="ov" onclick="toggleSB()"></div>
+<div class="wrap">
+<aside class="sb" id="sb">
+<div class="sbi" id="toc-list">
+  <div class="tg"><span class="tgl">Overview</span>
+    <a class="ta active" href="#s1"><span class="tn">1.</span><span class="tt">About This Assessment</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Sections</span>
+    <a class="ta" href="#s2"><span class="tn">2.</span><span class="tt">Multiple Choice (A1&#8211;A10)</span></a>
+    <a class="ta" href="#s3"><span class="tn">3.</span><span class="tt">Short Answer (B1&#8211;B5)</span></a>
+    <a class="ta" href="#s4"><span class="tn">4.</span><span class="tt">Scenario-Based (C1&#8211;C4)</span></a>
+    <a class="ta" href="#s5"><span class="tn">D</span><span class="tt">Verification Checklist</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Close</span>
+    <a class="ta" href="#s6"><span class="tn">5.</span><span class="tt">Summary</span></a>
+  </div>
+</div>
+</aside>
+<main class="main">
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true" style="background:radial-gradient(circle at top right,rgba(14,165,233,.08),transparent 35%),linear-gradient(180deg,transparent,rgba(255,255,255,.02));"></div>
+  <div class="hero-c">
+    <div class="htags">
+      <span class="htag ht-ch">&#128203; Assessment</span>
+      <span class="htag ht-bg">Module 0.2</span>
+      <span class="htag ht-cl">4 Sections &#183; 20 Questions</span>
+    </div>
+    <h1 class="hero-h1">Software to Install &#8212;<br><em>Toolchain Readiness</em> Assessment</h1>
+    <p class="hero-sub">Verify your understanding of every software tool required for embedded systems development, before relying on that environment throughout the rest of the course.</p>
+    <div class="hero-meta">
+      <div class="hm-item"><span class="hm-lbl">Module</span><span class="hm-val">0.2 &#8212; Software to Install</span></div>
+      <div class="hm-item"><span class="hm-lbl">Topic</span><span class="hm-val">Toolchain Readiness for the Full Course</span></div>
+      <div class="hm-item"><span class="hm-lbl">Purpose</span><span class="hm-val">Verify the complete development environment</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ca">
+
+<!-- §1 ABOUT THIS ASSESSMENT -->
+<section id="s1" class="ds">
+<div class="dsh"><h2 class="dsh2">About This Assessment</h2></div>
+<p>This assessment checks that every required piece of embedded development software is installed correctly and that you understand <em>why</em> each tool exists&#8202;&#8212;not just how to click through its installer. It&#8217;s organized into four sections:</p>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#9989;</div><h4>Section A &#8212; Multiple Choice</h4><p>10 questions covering the core role of each tool.</p></div>
+  <div class="fcard"><div class="ficon fig">&#9999;&#65039;</div><h4>Section B &#8212; Short Answer</h4><p>5 questions requiring a written explanation in your own words.</p></div>
+  <div class="fcard"><div class="ficon fia">&#129504;</div><h4>Section C &#8212; Scenario-Based</h4><p>4 real-world troubleshooting and decision-making scenarios.</p></div>
+  <div class="fcard"><div class="ficon fip">&#128203;</div><h4>Section D &#8212; Verification Checklist</h4><p>A practical checklist confirming every install actually works.</p></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §2 SECTION A - MCQ -->
+<section id="s2" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">A</span>Section A</div><h2 class="dsh2">Multiple Choice Questions</h2><p class="dssub">Each question shows the verified correct answer along with the reasoning behind it.</p></div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">A1</span><div class="iq-q">Why does the course recommend VS Code with PlatformIO over the Arduino IDE for serious work?</div></div>
+  <div class="iq-a">
+    <div class="ans-box"><span class="ans-ic">&#9989;</span><div><div class="ans-lbl">Correct Answer</div><div class="ans-txt">(b) PlatformIO supports ESP-IDF, STM32, nRF, and many MCUs from one consistent interface, along with proper Git and CI integration.</div></div></div>
+    <div class="exp-lbl">Explanation</div>
+    <p>PlatformIO provides a professional development environment where multiple embedded platforms can be developed using the same editor and workflow, rather than switching tools every time the target board changes.</p>
+  </div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">A2</span><div class="iq-q">STM32CubeIDE is recommended for STM32 work because:</div></div>
+  <div class="iq-a">
+    <div class="ans-box"><span class="ans-ic">&#9989;</span><div><div class="ans-lbl">Correct Answer</div><div class="ans-txt">(b) It bundles CubeMX (graphical pin/clock configurator), Eclipse editor, and GDB debugger in one installer.</div></div></div>
+    <div class="exp-lbl">Explanation</div>
+    <p>STM32CubeIDE provides everything required for STM32 development&#8202;&#8212;configuration, coding, debugging, and flashing&#8202;&#8212;in a single install.</p>
+  </div>
+</div>
+
+<div class="diag">
+<svg viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;display:block;margin:0 auto" role="img" aria-label="STM32CubeIDE bundles CubeMX, an Eclipse-based editor, a compiler, and a GDB debugger with ST-Link support into a single installer">
+  <defs><filter id="dsA1" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter></defs>
+  <rect width="520" height="200" rx="10" fill="#F8FAFC"/>
+  <g filter="url(#dsA1)"><rect x="40" y="20" width="440" height="160" rx="10" fill="#07101E" stroke="#0EA5E9" stroke-width="1.8"/></g>
+  <text x="260" y="44" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12.5" font-weight="800" fill="#0EA5E9">STM32CubeIDE &#8212; one installer</text>
+  <g filter="url(#dsA1)"><rect x="60" y="58" width="120" height="44" rx="7" fill="#fff" stroke="#A7F3D0" stroke-width="1.3"/></g>
+  <text x="120" y="76" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#065F46">CubeMX</text>
+  <text x="120" y="90" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#059669">pin/clock config</text>
+  <g filter="url(#dsA1)"><rect x="200" y="58" width="120" height="44" rx="7" fill="#fff" stroke="#BAE6FD" stroke-width="1.3"/></g>
+  <text x="260" y="76" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#075985">Eclipse Editor</text>
+  <text x="260" y="90" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#0284C7">code editor</text>
+  <g filter="url(#dsA1)"><rect x="340" y="58" width="120" height="44" rx="7" fill="#fff" stroke="#FED7AA" stroke-width="1.3"/></g>
+  <text x="400" y="76" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#92400E">GDB Debugger</text>
+  <text x="400" y="90" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#B45309">breakpoints, vars</text>
+  <g filter="url(#dsA1)"><rect x="130" y="118" width="260" height="44" rx="7" fill="#fff" stroke="#DDD6FE" stroke-width="1.3"/></g>
+  <text x="260" y="136" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#5B21B6">ST-Link Support (flash + debug)</text>
+  <text x="260" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#7C3AED">uploads &amp; connects to hardware</text>
+</svg>
+<p class="diag-cap">Everything needed for STM32 development ships together&#8202;&#8212;no separate CubeMX install required.</p>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">A3</span><div class="iq-q">nRF Connect SDK (NCS) is built on top of:</div></div>
+  <div class="iq-a">
+    <div class="ans-box"><span class="ans-ic">&#9989;</span><div><div class="ans-lbl">Correct Answer</div><div class="ans-txt">(b) Zephyr RTOS</div></div></div>
+    <div class="exp-lbl">Explanation</div>
+    <p>The nRF Connect SDK uses Zephyr RTOS as its foundation and adds Nordic-specific libraries and tools on top.</p>
+  </div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">A4</span><div class="iq-q">Why is WSL2 (or native Linux) required for Module 13 (Embedded Linux)?</div></div>
+  <div class="iq-a">
+    <div class="ans-box"><span class="ans-ic">&#9989;</span><div><div class="ans-lbl">Correct Answer</div><div class="ans-txt">(a) Yocto and Buildroot only run on Linux hosts.</div></div></div>
+    <div class="exp-lbl">Explanation</div>
+    <p>These Linux build systems require a genuine Linux environment, which WSL2 provides directly inside Windows.</p>
+  </div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">A5</span><div class="iq-q">Which tool should you use first if your I&#178;C sensor is reading incorrect values?</div></div>
+  <div class="iq-a">
+    <div class="ans-box"><span class="ans-ic">&#9989;</span><div><div class="ans-lbl">Correct Answer</div><div class="ans-txt">(b) PulseView</div></div></div>
+    <div class="exp-lbl">Explanation</div>
+    <p>PulseView captures and decodes I&#178;C communication at the wire level, making it easy to verify the actual data being transmitted between the sensor and the microcontroller.</p>
+  </div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">A6</span><div class="iq-q">Wireshark is mainly used from Module 11 onward for:</div></div>
+  <div class="iq-a">
+    <div class="ans-box"><span class="ans-ic">&#9989;</span><div><div class="ans-lbl">Correct Answer</div><div class="ans-txt">(b) Inspecting Ethernet, TCP, MQTT, TLS, and other network packets.</div></div></div>
+    <div class="exp-lbl">Explanation</div>
+    <p>Wireshark analyzes network traffic and helps debug communication over network protocols, distinct from the hardware-bus debugging PulseView handles.</p>
+  </div>
+</div>
+
+<div class="diag">
+<svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;display:block;margin:0 auto" role="img" aria-label="PulseView analyzes hardware communication buses like UART, SPI, and I2C, while Wireshark analyzes network protocols like TCP/IP, HTTP, and MQTT">
+  <defs><filter id="dsA2" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/></filter></defs>
+  <rect width="600" height="200" rx="10" fill="#F8FAFC"/>
+  <text x="160" y="24" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#374151">PulseView &#8212; Hardware Buses</text>
+  <g filter="url(#dsA2)"><rect x="30" y="36" width="260" height="60" rx="8" fill="#fff" stroke="#0EA5E9" stroke-width="1.7"/></g>
+  <text x="160" y="58" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#0369A1">Logic Analyzer Capture</text>
+  <text x="160" y="76" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#0EA5E9">UART &#183; SPI &#183; I&#178;C &#183; CAN &#183; RS-485</text>
+  <text x="160" y="90" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#94A3B8">decodes raw signal transitions on wires</text>
+  <line x1="160" y1="96" x2="160" y2="116" stroke="#0EA5E9" stroke-width="1.3"/>
+  <g filter="url(#dsA2)"><rect x="60" y="118" width="200" height="36" rx="7" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.3"/></g>
+  <text x="160" y="140" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#075985">Physical / Wire-level layer</text>
+  <line x1="300" y1="100" x2="300" y2="100" stroke="#E2E8F0"/>
+  <line x1="300" y1="20" x2="300" y2="180" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="450" y="24" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#374151">Wireshark &#8212; Computer Networks</text>
+  <g filter="url(#dsA2)"><rect x="320" y="36" width="260" height="60" rx="8" fill="#fff" stroke="#8B5CF6" stroke-width="1.7"/></g>
+  <text x="450" y="58" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#5B21B6">Network Packet Capture</text>
+  <text x="450" y="76" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#8B5CF6">Ethernet &#183; TCP/IP &#183; HTTP &#183; MQTT &#183; TLS</text>
+  <text x="450" y="90" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#94A3B8">decodes packets on a network connection</text>
+  <line x1="450" y1="96" x2="450" y2="116" stroke="#8B5CF6" stroke-width="1.3"/>
+  <g filter="url(#dsA2)"><rect x="350" y="118" width="200" height="36" rx="7" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.3"/></g>
+  <text x="450" y="140" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#5B21B6">Network / Internet layer</text>
+  <text x="300" y="174" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#94A3B8">Same goal&#8202;&#8212;visibility into raw communication&#8202;&#8212;at two different layers</text>
+</svg>
+<p class="diag-cap">Hardware bus vs network: same debugging instinct, applied at two completely different layers of the stack.</p>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">A7</span><div class="iq-q">PuTTY or <code>screen</code> are primarily used as:</div></div>
+  <div class="iq-a">
+    <div class="ans-box"><span class="ans-ic">&#9989;</span><div><div class="ans-lbl">Correct Answer</div><div class="ans-txt">(b) Serial console clients for communicating with UART over USB.</div></div></div>
+    <div class="exp-lbl">Explanation</div>
+    <p>They allow developers to view serial output (<code>printf</code>) and send commands directly to the microcontroller.</p>
+  </div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">A8</span><div class="iq-q">ESP-IDF v5.x is best installed through:</div></div>
+  <div class="iq-a">
+    <div class="ans-box"><span class="ans-ic">&#9989;</span><div><div class="ans-lbl">Correct Answer</div><div class="ans-txt">(b) PlatformIO's <code>framework = espidf</code></div></div></div>
+    <div class="exp-lbl">Explanation</div>
+    <p>PlatformIO automatically manages the ESP-IDF toolchain, its dependencies, and version updates&#8202;&#8212;no need to manage them manually.</p>
+  </div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">A9</span><div class="iq-q">Why is Git introduced in Module 0.2?</div></div>
+  <div class="iq-a">
+    <div class="ans-box"><span class="ans-ic">&#9989;</span><div><div class="ans-lbl">Correct Answer</div><div class="ans-txt">(b) Every project in the course uses Git, while detailed Git concepts are covered in Module 0.3.</div></div></div>
+    <div class="exp-lbl">Explanation</div>
+    <p>Git helps track project changes and manage source code throughout the course, so it needs to be installed early even though it&#8217;s taught in depth later.</p>
+  </div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">A10</span><div class="iq-q">Why are both PulseView and Wireshark required?</div></div>
+  <div class="iq-a">
+    <div class="ans-box"><span class="ans-ic">&#9989;</span><div><div class="ans-lbl">Correct Answer</div><div class="ans-txt">(b) PulseView analyzes physical communication buses, while Wireshark analyzes network communication.</div></div></div>
+    <div class="exp-lbl">Explanation</div>
+    <p>Both tools decode different layers of communication and serve different debugging purposes&#8202;&#8212;one for the wire, one for the network.</p>
+  </div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §3 SECTION B - SHORT ANSWER -->
+<section id="s3" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">B</span>Section B</div><h2 class="dsh2">Short Answer Questions</h2><p class="dssub">Each answer is written out in full, in your own words.</p></div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">B1</span><div class="iq-q">Your friend says &#8220;Why not just use Arduino IDE for everything in the course?&#8221; Give two concrete capabilities of PlatformIO + VS Code that you will need in later modules and Arduino IDE cannot provide.</div></div>
+  <div class="iq-a">
+    <p>Arduino IDE is a good choice for beginners and small projects, but it has limited features for professional embedded development. PlatformIO with VS Code supports many different boards such as ESP32, STM32, and Nordic nRF, allowing us to use one editor throughout the course instead of learning a different IDE for every manufacturer.</p>
+    <p>Another important capability is debugging. PlatformIO supports GDB debugging, which lets us set breakpoints, inspect variables, and troubleshoot programs far more effectively than Arduino IDE allows. It also provides better Git integration and project management for larger embedded applications.</p>
+  </div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">B2</span><div class="iq-q">Explain the difference between STM32CubeIDE and STM32CubeMX. Do you need both?</div></div>
+  <div class="iq-a">
+    <p>STM32CubeMX is a graphical configuration tool used to configure STM32 microcontrollers. It helps us select GPIO pins, configure clocks, enable peripherals like UART, SPI, and I&#178;C, and automatically generate initialization code.</p>
+    <p>STM32CubeIDE is a complete Integrated Development Environment. It includes CubeMX along with a code editor, compiler, debugger, and flashing tools. Since CubeMX is already bundled inside CubeIDE, installing CubeIDE alone is enough for most users&#8202;&#8212;no separate CubeMX install is required.</p>
+    <div class="ic-wrap">
+      <div class="ic-box">
+        <div class="ic-hd ic-hd-b">STM32CubeMX</div>
+        <div class="ic-body">Configuration tool only.<br>Pins, clocks, peripherals.<br>Generates init code.</div>
+      </div>
+      <div class="ic-box">
+        <div class="ic-hd ic-hd-g">STM32CubeIDE</div>
+        <div class="ic-body">Complete IDE.<br>Includes CubeMX + editor + debugger.<br>One install covers everything.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">B3</span><div class="iq-q">List three pieces of software from the parts list that you&#8217;d be unable to use if you skipped the WSL2 install on Windows, and explain why.</div></div>
+  <div class="iq-a">
+    <p>Without WSL2, several Linux-based tools required later in the course would not work properly:</p>
+    <ul class="bl">
+      <li><strong>Yocto Project</strong> &#8212; used to build custom Embedded Linux systems, and requires a Linux environment.</li>
+      <li><strong>Buildroot</strong> &#8212; another Linux build system that depends on Linux commands and utilities.</li>
+      <li><strong>Linux bash scripts and command-line tools</strong> &#8212; many automation scripts used in embedded development are written for Linux and run smoothly inside WSL2.</li>
+    </ul>
+    <p>WSL2 provides a genuine Linux environment on Windows, allowing these tools to work without installing a separate Linux operating system.</p>
+  </div>
+</div>
+
+<div class="diag">
+<svg viewBox="0 0 520 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;display:block;margin:0 auto" role="img" aria-label="WSL2 sits inside Windows and provides a Linux environment that lets Yocto, Buildroot, and bash scripts run without a separate operating system">
+  <defs><filter id="dsB1" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter></defs>
+  <rect width="520" height="180" rx="10" fill="#F8FAFC"/>
+  <g filter="url(#dsB1)"><rect x="30" y="20" width="460" height="140" rx="10" fill="#fff" stroke="#94A3B8" stroke-width="1.4"/></g>
+  <text x="260" y="42" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#374151">Windows Host</text>
+  <g filter="url(#dsB1)"><rect x="60" y="54" width="400" height="90" rx="8" fill="#07101E" stroke="#0EA5E9" stroke-width="1.7"/></g>
+  <text x="260" y="74" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="800" fill="#0EA5E9">WSL2 &#8212; Linux Environment</text>
+  <g filter="url(#dsB1)"><rect x="78" y="86" width="100" height="40" rx="6" fill="rgba(14,165,233,.12)" stroke="rgba(14,165,233,.3)" stroke-width="1.1"/></g>
+  <text x="128" y="109" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#5EEAD4">Yocto</text>
+  <g filter="url(#dsB1)"><rect x="190" y="86" width="120" height="40" rx="6" fill="rgba(14,165,233,.12)" stroke="rgba(14,165,233,.3)" stroke-width="1.1"/></g>
+  <text x="250" y="109" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#5EEAD4">Buildroot</text>
+  <g filter="url(#dsB1)"><rect x="322" y="86" width="120" height="40" rx="6" fill="rgba(14,165,233,.12)" stroke="rgba(14,165,233,.3)" stroke-width="1.1"/></g>
+  <text x="382" y="103" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5EEAD4">Bash Scripts</text>
+  <text x="382" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5EEAD4">&amp; CLI Tools</text>
+</svg>
+<p class="diag-cap">WSL2 doesn&#8217;t replace Windows&#8202;&#8212;it runs alongside it, giving Linux-only build systems somewhere to actually execute.</p>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">B4</span><div class="iq-q">After installing nRF Connect for Desktop you must also install at least one nRF Connect SDK version via the Toolchain Manager. Why is this two-step?</div></div>
+  <div class="iq-a">
+    <p>nRF Connect for Desktop is mainly a launcher that provides access to various Nordic development tools. By itself, it cannot compile or build embedded applications.</p>
+    <p>The actual development environment is provided by the nRF Connect SDK, which is downloaded using the Toolchain Manager. The SDK includes Zephyr RTOS, compilers, libraries, and other required development tools. Keeping the SDK separate from the launcher also allows multiple SDK versions to be installed side by side for different projects.</p>
+  </div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">B5</span><div class="iq-q">You finish Module 0.2 and check your install by trying to blink an LED on every board. Which boards/toolchains will you actually validate, and what command or action proves each toolchain is working?</div></div>
+  <div class="iq-a">
+    <p>To verify that every software installation is working correctly, a simple Blink program is built and uploaded to each supported board:</p>
+    <div class="tw"><table>
+    <thead><tr><th>Board / Toolchain</th><th>Action that proves it works</th></tr></thead>
+    <tbody>
+      <tr><td>ESP32 (Arduino IDE)</td><td>Upload the Blink example and verify the LED blinks.</td></tr>
+      <tr><td>ESP32 (PlatformIO + ESP-IDF)</td><td>Run <code>pio run -t upload</code> and confirm the LED blinks.</td></tr>
+      <tr><td>STM32 Nucleo</td><td>Build and flash the Blink project using STM32CubeIDE.</td></tr>
+      <tr><td>nRF52840 DK</td><td>Build and flash the <code>blinky</code> sample using the nRF Connect SDK.</td></tr>
+      <tr><td>Raspberry Pi / Linux SBC (if available)</td><td>Boot Linux successfully and run a simple GPIO test.</td></tr>
+    </tbody>
+    </table></div>
+    <p>If each board successfully builds, flashes, and runs the Blink program, the corresponding toolchain is confirmed working.</p>
+  </div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §4 SECTION C - SCENARIO BASED -->
+<section id="s4" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">C</span>Section C</div><h2 class="dsh2">Scenario-Based Questions</h2><p class="dssub">Real troubleshooting and decision-making situations you&#8217;ll actually run into.</p></div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">C1</span><div class="iq-q">Your STM32CubeIDE refuses to detect your ST-Link. What is the order of checks you would run?</div></div>
+  <div class="iq-a">
+    <p>If STM32CubeIDE cannot detect the ST-Link, the following checks are run in order:</p>
+  </div>
+</div>
+
+<div class="fstep">
+  <div class="fst"><div class="fst-l"><div class="fst-dot">1</div><div class="fst-line"></div></div><div class="fst-r"><div class="fst-h">Check the USB cable</div><div class="fst-t">Verify it supports both power and data transfer&#8202;&#8212;many cables are charge-only.</div></div></div>
+  <div class="fst"><div class="fst-l"><div class="fst-dot">2</div><div class="fst-line"></div></div><div class="fst-r"><div class="fst-h">Check board power</div><div class="fst-t">Ensure the STM32 board itself is powered correctly.</div></div></div>
+  <div class="fst"><div class="fst-l"><div class="fst-dot">3</div><div class="fst-line"></div></div><div class="fst-r"><div class="fst-h">Check OS-level detection</div><div class="fst-t">Use Device Manager (Windows) or <code>lsusb</code> (Linux) to confirm the ST-Link is even detected at the operating system level.</div></div></div>
+  <div class="fst"><div class="fst-l"><div class="fst-dot">4</div><div class="fst-line"></div></div><div class="fst-r"><div class="fst-h">Install or update drivers</div><div class="fst-t">Reinstall or update the ST-Link drivers if the device isn&#8217;t recognized.</div></div></div>
+  <div class="fst"><div class="fst-l"><div class="fst-dot">5</div><div class="fst-line"></div></div><div class="fst-r"><div class="fst-h">Update ST-Link firmware</div><div class="fst-t">Use the ST-Link Upgrade utility to bring the probe&#8217;s own firmware current.</div></div></div>
+  <div class="fst"><div class="fst-l"><div class="fst-dot">6</div><div class="fst-line"></div></div><div class="fst-r"><div class="fst-h">Restart and reconnect</div><div class="fst-t">Restart STM32CubeIDE and reconnect the board fresh.</div></div></div>
+  <div class="fst"><div class="fst-l"><div class="fst-dot">7</div></div><div class="fst-r"><div class="fst-h">Try another cable or port</div><div class="fst-t">If the issue persists, swap the USB cable or try a different USB port.</div></div></div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Why This Order</div><div class="cl-t">Following these steps in sequence helps isolate whether the problem is caused by the physical connection, board power, drivers, firmware, or the IDE itself&#8202;&#8212;cheapest and most likely causes checked first.</div></div></div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">C2</span><div class="iq-q">You have ESP-IDF v5.x and Arduino-ESP32 framework installed via PlatformIO. Are they conflicting? Why or why not?</div></div>
+  <div class="iq-a">
+    <p>No, they do not conflict with each other.</p>
+    <p>PlatformIO manages each project separately. Every project contains a <code>platformio.ini</code> file where the required framework&#8202;&#8212;Arduino or ESP-IDF&#8202;&#8212;is chosen explicitly. Since each project uses its own isolated build environment, both frameworks can be installed on the same computer and used independently without affecting one another.</p>
+  </div>
+</div>
+
+<div class="diag">
+<svg viewBox="0 0 540 170" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:460px;display:block;margin:0 auto" role="img" aria-label="Two separate PlatformIO projects each with their own platformio.ini file, one set to framework=arduino, the other to framework=espidf, running isolated from each other">
+  <defs><filter id="dsC1" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/></filter></defs>
+  <rect width="540" height="170" rx="10" fill="#F8FAFC"/>
+  <text x="270" y="22" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#374151">Same machine &#8212; isolated PlatformIO projects</text>
+  <g filter="url(#dsC1)"><rect x="30" y="36" width="220" height="110" rx="8" fill="#fff" stroke="#0EA5E9" stroke-width="1.5"/></g>
+  <text x="140" y="58" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#0369A1">Project A</text>
+  <rect x="46" y="68" width="188" height="64" rx="5" fill="#0C1828"/>
+  <text x="56" y="84" font-family="JetBrains Mono,monospace" font-size="9" fill="#94A3B8">platformio.ini</text>
+  <text x="56" y="102" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#5EEAD4">framework = arduino</text>
+  <text x="56" y="118" font-family="JetBrains Mono,monospace" font-size="9" fill="rgba(255,255,255,.4)">board = esp32dev</text>
+  <g filter="url(#dsC1)"><rect x="290" y="36" width="220" height="110" rx="8" fill="#fff" stroke="#8B5CF6" stroke-width="1.5"/></g>
+  <text x="400" y="58" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#5B21B6">Project B</text>
+  <rect x="306" y="68" width="188" height="64" rx="5" fill="#0C1828"/>
+  <text x="316" y="84" font-family="JetBrains Mono,monospace" font-size="9" fill="#94A3B8">platformio.ini</text>
+  <text x="316" y="102" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#C4B5FD">framework = espidf</text>
+  <text x="316" y="118" font-family="JetBrains Mono,monospace" font-size="9" fill="rgba(255,255,255,.4)">board = esp32dev</text>
+</svg>
+<p class="diag-cap">Each project&#8217;s <code>platformio.ini</code> defines its own framework and build environment&#8202;&#8212;no shared state, no conflict.</p>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">C3</span><div class="iq-q">You need to inspect what&#8217;s actually being sent on a Modbus RTU bus during Module 7. Pick the right tool and explain how it differs from Wireshark.</div></div>
+  <div class="iq-a">
+    <div class="ans-box"><span class="ans-ic">&#9989;</span><div><div class="ans-lbl">Correct Tool</div><div class="ans-txt">PulseView</div></div></div>
+    <p>PulseView works with a logic analyzer to capture signals directly from communication buses such as UART, SPI, I&#178;C, CAN, and Modbus RTU. It decodes the transmitted data and displays the actual communication frames.</p>
+    <p>Wireshark is different because it captures network traffic such as Ethernet, Wi-Fi, TCP/IP, MQTT, and HTTP. Since Modbus RTU uses serial communication rather than a network, PulseView is the correct tool for this task&#8202;&#8212;the same distinction covered in A5/A10 above.</p>
+  </div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">C4</span><div class="iq-q">List the five tools you should keep running simultaneously during a typical Module 5 STM32 debug session.</div></div>
+  <div class="iq-a">
+    <p>During an STM32 debugging session, it is useful to keep these five open at once:</p>
+  </div>
+</div>
+
+<div class="diag">
+<svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;display:block;margin:0 auto" role="img" aria-label="A typical STM32 debug workspace running five tools simultaneously: STM32CubeIDE, a serial terminal, PulseView with a logic analyzer, a digital multimeter, and the reference manual">
+  <defs><filter id="dsC4" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter></defs>
+  <rect width="640" height="230" rx="10" fill="#F8FAFC"/>
+  <text x="320" y="24" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700" fill="#374151">A Typical Module 5 Debug Workspace</text>
+  <g filter="url(#dsC4)"><rect x="20" y="40" width="190" height="80" rx="8" fill="#07101E" stroke="#0EA5E9" stroke-width="1.7"/></g>
+  <text x="115" y="64" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#0EA5E9">STM32CubeIDE</text>
+  <text x="115" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="rgba(255,255,255,.5)">write, build, flash,</text>
+  <text x="115" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="rgba(255,255,255,.5)">and debug firmware</text>
+  <g filter="url(#dsC4)"><rect x="225" y="40" width="190" height="80" rx="8" fill="#fff" stroke="#10B981" stroke-width="1.5"/></g>
+  <text x="320" y="64" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#065F46">PuTTY / Serial Term.</text>
+  <text x="320" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#059669">monitor UART output</text>
+  <text x="320" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#059669">and debug messages</text>
+  <g filter="url(#dsC4)"><rect x="430" y="40" width="190" height="80" rx="8" fill="#fff" stroke="#8B5CF6" stroke-width="1.5"/></g>
+  <text x="525" y="64" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#5B21B6">PulseView + Logic Analyzer</text>
+  <text x="525" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#7C3AED">monitor UART/SPI/I&#178;C</text>
+  <text x="525" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#7C3AED">protocol traffic</text>
+  <g filter="url(#dsC4)"><rect x="122" y="138" width="190" height="80" rx="8" fill="#fff" stroke="#F59E0B" stroke-width="1.5"/></g>
+  <text x="217" y="162" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#92400E">Digital Multimeter</text>
+  <text x="217" y="178" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#B45309">verify voltages and</text>
+  <text x="217" y="190" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#B45309">hardware connections</text>
+  <g filter="url(#dsC4)"><rect x="328" y="138" width="190" height="80" rx="8" fill="#fff" stroke="#94A3B8" stroke-width="1.5"/></g>
+  <text x="423" y="162" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#374151">STM32 Reference Manual</text>
+  <text x="423" y="178" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#64748B">check peripheral registers</text>
+  <text x="423" y="190" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#64748B">and hardware details</text>
+</svg>
+<p class="diag-cap">Five tools, five different vantage points on the same bug&#8202;&#8212;firmware, serial output, bus traffic, hardware voltages, and the datasheet itself.</p>
+</div>
+<div class="course-grid">
+  <div class="course-item"><div class="course-check">1</div><div class="course-txt">STM32CubeIDE &#8212; writing, building, flashing, and debugging the firmware</div></div>
+  <div class="course-item"><div class="course-check">2</div><div class="course-txt">PuTTY (or another serial terminal) &#8212; monitoring UART output and debug messages</div></div>
+  <div class="course-item"><div class="course-check">3</div><div class="course-txt">PulseView with a Logic Analyzer &#8212; monitoring UART, SPI, and I&#178;C traffic</div></div>
+  <div class="course-item"><div class="course-check">4</div><div class="course-txt">Digital Multimeter &#8212; verifying voltages and hardware connections</div></div>
+  <div class="course-item"><div class="course-check">5</div><div class="course-txt">STM32 Reference Manual / Datasheet &#8212; checking peripheral registers and hardware details</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §5 SECTION D - VERIFICATION CHECKLIST -->
+<section id="s5" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">D</span>Section D</div><h2 class="dsh2">Software Installation Verification Checklist</h2><p class="dssub">A practical, repeatable way to confirm every tool actually works&#8202;&#8212;not just that it installed.</p></div>
+<div class="tw"><table>
+<thead><tr><th></th><th>Software</th><th>Verification Method</th></tr></thead>
+<tbody>
+<tr><td class="vchk">&#9989;</td><td>VS Code</td><td>Opens successfully and creates a new project</td></tr>
+<tr><td class="vchk">&#9989;</td><td>PlatformIO Extension</td><td>Builds and uploads a sample project successfully</td></tr>
+<tr><td class="vchk">&#9989;</td><td>C/C++ Extension</td><td>IntelliSense and code completion work correctly</td></tr>
+<tr><td class="vchk">&#9989;</td><td>Arduino IDE</td><td>Blink sketch compiles and uploads successfully</td></tr>
+<tr><td class="vchk">&#9989;</td><td>ESP-IDF (PlatformIO)</td><td><code>pio run -t upload</code> completes successfully</td></tr>
+<tr><td class="vchk">&#9989;</td><td>STM32CubeIDE</td><td>Build, flash, and debug a Blink project</td></tr>
+<tr><td class="vchk">&#9989;</td><td>ST-Link Drivers</td><td>Board is detected and firmware update works</td></tr>
+<tr><td class="vchk">&#9989;</td><td>nRF Connect for Desktop</td><td>Opens and launches applications successfully</td></tr>
+<tr><td class="vchk">&#9989;</td><td>nRF Connect SDK</td><td>Builds and flashes the <code>blinky</code> sample</td></tr>
+<tr><td class="vchk">&#9989;</td><td>nRF Connect VS Code Extension</td><td>Detects installed SDK and creates projects</td></tr>
+<tr><td class="vchk">&#9989;</td><td>nRF Connect Mobile</td><td>Connects successfully to a BLE device</td></tr>
+<tr><td class="vchk">&#9989;</td><td>Git</td><td><code>git --version</code>, <code>git init</code>, and <code>git clone</code> work correctly</td></tr>
+<tr><td class="vchk">&#9989;</td><td>PuTTY / Screen / Picocom</td><td>Opens the serial port and displays UART output</td></tr>
+<tr><td class="vchk">&#9989;</td><td>Wireshark</td><td>Captures and displays network packets</td></tr>
+<tr><td class="vchk">&#9989;</td><td>PulseView</td><td>Detects the logic analyzer and captures signals</td></tr>
+<tr><td class="vchk">&#9989;</td><td>WSL2 + Ubuntu</td><td>Ubuntu launches successfully and Linux commands execute correctly</td></tr>
+</tbody>
+</table></div>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">How to Use This Table</div><div class="cl-t">Work down the list in order, completing the verification action for each tool before moving on. If any row fails, resolve it before continuing&#8202;&#8212;a broken toolchain caught here is far cheaper to fix than one discovered mid-module.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §6 SUMMARY -->
+<section id="s6" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">&#9989;</span>Close</div><h2 class="dsh2">Summary</h2></div>
+<div class="sbox">
+  <div class="sbox-h">By completing this assessment, we verify that&#8230;</div>
+  <ul class="slist">
+    <li>All required development software is installed correctly.</li>
+    <li>Each embedded platform (ESP32, STM32, nRF, and Linux SBC) has a working toolchain.</li>
+    <li>Essential debugging and communication tools are ready for future modules.</li>
+    <li>The development environment is prepared for building, flashing, debugging, and testing embedded applications throughout the course.</li>
+  </ul>
+</div>
+<p style="text-align:center;color:var(--t4);font-size:13px;margin-top:30px"><strong>End of Assessment &#8212; Module 0.2</strong></p>
+</section>
+
+</div><!-- end .ca -->
+
+<div class="foot">
+  <p>Embedded Systems Foundations &#8212; Assessment, Module 0.2: Software to Install</p>
+</div>
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script>
+(function(){
+const pb=document.getElementById('pgbar'),sb=document.getElementById('sb'),ov=document.getElementById('ov');
+const secs=[...document.querySelectorAll('section.ds[id]')];
+const links=[...document.querySelectorAll('#toc-list a.ta')];
+const map={};links.forEach(a=>map[a.hash.slice(1)]=a);
+function bar(){const d=document.documentElement;pb.style.width=((d.scrollTop/(d.scrollHeight-d.clientHeight))*100)+'%';}
+function active(){let cur=secs[0],y=scrollY+120;for(const s of secs){if(s.offsetTop<=y)cur=s;else break;}links.forEach(l=>l.classList.remove('active'));if(cur)map[cur.id]?.classList.add('active');}
+addEventListener('scroll',()=>{bar();active();},{passive:true});bar();active();
+window.toggleSB=()=>{sb.classList.toggle('open');ov.classList.toggle('show');};
+window.filterTOC=v=>{let q=v.toLowerCase();links.forEach(a=>a.style.display=a.textContent.toLowerCase().includes(q)?'':'none');};
+tocSearch.addEventListener('input',e=>filterTOC(e.target.value));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();scrollTo({top:t.offsetTop-72,behavior:'smooth'});active();sb.classList.remove('open');ov.classList.remove('show');}});
+})();
+</script>
+</body>
+</html>

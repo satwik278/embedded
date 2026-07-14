@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Embedded Systems Development — Core Concepts & Developer Toolkit. RTOS, FreeRTOS, Zephyr, SDK, IDE, Framework, OTA, nRF/NCS, plus the complete tool installation guide.">
+<title>Embedded Systems — Core Concepts &amp; Developer Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+<style>
+:root{
+  --deep:#07101E;--dark:#0C1828;--mid:#192A3D;--page:#F1F5FA;--card:#FFFFFF;
+  --ch:#0EA5E9;--chA:rgba(14,165,233,.10);--chAb:rgba(14,165,233,.28);
+  --cyan:#00C6FF;--cA:rgba(0,198,255,.10);--cAb:rgba(0,198,255,.22);
+  --amber:#F59E0B;--aA:rgba(245,158,11,.10);--aAb:rgba(245,158,11,.25);
+  --green:#10B981;--gA:rgba(16,185,129,.10);--gAb:rgba(16,185,129,.25);
+  --red:#EF4444;--rA:rgba(239,68,68,.08);
+  --purple:#8B5CF6;--pA:rgba(139,92,246,.12);--pAb:rgba(139,92,246,.25);
+  --orange:#F97316;--orA:rgba(249,115,22,.10);
+  --t1:#111827;--t2:#374151;--t3:#6B7280;--t4:#9CA3AF;
+  --br:#E5E7EB;--br2:#F3F4F6;
+  --ff:'Space Grotesk',system-ui,sans-serif;
+  --fb:'Inter',system-ui,sans-serif;
+  --fm:'JetBrains Mono','Fira Code',monospace;
+  --sw:280px;--r:12px;--rs:8px;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shm:0 4px 16px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.04);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--fb);background:var(--page);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+#pgbar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--ch),var(--purple));z-index:2000;box-shadow:0 0 8px rgba(14,165,233,.55);transition:width .1s linear}
+.tnav{position:fixed;top:0;left:0;right:0;height:52px;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;padding:0 20px;z-index:1000;gap:10px}
+.tnav-brand{font-family:var(--ff);font-size:14px;font-weight:700;color:var(--ch);letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
+.tnav-sep{color:rgba(255,255,255,.18);font-size:12px;flex-shrink:0}
+.tnav-page{font-size:12px;color:rgba(255,255,255,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnav-sp{flex:1}
+.tnav-sbox{position:relative;flex-shrink:0}
+.tnav-si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.22);font-size:12px;pointer-events:none}
+.tnav-s{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:6px;color:rgba(255,255,255,.8);font-size:12.5px;font-family:var(--fb);padding:5px 10px 5px 30px;outline:none;width:180px;transition:border-color .2s}
+.tnav-s::placeholder{color:rgba(255,255,255,.22)}
+.tnav-s:focus{border-color:var(--ch);background:rgba(14,165,233,.05)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:rgba(255,255,255,.55);font-size:15px;padding:5px 8px;cursor:pointer;flex-shrink:0;line-height:1}
+.burger:hover{background:rgba(255,255,255,.07);color:#fff}
+.wrap{display:flex;padding-top:52px;min-height:100vh}
+.sb{position:fixed;top:52px;left:0;bottom:0;width:var(--sw);background:var(--dark);overflow-y:auto;overflow-x:hidden;z-index:900;border-right:1px solid rgba(255,255,255,.04);transition:transform .3s cubic-bezier(.25,.46,.45,.94);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.07) transparent}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.07)}
+.sbi{padding:14px 0 80px}
+.tg{margin-bottom:2px}
+.tgl{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.18);padding:14px 16px 4px;display:block}
+.ta{display:flex;align-items:center;gap:7px;padding:6px 16px;font-size:12px;color:rgba(255,255,255,.42);text-decoration:none;border-left:2px solid transparent;transition:color .15s,background .15s,border-color .15s;line-height:1.35}
+.ta:hover{color:rgba(255,255,255,.75);background:rgba(255,255,255,.04)}
+.ta.active{color:var(--ch);border-left-color:var(--ch);background:rgba(14,165,233,.06)}
+.tn{font-size:9px;font-weight:800;font-family:var(--fm);color:rgba(255,255,255,.15);min-width:20px;flex-shrink:0}
+.ta.active .tn{color:rgba(14,165,233,.55)}
+.tt{line-height:1.35}
+.ov{display:none;position:fixed;inset:52px 0 0 0;background:rgba(7,16,30,.75);z-index:850;backdrop-filter:blur(2px)}
+.ov.show{display:block}
+.main{margin-left:var(--sw);flex:1;min-width:0}
+.hero{background:linear-gradient(180deg,var(--deep),#102338);position:relative;overflow:hidden;padding:72px 72px 66px}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-c{position:relative}
+.htags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.htag{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ht-ch{background:var(--chA);color:var(--ch);border:1px solid var(--chAb)}
+.ht-bg{background:var(--orA);color:#F97316;border:1px solid rgba(249,115,22,.25)}
+.ht-cl{background:var(--cA);color:var(--cyan);border:1px solid var(--cAb)}
+.hero-h1{font-family:var(--ff);font-size:clamp(1.9rem,4vw,3.1rem);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.03em;margin-bottom:13px}
+.hero-h1 em{color:var(--ch);font-style:normal}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.42);max-width:540px;margin-bottom:34px;line-height:1.65}
+.hero-obj{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:20px 24px;max-width:660px}
+.obj-lbl{font-family:var(--ff);font-size:10.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase;margin-bottom:12px}
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 22px}
+.obj-i{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.4}
+.obj-arr{color:var(--ch);flex-shrink:0;font-weight:700;margin-top:1px}
+.ca{padding:54px 72px 70px;max-width:980px}
+.ds{margin-bottom:60px;scroll-margin-top:70px}
+.dsh{margin-bottom:22px}
+.dsey{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase;margin-bottom:7px}
+.eyn{background:var(--ch);color:#fff;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:900}
+.dsh2{font-family:var(--ff);font-size:1.8rem;font-weight:800;color:var(--t1);line-height:1.15;letter-spacing:-.02em}
+h3.sh{font-family:var(--ff);font-size:1.1rem;font-weight:700;color:var(--t1);margin:24px 0 10px}
+p{font-size:15px;color:var(--t2);margin-bottom:13px;line-height:1.72}
+strong{color:var(--t1);font-weight:600}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);margin:32px 0}
+.part-divider{display:flex;align-items:center;gap:16px;margin:54px 0 38px}
+.part-divider .pd-line{flex:1;height:1px;background:linear-gradient(90deg,var(--br),transparent)}
+.part-divider .pd-line.r{background:linear-gradient(90deg,transparent,var(--br))}
+.part-divider .pd-txt{font-family:var(--ff);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ch);white-space:nowrap}
+.cl{display:flex;gap:13px;padding:14px 17px;border-radius:var(--rs);margin:16px 0;border:1px solid;border-left-width:3px}
+.cl-ic{flex-shrink:0;font-size:16px;margin-top:1px}
+.cl-b{flex:1}
+.cl-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.cl-t{font-size:13.5px;line-height:1.6;color:var(--t2)}
+.ci{background:var(--chA);border-color:var(--chAb);border-left-color:var(--ch)}.ci .cl-h{color:#0369A1}
+.ct{background:var(--gA);border-color:var(--gAb);border-left-color:var(--green)}.ct .cl-h{color:#059669}
+.cw{background:var(--aA);border-color:rgba(245,158,11,.20);border-left-color:var(--amber)}.cw .cl-h{color:#B45309}
+.cd{background:var(--rA);border-color:rgba(239,68,68,.15);border-left-color:var(--red)}.cd .cl-h{color:#DC2626}
+.cp{background:var(--pA);border-color:var(--pAb);border-left-color:var(--purple)}.cp .cl-h{color:#7C3AED}
+.cblk{position:relative;margin:16px 0;border-radius:var(--rs);overflow:hidden;box-shadow:var(--shm)}
+.cbar{background:#18273D;padding:8px 13px;display:flex;align-items:center;justify-content:space-between}
+.clang{font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:rgba(255,255,255,.28);font-family:var(--fm)}
+.cpbtn{font-size:11px;font-family:var(--fb);font-weight:600;padding:3px 9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:4px;color:rgba(255,255,255,.38);cursor:pointer;transition:all .2s}
+.cpbtn:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+pre[class*="language-"]{margin:0!important;border-radius:0!important;font-size:13px!important;line-height:1.7!important;background:#101C2D!important;padding:16px 18px!important}
+code[class*="language-"]{font-family:var(--fm)!important}
+code:not([class]){font-family:var(--fm);font-size:.83em;background:#F0F9FF;color:#0369A1;padding:1.5px 6px;border-radius:4px;font-weight:500}
+.owrap{margin:10px 0 16px;border-radius:var(--rs);overflow:hidden;border:1px solid var(--br)}
+.olbl{background:var(--br2);padding:5px 13px;font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--br)}
+.obody{background:#fff;padding:12px 15px;font-family:var(--fm);font-size:13px;color:var(--t2);white-space:pre;overflow-x:auto;line-height:1.65}
+.tw{overflow-x:auto;margin:16px 0;border-radius:var(--rs);box-shadow:var(--shm);border:1px solid var(--br)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
+thead tr{background:var(--dark)}
+th{padding:10px 15px;text-align:left;font-family:var(--ff);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65);white-space:nowrap}
+td{padding:10px 15px;color:var(--t2);border-bottom:1px solid var(--br2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#FAFAFA}
+td code{font-size:.80em}
+.yes{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}
+.hi{background:rgba(14,165,233,.05)!important}
+.diag{background:#fff;border:1px solid var(--br);border-radius:var(--r);padding:26px 22px 18px;margin:20px 0;box-shadow:var(--shm);overflow-x:auto}
+.diag-cap{text-align:center;font-size:11.5px;color:var(--t4);margin-top:12px;font-style:italic}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:13px;margin:18px 0}
+.fcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:18px;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.fcard:hover{transform:translateY(-2px);box-shadow:var(--shm)}
+.ficon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:17px}
+.fic{background:var(--chA)}.fig{background:var(--gA)}.fia{background:var(--aA)}.fip{background:var(--pA)}.fir{background:var(--rA)}.firo{background:var(--orA)}
+.fcard h4{font-family:var(--ff);font-size:13.5px;font-weight:700;margin-bottom:4px}
+.fcard p{font-size:12.5px;color:var(--t3);margin:0;line-height:1.5}
+.gbg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:13px 0}
+.gbb{border-radius:var(--rs);overflow:hidden}
+.gb-lbl{padding:6px 13px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.bad-l{background:rgba(239,68,68,.08);color:#DC2626}.gd-l{background:rgba(16,185,129,.08);color:#059669}
+.gb-code{font-family:var(--fm);font-size:12.5px;padding:11px 13px;background:#fff;border:1px solid var(--br);border-top:none;color:var(--t1);white-space:pre-wrap;border-radius:0 0 var(--rs) var(--rs);line-height:1.55}
+.bad-c{border-left:3px solid var(--red)}.gd-c{border-left:3px solid var(--green)}
+.sbox{background:var(--dark);border-radius:var(--r);padding:26px 30px;margin:26px 0;position:relative}
+.sbox::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(90deg,var(--ch),var(--purple))}
+.sbox-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--ch);margin-bottom:14px}
+.slist{list-style:none}
+.slist li{font-size:13.5px;color:rgba(255,255,255,.62);padding:6.5px 0 6.5px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.5}
+.slist li:last-child{border-bottom:none}
+.slist li::before{content:"✓";position:absolute;left:0;color:var(--ch);font-weight:800;font-size:11px;top:9px}
+.faq{background:#fff;border:1px solid var(--br);border-radius:var(--rs);margin-bottom:8px;overflow:hidden}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:13px 17px;cursor:pointer;user-select:none;font-family:var(--ff);font-size:14px;font-weight:600;color:var(--t1);transition:background .15s}
+.faq-q:hover{background:var(--br2)}
+.faq-v{color:var(--t4);transition:transform .3s;flex-shrink:0;font-size:11px}
+.faq.open .faq-v{transform:rotate(180deg);color:var(--ch)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq.open .faq-a{max-height:700px}
+.faq-ai{padding:12px 17px 15px;border-top:1px solid var(--br2);font-size:14px;color:var(--t2);line-height:1.65}
+.iqc{background:#fff;border:1px solid var(--br);border-radius:var(--rs);margin-bottom:9px}
+.iq-qr{display:flex;align-items:flex-start;gap:9px;padding:13px 17px 0}
+.iq-b{background:var(--ch);color:#fff;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:4px;flex-shrink:0;margin-top:2px;font-family:var(--fm)}
+.iq-q{font-size:14px;font-weight:600;color:var(--t1);line-height:1.45;padding-bottom:9px}
+.iq-a{padding:9px 17px 13px;border-top:1px solid var(--br2);font-size:13.5px;color:var(--t2);line-height:1.62}
+.iq-a ul{margin-top:5px;list-style:none;padding:0}
+.iq-a ul li{padding:3px 0 3px 16px;position:relative}
+.iq-a ul li::before{content:"→";position:absolute;left:0;color:var(--ch);font-weight:700}
+.mbox{background:linear-gradient(135deg,#0C2A43 0%,#1E1B4B 60%,#0D1928 100%);border:1px solid rgba(14,165,233,.3);border-radius:var(--r);padding:26px;margin:18px 0;text-align:center}
+.mltrs{font-family:var(--ff);font-size:1.7rem;font-weight:800;color:var(--ch);letter-spacing:.08em;margin-bottom:16px;text-shadow:0 0 30px rgba(14,165,233,.45)}
+.mgrid{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:15px}
+.mitm{text-align:center}
+.ml{font-size:1rem;font-weight:800;color:#fff;display:block}
+.mw{font-size:9px;color:rgba(255,255,255,.32);font-family:var(--fm);display:block;margin-top:1px}
+.mph{font-style:italic;color:rgba(255,255,255,.38);font-size:13.5px}
+/* Inline compare */
+.ic-wrap{display:flex;gap:12px;flex-wrap:wrap;margin:13px 0}
+.ic-box{flex:1;min-width:180px;background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;box-shadow:var(--sh)}
+.ic-hd{padding:8px 14px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ic-hd-b{background:var(--chA);color:#0369A1}
+.ic-hd-g{background:var(--gA);color:#059669}
+.ic-hd-a{background:var(--aA);color:#B45309}
+.ic-hd-p{background:var(--pA);color:#7C3AED}
+.ic-body{padding:11px 14px;font-family:var(--fm);font-size:12.5px;color:var(--t1);line-height:1.55}
+.ic-body.prose{font-family:var(--fb);font-size:13px}
+/* Rgrid */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}
+.rcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:13px 15px;display:flex;gap:11px;box-shadow:var(--sh)}
+.rnb{width:24px;height:24px;border-radius:50%;background:var(--dark);color:var(--ch);display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:11.5px;font-weight:800;flex-shrink:0}
+.rb h5{font-size:12.5px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.rb p{font-size:11.5px;color:var(--t3);margin:0;line-height:1.4}
+/* Pipeline */
+.pipe{display:flex;align-items:center;gap:0;margin:18px 0;overflow-x:auto;flex-wrap:wrap}
+.pipe-s{background:#fff;border:1.5px solid var(--br);border-radius:8px;padding:11px 16px;text-align:center;min-width:110px}
+.pipe-s.acc{border-color:var(--ch);background:var(--chA)}
+.pipe-n{font-family:var(--ff);font-size:11.5px;font-weight:700;color:var(--t1)}
+.pipe-d{font-size:9.5px;color:var(--t4);margin-top:2px}
+.pipe-ar{font-size:16px;color:var(--t4);padding:0 8px;flex-shrink:0}
+.pipe-v{display:flex;flex-direction:column;gap:0;margin:18px 0;align-items:center}
+.pipe-v .pipe-s{width:100%;max-width:320px}
+.pipe-v .pipe-ar{padding:4px 0;transform:rotate(90deg)}
+/* Checklist grid */
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:11px;margin:20px 0}
+.course-item{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:13px 15px;box-shadow:var(--sh)}
+.course-check{width:24px;height:24px;border-radius:50%;background:var(--gA);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
+.course-txt{font-size:12.5px;font-weight:600;color:var(--t1)}
+ul.bl{list-style:none;padding:0;margin:10px 0}
+ul.bl li{font-size:14.5px;color:var(--t2);padding:4.5px 0 4.5px 18px;position:relative;line-height:1.6}
+ul.bl li::before{content:"–";position:absolute;left:0;color:var(--ch);font-weight:700}
+.foot{padding:30px 72px 50px;border-top:1px solid var(--br);text-align:center}
+.foot p{font-size:12.5px;color:var(--t4);margin:0}
+@media(max-width:1100px){.sb{transform:translateX(-100%)}.sb.open{transform:translateX(0)}.main{margin-left:0}.burger{display:block}.hero{padding:58px 36px 54px}.ca{padding:46px 36px 62px}.foot{padding:26px 36px 40px}}
+@media(max-width:680px){.hero{padding:44px 20px 40px}.ca{padding:34px 20px 50px}.gbg,.rgrid{grid-template-columns:1fr}.obj-grid{grid-template-columns:1fr}.tnav-page,.tnav-sbox{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head><body>
+<div id="pgbar"></div>
+<nav class="tnav">
+  <span class="tnav-brand">Embedded Systems Foundations</span>
+  <span class="tnav-sep">/</span>
+  <span class="tnav-page">Core Concepts &amp; Developer Toolkit</span>
+  <div class="tnav-sp"></div>
+  <div class="tnav-sbox">
+    <span class="tnav-si">&#128269;</span>
+    <input class="tnav-s" id="tocSearch" type="text" placeholder="Search sections&#8230;" oninput="filterTOC(this.value)">
+  </div>
+  <button class="burger" onclick="toggleSB()" aria-label="Toggle menu">&#9776;</button>
+</nav>
+<div class="ov" id="ov" onclick="toggleSB()"></div>
+<div class="wrap">
+<aside class="sb" id="sb">
+<div class="sbi" id="toc-list">
+  <div class="tg"><span class="tgl">Part 1 &#8212; Core Concepts</span>
+    <a class="ta active" href="#s1"><span class="tn">1.</span><span class="tt">Why These Concepts Matter</span></a>
+    <a class="ta" href="#s2"><span class="tn">2.</span><span class="tt">RTOS</span></a>
+    <a class="ta" href="#s3"><span class="tn">3.</span><span class="tt">FreeRTOS</span></a>
+    <a class="ta" href="#s4"><span class="tn">4.</span><span class="tt">Zephyr RTOS</span></a>
+    <a class="ta" href="#s5"><span class="tn">5.</span><span class="tt">SDK</span></a>
+    <a class="ta" href="#s6"><span class="tn">6.</span><span class="tt">IDE</span></a>
+    <a class="ta" href="#s7"><span class="tn">7.</span><span class="tt">Framework</span></a>
+    <a class="ta" href="#s8"><span class="tn">8.</span><span class="tt">OTA Updates</span></a>
+    <a class="ta" href="#s9"><span class="tn">9.</span><span class="tt">nRF &amp; NCS</span></a>
+    <a class="ta" href="#s10"><span class="tn">1.0</span><span class="tt">How It All Fits Together</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Part 2 &#8212; Developer Toolkit</span>
+    <a class="ta" href="#s11"><span class="tn">1.1</span><span class="tt">VS Code</span></a>
+    <a class="ta" href="#s12"><span class="tn">1.2</span><span class="tt">PlatformIO</span></a>
+    <a class="ta" href="#s13"><span class="tn">1.3</span><span class="tt">Arduino IDE</span></a>
+    <a class="ta" href="#s14"><span class="tn">1.4</span><span class="tt">ESP-IDF</span></a>
+    <a class="ta" href="#s15"><span class="tn">1.5</span><span class="tt">STM32CubeIDE &amp; CubeMX</span></a>
+    <a class="ta" href="#s16"><span class="tn">1.6</span><span class="tt">ST-Link</span></a>
+    <a class="ta" href="#s17"><span class="tn">1.7</span><span class="tt">nRF Connect SDK Install</span></a>
+    <a class="ta" href="#s18"><span class="tn">1.8</span><span class="tt">Git &amp; GitHub</span></a>
+    <a class="ta" href="#s19"><span class="tn">1.9</span><span class="tt">Serial, Wireshark &amp; PulseView</span></a>
+    <a class="ta" href="#s20"><span class="tn">2.0</span><span class="tt">WSL2</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Part 3 &#8212; Review</span>
+    <a class="ta" href="#s21"><span class="tn">2.1</span><span class="tt">Comparison Tables</span></a>
+    <a class="ta" href="#s22"><span class="tn">2.2</span><span class="tt">High-Probability Exam Q&amp;A</span></a>
+    <a class="ta" href="#s23"><span class="tn">2.3</span><span class="tt">Revision &amp; Memory Hooks</span></a>
+    <a class="ta" href="#s24"><span class="tn">2.4</span><span class="tt">Final Summary</span></a>
+  </div>
+</div>
+</aside>
+<main class="main">
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true" style="background:radial-gradient(circle at top right, rgba(14,165,233,.08), transparent 35%),linear-gradient(180deg,transparent,rgba(255,255,255,.02));"></div>
+  <div class="hero-c">
+    <div class="htags">
+      <span class="htag ht-ch">&#128225; Module 0</span>
+      <span class="htag ht-bg">&#128993; Foundational</span>
+      <span class="htag ht-cl">&#9201; 45&#8211;60 min</span>
+    </div>
+    <h1 class="hero-h1">Core Concepts &amp;<br>Developer <em>Toolkit</em></h1>
+    <p class="hero-sub">From RTOS and SDKs to the actual software you&#8217;ll install&#8202;&#8212;the complete vocabulary and toolchain every embedded systems and IoT developer needs before writing a single line of firmware.</p>
+    <div class="hero-obj">
+      <div class="obj-lbl">&#127919; What You&#8217;ll Understand</div>
+      <div class="obj-grid">
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>What an RTOS, SDK, IDE, and Framework actually are</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>FreeRTOS vs Zephyr, and when to choose each</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>How OTA updates work end to end</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Why PlatformIO replaced manufacturer-specific IDEs</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>The complete tool list: Git, ST-Link, Wireshark, WSL2</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>How every concept and tool connects to the others</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ca">
+<!-- §1 WHY THESE CONCEPTS MATTER -->
+<section id="s1" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">1</span>Part 1 &#8212; Core Concepts</div><h2 class="dsh2">Why These Concepts Matter</h2></div>
+<p>Before writing firmware for any real device, you&#8217;ll constantly run into a specific set of terms&#8202;&#8212;RTOS, SDK, IDE, Framework, OTA&#8202;&#8212;used almost interchangeably in tutorials, datasheets, and job postings, even though they mean very different things. Getting them straight in your head first makes everything that follows click much faster.</p>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#9881;&#65039;</div><h4>RTOS</h4><p>The operating system that schedules tasks on the microcontroller itself.</p></div>
+  <div class="fcard"><div class="ficon fig">&#129521;</div><h4>SDK</h4><p>The full toolbox of compilers, libraries, and utilities for a target platform.</p></div>
+  <div class="fcard"><div class="ficon fia">&#128187;</div><h4>IDE</h4><p>The application you actually sit in front of to write, build, and debug.</p></div>
+  <div class="fcard"><div class="ficon fip">&#128268;</div><h4>Framework</h4><p>Reusable code and APIs sitting between your app and the raw hardware.</p></div>
+</div>
+<p>This document is organized in two parts: <strong>Part 1</strong> defines the foundational concepts in the abstract&#8202;&#8212;what an RTOS, SDK, IDE, and Framework actually <em>are</em>, regardless of vendor. <strong>Part 2</strong> then walks through the concrete, real-world tools you&#8217;ll install&#8202;&#8212;VS Code, PlatformIO, ESP-IDF, STM32CubeIDE, and more&#8202;&#8212;each one a specific instance of a concept from Part 1.</p>
+</section>
+<div class="div"></div>
+
+<!-- §2 RTOS -->
+<section id="s2" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">2</span>Part 1 &#8212; Core Concepts</div><h2 class="dsh2">RTOS &#8212; Real-Time Operating System</h2></div>
+<p>An <strong>RTOS</strong> is an operating system designed to execute tasks within <strong>predictable timing constraints</strong>. Unlike a general-purpose OS, which optimizes for overall throughput, an RTOS focuses on <strong>meeting deadlines</strong>&#8202;&#8212;making sure the most time-critical task always runs when it needs to.</p>
+<p>Imagine a microcontroller that must simultaneously read a temperature sensor, control a motor, handle Wi-Fi communication, and update an LCD display.</p>
+<div class="diag">
+<svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;display:block;margin:0 auto" role="img" aria-label="Without an RTOS tasks run sequentially and block each other; with an RTOS a scheduler distributes time across tasks A, B, and C">
+  <defs><filter id="dsR1" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/></filter>
+    <marker id="ahR1" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#94A3B8"/></marker></defs>
+  <rect width="640" height="220" rx="10" fill="#F8FAFC"/>
+  <text x="160" y="24" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#DC2626">&#10007; Without an RTOS &#8212; sequential, blocking</text>
+  <g filter="url(#dsR1)"><rect x="40" y="38" width="240" height="32" rx="6" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.3"/></g>
+  <text x="160" y="58" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#DC2626">Task 1 (sensor read)</text>
+  <line x1="160" y1="70" x2="160" y2="84" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahR1)"/>
+  <g filter="url(#dsR1)"><rect x="40" y="86" width="240" height="32" rx="6" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.3"/></g>
+  <text x="160" y="106" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#DC2626">Task 2 (motor control)</text>
+  <line x1="160" y1="118" x2="160" y2="132" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahR1)"/>
+  <g filter="url(#dsR1)"><rect x="40" y="134" width="240" height="32" rx="6" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.3"/></g>
+  <text x="160" y="154" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#DC2626">Task 3 (Wi-Fi)</text>
+  <text x="160" y="190" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#94A3B8">If Task 2 runs long,</text>
+  <text x="160" y="204" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#94A3B8">Task 3 must simply wait.</text>
+  <!-- divider -->
+  <line x1="330" y1="20" x2="330" y2="210" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="480" y="24" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#059669">&#10003; With an RTOS &#8212; scheduled, predictable</text>
+  <g filter="url(#dsR1)"><rect x="420" y="38" width="120" height="32" rx="6" fill="#07101E" stroke="#0EA5E9" stroke-width="1.5"/></g>
+  <text x="480" y="58" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#0EA5E9">Scheduler</text>
+  <line x1="450" y1="70" x2="410" y2="100" stroke="#0EA5E9" stroke-width="1.3" marker-end="url(#ahR1)"/>
+  <line x1="480" y1="70" x2="480" y2="100" stroke="#0EA5E9" stroke-width="1.3" marker-end="url(#ahR1)"/>
+  <line x1="510" y1="70" x2="550" y2="100" stroke="#0EA5E9" stroke-width="1.3" marker-end="url(#ahR1)"/>
+  <g filter="url(#dsR1)"><rect x="368" y="102" width="80" height="30" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.3"/></g>
+  <text x="408" y="121" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#065F46">Task A</text>
+  <g filter="url(#dsR1)"><rect x="440" y="102" width="80" height="30" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.3"/></g>
+  <text x="480" y="121" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#065F46">Task B</text>
+  <g filter="url(#dsR1)"><rect x="512" y="102" width="80" height="30" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.3"/></g>
+  <text x="552" y="121" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#065F46">Task C</text>
+  <text x="480" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#94A3B8">The scheduler decides which</text>
+  <text x="480" y="174" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#94A3B8">task runs, and when&#8202;&#8212;</text>
+  <text x="480" y="188" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#94A3B8">guaranteeing deadlines are met.</text>
+</svg>
+<p class="diag-cap">Without scheduling, a slow task blocks everything behind it. An RTOS scheduler ensures critical tasks always get their turn.</p>
+</div>
+<h3 class="sh">Main Features</h3>
+<ul class="bl">
+  <li>Task scheduling and multitasking</li>
+  <li>Task priorities</li>
+  <li>Timers, semaphores, and queues</li>
+  <li>Interrupt handling integrated with the scheduler</li>
+</ul>
+<h3 class="sh">Where RTOS Shows Up</h3>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#127973;</div><h4>Medical Devices</h4><p>Missed deadlines aren&#8217;t just bugs&#8202;&#8212;they're safety incidents.</p></div>
+  <div class="fcard"><div class="ficon fig">&#127981;</div><h4>Industrial Automation</h4><p>Coordinating sensors and actuators on a tight, predictable cycle.</p></div>
+  <div class="fcard"><div class="ficon fia">&#128663;</div><h4>Automotive Systems</h4><p>Braking, airbags, and engine control all depend on guaranteed timing.</p></div>
+  <div class="fcard"><div class="ficon fip">&#129422;</div><h4>Drones &amp; Robotics</h4><p>Flight stability requires control loops that never miss a beat.</p></div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">One-Line Definition</div><div class="cl-t">An RTOS manages multiple tasks while ensuring critical tasks meet their timing requirements.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §3 FREERTOS -->
+<section id="s3" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">3</span>Part 1 &#8212; Core Concepts</div><h2 class="dsh2">FreeRTOS</h2></div>
+<p><strong>FreeRTOS</strong> is a lightweight, open-source RTOS purpose-built for microcontrollers. Originally developed by Richard Barry, it&#8217;s now maintained by <strong>Amazon Web Services (AWS)</strong> and remains one of the most widely deployed RTOS kernels in the world&#8202;&#8212;largely because it uses very little memory and runs efficiently even on small, resource-constrained chips.</p>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#9989;</div><h4>Task Scheduling</h4><p>The core scheduler that decides which task runs when.</p></div>
+  <div class="fcard"><div class="ficon fig">&#128231;</div><h4>Queues &amp; Semaphores</h4><p>Safe communication and synchronization between tasks.</p></div>
+  <div class="fcard"><div class="ficon fia">&#9203;</div><h4>Timers &amp; Event Groups</h4><p>Time-based triggers and multi-condition signaling.</p></div>
+  <div class="fcard"><div class="ficon fip">&#129534;</div><h4>Lightweight Kernel</h4><p>Small enough to fit comfortably on tiny microcontrollers.</p></div>
+</div>
+<p>Commonly paired with <strong>ESP32, STM32, AVR, PIC,</strong> and <strong>ARM Cortex-M</strong> chips. Its advantages: a small memory footprint, an easy learning curve, fast execution, proven stability, and broad community support.</p>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">One-Line Definition</div><div class="cl-t">FreeRTOS is a lightweight RTOS designed for resource-constrained embedded systems.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §4 ZEPHYR RTOS -->
+<section id="s4" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">4</span>Part 1 &#8212; Core Concepts</div><h2 class="dsh2">Zephyr RTOS</h2></div>
+<p><strong>Zephyr RTOS</strong> is a modern, open-source RTOS maintained by the <strong>Linux Foundation</strong>. As IoT systems grew more sophisticated, developers needed an RTOS with built-in networking, security, and wireless protocol support baked in from the start&#8202;&#8212;Zephyr was built to provide exactly that.</p>
+<ul class="bl">
+  <li>Bluetooth Low Energy (BLE) and Wi-Fi support</li>
+  <li>USB stack and file systems</li>
+  <li>Full networking stack and security features</li>
+  <li>Broad device driver ecosystem</li>
+</ul>
+<p>Commonly paired with <strong>Nordic nRF boards, STM32, NXP, Intel,</strong> and <strong>RISC-V</strong> platforms.</p>
+<h3 class="sh">FreeRTOS vs Zephyr RTOS</h3>
+<div class="tw"><table>
+<thead><tr><th>Feature</th><th>FreeRTOS</th><th>Zephyr RTOS</th></tr></thead>
+<tbody>
+<tr><td>Maintained by</td><td>Amazon</td><td>Linux Foundation</td></tr>
+<tr><td>Size</td><td class="yes">Lightweight</td><td>Larger</td></tr>
+<tr><td>Complexity</td><td class="yes">Simple</td><td>Advanced</td></tr>
+<tr><td>Networking</td><td>Limited</td><td class="yes">Built-in</td></tr>
+<tr><td>Bluetooth</td><td>External support</td><td class="yes">Built-in</td></tr>
+<tr class="hi"><td>Best for</td><td>Small MCUs</td><td>IoT devices</td></tr>
+</tbody>
+</table></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">One-Line Definition</div><div class="cl-t">Zephyr is a full-featured RTOS designed for modern embedded and IoT applications.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §5 SDK -->
+<section id="s5" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">5</span>Part 1 &#8212; Core Concepts</div><h2 class="dsh2">SDK &#8212; Software Development Kit</h2></div>
+<p>An <strong>SDK</strong> is a collection of software tools required to develop applications for a specific platform&#8202;&#8212;think of it as a developer&#8217;s complete toolbox for one target.</p>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#9881;&#65039;</div><h4>Compiler</h4><p>Translates your source code into machine code for the target chip.</p></div>
+  <div class="fcard"><div class="ficon fig">&#128218;</div><h4>Libraries &amp; Headers</h4><p>Pre-built code for common operations, ready to link against.</p></div>
+  <div class="fcard"><div class="ficon fia">&#128221;</div><h4>Examples &amp; Docs</h4><p>Reference implementations and documentation for the platform.</p></div>
+  <div class="fcard"><div class="ficon fip">&#128268;</div><h4>Flash &amp; Debug Tools</h4><p>Utilities to get your binary onto the chip and step through it.</p></div>
+</div>
+<h3 class="sh">Common SDK Examples</h3>
+<div class="tw"><table>
+<thead><tr><th>SDK</th><th>Platform</th></tr></thead>
+<tbody>
+<tr><td>ESP-IDF</td><td>ESP32</td></tr>
+<tr><td>Android SDK</td><td>Android</td></tr>
+<tr><td>nRF Connect SDK</td><td>Nordic boards</td></tr>
+<tr><td>Windows SDK</td><td>Windows</td></tr>
+</tbody>
+</table></div>
+<p>Without an SDK, developers would need to build hardware drivers and supporting software entirely from scratch for every target platform.</p>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">One-Line Definition</div><div class="cl-t">An SDK provides all the tools needed to develop software for a specific platform.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §6 IDE -->
+<section id="s6" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">6</span>Part 1 &#8212; Core Concepts</div><h2 class="dsh2">IDE &#8212; Integrated Development Environment</h2></div>
+<p>An <strong>IDE</strong> combines multiple development tools into a single application&#8202;&#8212;so you can write code, build it, debug it, manage files, and run it, all without ever leaving one interface.</p>
+<div class="diag">
+<svg viewBox="0 0 520 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;display:block;margin:0 auto" role="img" aria-label="An IDE's typical components: code editor, compiler, debugger, terminal, build system, project manager">
+  <defs><filter id="dsI1" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter>
+    <marker id="ahI1" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#94A3B8"/></marker></defs>
+  <rect width="520" height="180" rx="10" fill="#F8FAFC"/>
+  <g filter="url(#dsI1)"><rect x="210" y="12" width="100" height="36" rx="8" fill="#07101E" stroke="#0EA5E9" stroke-width="1.8"/></g>
+  <text x="260" y="35" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="800" fill="#0EA5E9">IDE</text>
+  <line x1="232" y1="48" x2="100" y2="80" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahI1)"/>
+  <line x1="252" y1="48" x2="200" y2="80" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahI1)"/>
+  <line x1="270" y1="48" x2="300" y2="80" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahI1)"/>
+  <line x1="290" y1="48" x2="420" y2="80" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ahI1)"/>
+  <g filter="url(#dsI1)"><rect x="40" y="82" width="120" height="32" rx="7" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.3"/></g>
+  <text x="100" y="103" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#075985">Code Editor</text>
+  <g filter="url(#dsI1)"><rect x="170" y="82" width="100" height="32" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.3"/></g>
+  <text x="220" y="103" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#065F46">Compiler</text>
+  <g filter="url(#dsI1)"><rect x="280" y="82" width="100" height="32" rx="7" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.3"/></g>
+  <text x="330" y="103" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#92400E">Debugger</text>
+  <g filter="url(#dsI1)"><rect x="390" y="82" width="100" height="32" rx="7" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.3"/></g>
+  <text x="440" y="103" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#5B21B6">Terminal</text>
+  <g filter="url(#dsI1)"><rect x="100" y="126" width="130" height="32" rx="7" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.3"/></g>
+  <text x="165" y="147" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#DC2626">Build System</text>
+  <g filter="url(#dsI1)"><rect x="300" y="126" width="150" height="32" rx="7" fill="#ECFEFF" stroke="#A5F3FC" stroke-width="1.3"/></g>
+  <text x="375" y="147" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#0E7490">Project Manager</text>
+</svg>
+<p class="diag-cap">Six tools, one window&#8202;&#8212;that integration is exactly what makes an IDE an IDE.</p>
+</div>
+<p>Familiar examples include <strong>STM32CubeIDE, Arduino IDE, MPLAB X,</strong> and <strong>Keil &mu;Vision</strong>&#8202;&#8212;each tailored to a specific manufacturer&#8217;s chips, but all sharing this same combined-tool structure.</p>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">One-Line Definition</div><div class="cl-t">An IDE combines editing, compiling, debugging, and project management into one application.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §7 FRAMEWORK -->
+<section id="s7" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">7</span>Part 1 &#8212; Core Concepts</div><h2 class="dsh2">Framework</h2></div>
+<p>A <strong>Framework</strong> is a collection of reusable code and APIs that provides structure for developing applications. Instead of writing everything from scratch, you build on top of what the framework already provides.</p>
+<p>Without a framework, every developer would need to personally implement GPIO drivers, UART drivers, Wi-Fi drivers, Bluetooth drivers, timers, and memory management&#8202;&#8212;a framework supplies all of this as a ready foundation.</p>
+<div class="pipe pipe-v">
+  <div class="pipe-s acc"><div class="pipe-n">Your Application</div></div>
+  <div class="pipe-ar">&#8595;</div>
+  <div class="pipe-s"><div class="pipe-n">Framework APIs</div></div>
+  <div class="pipe-ar">&#8595;</div>
+  <div class="pipe-s"><div class="pipe-n">Hardware Drivers</div></div>
+  <div class="pipe-ar">&#8595;</div>
+  <div class="pipe-s acc"><div class="pipe-n">Microcontroller</div></div>
+</div>
+<p>Examples span far beyond embedded systems: <strong>Arduino Framework, ESP-IDF, Qt, Spring Boot,</strong> and <strong>.NET</strong> all follow this same pattern of providing reusable structure. Advantages: faster development, less code to write and maintain, better organization, and easier long-term maintenance.</p>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">One-Line Definition</div><div class="cl-t">A framework provides reusable code and structure to simplify application development.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §8 OTA -->
+<section id="s8" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">8</span>Part 1 &#8212; Core Concepts</div><h2 class="dsh2">OTA &#8212; Over-The-Air Updates</h2></div>
+<p><strong>OTA (Over-The-Air)</strong> is the process of updating a device&#8217;s firmware or software <strong>wirelessly</strong>, with no USB cable required.</p>
+<p>Imagine 10,000 smart devices already deployed in customers&#8217; homes, and a software bug is discovered. Without OTA, fixing it means visiting every single customer, connecting a USB cable, and updating manually&#8202;&#8212;slow, expensive, and in practice often impossible. OTA solves this by allowing remote updates over the internet or a wireless network.</p>
+<div class="diag">
+<svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:640px;display:block;margin:0 auto" role="img" aria-label="OTA update flow: developer creates firmware, uploads to server, device checks, downloads, verifies, installs, and restarts">
+  <defs><filter id="dsO1" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/></filter>
+    <marker id="ahO1" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#0EA5E9"/></marker></defs>
+  <rect width="640" height="200" rx="10" fill="#F8FAFC"/>
+  <!-- developer -->
+  <g filter="url(#dsO1)"><rect x="20" y="20" width="110" height="40" rx="7" fill="#fff" stroke="#94A3B8" stroke-width="1.3"/></g>
+  <text x="75" y="44" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#374151">Developer</text>
+  <line x1="75" y1="60" x2="75" y2="78" stroke="#0EA5E9" stroke-width="1.4" marker-end="url(#ahO1)"/>
+  <!-- server -->
+  <g filter="url(#dsO1)"><rect x="20" y="80" width="110" height="40" rx="7" fill="#F0F9FF" stroke="#0EA5E9" stroke-width="1.5"/></g>
+  <text x="75" y="100" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#0369A1">Update Server</text>
+  <text x="75" y="113" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#0EA5E9">new firmware live</text>
+  <line x1="130" y1="100" x2="186" y2="100" stroke="#0EA5E9" stroke-width="1.4" marker-end="url(#ahO1)"/>
+  <!-- device checks -->
+  <g filter="url(#dsO1)"><rect x="188" y="80" width="110" height="40" rx="7" fill="#fff" stroke="#94A3B8" stroke-width="1.3"/></g>
+  <text x="243" y="100" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#374151">Device Checks</text>
+  <text x="243" y="113" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94A3B8">"any update?"</text>
+  <line x1="298" y1="100" x2="354" y2="100" stroke="#0EA5E9" stroke-width="1.4" marker-end="url(#ahO1)"/>
+  <!-- download -->
+  <g filter="url(#dsO1)"><rect x="356" y="80" width="110" height="40" rx="7" fill="#fff" stroke="#94A3B8" stroke-width="1.3"/></g>
+  <text x="411" y="100" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#374151">Downloads</text>
+  <text x="411" y="113" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94A3B8">new firmware</text>
+  <line x1="466" y1="100" x2="522" y2="100" stroke="#0EA5E9" stroke-width="1.4" marker-end="url(#ahO1)"/>
+  <!-- verify -->
+  <g filter="url(#dsO1)"><rect x="524" y="80" width="100" height="40" rx="7" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.3"/></g>
+  <text x="574" y="100" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#92400E">Verifies</text>
+  <text x="574" y="113" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#B45309">checksum/sig</text>
+  <line x1="574" y1="120" x2="574" y2="138" stroke="#0EA5E9" stroke-width="1.4" marker-end="url(#ahO1)"/>
+  <!-- install -->
+  <g filter="url(#dsO1)"><rect x="464" y="140" width="160" height="40" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/></g>
+  <text x="544" y="160" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#065F46">Installs &amp; Restarts</text>
+  <text x="544" y="173" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#059669">running new firmware</text>
+</svg>
+<p class="diag-cap">The complete OTA pipeline: from a developer&#8217;s build to a device running new firmware, with no cable ever connected.</p>
+</div>
+<h3 class="sh">Advantages</h3>
+<ul class="bl">
+  <li>No physical connection required</li>
+  <li>Fast, easy bug fixes across an entire deployed fleet</li>
+  <li>New features can be added remotely, post-purchase</li>
+  <li>Security patches reach devices quickly</li>
+  <li>Dramatically lower maintenance cost at scale</li>
+</ul>
+<p><strong>Real-world examples:</strong> Android and iOS software updates, Tesla vehicle software updates, smart TVs, and ESP32 firmware updates all rely on OTA.</p>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">One-Line Definition</div><div class="cl-t">OTA updates allow devices to receive firmware updates wirelessly without physical access.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §9 nRF & NCS -->
+<section id="s9" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">9</span>Part 1 &#8212; Core Concepts</div><h2 class="dsh2">nRF &amp; NCS</h2></div>
+<p><strong>nRF</strong> is a family of wireless microcontrollers developed by <strong>Nordic Semiconductor</strong>, widely used across Bluetooth Low Energy, Zigbee, Thread, Matter, and Cellular IoT products. Popular devices include the <strong>nRF52832, nRF52840, nRF5340,</strong> and <strong>nRF9160</strong>.</p>
+<p><strong>NCS (nRF Connect SDK)</strong> is the official Software Development Kit for nRF devices&#8202;&#8212;and it&#8217;s built directly on top of <strong>Zephyr RTOS</strong>. It bundles Zephyr itself, Nordic-specific libraries, a Bluetooth stack, a networking stack, security libraries, device drivers, build tools, and sample projects.</p>
+<div class="pipe pipe-v">
+  <div class="pipe-s"><div class="pipe-n">Nordic Semiconductor</div></div>
+  <div class="pipe-ar">&#8595;</div>
+  <div class="pipe-s"><div class="pipe-n">nRF Hardware</div></div>
+  <div class="pipe-ar">&#8595;</div>
+  <div class="pipe-s acc"><div class="pipe-n">nRF Connect SDK (NCS)</div></div>
+  <div class="pipe-ar">&#8595;</div>
+  <div class="pipe-s"><div class="pipe-n">Zephyr RTOS</div></div>
+  <div class="pipe-ar">&#8595;</div>
+  <div class="pipe-s acc"><div class="pipe-n">Your Application</div></div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">One-Line Definitions</div><div class="cl-t">nRF is Nordic Semiconductor&#8217;s family of wireless microcontrollers. NCS is the official SDK used to develop software for Nordic nRF microcontrollers.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §10 HOW IT ALL FITS TOGETHER -->
+<section id="s10" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">10</span>Part 1 &#8212; Core Concepts</div><h2 class="dsh2">How It All Fits Together</h2></div>
+<p>Every concept covered so far is one layer in the same overall stack&#8202;&#8212;hardware at the bottom, your running application near the top, OTA updates closing the loop afterward.</p>
+<div class="diag">
+<svg viewBox="0 0 460 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:380px;display:block;margin:0 auto" role="img" aria-label="Complete embedded development stack from hardware through SDK/Framework, RTOS, IDE, Build-Flash-Debug, Running Device, to OTA updates">
+  <defs><filter id="dsF1" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter>
+    <marker id="ahF1" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#94A3B8"/></marker></defs>
+  <rect width="460" height="420" rx="10" fill="#F8FAFC"/>
+  <g filter="url(#dsF1)"><rect x="60" y="10" width="340" height="42" rx="8" fill="#fff" stroke="#94A3B8" stroke-width="1.4"/></g>
+  <text x="230" y="36" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#374151">Hardware (ESP32 / STM32 / nRF52840)</text>
+  <line x1="230" y1="52" x2="230" y2="66" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#ahF1)"/>
+  <g filter="url(#dsF1)"><rect x="60" y="68" width="340" height="42" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/></g>
+  <text x="230" y="91" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#92400E">SDK / Framework Layer</text>
+  <text x="230" y="105" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#B45309">ESP-IDF &#183; Arduino &#183; NCS</text>
+  <line x1="230" y1="110" x2="230" y2="124" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#ahF1)"/>
+  <g filter="url(#dsF1)"><rect x="60" y="126" width="340" height="42" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/></g>
+  <text x="230" y="149" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#065F46">RTOS (Optional or Built-In)</text>
+  <text x="230" y="163" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#059669">FreeRTOS &#183; Zephyr RTOS</text>
+  <line x1="230" y1="168" x2="230" y2="182" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#ahF1)"/>
+  <g filter="url(#dsF1)"><rect x="60" y="184" width="340" height="42" rx="8" fill="#F0F9FF" stroke="#0EA5E9" stroke-width="1.6"/></g>
+  <text x="230" y="207" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#0369A1">IDE / Development Tools</text>
+  <text x="230" y="221" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#0284C7">VS Code+PlatformIO &#183; CubeIDE</text>
+  <line x1="230" y1="226" x2="230" y2="240" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#ahF1)"/>
+  <g filter="url(#dsF1)"><rect x="60" y="242" width="340" height="42" rx="8" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5"/></g>
+  <text x="230" y="268" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#5B21B6">Build &#8594; Flash &#8594; Debug</text>
+  <line x1="230" y1="284" x2="230" y2="298" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#ahF1)"/>
+  <g filter="url(#dsF1)"><rect x="60" y="300" width="340" height="42" rx="8" fill="#07101E" stroke="#0EA5E9" stroke-width="1.8"/></g>
+  <text x="230" y="326" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="800" fill="#fff">Running Device</text>
+  <line x1="230" y1="342" x2="230" y2="356" stroke="#0EA5E9" stroke-width="1.5" marker-end="url(#ahF1)"/>
+  <g filter="url(#dsF1)"><rect x="60" y="358" width="340" height="42" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.4"/></g>
+  <text x="230" y="381" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#DC2626">OTA Updates (Future Updates)</text>
+  <text x="230" y="394" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#94A3B8">loops back into the running device</text>
+</svg>
+<p class="diag-cap">Every layer you&#8217;ve just learned about, stacked in the order it actually runs&#8202;&#8212;hardware at the base, OTA closing the loop at the top.</p>
+</div>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">Part 1 Complete</div><div class="cl-t">You now understand every layer in this stack conceptually. Part 2 walks through the actual, concrete software you&#8217;ll install for each of these layers&#8202;&#8212;starting with the editor you&#8217;ll spend the most time in.</div></div></div>
+</section>
+<div class="part-divider"><div class="pd-line"></div><div class="pd-txt">&#128295; Part 2 &#8212; The Developer Toolkit</div><div class="pd-line r"></div></div>
+
+<!-- §11 VS CODE -->
+<section id="s11" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">11</span>Part 2 &#8212; Developer Toolkit</div><h2 class="dsh2">VS Code</h2></div>
+<p><strong>Visual Studio Code</strong> is a lightweight and powerful source code editor developed by Microsoft. On its own, it is <strong>not an IDE</strong>&#8202;&#8212;it becomes one once you install the right extensions for your target platform.</p>
+<p>Developers wanted an editor that was fast, lightweight, highly customizable, and able to support almost every programming language under one roof.</p>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#9999;&#65039;</div><h4>Code Editor + IntelliSense</h4><p>Fast editing with smart auto-completion built in.</p></div>
+  <div class="fcard"><div class="ficon fig">&#128027;</div><h4>Debugging Support</h4><p>Set breakpoints and step through code directly in the editor.</p></div>
+  <div class="fcard"><div class="ficon fia">&#9000;&#65039;</div><h4>Integrated Terminal</h4><p>Run commands without ever switching windows.</p></div>
+  <div class="fcard"><div class="ficon fip">&#128218;</div><h4>Extensions Marketplace</h4><p>Git integration, language support, and entire toolchains added on demand.</p></div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">One-Line Definition</div><div class="cl-t">VS Code is a code editor that becomes a complete development environment using extensions.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §12 PLATFORMIO -->
+<section id="s12" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">12</span>Part 2 &#8212; Developer Toolkit</div><h2 class="dsh2">PlatformIO</h2></div>
+<p><strong>PlatformIO</strong> is an embedded development platform that runs inside VS Code&#8202;&#8212;think of it as the &#8220;brain&#8221; behind embedded development in that editor.</p>
+<div class="diag">
+<svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;display:block;margin:0 auto" role="img" aria-label="Before PlatformIO each manufacturer required its own separate IDE; after PlatformIO, one tool supports them all">
+  <rect width="640" height="200" rx="10" fill="#F8FAFC"/>
+  <text x="160" y="22" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#DC2626">&#10007; Before &#8212; one IDE per manufacturer</text>
+  <g style="filter:drop-shadow(0 2px 3px rgba(15,23,42,.06))"><rect x="30" y="34" width="100" height="30" rx="6" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.2"/></g>
+  <text x="80" y="53" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#DC2626">Arduino IDE</text>
+  <text x="80" y="78" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#94A3B8">&#8594; Arduino only</text>
+  <g style="filter:drop-shadow(0 2px 3px rgba(15,23,42,.06))"><rect x="140" y="34" width="100" height="30" rx="6" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.2"/></g>
+  <text x="190" y="53" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#DC2626">CubeIDE</text>
+  <text x="190" y="78" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#94A3B8">&#8594; STM32 only</text>
+  <g style="filter:drop-shadow(0 2px 3px rgba(15,23,42,.06))"><rect x="30" y="94" width="100" height="30" rx="6" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.2"/></g>
+  <text x="80" y="113" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#DC2626">MPLAB</text>
+  <text x="80" y="138" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#94A3B8">&#8594; PIC only</text>
+  <g style="filter:drop-shadow(0 2px 3px rgba(15,23,42,.06))"><rect x="140" y="94" width="100" height="30" rx="6" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.2"/></g>
+  <text x="190" y="113" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#DC2626">Nordic IDE</text>
+  <text x="190" y="138" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#94A3B8">&#8594; nRF only</text>
+  <text x="170" y="172" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#94A3B8">Different workflow to relearn every time</text>
+  <line x1="330" y1="20" x2="330" y2="190" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="480" y="22" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#059669">&#10003; After &#8212; one platform for everything</text>
+  <g style="filter:drop-shadow(0 3px 6px rgba(14,165,233,.18))"><rect x="390" y="50" width="180" height="60" rx="9" fill="#07101E" stroke="#0EA5E9" stroke-width="1.8"/></g>
+  <text x="480" y="76" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="13" font-weight="800" fill="#0EA5E9">PlatformIO</text>
+  <text x="480" y="94" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="rgba(255,255,255,.5)">ESP32 &#183; STM32 &#183; AVR</text>
+  <text x="480" y="106" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="rgba(255,255,255,.5)">nRF &#183; RP2040 &#183; more</text>
+  <text x="480" y="148" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#059669">One workflow, every board, inside VS Code</text>
+</svg>
+<p class="diag-cap">PlatformIO replaced a fragmented landscape of manufacturer-specific IDEs with a single, consistent development workflow.</p>
+</div>
+<h3 class="sh">Features</h3>
+<ul class="bl">
+  <li>Multi-board support and a built-in library manager</li>
+  <li>Integrated build system and upload tool</li>
+  <li>Debugging and dependency management</li>
+  <li>Git-friendly, professional project structure</li>
+</ul>
+<div class="pipe">
+  <div class="pipe-s"><div class="pipe-n">Write Code</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s acc"><div class="pipe-n">PlatformIO Builds</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">Compiles</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">Uploads</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s acc"><div class="pipe-n">Runs on MCU</div></div>
+</div>
+<h3 class="sh">VS Code vs PlatformIO</h3>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-b">VS Code</div>
+    <div class="ic-body prose">Code editor.<br>Writes code.<br>General purpose.</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-g">PlatformIO</div>
+    <div class="ic-body prose">Embedded development platform.<br>Builds and uploads code.<br>Embedded-specific.</div>
+  </div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">One-Line Definition</div><div class="cl-t">PlatformIO is a professional embedded development platform supporting multiple microcontroller families from one interface.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §13 ARDUINO IDE -->
+<section id="s13" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">13</span>Part 2 &#8212; Developer Toolkit</div><h2 class="dsh2">Arduino IDE</h2></div>
+<p><strong>Arduino IDE</strong> is a beginner-friendly IDE for Arduino boards and simple embedded projects. Programming microcontrollers used to be genuinely difficult&#8202;&#8212;Arduino simplified essentially every step of that process.</p>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-g">Advantages</div>
+    <div class="ic-body prose">Easy to learn<br>Beginner friendly<br>Huge library ecosystem<br>Quick setup</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-a">Limitations</div>
+    <div class="ic-body prose">Limited debugging<br>Poor project organization<br>Not ideal for large projects<br>Limited professional features</div>
+  </div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">One-Line Definition</div><div class="cl-t">Arduino IDE is designed for simplicity, while PlatformIO is designed for professional embedded development.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §14 ESP-IDF -->
+<section id="s14" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">14</span>Part 2 &#8212; Developer Toolkit</div><h2 class="dsh2">ESP-IDF</h2></div>
+<p><strong>ESP-IDF</strong> (Espressif IoT Development Framework) is the official software framework for the ESP32. While Arduino hides many hardware details to keep things simple, ESP-IDF gives developers complete, low-level control.</p>
+<ul class="bl">
+  <li>FreeRTOS built in</li>
+  <li>Full Wi-Fi and Bluetooth stacks</li>
+  <li>OTA updates, secure boot, and flash encryption</li>
+  <li>Professional-grade debugging tools</li>
+</ul>
+<h3 class="sh">Arduino Framework vs ESP-IDF</h3>
+<div class="tw"><table>
+<thead><tr><th>Aspect</th><th>Arduino</th><th>ESP-IDF</th></tr></thead>
+<tbody>
+<tr><td>Audience</td><td>Beginner</td><td>Professional</td></tr>
+<tr><td>API style</td><td>Simpler APIs</td><td>Full hardware control</td></tr>
+<tr><td>Learning curve</td><td class="yes">Easier</td><td>More powerful</td></tr>
+</tbody>
+</table></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">One-Line Definition</div><div class="cl-t">ESP-IDF is Espressif&#8217;s official framework for professional ESP32 development.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §15 STM32CUBEIDE & CUBEMX -->
+<section id="s15" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">15</span>Part 2 &#8212; Developer Toolkit</div><h2 class="dsh2">STM32CubeIDE &amp; STM32CubeMX</h2></div>
+<p><strong>STM32CubeIDE</strong> is the official IDE from STMicroelectronics for STM32 development, bundling an editor, compiler, debugger, and ST-Link support together. STM32 chips pack in a huge number of peripherals&#8202;&#8212;CubeIDE exists to make configuring and debugging all of them manageable.</p>
+<p><strong>STM32CubeMX</strong> is a graphical configuration tool used to set up GPIO, UART, SPI, I2C, timers, ADC, PWM, and clock configuration&#8202;&#8212;visually, instead of hand-writing initialization code. CubeMX is already bundled inside CubeIDE; no separate installation is required.</p>
+<h3 class="sh">CubeIDE vs CubeMX</h3>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-b">CubeIDE</div>
+    <div class="ic-body prose">Complete IDE.<br>Write code.<br>Debug.</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-g">CubeMX</div>
+    <div class="ic-body prose">Configuration tool.<br>Configure peripherals.<br>Generate initialization code.</div>
+  </div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">One-Line Definition</div><div class="cl-t">CubeMX configures hardware, CubeIDE develops software.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §16 ST-LINK -->
+<section id="s16" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">16</span>Part 2 &#8212; Developer Toolkit</div><h2 class="dsh2">ST-Link</h2></div>
+<p><strong>ST-Link</strong> is a hardware programmer and debugger for STM32 boards&#8202;&#8212;the physical link between your computer and the chip.</p>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#128229;</div><h4>Flash Programs</h4><p>Writes your compiled binary onto the STM32&#8217;s flash memory.</p></div>
+  <div class="fcard"><div class="ficon fig">&#128027;</div><h4>Debug Programs</h4><p>Set breakpoints, step through code, and view variables live on the chip.</p></div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">One-Line Definition</div><div class="cl-t">ST-Link is the hardware used to upload and debug STM32 programs.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §17 nRF CONNECT SDK INSTALL -->
+<section id="s17" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">17</span>Part 2 &#8212; Developer Toolkit</div><h2 class="dsh2">nRF Connect SDK &#8212; Installation Components</h2></div>
+<p>This is the same NCS introduced conceptually back in 9.&#8202;&#8212;here&#8217;s exactly what you install and why it comes in pieces rather than a single download.</p>
+<div class="rgrid">
+  <div class="rcard"><div class="rnb">1</div><div class="rb"><h5>nRF Connect Desktop</h5><p>The launcher application that opens all the other Nordic tools.</p></div></div>
+  <div class="rcard"><div class="rnb">2</div><div class="rb"><h5>Toolchain Manager</h5><p>Downloads and manages specific SDK versions.</p></div></div>
+  <div class="rcard"><div class="rnb">3</div><div class="rb"><h5>nRF Connect SDK</h5><p>The actual development framework&#8202;&#8212;built on Zephyr RTOS.</p></div></div>
+  <div class="rcard"><div class="rnb">4</div><div class="rb"><h5>VS Code Extension</h5><p>Adds Nordic-specific development support directly into VS Code.</p></div></div>
+</div>
+<div class="pipe">
+  <div class="pipe-s acc"><div class="pipe-n">Desktop App</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">Toolchain Manager</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s acc"><div class="pipe-n">SDK Installation</div></div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">One-Line Definition</div><div class="cl-t">Desktop launches tools; Toolchain Manager installs SDK versions.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §18 GIT & GITHUB -->
+<section id="s18" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">18</span>Part 2 &#8212; Developer Toolkit</div><h2 class="dsh2">Git &amp; GitHub</h2></div>
+<p><strong>Git</strong> is a version control system that tracks changes in your code over time. <strong>GitHub</strong> is a cloud platform for hosting Git repositories online. Without Git, you have no history, no rollback, and collaboration becomes genuinely difficult.</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash &#8212; Common Git commands</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git init
+git status
+git add .
+git commit -m "message"
+git push
+git pull
+git clone
+git log
+git branch
+git checkout</code></pre></div>
+<h3 class="sh">Git vs GitHub</h3>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-b">Git</div>
+    <div class="ic-body prose">Local version control.<br>Tracks changes.</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-g">GitHub</div>
+    <div class="ic-body prose">Online hosting.<br>Stores repositories.</div>
+  </div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">One-Line Definition</div><div class="cl-t">Git tracks changes locally, GitHub stores repositories online.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §19 SERIAL TERMINALS, WIRESHARK & PULSEVIEW -->
+<section id="s19" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">19</span>Part 2 &#8212; Developer Toolkit</div><h2 class="dsh2">Serial Terminals, Wireshark &amp; PulseView</h2></div>
+<h3 class="sh">PuTTY / screen / picocom &#8212; Serial Terminals</h3>
+<p>These are serial terminal applications used to communicate with microcontrollers over UART&#8202;&#8212;the simplest, most direct window into what your firmware is actually doing.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; What you'd see in the terminal</span></div><pre><code class="language-c">printf("Hello");</code></pre></div>
+<div class="owrap"><div class="olbl">Terminal Output</div><div class="obody">Hello</div></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">One-Line Definition</div><div class="cl-t">Serial terminal software used to communicate with embedded devices over USB/UART.</div></div></div>
+
+<h3 class="sh">Wireshark &#8212; Network Protocol Analyzer</h3>
+<p>Wireshark captures and inspects network traffic&#8202;&#8212;Ethernet, TCP, UDP, HTTP, HTTPS, MQTT, and DNS&#8202;&#8212;letting you see exactly what data is moving across a network connection.</p>
+
+<h3 class="sh">PulseView &#8212; Logic Analyzer Software</h3>
+<p>PulseView captures and decodes digital signals on hardware communication buses&#8202;&#8212;UART, SPI, I&#178;C, CAN, RS-485, and Modbus RTU&#8202;&#8212;letting you observe exactly what&#8217;s happening at the wire level.</p>
+<h3 class="sh">PulseView vs Wireshark</h3>
+<div class="tw"><table>
+<thead><tr><th>PulseView</th><th>Wireshark</th></tr></thead>
+<tbody>
+<tr><td>Hardware buses</td><td>Computer networks</td></tr>
+<tr><td>UART</td><td>TCP/IP</td></tr>
+<tr><td>SPI</td><td>HTTP</td></tr>
+<tr><td>I&#178;C</td><td>MQTT</td></tr>
+<tr><td>CAN</td><td>Ethernet</td></tr>
+<tr><td>RS-485</td><td>Wi-Fi</td></tr>
+</tbody>
+</table></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">One-Line Definitions</div><div class="cl-t">Wireshark captures and analyzes network packets. PulseView captures and decodes hardware communication buses.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §20 WSL2 -->
+<section id="s20" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">20</span>Part 2 &#8212; Developer Toolkit</div><h2 class="dsh2">WSL2</h2></div>
+<p><strong>WSL2 (Windows Subsystem for Linux)</strong> runs an actual Linux environment inside Windows. Many embedded build tools&#8202;&#8212;Yocto, Buildroot, assorted bash scripts and Linux utilities&#8202;&#8212;simply require Linux to run at all.</p>
+<h3 class="sh">WSL2 vs Virtual Machine</h3>
+<div class="tw"><table>
+<thead><tr><th>WSL2</th><th>Virtual Machine</th></tr></thead>
+<tbody>
+<tr><td class="yes">Lightweight</td><td>Heavy</td></tr>
+<tr><td class="yes">Faster</td><td>Slower</td></tr>
+<tr><td>Shares Windows resources</td><td>Separate OS entirely</td></tr>
+</tbody>
+</table></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">One-Line Definition</div><div class="cl-t">WSL2 provides a Linux environment inside Windows for development.</div></div></div>
+</section>
+<div class="part-divider"><div class="pd-line"></div><div class="pd-txt">&#128203; Part 3 &#8212; Review</div><div class="pd-line r"></div></div>
+
+<!-- §21 COMPARISON TABLES -->
+<section id="s21" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">21</span>Part 3 &#8212; Review</div><h2 class="dsh2">Complete Comparison Tables</h2></div>
+<h3 class="sh">Core Concepts at a Glance</h3>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Meaning</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>OTA</td><td>Over-The-Air Update</td><td>Wireless firmware updates</td></tr>
+<tr><td>RTOS</td><td>Real-Time Operating System</td><td>Manage tasks with timing guarantees</td></tr>
+<tr><td>FreeRTOS</td><td>Lightweight RTOS</td><td>Small embedded systems</td></tr>
+<tr><td>Zephyr RTOS</td><td>Feature-rich RTOS</td><td>Advanced IoT systems</td></tr>
+<tr><td>SDK</td><td>Software Development Kit</td><td>Development tools for a platform</td></tr>
+<tr><td>IDE</td><td>Integrated Development Environment</td><td>Write, build, and debug code</td></tr>
+<tr><td>Framework</td><td>Reusable software structure</td><td>Simplify application development</td></tr>
+<tr><td>nRF</td><td>Nordic microcontroller family</td><td>Wireless embedded hardware</td></tr>
+<tr><td>NCS</td><td>nRF Connect SDK</td><td>Official SDK for nRF devices</td></tr>
+</tbody>
+</table></div>
+<h3 class="sh">Every Tool, One Table</h3>
+<div class="tw"><table>
+<thead><tr><th>Software</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>VS Code</td><td>Code editor</td></tr>
+<tr><td>PlatformIO</td><td>Embedded development platform</td></tr>
+<tr><td>Arduino IDE</td><td>Beginner IDE</td></tr>
+<tr><td>ESP-IDF</td><td>Official ESP32 framework</td></tr>
+<tr><td>STM32CubeIDE</td><td>STM32 IDE</td></tr>
+<tr><td>CubeMX</td><td>Peripheral configuration tool</td></tr>
+<tr><td>ST-Link</td><td>Flashing &amp; debugging hardware</td></tr>
+<tr><td>nRF Connect Desktop</td><td>Nordic tool launcher</td></tr>
+<tr><td>Toolchain Manager</td><td>Install SDK versions</td></tr>
+<tr><td>nRF Connect SDK</td><td>Nordic development framework</td></tr>
+<tr><td>Git</td><td>Version control</td></tr>
+<tr><td>GitHub</td><td>Repository hosting</td></tr>
+<tr><td>PuTTY / screen / picocom</td><td>Serial terminal</td></tr>
+<tr><td>Wireshark</td><td>Network analyzer</td></tr>
+<tr><td>PulseView</td><td>Logic analyzer</td></tr>
+<tr><td>WSL2</td><td>Linux environment</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §22 HIGH-PROBABILITY EXAM Q&A -->
+<section id="s22" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">22</span>Part 3 &#8212; Review</div><h2 class="dsh2">High-Probability Exam Questions</h2></div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q1</span><div class="iq-q">Why PlatformIO instead of Arduino IDE?</div></div>
+  <div class="iq-a">PlatformIO supports multiple microcontroller families, advanced debugging, Git integration, professional project management, and scalable development&#8202;—everything Arduino IDE intentionally leaves out for the sake of beginner simplicity.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q2</span><div class="iq-q">CubeIDE vs CubeMX?</div></div>
+  <div class="iq-a">CubeIDE is the complete IDE. CubeMX is the hardware configuration tool included inside CubeIDE&#8202;—you never install it separately.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q3</span><div class="iq-q">Why install both the Desktop App and the Toolchain Manager for nRF development?</div></div>
+  <div class="iq-a">The Desktop App launches Nordic&#8217;s tools. The Toolchain Manager downloads and manages the actual SDK versions&#8202;—they're two distinct pieces of the same installation flow.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q4</span><div class="iq-q">Why WSL2?</div></div>
+  <div class="iq-a">Because tools like Yocto and Buildroot require a genuine Linux environment to run, and WSL2 provides that inside Windows without the overhead of a full virtual machine.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q5</span><div class="iq-q">PulseView vs Wireshark?</div></div>
+  <div class="iq-a">PulseView analyzes hardware communication buses (UART, SPI, I&#178;C). Wireshark analyzes network communication (TCP/IP, HTTP, MQTT). Same idea&#8202;—different layer entirely.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q6</span><div class="iq-q">Git vs GitHub?</div></div>
+  <div class="iq-a">Git tracks code changes locally on your machine. GitHub stores Git repositories online, enabling sharing and collaboration.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q7</span><div class="iq-q">VS Code vs PlatformIO?</div></div>
+  <div class="iq-a">VS Code is the editor. PlatformIO is the embedded development extension that runs inside it, adding the actual build/upload/debug capability for microcontrollers.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q8</span><div class="iq-q">ESP-IDF vs Arduino Framework?</div></div>
+  <div class="iq-a">ESP-IDF provides full, low-level hardware control. The Arduino framework simplifies programming by hiding most of that complexity&#8202;—a deliberate trade-off in each direction.</div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §23 REVISION & MEMORY HOOKS -->
+<section id="s23" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">23</span>Part 3 &#8212; Review</div><h2 class="dsh2">Revision &amp; Memory Hooks</h2></div>
+<h3 class="sh">One-Line Revision</h3>
+<ul class="bl">
+  <li><strong>OTA</strong> &#8594; Wireless firmware update.</li>
+  <li><strong>RTOS</strong> &#8594; Executes important tasks on time.</li>
+  <li><strong>FreeRTOS</strong> &#8594; Lightweight RTOS for microcontrollers.</li>
+  <li><strong>Zephyr RTOS</strong> &#8594; Advanced RTOS with networking and IoT support.</li>
+  <li><strong>SDK</strong> &#8594; Toolkit for developing software on a platform.</li>
+  <li><strong>IDE</strong> &#8594; All-in-one software development environment.</li>
+  <li><strong>Framework</strong> &#8594; Reusable code and APIs for building applications.</li>
+  <li><strong>nRF</strong> &#8594; Nordic Semiconductor&#8217;s wireless MCU family.</li>
+  <li><strong>NCS</strong> &#8594; Official SDK for nRF devices, built on Zephyr RTOS.</li>
+  <li><strong>VS Code</strong> &#8594; Code editor.</li>
+  <li><strong>PlatformIO</strong> &#8594; Embedded development platform.</li>
+  <li><strong>Arduino IDE</strong> &#8594; Beginner-friendly IDE.</li>
+  <li><strong>ESP-IDF</strong> &#8594; Official ESP32 framework.</li>
+  <li><strong>STM32CubeIDE</strong> &#8594; Official STM32 IDE.</li>
+  <li><strong>STM32CubeMX</strong> &#8594; STM32 peripheral configuration tool.</li>
+  <li><strong>ST-Link</strong> &#8594; STM32 programmer and debugger.</li>
+  <li><strong>Git</strong> &#8594; Version control system.</li>
+  <li><strong>GitHub</strong> &#8594; Online Git repository hosting.</li>
+  <li><strong>PuTTY / screen</strong> &#8594; Serial communication terminal.</li>
+  <li><strong>Wireshark</strong> &#8594; Network packet analyzer.</li>
+  <li><strong>PulseView</strong> &#8594; Logic analyzer.</li>
+  <li><strong>WSL2</strong> &#8594; Linux environment inside Windows.</li>
+</ul>
+
+<h3 class="sh">Memory Hooks</h3>
+<div class="tw"><table>
+<thead><tr><th>Concept / Tool</th><th>Remember it as&#8230;</th></tr></thead>
+<tbody>
+<tr><td>OTA</td><td>Update Remotely</td></tr>
+<tr><td>RTOS</td><td>Run Tasks On Time</td></tr>
+<tr><td>FreeRTOS</td><td>Small &amp; Fast RTOS</td></tr>
+<tr><td>Zephyr</td><td>Modern IoT RTOS</td></tr>
+<tr><td>SDK</td><td>Developer&#8217;s Toolbox</td></tr>
+<tr><td>IDE</td><td>Developer&#8217;s Workspace</td></tr>
+<tr><td>Framework</td><td>Building Blocks for Software</td></tr>
+<tr><td>nRF</td><td>Nordic Hardware</td></tr>
+<tr><td>NCS</td><td>Software for Nordic Hardware</td></tr>
+<tr><td>VS Code</td><td>Write Code</td></tr>
+<tr><td>PlatformIO</td><td>Build Embedded Projects</td></tr>
+<tr><td>Arduino IDE</td><td>Simple Learning</td></tr>
+<tr><td>ESP-IDF</td><td>Professional ESP32</td></tr>
+<tr><td>CubeIDE</td><td>Professional STM32</td></tr>
+<tr><td>CubeMX</td><td>Configure STM32 Hardware</td></tr>
+<tr><td>ST-Link</td><td>Flash &amp; Debug</td></tr>
+<tr><td>Git</td><td>Track Changes</td></tr>
+<tr><td>GitHub</td><td>Store Code Online</td></tr>
+<tr><td>PuTTY</td><td>Serial Monitor</td></tr>
+<tr><td>Wireshark</td><td>Network Packets</td></tr>
+<tr><td>PulseView</td><td>Digital Signals</td></tr>
+<tr><td>WSL2</td><td>Linux on Windows</td></tr>
+</tbody>
+</table></div>
+
+<div class="mbox">
+  <div class="mltrs">Concept &#8594; Tool</div>
+  <div class="mgrid">
+    <div class="mitm"><span class="ml">RTOS</span><span class="mw">FreeRTOS / Zephyr</span></div>
+    <div class="mitm"><span class="ml">SDK</span><span class="mw">ESP-IDF / NCS</span></div>
+    <div class="mitm"><span class="ml">IDE</span><span class="mw">VS Code+PlatformIO</span></div>
+  </div>
+  <p class="mph">Every tool in Part 2 is a concrete example of a concept from Part 1</p>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §24 FINAL SUMMARY -->
+<section id="s24" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">24</span>Part 3 &#8212; Review</div><h2 class="dsh2">Final Summary</h2></div>
+<p>These concepts and tools together form the complete foundation of modern embedded systems and IoT development&#8202;&#8212;everything covered here is something you&#8217;ll touch in essentially every real project.</p>
+
+<div class="course-grid">
+  <div class="course-item"><div class="course-check">&#10003;</div><div class="course-txt">RTOS, FreeRTOS &amp; Zephyr</div></div>
+  <div class="course-item"><div class="course-check">&#10003;</div><div class="course-txt">SDK, IDE &amp; Framework</div></div>
+  <div class="course-item"><div class="course-check">&#10003;</div><div class="course-txt">OTA Updates</div></div>
+  <div class="course-item"><div class="course-check">&#10003;</div><div class="course-txt">nRF &amp; NCS</div></div>
+  <div class="course-item"><div class="course-check">&#10003;</div><div class="course-txt">VS Code &amp; PlatformIO</div></div>
+  <div class="course-item"><div class="course-check">&#10003;</div><div class="course-txt">Arduino IDE &amp; ESP-IDF</div></div>
+  <div class="course-item"><div class="course-check">&#10003;</div><div class="course-txt">STM32CubeIDE, CubeMX &amp; ST-Link</div></div>
+  <div class="course-item"><div class="course-check">&#10003;</div><div class="course-txt">Git &amp; GitHub</div></div>
+  <div class="course-item"><div class="course-check">&#10003;</div><div class="course-txt">Serial Terminals, Wireshark &amp; PulseView</div></div>
+  <div class="course-item"><div class="course-check">&#10003;</div><div class="course-txt">WSL2</div></div>
+</div>
+
+<div class="sbox">
+  <div class="sbox-h">&#9989; The Big Picture</div>
+  <ul class="slist">
+    <li><strong>OTA</strong> keeps deployed devices up to date, wirelessly, at scale.</li>
+    <li><strong>RTOS</strong> ensures time-critical tasks execute predictably; <strong>FreeRTOS</strong> and <strong>Zephyr</strong> are the two most widely used options, optimized for different goals.</li>
+    <li>An <strong>SDK</strong> provides the tools to develop for a platform; an <strong>IDE</strong> is the environment where you actually write, build, and debug; a <strong>Framework</strong> gives you reusable components and APIs to build on top of.</li>
+    <li><strong>nRF</strong> is Nordic&#8217;s hardware family, and <strong>NCS</strong> is the Zephyr-based software stack used to develop for it.</li>
+    <li><strong>VS Code + PlatformIO</strong> replaced the old world of one IDE per manufacturer with a single, consistent workflow across boards.</li>
+    <li><strong>Arduino IDE</strong> trades power for simplicity; <strong>ESP-IDF</strong> and <strong>STM32CubeIDE</strong> trade simplicity for full hardware control.</li>
+    <li><strong>Git</strong> and <strong>GitHub</strong> give you history, rollback, and collaboration that&#8217;s otherwise impossible to maintain by hand.</li>
+    <li><strong>Serial terminals, Wireshark,</strong> and <strong>PulseView</strong> are your three windows into what&#8217;s actually happening&#8202;—over UART, over the network, and on the wire itself.</li>
+    <li><strong>WSL2</strong> brings the Linux environment that many embedded build tools simply require, directly into Windows.</li>
+  </ul>
+</div>
+
+<div class="cl ct"><span class="cl-ic">&#127942;</span><div class="cl-b"><div class="cl-h">If You Remember One Thing</div><div class="cl-t">Every tool in Part 2 exists to fulfill one of the roles defined in Part 1. If you can place any new tool you encounter into one of these categories&#8202;—RTOS, SDK, IDE, or Framework&#8202;—you already understand what it&#8217;s for, even before reading its documentation.</div></div></div>
+</section>
+
+</div><!-- end .ca -->
+
+<div class="foot">
+  <p>Embedded Systems Foundations &#8212; Core Concepts &amp; Developer Toolkit</p>
+</div>
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script>
+(function(){
+  const pb = document.getElementById('pgbar');
+  function updPB(){const el=document.documentElement;pb.style.width=Math.min(100,el.scrollTop/(el.scrollHeight-el.clientHeight)*100)+'%';}
+  window.addEventListener('scroll',updPB,{passive:true});
+
+  window.toggleSB=function(){document.getElementById('sb').classList.toggle('open');document.getElementById('ov').classList.toggle('show');};
+
+  window.filterTOC=function(val){const q=val.toLowerCase();document.querySelectorAll('#toc-list a.ta').forEach(el=>{el.style.display=el.textContent.toLowerCase().includes(q)?'':'none';});};
+  document.getElementById('tocSearch').addEventListener('input',function(){filterTOC(this.value);});
+
+  const tocLinks={};
+  document.querySelectorAll('#toc-list a.ta').forEach(a=>{const id=a.getAttribute('href').replace('#','');if(id)tocLinks[id]=a;});
+  const io=new IntersectionObserver(entries=>{entries.forEach(e=>{const a=tocLinks[e.target.id];if(a&&e.isIntersecting){document.querySelectorAll('#toc-list a.active').forEach(x=>x.classList.remove('active'));a.classList.add('active');}});},{rootMargin:'-8% 0px -82% 0px',threshold:0});
+  document.querySelectorAll('section.ds[id]').forEach(s=>io.observe(s));
+
+  window.copyCode=function(btn){const pre=btn.closest('.cblk').querySelector('pre code');if(!pre)return;navigator.clipboard.writeText(pre.innerText).then(()=>{const o=btn.textContent;btn.textContent='Copied!';btn.style.cssText='background:rgba(14,165,233,.22);border-color:#0EA5E9;color:#0EA5E9';setTimeout(()=>{btn.textContent=o;btn.style.cssText='';},1800);}).catch(()=>{const s=window.getSelection(),r=document.createRange();r.selectNodeContents(pre);s.removeAllRanges();s.addRange(r);});};
+
+  window.toggleFAQ=function(el){const isOpen=el.classList.contains('open');el.parentElement&&el.parentElement.querySelectorAll('.faq.open').forEach(o=>{if(o!==el)o.classList.remove('open');});el.classList.toggle('open',!isOpen);};
+
+  document.querySelectorAll('#toc-list a.ta').forEach(a=>{a.addEventListener('click',()=>{document.getElementById('sb').classList.remove('open');document.getElementById('ov').classList.remove('show');});});
+  document.querySelectorAll('a[href^="#"]').forEach(anchor=>{anchor.addEventListener('click',function(e){const id=this.getAttribute('href');if(id==='#')return;const t=document.querySelector(id);if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-72,behavior:'smooth'});}});});
+})();
+</script>
+</body>
+</html>

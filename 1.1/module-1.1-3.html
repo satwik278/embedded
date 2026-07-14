@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Chapter 3: Control Statements — C Programming for Embedded Systems. Master if-else, switch, for, while, do-while, break, continue, and goto.">
+<title>Chapter 3 — Control Statements | C for Embedded Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+<style>
+:root{
+  --deep:#07101E;--dark:#0C1828;--mid:#192A3D;--page:#F1F5FA;--card:#FFFFFF;
+  --ch:#10B981;--chA:rgba(16,185,129,.10);--chAb:rgba(16,185,129,.28);
+  --cyan:#00C6FF;--cA:rgba(0,198,255,.10);--cAb:rgba(0,198,255,.22);
+  --amber:#F59E0B;--aA:rgba(245,158,11,.10);--aAb:rgba(245,158,11,.25);
+  --green:#10B981;--gA:rgba(16,185,129,.10);--gAb:rgba(16,185,129,.25);
+  --red:#EF4444;--rA:rgba(239,68,68,.08);
+  --purple:#8B5CF6;--pA:rgba(139,92,246,.12);--pAb:rgba(139,92,246,.25);
+  --teal:#06B6D4;--teA:rgba(6,182,212,.10);
+  --t1:#111827;--t2:#374151;--t3:#6B7280;--t4:#9CA3AF;
+  --br:#E5E7EB;--br2:#F3F4F6;
+  --ff:'Space Grotesk',system-ui,sans-serif;
+  --fb:'Inter',system-ui,sans-serif;
+  --fm:'JetBrains Mono','Fira Code',monospace;
+  --sw:272px;--r:12px;--rs:8px;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shm:0 4px 16px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.04);
+  --shL:0 8px 32px rgba(0,0,0,.10);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--fb);background:var(--page);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+#pgbar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--ch),var(--cyan));z-index:2000;box-shadow:0 0 8px rgba(16,185,129,.55);transition:width .1s linear}
+/* NAV */
+.tnav{position:fixed;top:0;left:0;right:0;height:52px;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;padding:0 20px;z-index:1000;gap:10px}
+.tnav-brand{font-family:var(--ff);font-size:14px;font-weight:700;color:var(--ch);letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
+.tnav-sep{color:rgba(255,255,255,.18);font-size:12px;flex-shrink:0}
+.tnav-page{font-size:12px;color:rgba(255,255,255,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnav-sp{flex:1}
+.tnav-sbox{position:relative;flex-shrink:0}
+.tnav-si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.22);font-size:12px;pointer-events:none}
+.tnav-s{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:6px;color:rgba(255,255,255,.8);font-size:12.5px;font-family:var(--fb);padding:5px 10px 5px 30px;outline:none;width:180px;transition:border-color .2s,background .2s}
+.tnav-s::placeholder{color:rgba(255,255,255,.22)}
+.tnav-s:focus{border-color:var(--ch);background:rgba(16,185,129,.05)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:rgba(255,255,255,.55);font-size:15px;padding:5px 8px;cursor:pointer;flex-shrink:0;line-height:1}
+.burger:hover{background:rgba(255,255,255,.07);color:#fff}
+/* LAYOUT */
+.wrap{display:flex;padding-top:52px;min-height:100vh}
+/* SIDEBAR */
+.sb{position:fixed;top:52px;left:0;bottom:0;width:var(--sw);background:var(--dark);overflow-y:auto;overflow-x:hidden;z-index:900;border-right:1px solid rgba(255,255,255,.04);transition:transform .3s cubic-bezier(.25,.46,.45,.94);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.07) transparent}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.07)}
+.sbi{padding:14px 0 80px}
+.tg{margin-bottom:2px}
+.tgl{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.18);padding:14px 16px 4px;display:block}
+.ta{display:flex;align-items:center;gap:7px;padding:6px 16px;font-size:12px;color:rgba(255,255,255,.42);text-decoration:none;border-left:2px solid transparent;transition:color .15s,background .15s,border-color .15s;line-height:1.35}
+.ta:hover{color:rgba(255,255,255,.75);background:rgba(255,255,255,.04)}
+.ta.active{color:var(--ch);border-left-color:var(--ch);background:rgba(16,185,129,.06)}
+.tn{font-size:9px;font-weight:800;font-family:var(--fm);color:rgba(255,255,255,.15);min-width:20px;flex-shrink:0}
+.ta.active .tn{color:rgba(16,185,129,.55)}
+.tt{line-height:1.35}
+/* OVERLAY */
+.ov{display:none;position:fixed;inset:52px 0 0 0;background:rgba(7,16,30,.75);z-index:850;backdrop-filter:blur(2px)}
+.ov.show{display:block}
+/* MAIN */
+.main{margin-left:var(--sw);flex:1;min-width:0}
+/* HERO */
+.hero{background:var(--deep);position:relative;overflow:hidden;padding:72px 72px 66px}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-c{position:relative}
+.htags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.htag{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ht-ch{background:var(--chA);color:var(--ch);border:1px solid var(--chAb)}
+.ht-bg{background:var(--aA);color:#F59E0B;border:1px solid var(--aAb)}
+.ht-cl{background:var(--cA);color:var(--cyan);border:1px solid var(--cAb)}
+.hero-h1{font-family:var(--ff);font-size:clamp(1.9rem,4vw,3.1rem);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.03em;margin-bottom:13px}
+.hero-h1 em{color:var(--ch);font-style:normal}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.42);max-width:500px;margin-bottom:34px;line-height:1.65}
+.hero-obj{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:20px 24px;max-width:640px}
+.obj-lbl{font-family:var(--ff);font-size:10.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase;margin-bottom:12px}
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 22px}
+.obj-i{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.4}
+.obj-arr{color:var(--ch);flex-shrink:0;font-weight:700;margin-top:1px}
+/* CONTENT */
+.ca{padding:54px 72px 70px;max-width:960px}
+.ds{margin-bottom:60px;scroll-margin-top:70px}
+.dsh{margin-bottom:22px}
+.dsey{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase;margin-bottom:7px}
+.eyn{background:var(--ch);color:#fff;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:900}
+.dsh2{font-family:var(--ff);font-size:1.8rem;font-weight:800;color:var(--t1);line-height:1.15;letter-spacing:-.02em}
+h3.sh{font-family:var(--ff);font-size:1.1rem;font-weight:700;color:var(--t1);margin:24px 0 10px}
+h4.mh{font-family:var(--ff);font-size:.97rem;font-weight:700;color:var(--t2);margin:18px 0 7px}
+p{font-size:15px;color:var(--t2);margin-bottom:13px;line-height:1.72}
+strong{color:var(--t1);font-weight:600}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);margin:32px 0}
+/* CALLOUTS */
+.cl{display:flex;gap:13px;padding:14px 17px;border-radius:var(--rs);margin:16px 0;border:1px solid;border-left-width:3px}
+.cl-ic{flex-shrink:0;font-size:16px;margin-top:1px}
+.cl-b{flex:1}
+.cl-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.cl-t{font-size:13.5px;line-height:1.6;color:var(--t2)}
+.ci{background:var(--chA);border-color:var(--chAb);border-left-color:var(--ch)}.ci .cl-h{color:#059669}
+.ct{background:var(--cA);border-color:var(--cAb);border-left-color:var(--cyan)}.ct .cl-h{color:#0284C7}
+.cw{background:var(--aA);border-color:rgba(245,158,11,.20);border-left-color:var(--amber)}.cw .cl-h{color:#B45309}
+.cd{background:var(--rA);border-color:rgba(239,68,68,.15);border-left-color:var(--red)}.cd .cl-h{color:#DC2626}
+.cp{background:var(--pA);border-color:rgba(139,92,246,.18);border-left-color:var(--purple)}.cp .cl-h{color:#7C3AED}
+/* CODE */
+.cblk{position:relative;margin:16px 0;border-radius:var(--rs);overflow:hidden;box-shadow:var(--shm)}
+.cbar{background:#18273D;padding:8px 13px;display:flex;align-items:center;justify-content:space-between}
+.clang{font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:rgba(255,255,255,.28);font-family:var(--fm)}
+.cpbtn{font-size:11px;font-family:var(--fb);font-weight:600;padding:3px 9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:4px;color:rgba(255,255,255,.38);cursor:pointer;transition:all .2s}
+.cpbtn:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+pre[class*="language-"]{margin:0!important;border-radius:0!important;font-size:13px!important;line-height:1.7!important;background:#101C2D!important;padding:16px 18px!important}
+code[class*="language-"]{font-family:var(--fm)!important}
+code:not([class]){font-family:var(--fm);font-size:.83em;background:#ECFDF5;color:#065F46;padding:1.5px 6px;border-radius:4px;font-weight:500}
+/* OUTPUT */
+.owrap{margin:10px 0 16px;border-radius:var(--rs);overflow:hidden;border:1px solid var(--br)}
+.olbl{background:var(--br2);padding:5px 13px;font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--br)}
+.obody{background:#fff;padding:12px 15px;font-family:var(--fm);font-size:13px;color:var(--t2);white-space:pre;overflow-x:auto;line-height:1.65}
+/* TABLES */
+.tw{overflow-x:auto;margin:16px 0;border-radius:var(--rs);box-shadow:var(--shm);border:1px solid var(--br)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
+thead tr{background:var(--dark)}
+th{padding:10px 15px;text-align:left;font-family:var(--ff);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65);white-space:nowrap}
+td{padding:10px 15px;color:var(--t2);border-bottom:1px solid var(--br2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#FAFAFA}
+td code{font-size:.80em}
+.yes{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}
+.hi{background:rgba(16,185,129,.05)!important}
+/* DIAGRAMS */
+.diag{background:#fff;border:1px solid var(--br);border-radius:var(--r);padding:26px 22px 18px;margin:20px 0;box-shadow:var(--shm);overflow-x:auto}
+.diag-cap{text-align:center;font-size:11.5px;color:var(--t4);margin-top:12px;font-style:italic}
+/* FEATURE CARDS */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:13px;margin:18px 0}
+.fcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:18px;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.fcard:hover{transform:translateY(-2px);box-shadow:var(--shm)}
+.ficon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:17px}
+.fic{background:var(--chA)}.fig{background:var(--gA)}.fia{background:var(--aA)}.fip{background:var(--pA)}.fir{background:var(--rA)}.fit{background:var(--teA)}
+.fcard h4{font-family:var(--ff);font-size:13.5px;font-weight:700;margin-bottom:4px}
+.fcard p{font-size:12.5px;color:var(--t3);margin:0;line-height:1.5}
+/* GOOD/BAD */
+.gbg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:13px 0}
+.gbb{border-radius:var(--rs);overflow:hidden}
+.gb-lbl{padding:6px 13px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.bad-l{background:rgba(239,68,68,.08);color:#DC2626}.gd-l{background:rgba(16,185,129,.08);color:#059669}
+.gb-code{font-family:var(--fm);font-size:12.5px;padding:11px 13px;background:#fff;border:1px solid var(--br);border-top:none;color:var(--t1);white-space:pre-wrap;border-radius:0 0 var(--rs) var(--rs);line-height:1.55}
+.bad-c{border-left:3px solid var(--red)}.gd-c{border-left:3px solid var(--green)}
+/* SUMMARY BOX */
+.sbox{background:var(--dark);border-radius:var(--r);padding:26px 30px;margin:26px 0;position:relative}
+.sbox::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(90deg,var(--ch),var(--cyan))}
+.sbox-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--ch);margin-bottom:14px}
+.slist{list-style:none}
+.slist li{font-size:13.5px;color:rgba(255,255,255,.62);padding:6.5px 0 6.5px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.5}
+.slist li:last-child{border-bottom:none}
+.slist li::before{content:"✓";position:absolute;left:0;color:var(--ch);font-weight:800;font-size:11px;top:9px}
+/* FAQ */
+.faq{background:#fff;border:1px solid var(--br);border-radius:var(--rs);margin-bottom:8px;overflow:hidden}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:13px 17px;cursor:pointer;user-select:none;font-family:var(--ff);font-size:14px;font-weight:600;color:var(--t1);transition:background .15s}
+.faq-q:hover{background:var(--br2)}
+.faq-v{color:var(--t4);transition:transform .3s;flex-shrink:0;font-size:11px}
+.faq.open .faq-v{transform:rotate(180deg);color:var(--ch)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq.open .faq-a{max-height:700px}
+.faq-ai{padding:12px 17px 15px;border-top:1px solid var(--br2);font-size:14px;color:var(--t2);line-height:1.65}
+/* INTERVIEW */
+.iqc{background:#fff;border:1px solid var(--br);border-radius:var(--rs);margin-bottom:9px}
+.iq-qr{display:flex;align-items:flex-start;gap:9px;padding:13px 17px 0}
+.iq-b{background:var(--ch);color:#fff;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:4px;flex-shrink:0;margin-top:2px;font-family:var(--fm)}
+.iq-q{font-size:14px;font-weight:600;color:var(--t1);line-height:1.45;padding-bottom:9px}
+.iq-a{padding:9px 17px 13px;border-top:1px solid var(--br2);font-size:13.5px;color:var(--t2);line-height:1.62}
+.iq-a ul{margin-top:5px;list-style:none;padding:0}
+.iq-a ul li{padding:3px 0 3px 16px;position:relative}
+.iq-a ul li::before{content:"→";position:absolute;left:0;color:var(--ch);font-weight:700}
+/* PRACTICE */
+.pbox{background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;margin-bottom:13px;box-shadow:var(--sh)}
+.px-h{padding:10px 17px;background:var(--br2);font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--br)}
+.pxl{list-style:none;padding:8px 0;counter-reset:pq}
+.pxl li{counter-increment:pq;padding:6.5px 17px 6.5px 42px;position:relative;font-size:13.5px;color:var(--t2);border-bottom:1px solid var(--br2);line-height:1.5}
+.pxl li:last-child{border-bottom:none}
+.pxl li::before{content:counter(pq)".";position:absolute;left:17px;font-weight:700;color:var(--ch);font-family:var(--ff)}
+/* MNEMONIC */
+.mbox{background:linear-gradient(135deg,#022C22 0%,#064E3B 50%,#0D1928 100%);border:1px solid rgba(16,185,129,.3);border-radius:var(--r);padding:26px;margin:18px 0;text-align:center}
+.mltrs{font-family:var(--ff);font-size:2.2rem;font-weight:800;color:var(--ch);letter-spacing:.18em;margin-bottom:16px;text-shadow:0 0 30px rgba(16,185,129,.45)}
+.mgrid{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-bottom:15px}
+.mitm{text-align:center}
+.ml{font-size:1.2rem;font-weight:800;color:#fff;display:block}
+.mw{font-size:9.5px;color:rgba(255,255,255,.32);font-family:var(--fm);display:block;margin-top:1px}
+.mph{font-style:italic;color:rgba(255,255,255,.38);font-size:13.5px}
+/* FLOW STEP */
+.fstep{display:flex;flex-direction:column;gap:0;margin:16px 0}
+.fst{display:flex;align-items:stretch;gap:12px}
+.fst-l{display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:32px}
+.fst-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:11.5px;font-weight:800;flex-shrink:0;border:2px solid}
+.fst-line{flex:1;width:2px;background:var(--br);margin:0 auto}
+.fst-r{padding:6px 0 18px;flex:1}
+.fst-h{font-family:var(--ff);font-size:13.5px;font-weight:700;color:var(--t1);margin-bottom:3px}
+.fst-t{font-size:13px;color:var(--t2);line-height:1.55}
+.fs-g .fst-dot{background:rgba(16,185,129,.12);border-color:var(--ch);color:var(--ch)}
+.fs-b .fst-dot{background:rgba(0,198,255,.1);border-color:var(--cyan);color:var(--cyan)}
+.fs-a .fst-dot{background:rgba(245,158,11,.1);border-color:var(--amber);color:#B45309}
+.fs-p .fst-dot{background:var(--pA);border-color:var(--purple);color:var(--purple)}
+/* INLINE COMPARE */
+.ic-wrap{display:flex;gap:12px;flex-wrap:wrap;margin:13px 0}
+.ic-box{flex:1;min-width:180px;background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;box-shadow:var(--sh)}
+.ic-hd{padding:8px 14px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ic-hd-g{background:var(--chA);color:#059669}
+.ic-hd-b{background:var(--cA);color:#0284C7}
+.ic-hd-a{background:var(--aA);color:#B45309}
+.ic-hd-r{background:var(--rA);color:#DC2626}
+.ic-body{padding:11px 14px;font-family:var(--fm);font-size:12.5px;color:var(--t1);line-height:1.55}
+/* PATTERN OUTPUT */
+.pat{font-family:var(--fm);font-size:13px;color:var(--t2);background:#fff;border:1px solid var(--br);padding:13px 16px;border-radius:var(--rs);line-height:1.7;margin:10px 0}
+.pat span{color:var(--ch);font-weight:700}
+/* RULES GRID */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}
+.rcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:13px 15px;display:flex;gap:11px;box-shadow:var(--sh)}
+.rnb{width:24px;height:24px;border-radius:50%;background:var(--dark);color:var(--ch);display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:11.5px;font-weight:800;flex-shrink:0}
+.rb h5{font-size:12.5px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.rb p{font-size:11.5px;color:var(--t3);margin:0;line-height:1.4}
+/* WHAT'S NEXT */
+.nxbox{background:linear-gradient(135deg,#0B1929 0%,#1A2A40 100%);border:1px solid rgba(16,185,129,.14);border-radius:var(--r);padding:30px;margin:22px 0}
+.nx-h{font-family:var(--ff);font-size:16px;font-weight:800;color:#fff;margin-bottom:5px;display:flex;align-items:center;gap:9px}
+.nx-s{font-size:12.5px;color:rgba(255,255,255,.38);margin-bottom:18px}
+.nxtps{display:flex;flex-wrap:wrap;gap:7px}
+.nxpill{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.17);border-radius:20px;padding:4.5px 12px;font-size:12px;color:rgba(255,255,255,.58)}
+/* CHAPTER NAV */
+.chnav{display:flex;gap:13px;padding:30px 72px 44px;border-top:1px solid var(--br)}
+.chn{display:flex;align-items:center;gap:11px;padding:14px 20px;border:1px solid var(--br);border-radius:var(--rs);text-decoration:none;background:#fff;transition:border-color .2s,box-shadow .2s;box-shadow:var(--sh)}
+.chn-nxt{margin-left:auto;text-align:right}
+.chn:hover{border-color:var(--ch);box-shadow:0 0 0 3px rgba(16,185,129,.08)}
+.chn-dir{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t4);margin-bottom:2px}
+.chn-t{font-family:var(--ff);font-size:13.5px;font-weight:700;color:var(--t1)}
+.chn-ar{font-size:18px;color:var(--t4);transition:color .2s;flex-shrink:0}
+.chn:hover .chn-ar{color:var(--ch)}
+/* BULLET LIST */
+ul.bl{list-style:none;padding:0;margin:10px 0}
+ul.bl li{font-size:14.5px;color:var(--t2);padding:4.5px 0 4.5px 18px;position:relative;line-height:1.6}
+ul.bl li::before{content:"–";position:absolute;left:0;color:var(--ch);font-weight:700}
+/* RESPONSIVE */
+@media(max-width:1100px){.sb{transform:translateX(-100%)}.sb.open{transform:translateX(0)}.main{margin-left:0}.burger{display:block}.hero{padding:58px 36px 54px}.ca{padding:46px 36px 62px}.chnav{padding:26px 36px 40px}}
+@media(max-width:680px){.hero{padding:44px 20px 40px}.ca{padding:34px 20px 50px}.chnav{padding:22px 20px 34px;flex-direction:column}.chn-nxt{margin-left:0;text-align:left}.gbg,.rgrid{grid-template-columns:1fr}.obj-grid{grid-template-columns:1fr}.tnav-page,.tnav-sbox{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head><body>
+<div id="pgbar"></div>
+<nav class="tnav">
+  <span class="tnav-brand">C for Embedded Systems</span>
+  <span class="tnav-sep">/</span>
+  <span class="tnav-page">Chapter 3 &#8212; Control Statements</span>
+  <div class="tnav-sp"></div>
+  <div class="tnav-sbox">
+    <span class="tnav-si">&#128269;</span>
+    <input class="tnav-s" id="tocSearch" type="text" placeholder="Search sections&#8230;" oninput="filterTOC(this.value)">
+  </div>
+  <button class="burger" onclick="toggleSB()" aria-label="Toggle menu">&#9776;</button>
+</nav>
+<div class="ov" id="ov" onclick="toggleSB()"></div>
+<div class="wrap">
+<aside class="sb" id="sb">
+<div class="sbi" id="toc-list">
+  <div class="tg"><span class="tgl">Foundations</span>
+    <a class="ta active" href="#s1"><span class="tn">1.</span><span class="tt">Introduction</span></a>
+    <a class="ta" href="#s2"><span class="tn">2.</span><span class="tt">Why Control Statements?</span></a>
+    <a class="ta" href="#s3"><span class="tn">3.</span><span class="tt">Classification</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Decision Making</span>
+    <a class="ta" href="#s4"><span class="tn">4.</span><span class="tt">The if Statement</span></a>
+    <a class="ta" href="#s5"><span class="tn">5.</span><span class="tt">if&#8230;else Statement</span></a>
+    <a class="ta" href="#s6"><span class="tn">6.</span><span class="tt">Nested if</span></a>
+    <a class="ta" href="#s7"><span class="tn">7.</span><span class="tt">else-if Ladder</span></a>
+    <a class="ta" href="#s8"><span class="tn">8.</span><span class="tt">switch Statement</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Loops</span>
+    <a class="ta" href="#s9"><span class="tn">9.</span><span class="tt">Why Loops? Overview</span></a>
+    <a class="ta" href="#s10"><span class="tn">10.</span><span class="tt">while Loop</span></a>
+    <a class="ta" href="#s11"><span class="tn">11.</span><span class="tt">do&#8230;while Loop</span></a>
+    <a class="ta" href="#s12"><span class="tn">12.</span><span class="tt">for Loop</span></a>
+    <a class="ta" href="#s13"><span class="tn">13.</span><span class="tt">Nested Loops</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Jump Statements</span>
+    <a class="ta" href="#s14"><span class="tn">14.</span><span class="tt">break Statement</span></a>
+    <a class="ta" href="#s15"><span class="tn">15.</span><span class="tt">continue Statement</span></a>
+    <a class="ta" href="#s16"><span class="tn">16.</span><span class="tt">goto Statement</span></a>
+    <a class="ta" href="#s17"><span class="tn">17.</span><span class="tt">Loop Selection Guide</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Practical Programs</span>
+    <a class="ta" href="#s18"><span class="tn">18.</span><span class="tt">Practical Programs</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Review</span>
+    <a class="ta" href="#s19"><span class="tn">19.</span><span class="tt">Common Mistakes</span></a>
+    <a class="ta" href="#s20"><span class="tn">20.</span><span class="tt">Best Practices</span></a>
+    <a class="ta" href="#s21"><span class="tn">21.</span><span class="tt">Memory Tricks</span></a>
+    <a class="ta" href="#s22"><span class="tn">22.</span><span class="tt">Interview Questions</span></a>
+    <a class="ta" href="#s23"><span class="tn">23.</span><span class="tt">Practice Programs</span></a>
+    <a class="ta" href="#s24"><span class="tn">24.</span><span class="tt">Chapter Summary</span></a>
+  </div>
+</div>
+</aside>
+<main class="main">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" style="background:linear-gradient(135deg,#07101E,#0C1828);opacity:1"></div>
+  <div class="hero-c">
+    <div class="htags">
+      <span class="htag ht-ch">&#128218; Chapter 3</span>
+      <span class="htag ht-bg">&#128994; Beginner &#8594; Intermediate</span>
+      <span class="htag ht-cl">&#9201; 60 min</span>
+    </div>
+    <h1 class="hero-h1"><em>Control Statements</em><br>&amp; Program Flow</h1>
+    <p class="hero-sub">Give your programs the power of decision&#8202;&#8212;&#8202;if, else, switch, and loops. The building blocks that transform a linear list of instructions into intelligent, responsive software.</p>
+    <div class="hero-obj">
+      <div class="obj-lbl">&#127919; Learning Objectives</div>
+      <div class="obj-grid">
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Use if, if-else, and nested if</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Build else-if ladders for multiple choices</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Use switch for fixed-value dispatch</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Write while, do-while, and for loops</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Apply break, continue, and goto correctly</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Choose the right loop for any situation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ca">
+<!-- §1 INTRODUCTION -->
+<section id="s1" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">1</span>Foundations</div><h2 class="dsh2">Introduction to Control Statements</h2></div>
+<p>Real programs don&#8217;t simply march through instructions in a straight line. They face questions and must respond to data dynamically. Is the student&#8217;s mark above 50? Is the button currently pressed? Has the sensor exceeded 60&#8201;&#8217;C? Depending on the answer, completely different code should run.</p>
+<p>This ability to <strong>make decisions and repeat actions</strong> is what separates a program from a calculator. Control statements give a C program its intelligence.</p>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#128101;</div><h4>Student passed?</h4><p>If marks &#8805; 35, print &#8220;Pass&#8221;. Otherwise print &#8220;Fail&#8221;. One condition, two outcomes.</p></div>
+  <div class="fcard"><div class="ficon fig">&#127880;</div><h4>ATM PIN correct?</h4><p>Only allow withdrawal if PIN matches. Nested decisions: correct PIN → sufficient balance → dispense cash.</p></div>
+  <div class="fcard"><div class="ficon fia">&#127777;</div><h4>Temperature &gt; 60&#8201;&#8217;C?</h4><p>Turn the cooling fan ON. Otherwise keep it OFF. A real embedded system decision loop.</p></div>
+  <div class="fcard"><div class="ficon fip">&#128268;</div><h4>Print 1&#8201;&#8211;&#8201;100</h4><p>Instead of 100 <code>printf</code> calls, a single loop runs the same line 100 times automatically.</p></div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">The Core Idea</div><div class="cl-t">Without control statements, every instruction would execute every time the program runs. Decision statements select <em>which</em> code runs; loop statements control <em>how many times</em> it runs.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §2 WHY CONTROL STATEMENTS -->
+<section id="s2" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">2</span>Foundations</div><h2 class="dsh2">Why Control Statements Exist</h2></div>
+<p>Think of a traffic signal. It doesn&#8217;t open the road permanently&#8202;&#8212;&#8202;it makes a decision on every cycle:</p>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-g">&#128994; Green</div>
+    <div class="ic-body">if(light == GREEN)
+    allow_traffic();   /* go */</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-r">&#128308; Red</div>
+    <div class="ic-body">else
+    stop_traffic();    /* stop */</div>
+  </div>
+</div>
+<p>Programs model exactly this logic. Without control statements, you could only write programs that do the same fixed thing every time &#8212; no user input, no sensors, no conditions, no loops. That covers almost nothing useful.</p>
+<h3 class="sh">Real-World Decision Examples</h3>
+<div class="tw"><table>
+<thead><tr><th>Situation</th><th>Condition</th><th>True action</th><th>False action</th></tr></thead>
+<tbody>
+<tr><td>ATM machine</td><td>PIN correct?</td><td>Allow withdrawal</td><td>Show error</td></tr>
+<tr><td>Online payment</td><td>Payment successful?</td><td>Place order</td><td>Cancel order</td></tr>
+<tr><td>Embedded fan</td><td>Temperature &gt; 60&#8217;C?</td><td>Turn fan ON</td><td>Keep fan OFF</td></tr>
+<tr><td>Login system</td><td>Username &amp; password match?</td><td>Grant access</td><td>Reject login</td></tr>
+<tr><td>Sensor alarm</td><td>Pressure &gt; threshold?</td><td>Trigger alarm</td><td>Normal operation</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §3 CLASSIFICATION -->
+<section id="s3" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">3</span>Foundations</div><h2 class="dsh2">Classification of Control Statements</h2></div>
+<p>C&#8217;s control statements fall into three families. This chapter covers them all.</p>
+<div class="diag">
+<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:0 auto" role="img" aria-label="Classification of C control statements">
+  <defs>
+    <filter id="ds3a" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter>
+    <marker id="ah3" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#94A3B8"/></marker>
+  </defs>
+  <rect width="680" height="300" rx="10" fill="#F8FAFC"/>
+  <!-- Root -->
+  <g filter="url(#ds3a)"><rect x="240" y="12" width="200" height="44" rx="8" fill="#07101E" stroke="#10B981" stroke-width="1.8"/></g>
+  <text x="340" y="30" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12.5" font-weight="800" fill="#10B981">Control Statements</text>
+  <text x="340" y="48" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="rgba(255,255,255,.42)">in C &#8212; three families</text>
+  <!-- Three branches -->
+  <line x1="283" y1="56" x2="130" y2="98" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#ah3)"/>
+  <line x1="340" y1="56" x2="340" y2="98" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#ah3)"/>
+  <line x1="397" y1="56" x2="558" y2="98" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#ah3)"/>
+  <!-- Decision Making -->
+  <g filter="url(#ds3a)"><rect x="40" y="100" width="180" height="40" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/></g>
+  <text x="130" y="116" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700" fill="#065F46">Decision Making</text>
+  <text x="130" y="131" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#059669">4. &#8211; 8.</text>
+  <!-- Looping -->
+  <g filter="url(#ds3a)"><rect x="250" y="100" width="180" height="40" rx="8" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.5"/></g>
+  <text x="340" y="116" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700" fill="#4338CA">Looping</text>
+  <text x="340" y="131" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#6366F1">9. &#8211; 13.</text>
+  <!-- Jump Statements -->
+  <g filter="url(#ds3a)"><rect x="460" y="100" width="180" height="40" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/></g>
+  <text x="550" y="116" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700" fill="#92400E">Jump Statements</text>
+  <text x="550" y="131" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#B45309">14. &#8211; 16.</text>
+  <!-- Decision children -->
+  <line x1="78"  y1="140" x2="56"  y2="176" stroke="#94A3B8" stroke-width="1.1" marker-end="url(#ah3)"/>
+  <line x1="100" y1="140" x2="100" y2="176" stroke="#94A3B8" stroke-width="1.1" marker-end="url(#ah3)"/>
+  <line x1="138" y1="140" x2="155" y2="176" stroke="#94A3B8" stroke-width="1.1" marker-end="url(#ah3)"/>
+  <line x1="162" y1="140" x2="200" y2="176" stroke="#94A3B8" stroke-width="1.1" marker-end="url(#ah3)"/>
+  <g filter="url(#ds3a)"><rect x="20"  y="178" width="56" height="32" rx="6" fill="#fff" stroke="#D1FAE5" stroke-width="1.2"/></g>
+  <text x="48" y="196" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#059669">if</text>
+  <g filter="url(#ds3a)"><rect x="80"  y="178" width="72" height="32" rx="6" fill="#fff" stroke="#D1FAE5" stroke-width="1.2"/></g>
+  <text x="116" y="196" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#059669">if&#8230;else</text>
+  <g filter="url(#ds3a)"><rect x="133" y="178" width="66" height="32" rx="6" fill="#fff" stroke="#D1FAE5" stroke-width="1.2"/></g>
+  <text x="166" y="196" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700" fill="#059669">else-if</text>
+  <g filter="url(#ds3a)"><rect x="178" y="178" width="56" height="32" rx="6" fill="#fff" stroke="#D1FAE5" stroke-width="1.2"/></g>
+  <text x="206" y="196" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#059669">switch</text>
+  <!-- Loop children -->
+  <line x1="296" y1="140" x2="270" y2="176" stroke="#94A3B8" stroke-width="1.1" marker-end="url(#ah3)"/>
+  <line x1="340" y1="140" x2="340" y2="176" stroke="#94A3B8" stroke-width="1.1" marker-end="url(#ah3)"/>
+  <line x1="384" y1="140" x2="406" y2="176" stroke="#94A3B8" stroke-width="1.1" marker-end="url(#ah3)"/>
+  <g filter="url(#ds3a)"><rect x="240" y="178" width="56" height="32" rx="6" fill="#fff" stroke="#C7D2FE" stroke-width="1.2"/></g>
+  <text x="268" y="196" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#4338CA">while</text>
+  <g filter="url(#ds3a)"><rect x="302" y="178" width="72" height="32" rx="6" fill="#fff" stroke="#C7D2FE" stroke-width="1.2"/></g>
+  <text x="338" y="196" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700" fill="#4338CA">do-while</text>
+  <g filter="url(#ds3a)"><rect x="380" y="178" width="48" height="32" rx="6" fill="#fff" stroke="#C7D2FE" stroke-width="1.2"/></g>
+  <text x="404" y="196" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#4338CA">for</text>
+  <!-- Jump children -->
+  <line x1="510" y1="140" x2="490" y2="176" stroke="#94A3B8" stroke-width="1.1" marker-end="url(#ah3)"/>
+  <line x1="550" y1="140" x2="550" y2="176" stroke="#94A3B8" stroke-width="1.1" marker-end="url(#ah3)"/>
+  <line x1="590" y1="140" x2="610" y2="176" stroke="#94A3B8" stroke-width="1.1" marker-end="url(#ah3)"/>
+  <g filter="url(#ds3a)"><rect x="458" y="178" width="60" height="32" rx="6" fill="#fff" stroke="#FED7AA" stroke-width="1.2"/></g>
+  <text x="488" y="196" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#B45309">break</text>
+  <g filter="url(#ds3a)"><rect x="524" y="178" width="72" height="32" rx="6" fill="#fff" stroke="#FED7AA" stroke-width="1.2"/></g>
+  <text x="560" y="196" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700" fill="#B45309">continue</text>
+  <g filter="url(#ds3a)"><rect x="602" y="178" width="52" height="32" rx="6" fill="#fff" stroke="#FED7AA" stroke-width="1.2"/></g>
+  <text x="628" y="196" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#B45309">goto</text>
+  <text x="340" y="284" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#94A3B8">All three families work together. Decisions select paths; loops repeat them; jumps redirect control flow.</text>
+</svg>
+<p class="diag-cap">Three families of C control statements — all covered in this chapter</p>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §4 IF STATEMENT -->
+<section id="s4" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">4</span>Decision Making</div><h2 class="dsh2">The if Statement</h2></div>
+<p>The <code>if</code> statement is the most fundamental control statement. It executes a block of code <strong>only when a condition evaluates to true</strong>. If the condition is false, the block is skipped entirely.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; if syntax</span></div><pre><code class="language-c">if(condition)
+{
+    /* Runs only when condition is true (non-zero) */
+    statements;
+}</code></pre></div>
+<div class="diag">
+<svg viewBox="0 0 520 210" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;display:block;margin:0 auto" role="img" aria-label="if statement flowchart">
+  <defs>
+    <filter id="ds4a" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter>
+    <marker id="ah4" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#64748B"/></marker>
+    <marker id="ah4g" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#10B981"/></marker>
+    <marker id="ah4r" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#64748B"/></marker>
+  </defs>
+  <rect width="520" height="210" rx="10" fill="#F8FAFC"/>
+  <!-- Start -->
+  <g filter="url(#ds4a)"><ellipse cx="260" cy="25" rx="44" ry="18" fill="#07101E" stroke="#10B981" stroke-width="1.5"/></g>
+  <text x="260" y="30" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#10B981">START</text>
+  <!-- Arrow down -->
+  <line x1="260" y1="43" x2="260" y2="64" stroke="#64748B" stroke-width="1.3" marker-end="url(#ah4)"/>
+  <!-- Diamond condition -->
+  <polygon points="260,66 320,96 260,126 200,96" fill="#fff" stroke="#10B981" stroke-width="1.8" filter="url(#ds4a)"/>
+  <text x="260" y="91" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#065F46" font-weight="600">condition</text>
+  <text x="260" y="106" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#94A3B8">true / false</text>
+  <!-- True branch (right) -->
+  <line x1="320" y1="96" x2="380" y2="96" stroke="#10B981" stroke-width="1.5" marker-end="url(#ah4g)"/>
+  <text x="350" y="89" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#10B981" font-weight="700">true</text>
+  <g filter="url(#ds4a)"><rect x="382" y="78" width="108" height="36" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/></g>
+  <text x="436" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#065F46">if block</text>
+  <text x="436" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#94A3B8">executes</text>
+  <!-- True block arrow down to continue -->
+  <line x1="436" y1="114" x2="436" y2="168" stroke="#10B981" stroke-width="1.3"/>
+  <line x1="436" y1="168" x2="298" y2="168" stroke="#10B981" stroke-width="1.3" marker-end="url(#ah4g)"/>
+  <!-- False branch (down) -->
+  <line x1="260" y1="126" x2="260" y2="168" stroke="#64748B" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#ah4r)"/>
+  <text x="249" y="152" text-anchor="end" font-family="Inter,sans-serif" font-size="9.5" fill="#94A3B8" font-weight="700">false (skip)</text>
+  <!-- Continue -->
+  <g filter="url(#ds4a)"><rect x="196" y="150" width="102" height="36" rx="7" fill="#fff" stroke="#E2E8F0" stroke-width="1.3"/></g>
+  <text x="247" y="168" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" fill="#374151">Continue</text>
+  <text x="247" y="181" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#9CA3AF">program execution</text>
+  <!-- Arrows to end -->
+  <line x1="247" y1="186" x2="247" y2="200" stroke="#64748B" stroke-width="1.3" marker-end="url(#ah4)"/>
+  <!-- End -->
+  <g filter="url(#ds4a)"><ellipse cx="247" cy="202" rx="36" ry="0" fill="none"/></g>
+</svg>
+<p class="diag-cap">The if block only runs when the condition is true. False skips it and program continues normally.</p>
+</div>
+<h3 class="sh">Examples</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Three if examples</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int age = 20;
+    if(age &gt;= 18)
+    {
+        printf("Eligible to Vote\n");    /* condition is true */
+    }
+
+    int marks = 90;
+    if(marks &gt;= 35)
+    {
+        printf("Pass\n");                /* condition is true */
+    }
+
+    int number = 12;
+    if(number % 2 == 0)
+    {
+        printf("Even Number\n");         /* condition is true */
+    }
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">Eligible to Vote
+Pass
+Even Number</div></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">True in C = Any Non-Zero Value</div><div class="cl-t">In C, <strong>0 means false</strong> and <strong>any non-zero value means true</strong>. So <code>if(100)</code> executes the block (100 is non-zero = true). This is important: it means a non-NULL pointer is &#8220;true&#8221;, a non-zero sensor reading is &#8220;true&#8221;, etc.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §5 IF-ELSE -->
+<section id="s5" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">5</span>Decision Making</div><h2 class="dsh2">if&#8230;else Statement</h2></div>
+<p>When there are exactly <strong>two possible outcomes</strong>, use <code>if&#8202;&#8202;else</code>. Exactly one of the two blocks will execute&#8202;&#8212;&#8202;never both, never neither.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; if-else syntax</span></div><pre><code class="language-c">if(condition)
+{
+    /* Runs when condition is TRUE */
+}
+else
+{
+    /* Runs when condition is FALSE */
+}</code></pre></div>
+<div class="diag">
+<svg viewBox="0 0 580 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:580px;display:block;margin:0 auto" role="img" aria-label="if-else flowchart">
+  <defs>
+    <filter id="ds5a" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/></filter>
+    <marker id="ah5g" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#10B981"/></marker>
+    <marker id="ah5r" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#EF4444"/></marker>
+    <marker id="ah5n" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#64748B"/></marker>
+  </defs>
+  <rect width="580" height="220" rx="10" fill="#F8FAFC"/>
+  <!-- Start -->
+  <g filter="url(#ds5a)"><ellipse cx="290" cy="22" rx="44" ry="17" fill="#07101E" stroke="#10B981" stroke-width="1.5"/></g>
+  <text x="290" y="27" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#10B981">START</text>
+  <line x1="290" y1="39" x2="290" y2="60" stroke="#64748B" stroke-width="1.3" marker-end="url(#ah5n)"/>
+  <!-- Diamond -->
+  <polygon points="290,62 362,100 290,138 218,100" fill="#fff" stroke="#10B981" stroke-width="1.8" filter="url(#ds5a)"/>
+  <text x="290" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#065F46" font-weight="600">condition</text>
+  <text x="290" y="111" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#94A3B8">?</text>
+  <!-- True branch -->
+  <line x1="362" y1="100" x2="430" y2="100" stroke="#10B981" stroke-width="1.5" marker-end="url(#ah5g)"/>
+  <text x="395" y="93" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#10B981" font-weight="700">true</text>
+  <g filter="url(#ds5a)"><rect x="432" y="82" width="120" height="36" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/></g>
+  <text x="492" y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#065F46">if block</text>
+  <text x="492" y="113" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#059669">executes</text>
+  <!-- False branch -->
+  <line x1="218" y1="100" x2="138" y2="100" stroke="#EF4444" stroke-width="1.5" marker-end="url(#ah5r)"/>
+  <text x="178" y="93" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#EF4444" font-weight="700">false</text>
+  <g filter="url(#ds5a)"><rect x="18" y="82" width="120" height="36" rx="7" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/></g>
+  <text x="78" y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#DC2626">else block</text>
+  <text x="78" y="113" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#EF4444">executes</text>
+  <!-- Both merge down -->
+  <line x1="492" y1="118" x2="492" y2="178" stroke="#10B981" stroke-width="1.3"/>
+  <line x1="492" y1="178" x2="327" y2="178" stroke="#10B981" stroke-width="1.3" marker-end="url(#ah5g)"/>
+  <line x1="78" y1="118" x2="78" y2="178" stroke="#EF4444" stroke-width="1.3"/>
+  <line x1="78" y1="178" x2="253" y2="178" stroke="#EF4444" stroke-width="1.3" marker-end="url(#ah5r)"/>
+  <!-- Continue -->
+  <g filter="url(#ds5a)"><rect x="255" y="162" width="72" height="32" rx="7" fill="#07101E" stroke="#10B981" stroke-width="1.3"/></g>
+  <text x="291" y="182" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" fill="#10B981">Continue</text>
+</svg>
+<p class="diag-cap">Exactly one branch always executes. The two paths merge and continue together after the if-else.</p>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; if-else examples</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/* Voting eligibility */
+int age = 15;
+if(age &gt;= 18)    printf("Adult\n");
+else             printf("Minor\n");      /* Minor */
+
+/* Even or odd */
+int number = 7;
+if(number % 2 == 0)    printf("Even\n");
+else                   printf("Odd\n");  /* Odd */
+
+/* Embedded: fan control */
+int temperature = 45;
+if(temperature &gt; 40)    printf("Fan ON\n");   /* Fan ON */
+else                    printf("Fan OFF\n");</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- §6 NESTED IF -->
+<section id="s6" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">6</span>Decision Making</div><h2 class="dsh2">Nested if</h2></div>
+<p>A <strong>nested if</strong> is an <code>if</code> statement placed inside another <code>if</code> block. It is used when a second condition only makes sense to check after the first condition is true.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Nested if syntax</span></div><pre><code class="language-c">if(condition1)
+{
+    /* outer condition is true */
+    if(condition2)
+    {
+        /* both conditions are true */
+        statements;
+    }
+}</code></pre></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Login system example</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int age     = 25;
+    int citizen = 1;   /* 1 = yes, 0 = no */
+
+    if(age &gt;= 18)
+    {
+        /* outer: old enough? */
+        if(citizen)
+        {
+            /* inner: is a citizen? */
+            printf("Eligible to Vote\n");
+        }
+        else
+        {
+            printf("Not a citizen\n");
+        }
+    }
+    else
+    {
+        printf("Too young to vote\n");
+    }
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output (age=25, citizen=1)</div><div class="obody">Eligible to Vote</div></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Keep Nesting Shallow</div><div class="cl-t">More than 2&#8211;3 levels of nested <code>if</code> makes code very hard to read. When you find yourself with deeply nested conditions, consider using logical operators (<code>&amp;&amp;</code>, <code>||</code>) to combine them, or restructure with early returns.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §7 ELSE-IF LADDER -->
+<section id="s7" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">7</span>Decision Making</div><h2 class="dsh2">else-if Ladder</h2></div>
+<p>When there are <strong>more than two mutually exclusive outcomes</strong>, use an <code>else-if</code> ladder. The conditions are tested top-to-bottom; the <strong>first matching block executes</strong>, and all others are skipped.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; else-if ladder syntax</span></div><pre><code class="language-c">if(condition1)       { /* first choice  */ }
+else if(condition2)  { /* second choice */ }
+else if(condition3)  { /* third choice  */ }
+else                 { /* fallback      */ }</code></pre></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Grade calculator</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int marks = 82;
+
+    if(marks &gt;= 90)
+        printf("Grade A\n");
+    else if(marks &gt;= 75)
+        printf("Grade B\n");   /* This executes: 82 &gt;= 75 */
+    else if(marks &gt;= 50)
+        printf("Grade C\n");
+    else
+        printf("Fail\n");
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">Grade B</div></div>
+<h3 class="sh">Why else-if Is Better Than Separate ifs</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Separate ifs — both may print (x=60)</div><div class="gb-code bad-c">if(x &gt; 50)  printf("A");  /* executes */
+if(x &gt; 40)  printf("B");  /* also executes! */
+/* Output: AB  — wrong */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; else-if — only first match runs</div><div class="gb-code gd-c">if(x &gt; 50)       printf("A");  /* executes */
+else if(x &gt; 40)  printf("B");  /* skipped */
+/* Output: A   — correct */</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §8 SWITCH -->
+<section id="s8" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">8</span>Decision Making</div><h2 class="dsh2">switch Statement</h2></div>
+<p>The <code>switch</code> statement is the ideal tool when you need to select <strong>one option from a fixed set of integer or character values</strong>. It is cleaner and often faster than a long <code>else-if</code> ladder for menu-driven programs.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; switch syntax</span></div><pre><code class="language-c">switch(expression)
+{
+    case constant1:
+        statements;
+        break;        /* ESSENTIAL: exits the switch */
+
+    case constant2:
+        statements;
+        break;
+
+    default:
+        statements;   /* runs if no case matches */
+}</code></pre></div>
+<h3 class="sh">How switch Executes</h3>
+<div class="fstep">
+  <div class="fst"><div class="fst-l"><div class="fst-dot fs-g">1</div><div class="fst-line"></div></div><div class="fst-r"><div class="fst-h">Evaluate the expression</div><div class="fst-t">The expression must produce an integer or character value (e.g. <code>int day = 3;</code>).</div></div></div>
+  <div class="fst"><div class="fst-l"><div class="fst-dot fs-b">2</div><div class="fst-line"></div></div><div class="fst-r"><div class="fst-h">Compare with each case constant</div><div class="fst-t">The compiler jumps directly to the matching case label. If no case matches, it jumps to <code>default</code>.</div></div></div>
+  <div class="fst"><div class="fst-l"><div class="fst-dot fs-a">3</div><div class="fst-line"></div></div><div class="fst-r"><div class="fst-h">Execute statements until break</div><div class="fst-t">Execution runs from the matching case downward until a <code>break</code> is encountered or the closing brace.</div></div></div>
+  <div class="fst"><div class="fst-l"><div class="fst-dot fs-p">4</div></div><div class="fst-r"><div class="fst-h">break exits the switch</div><div class="fst-t">Control jumps to the statement after the closing <code>}</code> of the switch block.</div></div></div>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Day name example</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int day = 3;
+
+    switch(day)
+    {
+        case 1:  printf("Monday\n");    break;
+        case 2:  printf("Tuesday\n");   break;
+        case 3:  printf("Wednesday\n"); break;  /* matches */
+        case 4:  printf("Thursday\n");  break;
+        case 5:  printf("Friday\n");    break;
+        default: printf("Weekend\n");
+    }
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">Wednesday</div></div>
+<h3 class="sh">Fall-Through: What Happens Without break</h3>
+<div class="diag">
+<svg viewBox="0 0 640 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:640px;display:block;margin:0 auto" role="img" aria-label="switch fall-through without break vs with break">
+  <rect width="640" height="180" rx="10" fill="#F8FAFC"/>
+  <!-- Without break (left) -->
+  <text x="22" y="22" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#DC2626">&#10007; Without break (choice=2)</text>
+  <rect x="20" y="30" width="280" height="140" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/>
+  <rect x="28" y="42" width="180" height="22" rx="4" fill="#FECACA"/>
+  <text x="38" y="57" font-family="JetBrains Mono,monospace" font-size="11" fill="#DC2626">case 2: print "Two"</text>
+  <line x1="118" y1="64" x2="118" y2="76" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="125" y="74" font-family="Inter,sans-serif" font-size="9" fill="#DC2626">falls through!</text>
+  <rect x="28" y="78" width="180" height="22" rx="4" fill="#FECACA"/>
+  <text x="38" y="93" font-family="JetBrains Mono,monospace" font-size="11" fill="#DC2626">case 3: print "Three"</text>
+  <line x1="118" y1="100" x2="118" y2="112" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="125" y="110" font-family="Inter,sans-serif" font-size="9" fill="#DC2626">falls through!</text>
+  <rect x="28" y="114" width="84" height="22" rx="4" fill="#FECACA"/>
+  <text x="38" y="129" font-family="JetBrains Mono,monospace" font-size="11" fill="#DC2626">default</text>
+  <text x="22" y="162" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#DC2626">Output: TwoThree + default!</text>
+  <!-- With break (right) -->
+  <text x="344" y="22" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#10B981">&#10003; With break (choice=2)</text>
+  <rect x="342" y="30" width="280" height="140" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <rect x="350" y="42" width="180" height="22" rx="4" fill="#A7F3D0"/>
+  <text x="360" y="57" font-family="JetBrains Mono,monospace" font-size="11" fill="#065F46">case 2: print "Two"</text>
+  <rect x="350" y="68" width="80" height="22" rx="4" fill="#D1FAE5"/>
+  <text x="360" y="83" font-family="JetBrains Mono,monospace" font-size="11" fill="#065F46">break;</text>
+  <line x1="392" y1="90" x2="392" y2="140" stroke="#10B981" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="402" y="122" font-family="Inter,sans-serif" font-size="10" fill="#10B981">jumps out</text>
+  <text x="402" y="136" font-family="Inter,sans-serif" font-size="10" fill="#10B981">of switch</text>
+  <text x="344" y="162" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#10B981">Output: Two  &#10003;</text>
+</svg>
+<p class="diag-cap">Without <code>break</code>, execution falls through into subsequent cases. Always add <code>break</code> unless you intend fall-through.</p>
+</div>
+<h3 class="sh">switch vs else-if Ladder</h3>
+<div class="tw"><table>
+<thead><tr><th>Aspect</th><th>switch</th><th>else-if ladder</th></tr></thead>
+<tbody>
+<tr><td>Works with</td><td>Integer &amp; char constants</td><td>Any expression</td></tr>
+<tr><td>Works with floats/strings?</td><td class="no">No</td><td class="yes">Yes</td></tr>
+<tr><td>Readability (many choices)</td><td class="yes">Better</td><td class="no">Verbose</td></tr>
+<tr><td>Performance</td><td>Often faster (jump table)</td><td>Sequential tests</td></tr>
+<tr><td>Best for</td><td>Menus, fixed options</td><td>Ranges, complex logic</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §9 WHY LOOPS -->
+<section id="s9" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">9</span>Loops</div><h2 class="dsh2">Why Loops? Overview</h2></div>
+<p>Loops solve the problem of <strong>repetition</strong>. Without them, printing &#8220;Hello&#8221; 100 times would require 100 separate <code>printf</code> calls. With a loop, it&#8217;s three lines.</p>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Without loops (verbose &amp; unscalable)</div><div class="gb-code bad-c">printf("Hello\n");
+printf("Hello\n");
+printf("Hello\n");
+/* ... 97 more lines ... */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; With a loop (clean &amp; scalable)</div><div class="gb-code gd-c">for(int i = 0; i &lt; 100; i++)
+    printf("Hello\n");</div></div>
+</div>
+<h3 class="sh">The Three Loop Types</h3>
+<div class="tw"><table>
+<thead><tr><th>Loop</th><th>When to use</th><th>Condition checked</th><th>Min. executions</th></tr></thead>
+<tbody>
+<tr class="hi"><td><code>for</code></td><td>Known number of iterations</td><td>Before each iteration</td><td>0 (can skip entirely)</td></tr>
+<tr><td><code>while</code></td><td>Unknown iterations, condition-driven</td><td>Before each iteration</td><td>0 (can skip entirely)</td></tr>
+<tr><td><code>do-while</code></td><td>Must run at least once (e.g. menu)</td><td>After each iteration</td><td>1 (always)</td></tr>
+</tbody>
+</table></div>
+<div class="cl ci"><span class="cl-ic">&#128268;</span><div class="cl-b"><div class="cl-h">Loops in Embedded Systems</div><div class="cl-t">The most important loop in embedded systems is the <strong>super loop</strong>: an infinite <code>while(1)</code> or <code>for(;;)</code> in <code>main()</code> that continuously reads sensors, processes data, and updates outputs. It never exits&#8202;&#8212;&#8202;that&#8217;s by design.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §10 WHILE LOOP -->
+<section id="s10" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">10</span>Loops</div><h2 class="dsh2">while Loop</h2></div>
+<p>The <code>while</code> loop keeps executing its body <strong>as long as the condition remains true</strong>. The condition is checked <em>before</em> each iteration, so if it is false from the start, the body never runs.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; while syntax</span></div><pre><code class="language-c">while(condition)
+{
+    /* body: runs while condition is true */
+    /* MUST update something to avoid infinite loop */
+}</code></pre></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Print 1 to 5</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int i = 1;              /* initialization */
+
+    while(i &lt;= 5)          /* condition */
+    {
+        printf("%d\n", i);  /* body */
+        i++;                /* update — ESSENTIAL! */
+    }
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">1
+2
+3
+4
+5</div></div>
+<h3 class="sh">Infinite while Loop (Embedded Super Loop)</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Classic embedded main loop</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int main()
+{
+    /* Initialization — runs once */
+    init_hardware();
+    init_sensors();
+
+    /* Super loop — runs forever */
+    while(1)
+    {
+        read_sensors();
+        process_data();
+        update_display();
+        control_actuators();
+    }
+
+    /* Never reached */
+    return 0;
+}</code></pre></div>
+<div class="cl ci"><span class="cl-ic">&#128268;</span><div class="cl-b"><div class="cl-h">The Embedded Super Loop</div><div class="cl-t"><code>while(1)</code> is the heartbeat of virtually every embedded program. A microcontroller never &#8220;finishes&#8221; its task&#8202;&#8212;&#8202;it continuously monitors inputs and drives outputs until power is removed or a reset occurs.</div></div></div>
+<div class="cl cd"><span class="cl-ic">&#10060;</span><div class="cl-b"><div class="cl-h">Most Common while Mistake</div><div class="cl-t">Forgetting to update the loop variable: <code>while(i &lt;= 5) { printf("%d", i); }</code> &#8212; without <code>i++</code>, <code>i</code> stays at 1 forever, printing <code>1</code> endlessly. Always ensure something in the body moves the condition toward false.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §11 DO-WHILE -->
+<section id="s11" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">11</span>Loops</div><h2 class="dsh2">do&#8230;while Loop</h2></div>
+<p>The <code>do&#8202;while</code> loop is unique: it <strong>executes its body first, then checks the condition</strong>. This guarantees the body runs <em>at least once</em>, regardless of the initial condition value.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; do-while syntax</span></div><pre><code class="language-c">do
+{
+    /* body always executes at least once */
+    statements;
+}
+while(condition);   /* ← semicolon required here! */</code></pre></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Print 1 to 5</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int i = 1;
+
+do
+{
+    printf("%d\n", i);
+    i++;
+}
+while(i &lt;= 5);</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">1
+2
+3
+4
+5</div></div>
+<h3 class="sh">The Key Difference: while vs do-while</h3>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-b">while (condition false from start)</div>
+    <div class="ic-body">int i = 10;
+while(i &lt; 5) {
+    printf("Hello\n");  /* never runs */
+}
+/* Output: (nothing) */</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-g">do-while (runs at least once)</div>
+    <div class="ic-body">int i = 10;
+do {
+    printf("Hello\n");  /* runs once */
+} while(i &lt; 5);
+/* Output: Hello */</div>
+  </div>
+</div>
+<h3 class="sh">Best Use Case: Input Validation Menu</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Menu that always shows at least once</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int choice;
+
+do
+{
+    printf("1. Add\n2. Subtract\n3. Exit\n");
+    printf("Enter choice: ");
+    scanf("%d", &amp;choice);
+}
+while(choice != 3);     /* keep showing menu until user picks 3 */</code></pre></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">When to Use do-while</div><div class="cl-t">Use <code>do-while</code> for menus, input validation loops, and any situation where the body <em>must</em> execute before you can even know whether to continue. If you can know before entering whether to run at all, use <code>while</code> instead.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §12 FOR LOOP -->
+<section id="s12" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">12</span>Loops</div><h2 class="dsh2">for Loop</h2></div>
+<p>The <code>for</code> loop is the most commonly used loop in C. It bundles initialization, condition, and update into a single line, making it ideal when the <strong>number of iterations is known in advance</strong>.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; for syntax with annotations</span></div><pre><code class="language-c">/*        init    condition    update  */
+for(int i = 1;   i &lt;= 5;      i++   )
+{
+    /* body: runs 5 times */
+}</code></pre></div>
+<div class="diag">
+<svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:640px;display:block;margin:0 auto" role="img" aria-label="for loop execution cycle">
+  <defs>
+    <filter id="ds12a" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter>
+    <marker id="ah12" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#10B981"/></marker>
+    <marker id="ah12r" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#94A3B8"/></marker>
+  </defs>
+  <rect width="640" height="230" rx="10" fill="#F8FAFC"/>
+  <!-- Step 1: Init -->
+  <g filter="url(#ds12a)"><rect x="240" y="12" width="160" height="38" rx="8" fill="#D1FAE5" stroke="#A7F3D0" stroke-width="1.5"/></g>
+  <text x="320" y="26" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#065F46">&#9312; Initialization</text>
+  <text x="320" y="42" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#059669">i = 1  (runs once)</text>
+  <line x1="320" y1="50" x2="320" y2="70" stroke="#10B981" stroke-width="1.5" marker-end="url(#ah12)"/>
+  <!-- Step 2: Condition -->
+  <polygon points="320,72 398,105 320,138 242,105" fill="#fff" stroke="#10B981" stroke-width="1.8" filter="url(#ds12a)"/>
+  <text x="320" y="100" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#065F46" font-weight="600">&#9313; Condition</text>
+  <text x="320" y="115" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#059669">i &lt;= 5 ?</text>
+  <!-- False: exit -->
+  <line x1="398" y1="105" x2="490" y2="105" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#ah12r)"/>
+  <text x="442" y="98" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#94A3B8" font-weight="700">false</text>
+  <g filter="url(#ds12a)"><rect x="492" y="88" width="90" height="34" rx="7" fill="#07101E" stroke="#94A3B8" stroke-width="1.2"/></g>
+  <text x="537" y="110" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" fill="rgba(255,255,255,.65)">Exit Loop</text>
+  <!-- True: body -->
+  <line x1="320" y1="138" x2="320" y2="158" stroke="#10B981" stroke-width="1.5" marker-end="url(#ah12)"/>
+  <text x="307" y="152" text-anchor="end" font-family="Inter,sans-serif" font-size="9.5" fill="#10B981" font-weight="700">true</text>
+  <!-- Step 3: Body -->
+  <g filter="url(#ds12a)"><rect x="235" y="160" width="170" height="34" rx="7" fill="#07101E" stroke="#10B981" stroke-width="1.5"/></g>
+  <text x="320" y="174" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#10B981">&#9314; Body</text>
+  <text x="320" y="188" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="rgba(255,255,255,.55)">printf("%d\n", i)</text>
+  <line x1="320" y1="194" x2="320" y2="208" stroke="#10B981" stroke-width="1.5" marker-end="url(#ah12)"/>
+  <!-- Step 4: Update -->
+  <g filter="url(#ds12a)"><rect x="240" y="210" width="160" height="16" rx="6" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1.3"/></g>
+  <text x="320" y="222" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#92400E">&#9315; Update: i++  &#8594; back to &#9313;</text>
+  <!-- Back arrow -->
+  <path d="M406,218 L430,218 L430,105" fill="none" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <line x1="430" y1="105" x2="400" y2="105" stroke="#F59E0B" stroke-width="1.3" marker-end="url(#ah12)"/>
+  <text x="444" y="170" font-family="Inter,sans-serif" font-size="9" fill="#B45309" text-anchor="middle">loops back</text>
+</svg>
+<p class="diag-cap">The for loop cycle: init → check condition → body → update → check condition → ... until false</p>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; for loop examples</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/* 1. Print 1 to 5 */
+for(int i = 1; i &lt;= 5; i++)
+    printf("%d ", i);         /* 1 2 3 4 5 */
+
+/* 2. Print squares */
+for(int i = 1; i &lt;= 5; i++)
+    printf("%d ", i * i);     /* 1 4 9 16 25 */
+
+/* 3. Count down */
+for(int i = 10; i &gt;= 1; i--)
+    printf("%d ", i);         /* 10 9 8 ... 1 */
+
+/* 4. Infinite for loop (equivalent to while(1)) */
+for(;;)
+{
+    /* runs forever */
+}</code></pre></div>
+<h3 class="sh">while vs for &#8212; Same Result, Different Style</h3>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-b">while (control spread out)</div>
+    <div class="ic-body">int i = 1;        /* init */
+while(i &lt;= 5)    /* condition */
+{
+    printf("%d\n", i);
+    i++;          /* update */
+}</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-g">for (control in one place)</div>
+    <div class="ic-body">for(int i=1; i&lt;=5; i++)
+{
+    printf("%d\n", i);
+}
+/* init, cond, update all on one line */</div>
+  </div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §13 NESTED LOOPS -->
+<section id="s13" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">13</span>Loops</div><h2 class="dsh2">Nested Loops</h2></div>
+<p>A <strong>nested loop</strong> is a loop placed inside another loop. For every one iteration of the outer loop, the inner loop runs <em>completely</em> from start to finish.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Nested loop with coordinate pairs</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">for(int i = 1; i &lt;= 3; i++)          /* outer: 3 iterations */
+{
+    for(int j = 1; j &lt;= 2; j++)      /* inner: 2 iterations each */
+    {
+        printf("(%d,%d) ", i, j);
+    }
+    printf("\n");
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output &#8212; inner loop runs 6 times total (3 &#215; 2)</div><div class="obody">(1,1) (1,2) 
+(2,1) (2,2) 
+(3,1) (3,2) </div></div>
+<h3 class="sh">Pattern Programs with Nested Loops</h3>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-g">Rectangle pattern (4&#215;4)</div>
+    <div class="ic-body">for(int i=1; i&lt;=4; i++) {
+    for(int j=1; j&lt;=4; j++)
+        printf("* ");
+    printf("\n");
+}</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-b">Triangle pattern</div>
+    <div class="ic-body">for(int i=1; i&lt;=5; i++) {
+    for(int j=1; j&lt;=i; j++)
+        printf("* ");
+    printf("\n");
+}</div>
+  </div>
+</div>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-g">Rectangle output</div>
+    <div class="ic-body">* * * *
+* * * *
+* * * *
+* * * *</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-b">Triangle output</div>
+    <div class="ic-body">*
+* *
+* * *
+* * * *
+* * * * *</div>
+  </div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §14 BREAK -->
+<section id="s14" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">14</span>Jump Statements</div><h2 class="dsh2">break Statement</h2></div>
+<p>The <code>break</code> statement <strong>immediately terminates the nearest enclosing loop or switch</strong>. Execution jumps to the first statement after the closing brace of that loop or switch.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; break example</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    for(int i = 1; i &lt;= 10; i++)
+    {
+        if(i == 5)
+            break;           /* exit loop when i reaches 5 */
+
+        printf("%d ", i);
+    }
+
+    printf("\n(loop ended early)\n");
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">1 2 3 4 
+(loop ended early)</div></div>
+<h3 class="sh">break in while and do-while</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Search and stop early</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int arr[] = {10, 30, 50, 70, 90};
+int target = 50;
+int found = 0;
+
+for(int i = 0; i &lt; 5; i++)
+{
+    if(arr[i] == target)
+    {
+        found = 1;
+        printf("Found at index %d\n", i);
+        break;          /* no need to keep searching */
+    }
+}
+
+if(!found)
+    printf("Not found\n");</code></pre></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">break Only Exits One Level</div><div class="cl-t">In nested loops, <code>break</code> exits only the <em>innermost</em> loop containing it. To break out of multiple loops, use a flag variable, <code>goto</code> (one of the few valid uses), or restructure as a function.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §15 CONTINUE -->
+<section id="s15" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">15</span>Jump Statements</div><h2 class="dsh2">continue Statement</h2></div>
+<p><code>continue</code> <strong>skips the rest of the current iteration</strong> and jumps directly to the next iteration&#8217;s condition check. Unlike <code>break</code>, the loop itself does <em>not</em> terminate.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Skip number 3</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    for(int i = 1; i &lt;= 5; i++)
+    {
+        if(i == 3)
+            continue;      /* skip when i is 3 */
+
+        printf("%d ", i);
+    }
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output (3 is missing)</div><div class="obody">1 2 4 5</div></div>
+<h3 class="sh">break vs continue &#8212; Visual Comparison</h3>
+<div class="diag">
+<svg viewBox="0 0 640 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:640px;display:block;margin:0 auto" role="img" aria-label="break vs continue comparison">
+  <defs>
+    <filter id="ds15a" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/></filter>
+    <marker id="ah15r" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#EF4444"/></marker>
+    <marker id="ah15g" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#10B981"/></marker>
+  </defs>
+  <rect width="640" height="180" rx="10" fill="#F8FAFC"/>
+  <!-- break (left) -->
+  <text x="22" y="24" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700" fill="#DC2626">break</text>
+  <g filter="url(#ds15a)"><rect x="20" y="32" width="60" height="22" rx="5" fill="#D1FAE5" stroke="#A7F3D0" stroke-width="1"/></g>
+  <text x="50" y="47" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#059669">iter 1</text>
+  <g filter="url(#ds15a)"><rect x="90" y="32" width="60" height="22" rx="5" fill="#D1FAE5" stroke="#A7F3D0" stroke-width="1"/></g>
+  <text x="120" y="47" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#059669">iter 2</text>
+  <g filter="url(#ds15a)"><rect x="160" y="32" width="60" height="22" rx="5" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5"/></g>
+  <text x="190" y="47" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#DC2626">break!</text>
+  <line x1="190" y1="54" x2="190" y2="78" stroke="#DC2626" stroke-width="1.5" marker-end="url(#ah15r)"/>
+  <text x="195" y="72" font-family="Inter,sans-serif" font-size="9" fill="#DC2626">exits loop</text>
+  <g filter="url(#ds15a)"><rect x="160" y="80" width="120" height="22" rx="5" fill="#07101E" stroke="#EF4444" stroke-width="1.3"/></g>
+  <text x="220" y="95" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#EF4444">after loop</text>
+  <text x="20" y="135" font-family="Inter,sans-serif" font-size="11" fill="#374151">Iterations 3, 4, 5 <tspan font-weight="700" fill="#DC2626">never run</tspan></text>
+  <text x="20" y="152" font-family="Inter,sans-serif" font-size="11" fill="#374151">Loop <tspan font-weight="700" fill="#DC2626">terminates completely</tspan></text>
+  <!-- Divider -->
+  <line x1="320" y1="12" x2="320" y2="170" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- continue (right) -->
+  <text x="342" y="24" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700" fill="#10B981">continue</text>
+  <g filter="url(#ds15a)"><rect x="340" y="32" width="60" height="22" rx="5" fill="#D1FAE5" stroke="#A7F3D0" stroke-width="1"/></g>
+  <text x="370" y="47" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#059669">iter 1</text>
+  <g filter="url(#ds15a)"><rect x="410" y="32" width="60" height="22" rx="5" fill="#D1FAE5" stroke="#A7F3D0" stroke-width="1"/></g>
+  <text x="440" y="47" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#059669">iter 2</text>
+  <g filter="url(#ds15a)"><rect x="480" y="32" width="72" height="22" rx="5" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1.5"/></g>
+  <text x="516" y="47" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#92400E">continue!</text>
+  <path d="M516,54 L516,72 L570,72 L570,28 L480,28" fill="none" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#ah15g)"/>
+  <text x="575" y="54" font-family="Inter,sans-serif" font-size="8.5" fill="#B45309">skip</text>
+  <text x="575" y="65" font-family="Inter,sans-serif" font-size="8.5" fill="#B45309">rest,</text>
+  <text x="575" y="76" font-family="Inter,sans-serif" font-size="8.5" fill="#B45309">next</text>
+  <g filter="url(#ds15a)"><rect x="480" y="80" width="60" height="22" rx="5" fill="#D1FAE5" stroke="#A7F3D0" stroke-width="1"/></g>
+  <text x="510" y="95" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#059669">iter 4</text>
+  <g filter="url(#ds15a)"><rect x="550" y="80" width="60" height="22" rx="5" fill="#D1FAE5" stroke="#A7F3D0" stroke-width="1"/></g>
+  <text x="580" y="95" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#059669">iter 5</text>
+  <text x="342" y="135" font-family="Inter,sans-serif" font-size="11" fill="#374151">Iteration 3 body <tspan font-weight="700" fill="#F59E0B">skipped</tspan></text>
+  <text x="342" y="152" font-family="Inter,sans-serif" font-size="11" fill="#374151">Loop <tspan font-weight="700" fill="#10B981">continues normally</tspan></text>
+</svg>
+<p class="diag-cap">break kills the loop; continue just skips the remainder of the current iteration and loops again</p>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Aspect</th><th>break</th><th>continue</th></tr></thead>
+<tbody>
+<tr><td>Effect</td><td>Exits the loop entirely</td><td>Skips current iteration only</td></tr>
+<tr><td>Loop continues?</td><td class="no">No — terminates</td><td class="yes">Yes — at next iteration</td></tr>
+<tr><td>Common use</td><td>Search and early exit</td><td>Skip specific values</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §16 GOTO -->
+<section id="s16" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">16</span>Jump Statements</div><h2 class="dsh2">goto Statement</h2></div>
+<p>The <code>goto</code> statement transfers control unconditionally to a <strong>labeled statement</strong> in the same function. It is the most powerful (and most dangerous) jump statement.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; goto syntax and example</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    goto end;           /* jump — skips printf below */
+
+    printf("Hello");   /* NEVER executes */
+
+end:                    /* label: any identifier followed by : */
+    printf("World\n"); /* executes */
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">World</div></div>
+<div class="cl cd"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Why goto Is Discouraged (&#8220;Spaghetti Code&#8221;)</div><div class="cl-t">Unrestricted <code>goto</code> creates &#8220;spaghetti code&#8221; &#8212; programs where control jumps unpredictably, making it impossible to trace what has happened when reaching any given point. For 99% of cases, <code>break</code>, <code>continue</code>, <code>return</code>, and functions are better alternatives.</div></div></div>
+<h3 class="sh">When goto Is Acceptable</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Valid use: exiting multiple nested loops</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">for(int i = 0; i &lt; 10; i++)
+{
+    for(int j = 0; j &lt; 10; j++)
+    {
+        for(int k = 0; k &lt; 10; k++)
+        {
+            if(arr[i][j][k] == target)
+                goto found;    /* break only exits innermost */
+        }
+    }
+}
+
+printf("Not found\n");
+goto done;
+
+found:
+    printf("Found!\n");
+
+done:
+    ;    /* empty statement after final label */</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- §17 LOOP SELECTION GUIDE -->
+<section id="s17" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">17</span>Jump Statements</div><h2 class="dsh2">Loop Selection Guide</h2></div>
+<div class="tw"><table>
+<thead><tr><th>Situation</th><th>Best Loop</th><th>Reason</th></tr></thead>
+<tbody>
+<tr class="hi"><td>Known count (print 1&#8211;10)</td><td><code>for</code></td><td>Init, condition, update all in one line</td></tr>
+<tr><td>Condition depends on runtime data</td><td><code>while</code></td><td>Clean when update happens inside body</td></tr>
+<tr><td>Must run at least once (menu)</td><td><code>do-while</code></td><td>Body executes before first condition check</td></tr>
+<tr><td>Read until valid input</td><td><code>do-while</code></td><td>Always prompt at least once</td></tr>
+<tr><td>Embedded super loop</td><td><code>while(1)</code></td><td>Intent is immediately clear</td></tr>
+<tr><td>Process all array elements</td><td><code>for</code></td><td>Index counter maps naturally to for</td></tr>
+</tbody>
+</table></div>
+<h3 class="sh">Complete Loop Comparison Table</h3>
+<div class="tw"><table>
+<thead><tr><th>Feature</th><th>while</th><th>do-while</th><th>for</th></tr></thead>
+<tbody>
+<tr><td>Condition checked first?</td><td class="yes">Yes</td><td class="no">No</td><td class="yes">Yes</td></tr>
+<tr><td>Executes at least once?</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td></tr>
+<tr><td>Init/update in syntax?</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td></tr>
+<tr><td>Best for known count?</td><td>Fair</td><td>Poor</td><td class="yes">Excellent</td></tr>
+<tr><td>Needs semicolon after condition?</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §18 PRACTICAL PROGRAMS -->
+<section id="s18" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">18</span>Practical Programs</div><h2 class="dsh2">Practical Programs</h2></div>
+
+<h3 class="sh">Sum of First N Numbers</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Sum 1 to 10</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int sum = 0;
+
+    for(int i = 1; i &lt;= 10; i++)
+        sum += i;        /* sum = sum + i */
+
+    printf("Sum = %d\n", sum);   /* Sum = 55 */
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">Sum = 55</div></div>
+
+<h3 class="sh">Factorial of a Number</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; 5! = 120</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int fact = 1;
+
+    for(int i = 1; i &lt;= 5; i++)
+        fact *= i;       /* 1×2×3×4×5 */
+
+    printf("5! = %d\n", fact);   /* 5! = 120 */
+
+    return 0;
+}</code></pre></div>
+
+<h3 class="sh">Multiplication Table</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Table of 7</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int n = 7;
+
+    for(int i = 1; i &lt;= 10; i++)
+        printf("%d x %d = %d\n", n, i, n * i);
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output (first 4 lines)</div><div class="obody">7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+...
+7 x 10 = 70</div></div>
+
+<h3 class="sh">Reverse a Number</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Reverse 12345 → 54321</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int num = 12345, reversed = 0;
+
+    while(num != 0)
+    {
+        int digit = num % 10;    /* extract last digit */
+        reversed  = reversed * 10 + digit;
+        num      /= 10;          /* remove last digit  */
+    }
+
+    printf("Reversed: %d\n", reversed);   /* 54321 */
+
+    return 0;
+}</code></pre></div>
+
+<h3 class="sh">Basic Calculator with switch</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Menu-driven calculator</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    float a, b;
+    int op;
+
+    printf("Enter two numbers: ");
+    scanf("%f %f", &amp;a, &amp;b);
+
+    printf("1.Add  2.Sub  3.Mul  4.Div\n");
+    printf("Enter choice: ");
+    scanf("%d", &amp;op);
+
+    switch(op)
+    {
+        case 1: printf("%.2f\n", a + b); break;
+        case 2: printf("%.2f\n", a - b); break;
+        case 3: printf("%.2f\n", a * b); break;
+        case 4:
+            if(b != 0)  printf("%.4f\n", a / b);
+            else        printf("Division by zero!\n");
+            break;
+        default: printf("Invalid choice\n");
+    }
+
+    return 0;
+}</code></pre></div>
+
+<h3 class="sh">Triangle Pattern</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Right-aligned triangle of numbers</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">for(int i = 1; i &lt;= 5; i++)
+{
+    for(int j = 1; j &lt;= i; j++)
+        printf("%d ", j);
+
+    printf("\n");
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">1 
+1 2 
+1 2 3 
+1 2 3 4 
+1 2 3 4 5 </div></div>
+
+<h3 class="sh">Check Prime Number</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Is n prime?</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int n = 17, is_prime = 1;
+
+    if(n &lt; 2)
+    {
+        is_prime = 0;
+    }
+    else
+    {
+        for(int i = 2; i * i &lt;= n; i++)
+        {
+            if(n % i == 0)
+            {
+                is_prime = 0;
+                break;
+            }
+        }
+    }
+
+    printf("%d is %s\n", n, is_prime ? "Prime" : "Not Prime");
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">17 is Prime</div></div>
+
+<h3 class="sh">Fibonacci Series</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; First 10 Fibonacci numbers</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a = 0, b = 1, c, n = 10;
+
+    printf("%d %d ", a, b);
+
+    for(int i = 2; i &lt; n; i++)
+    {
+        c = a + b;
+        printf("%d ", c);
+        a = b;
+        b = c;
+    }
+    printf("\n");
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">0 1 1 2 3 5 8 13 21 34</div></div>
+</section>
+<div class="div"></div>
+
+<!-- §19 COMMON MISTAKES -->
+<section id="s19" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">19</span>Review</div><h2 class="dsh2">Common Mistakes</h2></div>
+
+<h3 class="sh">Mistake 1 &#8212; Semicolon after if</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Empty if body — block always executes</div><div class="gb-code bad-c">if(x &gt; 5);       /* ← semicolon = empty if body */
+{
+    printf("Hello");  /* ALWAYS prints — not conditional */
+}</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; No semicolon</div><div class="gb-code gd-c">if(x &gt; 5)
+{
+    printf("Hello");  /* only prints when x > 5 */
+}</div></div>
+</div>
+
+<h3 class="sh">Mistake 2 &#8212; Assignment instead of comparison</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; = assigns (always true if value is non-zero)</div><div class="gb-code bad-c">if(x = 5)         /* assigns 5 to x, condition = 5 = true */
+    printf("yes");</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; == compares</div><div class="gb-code gd-c">if(x == 5)        /* tests whether x equals 5 */
+    printf("yes");</div></div>
+</div>
+
+<h3 class="sh">Mistake 3 &#8212; Missing braces (dangling else)</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Only first statement is in the if</div><div class="gb-code bad-c">if(x &gt; 5)
+    printf("A\n");
+    printf("B\n");   /* ALWAYS prints — not in if block */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Braces make scope clear</div><div class="gb-code gd-c">if(x &gt; 5)
+{
+    printf("A\n");
+    printf("B\n");   /* only prints when x > 5 */
+}</div></div>
+</div>
+
+<h3 class="sh">Mistake 4 &#8212; Missing break in switch</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Falls through all cases</div><div class="gb-code bad-c">switch(x) {
+    case 1: printf("One");  /* no break! */
+    case 2: printf("Two");  /* no break! */
+    case 3: printf("Three");
+}
+/* If x=1: prints OneTwoThree */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; break terminates each case</div><div class="gb-code gd-c">switch(x) {
+    case 1: printf("One");   break;
+    case 2: printf("Two");   break;
+    case 3: printf("Three"); break;
+}
+/* If x=1: prints One only */</div></div>
+</div>
+
+<h3 class="sh">Mistake 5 &#8212; Forgetting the loop update (infinite loop)</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; i never changes — runs forever</div><div class="gb-code bad-c">int i = 1;
+while(i &lt;= 5)
+{
+    printf("%d\n", i);
+    /* forgot i++ */
+}</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; i increments each iteration</div><div class="gb-code gd-c">int i = 1;
+while(i &lt;= 5)
+{
+    printf("%d\n", i);
+    i++;   /* moves toward false */
+}</div></div>
+</div>
+
+<h3 class="sh">Mistake 6 &#8212; Semicolon after while</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; while loops forever on nothing</div><div class="gb-code bad-c">while(i &lt; 5);     /* loops forever — empty body */
+{
+    printf("Hello"); /* only runs AFTER the while exits */
+}</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; No semicolon after while condition</div><div class="gb-code gd-c">while(i &lt; 5)       /* no semicolon */
+{
+    printf("Hello");
+    i++;
+}</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §20 BEST PRACTICES -->
+<section id="s20" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">20</span>Review</div><h2 class="dsh2">Best Practices</h2></div>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#9989;</div><h4>Always use braces</h4><p>Even for single-statement if/else/loops. Braces prevent the dangling-else bug and make adding more statements safe later.</p></div>
+  <div class="fcard"><div class="ficon fig">&#9989;</div><h4>Always add break in switch</h4><p>Unless fall-through is specifically intended and clearly commented. Accidental fall-through is one of the most confusing C bugs.</p></div>
+  <div class="fcard"><div class="ficon fia">&#9989;</div><h4>Choose for when count is known</h4><p>If you know you need exactly N iterations, <code>for</code> keeps init, condition, and update together in one readable line.</p></div>
+  <div class="fcard"><div class="ficon fip">&#9989;</div><h4>Initialise loop variables</h4><p>Never rely on an uninitialized variable as a loop counter. Set it to a known value immediately before or in the for header.</p></div>
+  <div class="fcard"><div class="ficon fic">&#9989;</div><h4>Use parentheses for clarity</h4><p>Write <code>if((a &gt; 10) &amp;&amp; (b &lt; 20))</code> rather than <code>if(a&gt;10&amp;&amp;b&lt;20)</code>. Parentheses cost nothing and save confusion.</p></div>
+  <div class="fcard"><div class="ficon fig">&#9989;</div><h4>Keep nesting shallow</h4><p>Beyond 3 levels of nested if or loops, readability degrades sharply. Refactor into functions or use early <code>return</code>/<code>break</code>.</p></div>
+  <div class="fcard"><div class="ficon fia">&#9989;</div><h4>Prefer while(1) over for(;;)</h4><p>For embedded super loops, <code>while(1)</code> makes the intent immediately obvious to beginners. Both compile identically.</p></div>
+  <div class="fcard"><div class="ficon fip">&#9989;</div><h4>Avoid goto (almost always)</h4><p>Use functions, structured loops, <code>break</code>, and <code>return</code> instead. Reserve <code>goto</code> for the rare multi-level loop escape and error cleanup patterns.</p></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §21 MEMORY TRICKS -->
+<section id="s21" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">21</span>Review</div><h2 class="dsh2">Memory Tricks</h2></div>
+<div class="mbox">
+  <div class="mltrs">I S N E</div>
+  <div class="mgrid">
+    <div class="mitm"><span class="ml">I</span><span class="mw">if</span></div>
+    <div class="mitm"><span class="ml">S</span><span class="mw">switch</span></div>
+    <div class="mitm"><span class="ml">N</span><span class="mw">nested</span></div>
+    <div class="mitm"><span class="ml">E</span><span class="mw">else-if</span></div>
+  </div>
+  <p class="mph">&#8220;I Switch N Else&#8221; &#8212; the four decision-making tools</p>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Statement</th><th>Think of it as&#8230;</th><th>When to use</th></tr></thead>
+<tbody>
+<tr><td><code>if</code></td><td>One door: open or skip</td><td>Single condition, one possible action</td></tr>
+<tr><td><code>if&#8202;&#8202;else</code></td><td>Fork in the road: left or right</td><td>Two mutually exclusive outcomes</td></tr>
+<tr><td><code>nested if</code></td><td>Gate inside a gate</td><td>Secondary condition depends on first</td></tr>
+<tr><td><code>else-if</code></td><td>Staircase of choices</td><td>Multiple mutually exclusive ranges/values</td></tr>
+<tr><td><code>switch</code></td><td>TV remote: press one button</td><td>Fixed set of integer/char values</td></tr>
+<tr><td><code>while</code></td><td>Keep walking while path is clear</td><td>Unknown iteration count</td></tr>
+<tr><td><code>do-while</code></td><td>Take one step, then check</td><td>Must execute at least once</td></tr>
+<tr><td><code>for</code></td><td>Countdown timer</td><td>Known iteration count</td></tr>
+<tr><td><code>break</code></td><td>Emergency exit</td><td>Stop loop/switch immediately</td></tr>
+<tr><td><code>continue</code></td><td>Skip this floor, go to next</td><td>Skip one iteration, keep looping</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §22 INTERVIEW QUESTIONS -->
+<section id="s22" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">22</span>Review</div><h2 class="dsh2">Interview Questions</h2></div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q1</span><div class="iq-q">What is the difference between if and if-else?</div></div>
+  <div class="iq-a"><code>if</code> executes a block only when the condition is true. If false, nothing happens. <code>if-else</code> executes one of exactly two blocks: the <code>if</code> block when true, the <code>else</code> block when false. With <code>if</code> alone, the false case simply produces no action.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q2</span><div class="iq-q">What is fall-through in switch and how do you prevent it?</div></div>
+  <div class="iq-a">Fall-through is when execution continues into the next case after a matching case finishes, because no <code>break</code> was present. To prevent it, add <code>break;</code> at the end of every case block. Intentional fall-through is occasionally useful (e.g. two cases sharing the same action) but should be clearly commented.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q3</span><div class="iq-q">What is the difference between while and do-while?</div></div>
+  <div class="iq-a"><ul><li><code>while</code>: checks the condition <em>before</em> the first iteration. If false from the start, the body never executes (0 times).</li><li><code>do-while</code>: executes the body <em>first</em>, then checks the condition. The body always runs at least once, regardless of the initial condition.</li></ul></div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q4</span><div class="iq-q">What is the difference between break and continue?</div></div>
+  <div class="iq-a"><ul><li><code>break</code>: exits the loop (or switch) entirely. The code after the closing brace executes next.</li><li><code>continue</code>: skips only the remainder of the current iteration and jumps to the next iteration&#8217;s condition check. The loop itself keeps running.</li></ul></div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q5</span><div class="iq-q">Why is while(1) common in embedded systems?</div></div>
+  <div class="iq-a">Embedded microcontrollers run continuously until powered off or reset. There is no &#8220;end of program&#8221; like a desktop app. The <code>while(1)</code> super loop models this: it continuously reads sensors, processes data, and drives outputs forever. Exiting <code>main()</code> has no well-defined behavior on most bare-metal targets.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q6</span><div class="iq-q">When should you use switch instead of else-if?</div></div>
+  <div class="iq-a">Use <code>switch</code> when selecting among a fixed set of integer or character constants (e.g. a menu, day-of-week, state machine states). Use <code>else-if</code> when comparing ranges, using floating-point values, testing strings, or when conditions involve complex expressions. <code>switch</code> often compiles to a jump table, which is faster than a sequence of comparisons.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q7</span><div class="iq-q">What value represents false in C? What is true?</div></div>
+  <div class="iq-a"><code>0</code> is false. Any non-zero integer value is true&#8202;&#8212;&#8202;this includes negative numbers, large positive numbers, and non-NULL pointers. There is no dedicated boolean type in C89/C90, but C99 added <code>_Bool</code> and <code>&lt;stdbool.h&gt;</code> which provides <code>bool</code>, <code>true</code> (= 1), and <code>false</code> (= 0).</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q8</span><div class="iq-q">Why is goto discouraged? When is it acceptable?</div></div>
+  <div class="iq-a">Unrestricted <code>goto</code> creates &#8220;spaghetti code&#8221; &#8212; control flow that jumps unpredictably, making the program state at any point hard to reason about. Acceptable uses: (1) breaking out of multiple nested loops when the code would be clearer than a flag variable, (2) error-cleanup code in system-level C (the Linux kernel uses it for this). Always limit jumps to a clearly labeled exit point within the same function.</div>
+</div>
+
+<h3 class="sh">Frequently Asked Questions</h3>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Can I use switch with strings in C? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">No. C&#8217;s <code>switch</code> only works with integer and character types. Strings (which are <code>char</code> arrays) cannot be used as switch expressions because they are compared by pointer address, not by content. Use <code>if(strcmp(str, "value") == 0)</code> from <code>&lt;string.h&gt;</code> for string comparison.</div></div>
+</div>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Is an else block always required with if? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">No. The <code>else</code> block is entirely optional. A standalone <code>if</code> simply does nothing when the condition is false. Add <code>else</code> only when you need a specific action for the false case. Similarly, a <code>default</code> in <code>switch</code> is optional but recommended as a safety net for unexpected values.</div></div>
+</div>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">What happens if break is missing from the last case in switch? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">Nothing harmful &#8212; after the last case (or <code>default</code>) executes, the switch&#8217;s closing <code>}</code> is reached and execution continues naturally after the switch block. Adding a <code>break</code> to the last case is still good practice for consistency and makes it easy to safely reorder cases later without introducing accidental fall-through.</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §23 PRACTICE PROGRAMS -->
+<section id="s23" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">23</span>Review</div><h2 class="dsh2">Practice Programs</h2></div>
+
+<div class="pbox"><div class="px-h">&#128994; Easy &#8212; Decision Making</div><ul class="pxl">
+  <li>Check whether a number entered by the user is positive, negative, or zero.</li>
+  <li>Check whether a number is even or odd using if-else.</li>
+  <li>Find the largest of two numbers using if-else.</li>
+  <li>Build a simple day-name printer: user enters 1&#8211;7, program prints Monday&#8211;Sunday using switch.</li>
+  <li>Check voting eligibility: user enters age, program prints &#8220;Eligible&#8221; or &#8220;Not eligible&#8221;.</li>
+</ul></div>
+
+<div class="pbox"><div class="px-h">&#128309; Medium &#8212; Loops</div><ul class="pxl">
+  <li>Print all even numbers from 2 to 50 using a for loop.</li>
+  <li>Print all numbers from 1 to 100 that are divisible by 3 using a while loop.</li>
+  <li>Build a basic calculator using switch inside a do-while loop that repeats until the user chooses Exit.</li>
+  <li>Print the multiplication table of any number entered by the user.</li>
+  <li>Calculate the sum of digits of a number (e.g. 1234 → 1+2+3+4 = 10) using while.</li>
+</ul></div>
+
+<div class="pbox"><div class="px-h">&#128308; Challenge</div><ul class="pxl">
+  <li>Write a program to determine whether a year is a leap year (hint: use nested if for the three conditions).</li>
+  <li>Print the Fibonacci series up to N terms using a for loop.</li>
+  <li>Write a program to find all prime numbers between 2 and 100 (use a nested for loop with break).</li>
+  <li>Print the following number triangle using nested loops:<br><br><code style="font-family:var(--fm);font-size:12px">1<br>12<br>123<br>1234<br>12345</code></li>
+  <li>Check if a number is a palindrome (same forwards and backwards, e.g. 121). Use while loop to extract digits, then compare.</li>
+</ul></div>
+</section>
+<div class="div"></div>
+
+<!-- §24 CHAPTER SUMMARY -->
+<section id="s24" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">24</span>Review</div><h2 class="dsh2">Chapter Summary</h2></div>
+
+<div class="sbox">
+  <div class="sbox-h">&#9989; What you mastered in Chapter 3</div>
+  <ul class="slist">
+    <li>Control statements give programs the ability to make decisions and repeat actions.</li>
+    <li><code>if</code> executes a block only when a condition is true. 0 is false; any non-zero is true.</li>
+    <li><code>if-else</code> selects exactly one of two blocks based on a condition.</li>
+    <li>Nested <code>if</code> places a decision inside another decision for multi-level conditions.</li>
+    <li>The <code>else-if</code> ladder tests multiple mutually exclusive conditions; only the first match executes.</li>
+    <li><code>switch</code> dispatches to a matching case label. Always use <code>break</code> to prevent fall-through.</li>
+    <li><code>while</code> checks its condition before each iteration; runs 0 or more times.</li>
+    <li><code>do-while</code> checks its condition after the body; always runs at least once.</li>
+    <li><code>for</code> bundles init, condition, and update in one line; best when count is known.</li>
+    <li>Nested loops: for every outer iteration, the inner loop runs completely.</li>
+    <li><code>break</code> exits the nearest loop or switch immediately.</li>
+    <li><code>continue</code> skips the rest of the current iteration and proceeds to the next.</li>
+    <li><code>goto</code> is valid but almost always replaceable with better structured code.</li>
+    <li>Avoid semicolons after <code>if</code> and <code>while</code> conditions — they create empty bodies.</li>
+    <li>The embedded super loop (<code>while(1)</code>) is the heartbeat of every microcontroller program.</li>
+  </ul>
+</div>
+
+<div class="nxbox">
+  <div class="nx-h">&#128218; Chapter 4 &#8212; Functions, Arrays &amp; Strings</div>
+  <div class="nx-s">Organizing code into reusable blocks and working with collections of data</div>
+  <div class="nxtps">
+    <div class="nxpill">What is a Function?</div>
+    <div class="nxpill">Function Declaration</div>
+    <div class="nxpill">Return Values</div>
+    <div class="nxpill">Parameters &amp; Arguments</div>
+    <div class="nxpill">Call by Value</div>
+    <div class="nxpill">Scope of Variables</div>
+    <div class="nxpill">Recursion</div>
+    <div class="nxpill">Arrays</div>
+    <div class="nxpill">Strings &amp; String Functions</div>
+    <div class="nxpill">Practice Programs</div>
+    <div class="nxpill">Interview Questions</div>
+  </div>
+</div>
+</section>
+
+</div><!-- end .ca -->
+
+<!-- CHAPTER NAVIGATION -->
+<nav class="chnav">
+  <a class="chn" href="ch2.html">
+    <span class="chn-ar">&#8592;</span>
+    <div><div class="chn-dir">Previous Chapter</div><div class="chn-t">Chapter 2 &#8212; Data Types &amp; Operators</div></div>
+  </a>
+  <a class="chn chn-nxt" href="#">
+    <div><div class="chn-dir">Next Chapter</div><div class="chn-t">Chapter 4 &#8212; Functions, Arrays &amp; Strings</div></div>
+    <span class="chn-ar">&#8594;</span>
+  </a>
+</nav>
+
+</main>
+</div><!-- end .wrap -->
+
+<!-- ═══════════════ SCRIPTS ═══════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+<script>
+(function(){
+  const pb = document.getElementById('pgbar');
+  function updPB(){
+    const el = document.documentElement;
+    pb.style.width = Math.min(100, el.scrollTop / (el.scrollHeight - el.clientHeight) * 100) + '%';
+  }
+  window.addEventListener('scroll', updPB, {passive:true});
+
+  window.toggleSB = function(){
+    document.getElementById('sb').classList.toggle('open');
+    document.getElementById('ov').classList.toggle('show');
+  };
+
+  window.filterTOC = function(val){
+    const q = val.toLowerCase();
+    document.querySelectorAll('#toc-list a.ta').forEach(el => {
+      el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  };
+  document.getElementById('tocSearch').addEventListener('input', function(){
+    filterTOC(this.value);
+  });
+
+  const tocLinks = {};
+  document.querySelectorAll('#toc-list a.ta').forEach(a => {
+    const id = a.getAttribute('href').replace('#','');
+    if(id) tocLinks[id] = a;
+  });
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const a = tocLinks[e.target.id];
+      if(a){
+        if(e.isIntersecting){
+          document.querySelectorAll('#toc-list a.active').forEach(x => x.classList.remove('active'));
+          a.classList.add('active');
+        }
+      }
+    });
+  }, {rootMargin:'-8% 0px -82% 0px', threshold:0});
+
+  document.querySelectorAll('section.ds[id]').forEach(s => io.observe(s));
+
+  window.copyCode = function(btn){
+    const pre = btn.closest('.cblk').querySelector('pre code');
+    if(!pre) return;
+    navigator.clipboard.writeText(pre.innerText).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.style.cssText = 'background:rgba(16,185,129,.22);border-color:#10b981;color:#10b981';
+      setTimeout(() => { btn.textContent = orig; btn.style.cssText = ''; }, 1800);
+    }).catch(() => {
+      const sel = window.getSelection(), range = document.createRange();
+      range.selectNodeContents(pre);
+      sel.removeAllRanges(); sel.addRange(range);
+    });
+  };
+
+  window.toggleFAQ = function(el){
+    const isOpen = el.classList.contains('open');
+    el.parentElement && el.parentElement.querySelectorAll('.faq.open').forEach(o => {
+      if(o !== el) o.classList.remove('open');
+    });
+    el.classList.toggle('open', !isOpen);
+  };
+
+  document.querySelectorAll('#toc-list a.ta').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('sb').classList.remove('open');
+      document.getElementById('ov').classList.remove('show');
+    });
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e){
+      const id = this.getAttribute('href');
+      if(id === '#') return;
+      const target = document.querySelector(id);
+      if(target){
+        e.preventDefault();
+        window.scrollTo({top: target.getBoundingClientRect().top + window.pageYOffset - 72, behavior:'smooth'});
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+function filterTOC(q){
+ q=q.toLowerCase();
+ const items=[...document.querySelectorAll('#toc-list .ta')];
+ let first=null;
+ items.forEach(a=>{
+   const ok=a.textContent.toLowerCase().includes(q);
+   a.style.display=ok?'flex':'none';
+   if(ok&&!first) first=a;
+ });
+ window._firstMatch=first;
+}
+document.getElementById('tocSearch')?.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&window._firstMatch){window._firstMatch.click();}
+});
+const links=[...document.querySelectorAll('#toc-list .ta')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const obs=new IntersectionObserver(es=>{
+ es.forEach(en=>{
+  if(en.isIntersecting){
+   links.forEach(l=>l.classList.remove('active'));
+   const l=document.querySelector('#toc-list .ta[href="#'+en.target.id+'"]');
+   if(l) l.classList.add('active');
+  }
+ });
+},{rootMargin:'-30% 0px -60% 0px',threshold:0});
+secs.forEach(s=>obs.observe(s));
+links.forEach(l=>l.addEventListener('click',()=>{links.forEach(x=>x.classList.remove('active'));l.classList.add('active');}));
+</script></body>
+</html>

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub Actions &amp; YAML — Complete Beginner Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+<style>
+:root{--deep:#07101E;--dark:#0C1828;--page:#F1F5FA;--ch:#8B5CF6;--chA:rgba(139,92,246,.10);--chAb:rgba(139,92,246,.28);--green:#10B981;--gA:rgba(16,185,129,.10);--gAb:rgba(16,185,129,.25);--sky:#0EA5E9;--skA:rgba(14,165,233,.10);--red:#EF4444;--rA:rgba(239,68,68,.08);--amber:#F59E0B;--aA:rgba(245,158,11,.10);--t1:#111827;--t2:#374151;--t3:#6B7280;--t4:#9CA3AF;--br:#E5E7EB;--br2:#F3F4F6;--ff:'Space Grotesk',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif;--fm:'JetBrains Mono',monospace;--sw:272px;--r:12px;--rs:8px;--sh:0 1px 3px rgba(0,0,0,.06);--shm:0 4px 16px rgba(0,0,0,.07)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}body{font-family:var(--fb);background:var(--page);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+#pgbar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--ch),var(--sky));z-index:2000;box-shadow:0 0 8px rgba(139,92,246,.6);transition:width .1s linear}
+.tnav{position:fixed;top:0;left:0;right:0;height:52px;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;padding:0 20px;z-index:1000;gap:10px}
+.tnav-brand{font-family:var(--ff);font-size:14px;font-weight:700;color:var(--ch);letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
+.tnav-sep{color:rgba(255,255,255,.18);font-size:12px}.tnav-page{font-size:12px;color:rgba(255,255,255,.35);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tnav-sp{flex:1}
+.tnav-sbox{position:relative;flex-shrink:0}.tnav-si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.22);font-size:12px;pointer-events:none}
+.tnav-s{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:6px;color:rgba(255,255,255,.8);font-size:12.5px;padding:5px 10px 5px 30px;outline:none;width:170px;transition:border-color .2s}
+.tnav-s:focus{border-color:var(--ch)}.tnav-s::placeholder{color:rgba(255,255,255,.22)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:rgba(255,255,255,.55);font-size:15px;padding:5px 8px;cursor:pointer}
+.burger:hover{background:rgba(255,255,255,.07);color:#fff}
+.wrap{display:flex;padding-top:52px;min-height:100vh}
+.sb{position:fixed;top:52px;left:0;bottom:0;width:var(--sw);background:var(--dark);overflow-y:auto;z-index:900;border-right:1px solid rgba(255,255,255,.04);transition:transform .3s;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.07) transparent}
+.sbi{padding:14px 0 80px}.tg{margin-bottom:2px}
+.tgl{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.18);padding:14px 16px 4px;display:block}
+.ta{display:flex;align-items:center;gap:7px;padding:5px 16px;font-size:11.5px;color:rgba(255,255,255,.4);text-decoration:none;border-left:2px solid transparent;transition:color .15s,background .15s,border-color .15s;line-height:1.35}
+.ta:hover{color:rgba(255,255,255,.75);background:rgba(255,255,255,.04)}
+.ta.active{color:var(--ch);border-left-color:var(--ch);background:rgba(139,92,246,.06)}
+.tn{font-size:10px;font-weight:700;font-family:var(--fm);color:rgba(255,255,255,.35);min-width:26px;text-align:right}.ta.active .tn{color:rgba(139,92,246,.55)}
+.ov{display:none;position:fixed;inset:52px 0 0 0;background:rgba(7,16,30,.75);z-index:850;backdrop-filter:blur(2px)}.ov.show{display:block}
+.main{margin-left:var(--sw);flex:1;min-width:0}
+.hero{background:var(--deep);position:relative;overflow:hidden;padding:62px 72px 54px}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-c{position:relative}
+.htags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.htag{display:inline-flex;align-items:center;padding:3px 11px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ht-p{background:var(--chA);color:var(--ch);border:1px solid var(--chAb)}.ht-g{background:var(--gA);color:var(--green);border:1px solid var(--gAb)}.ht-s{background:var(--skA);color:var(--sky);border:1px solid rgba(14,165,233,.25)}
+.hero-h1{font-family:var(--ff);font-size:clamp(1.8rem,3.8vw,2.9rem);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.03em;margin-bottom:12px}
+.hero-h1 em{color:var(--ch);font-style:normal}
+.hero-sub{font-size:14.5px;color:rgba(255,255,255,.42);max-width:520px;margin-bottom:24px;line-height:1.65}
+.hero-meta{display:flex;flex-wrap:wrap;gap:22px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:16px 22px;max-width:660px}
+.hm-item{display:flex;flex-direction:column;gap:2px}
+.hm-lbl{font-family:var(--ff);font-size:9.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase}
+.hm-val{font-size:13px;color:rgba(255,255,255,.7)}
+.ca{padding:50px 72px 70px;max-width:960px}
+.ds{margin-bottom:54px;scroll-margin-top:70px}
+.dsey{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase;margin-bottom:7px}
+.eyn{background:var(--ch);color:#fff;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:900}
+.dsh2{font-family:var(--ff);font-size:1.75rem;font-weight:800;color:var(--t1);line-height:1.15;letter-spacing:-.02em}
+h3.sh{font-family:var(--ff);font-size:1.05rem;font-weight:700;color:var(--t1);margin:22px 0 10px}
+p{font-size:15px;color:var(--t2);margin-bottom:13px;line-height:1.72}
+strong{color:var(--t1);font-weight:600}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);margin:30px 0}
+.cblk{position:relative;margin:16px 0;border-radius:var(--rs);overflow:hidden;box-shadow:var(--shm)}
+.cbar{background:#18273D;padding:7px 13px;display:flex;align-items:center;justify-content:space-between}
+.clang{font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:rgba(255,255,255,.28);font-family:var(--fm)}
+.cpbtn{font-size:11px;font-family:var(--fb);font-weight:600;padding:3px 9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:4px;color:rgba(255,255,255,.38);cursor:pointer;transition:all .2s}
+.cpbtn:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+pre[class*="language-"]{margin:0!important;border-radius:0!important;font-size:13px!important;line-height:1.7!important;background:#101C2D!important;padding:16px 18px!important}
+code[class*="language-"]{font-family:var(--fm)!important}
+code:not([class]){font-family:var(--fm);font-size:.83em;background:var(--chA);color:#6D28D9;padding:1.5px 6px;border-radius:4px;font-weight:500}
+.tblk{background:#0C1828;border-radius:var(--rs);padding:16px 18px;margin:14px 0;font-family:var(--fm);font-size:13px;color:rgba(255,255,255,.75);line-height:1.65;white-space:pre;overflow-x:auto;box-shadow:var(--shm)}
+.cl{display:flex;gap:12px;padding:13px 16px;border-radius:var(--rs);margin:14px 0;border:1px solid;border-left-width:3px}
+.cl-ic{flex-shrink:0;font-size:15px;margin-top:1px}.cl-b{flex:1}
+.cl-h{font-family:var(--ff);font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px}
+.cl-t{font-size:13.5px;line-height:1.6;color:var(--t2)}
+.ci{background:var(--chA);border-color:var(--chAb);border-left-color:var(--ch)}.ci .cl-h{color:#6D28D9}
+.ct{background:var(--gA);border-color:var(--gAb);border-left-color:var(--green)}.ct .cl-h{color:#059669}
+.cw{background:var(--aA);border-color:rgba(245,158,11,.2);border-left-color:var(--amber)}.cw .cl-h{color:#B45309}
+.cr{background:var(--rA);border-color:rgba(239,68,68,.15);border-left-color:var(--red)}.cr .cl-h{color:#DC2626}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:13px;margin:16px 0}
+.fcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:18px;box-shadow:var(--sh)}
+.ficon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:16px}
+.fip{background:var(--chA)}.fig{background:var(--gA)}.fis{background:var(--skA)}.fia{background:var(--aA)}
+.fcard h4{font-family:var(--ff);font-size:13px;font-weight:700;margin-bottom:3px}
+.fcard p{font-size:12px;color:var(--t3);margin:0;line-height:1.5}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}
+.cgb{border-radius:var(--rs);overflow:hidden}.cg-h{padding:7px 13px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.cg-b{padding:11px 13px;font-family:var(--fm);font-size:12.5px;background:#fff;border:1px solid var(--br);border-top:none;line-height:1.6;white-space:pre-wrap}
+.tw{overflow-x:auto;margin:16px 0;border-radius:var(--rs);box-shadow:var(--shm);border:1px solid var(--br)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
+thead tr{background:var(--dark)}
+th{padding:10px 15px;text-align:left;font-family:var(--ff);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+td{padding:10px 15px;color:var(--t2);border-bottom:1px solid var(--br2)}
+tr:last-child td{border-bottom:none}
+td code{font-size:.80em}
+.diag{background:#fff;border:1px solid var(--br);border-radius:var(--r);padding:22px;margin:18px 0;box-shadow:var(--shm);overflow-x:auto}
+.diag-cap{text-align:center;font-size:11px;color:var(--t4);margin-top:10px;font-style:italic}
+.sbox{background:var(--dark);border-radius:var(--r);padding:24px 28px;margin:24px 0;position:relative}
+.sbox::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(90deg,var(--ch),var(--sky))}
+.sbox-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--ch);margin-bottom:12px}
+.slist{list-style:none}.slist li{font-size:13.5px;color:rgba(255,255,255,.62);padding:5.5px 0 5.5px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.5}
+.slist li:last-child{border-bottom:none}.slist li::before{content:"→";position:absolute;left:0;color:var(--ch);font-weight:700;font-size:11px;top:8px}
+ul.bl{list-style:none;padding:0;margin:10px 0}
+ul.bl li{font-size:14.5px;color:var(--t2);padding:3.5px 0 3.5px 18px;position:relative;line-height:1.6}
+ul.bl li::before{content:"–";position:absolute;left:0;color:var(--ch);font-weight:700}
+.sdiv{display:flex;align-items:center;gap:16px;margin:48px 0 30px}
+.sdiv .sl{flex:1;height:1px;background:linear-gradient(90deg,var(--br),transparent)}
+.sdiv .sl.r{background:linear-gradient(90deg,transparent,var(--br))}
+.sdiv .st{font-family:var(--ff);font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ch);white-space:nowrap}
+.foot{padding:28px 72px 46px;border-top:1px solid var(--br);text-align:center}
+.foot p{font-size:12.5px;color:var(--t4);margin:0}
+.kwcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);margin-bottom:10px;overflow:hidden;box-shadow:var(--sh)}
+.kwcard-hd{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#07101E}
+.kw-badge{font-family:var(--fm);font-size:11px;font-weight:800;padding:2px 8px;border-radius:5px;background:var(--chA);color:var(--ch);border:1px solid var(--chAb);flex-shrink:0}
+.kwcard-title{font-family:var(--ff);font-size:14px;font-weight:700;color:#fff}
+.kwcard-body{padding:14px 16px;font-size:13.5px;color:var(--t2);line-height:1.65}
+@media(max-width:1100px){.sb{transform:translateX(-100%)}.sb.open{transform:translateX(0)}.main{margin-left:0}.burger{display:block}.hero{padding:48px 36px 44px}.ca{padding:40px 36px 58px}}
+@media(max-width:680px){.hero{padding:38px 20px 36px}.ca{padding:30px 20px 48px}.cg{grid-template-columns:1fr}.tnav-page,.tnav-sbox{display:none}}
+</style>
+</head><body>
+<div id="pgbar"></div>
+<nav class="tnav">
+  <span class="tnav-brand">Embedded Systems Foundations</span>
+  <span class="tnav-sep">/</span>
+  <span class="tnav-page">GitHub Actions &amp; YAML — Beginner Guide</span>
+  <div class="tnav-sp"></div>
+  <div class="tnav-sbox"><span class="tnav-si">&#128269;</span>
+    <input class="tnav-s" id="tocSearch" type="text" placeholder="Search&#8230;" oninput="filterTOC(this.value)">
+  </div>
+  <button class="burger" onclick="toggleSB()">&#9776;</button>
+</nav>
+<div class="ov" id="ov" onclick="toggleSB()"></div>
+<div class="wrap">
+<aside class="sb" id="sb"><div class="sbi" id="toc-list">
+  <div class="tg"><span class="tgl">Understanding CI/CD</span>
+    <a class="ta active" href="#s1"><span class="tn">1.</span><span class="tt">Big Picture</span></a>
+    <a class="ta" href="#s2"><span class="tn">2.</span><span class="tt">What is GitHub Actions?</span></a>
+    <a class="ta" href="#s3"><span class="tn">3.</span><span class="tt">CI vs CD</span></a>
+    <a class="ta" href="#s4"><span class="tn">4.</span><span class="tt">Why Create ci.yml?</span></a>
+  </div>
+  <div class="tg"><span class="tgl">YAML</span>
+    <a class="ta" href="#s5"><span class="tn">5.</span><span class="tt">What is YAML?</span></a>
+    <a class="ta" href="#s6"><span class="tn">6.</span><span class="tt">YAML Rules &amp; Structure</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Workflow Keywords</span>
+    <a class="ta" href="#s7"><span class="tn">7.</span><span class="tt">name, on, jobs, runs-on</span></a>
+    <a class="ta" href="#s8"><span class="tn">8.</span><span class="tt">steps, run, uses</span></a>
+    <a class="ta" href="#s9"><span class="tn">9.</span><span class="tt">Complete CI Workflow</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Deployment</span>
+    <a class="ta" href="#s10"><span class="tn">1.0</span><span class="tt">What is Deployment?</span></a>
+    <a class="ta" href="#s11"><span class="tn">1.1</span><span class="tt">Secrets &amp; Security</span></a>
+    <a class="ta" href="#s12"><span class="tn">1.2</span><span class="tt">Complete Deploy Workflow</span></a>
+    <a class="ta" href="#s13"><span class="tn">1.3</span><span class="tt">Cheat Sheet</span></a>
+  </div>
+</div></aside>
+<main class="main">
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true" style="background:linear-gradient(135deg,#07101E,#0C1828,#1a2945)"></div>
+  <div class="hero-c">
+    <div class="htags">
+      <span class="htag ht-p">&#9889; Automation</span>
+      <span class="htag ht-g">Module 0.3</span>
+      <span class="htag ht-s">GitHub Actions</span>
+    </div>
+    <h1 class="hero-h1">GitHub Actions &amp; YAML —<br><em>Complete Beginner Guide</em></h1>
+    <p class="hero-sub">From understanding why CI/CD exists to writing complete <code>ci.yml</code> and <code>deploy.yml</code> workflows — everything explained with real examples and Feynman-style analogies.</p>
+    <div class="hero-meta">
+      <div class="hm-item"><span class="hm-lbl">Goal</span><span class="hm-val">Write and understand GitHub Action workflows</span></div>
+      <div class="hm-item"><span class="hm-lbl">Sections</span><span class="hm-val">13 topics</span></div>
+      <div class="hm-item"><span class="hm-lbl">Level</span><span class="hm-val">Absolute Beginner</span></div>
+    </div>
+  </div>
+</section>
+<div class="ca">
+
+<!-- 1. BIG PICTURE -->
+<section id="s1" class="ds">
+<div class="dsey"><span class="eyn">1</span>Understanding CI/CD</div>
+<h2 class="dsh2">The Big Picture</h2>
+<p>Before writing a single line of YAML, understand <em>why</em> GitHub Actions exists. The typical workflow without automation:</p>
+<div class="tblk">Write code → Save code → Push to GitHub → Manually test → Manually deploy</div>
+<p>This becomes repetitive, error-prone, and slow. GitHub Actions automates everything after the push.</p>
+<div class="diag">
+<svg viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:580px;display:block;margin:0 auto" role="img" aria-label="Pipeline: Push to GitHub triggers GitHub Actions which automatically builds, tests, and deploys">
+  <defs><filter id="dP1" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter>
+    <marker id="ahP3" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#8B5CF6"/></marker></defs>
+  <rect width="600" height="120" rx="10" fill="#F8FAFC"/>
+  <g filter="url(#dP1)"><rect x="10" y="36" width="100" height="48" rx="7" fill="#fff" stroke="#94A3B8" stroke-width="1.3"/></g>
+  <text x="60" y="58" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#374151">Push Code</text>
+  <text x="60" y="72" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94A3B8">git push</text>
+  <line x1="110" y1="60" x2="144" y2="60" stroke="#8B5CF6" stroke-width="1.8" marker-end="url(#ahP3)"/>
+  <g filter="url(#dP1)"><rect x="146" y="36" width="120" height="48" rx="7" fill="#07101E" stroke="#8B5CF6" stroke-width="1.7"/></g>
+  <text x="206" y="58" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#8B5CF6">GitHub Actions</text>
+  <text x="206" y="72" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="rgba(139,92,246,.6)">robot wakes up</text>
+  <line x1="266" y1="60" x2="300" y2="60" stroke="#8B5CF6" stroke-width="1.8" marker-end="url(#ahP3)"/>
+  <g filter="url(#dP1)"><rect x="302" y="36" width="100" height="48" rx="7" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/></g>
+  <text x="352" y="58" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#065F46">Build &amp; Test</text>
+  <text x="352" y="72" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#059669">automated checks</text>
+  <line x1="402" y1="60" x2="436" y2="60" stroke="#8B5CF6" stroke-width="1.8" marker-end="url(#ahP3)"/>
+  <g filter="url(#dP1)"><rect x="438" y="36" width="100" height="48" rx="7" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/></g>
+  <text x="488" y="58" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#5B21B6">Deploy</text>
+  <text x="488" y="72" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#7C3AED">website updates</text>
+</svg>
+<p class="diag-cap">One <code>git push</code> triggers the entire pipeline automatically — no manual steps required.</p>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- 2. WHAT IS GITHUB ACTIONS -->
+<section id="s2" class="ds">
+<div class="dsey"><span class="eyn">2</span>Understanding CI/CD</div>
+<h2 class="dsh2">What is GitHub Actions?</h2>
+<p>GitHub Actions is a <strong>robot assistant living inside your GitHub repository</strong>. Whenever something happens (a push, a pull request, a schedule), the robot can automatically perform tasks.</p>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fip">&#127381;</div><h4>Run Tests</h4><p>Automatically verify your code compiles and tests pass on every push.</p></div>
+  <div class="fcard"><div class="ficon fig">&#127981;</div><h4>Build Projects</h4><p>Compile firmware or build web assets on a clean machine in the cloud.</p></div>
+  <div class="fcard"><div class="ficon fis">&#128640;</div><h4>Deploy Websites</h4><p>Automatically push your site to Netlify, GitHub Pages, or any host.</p></div>
+  <div class="fcard"><div class="ficon fia">&#128276;</div><h4>Notifications</h4><p>Send Slack or email notifications when builds pass or fail.</p></div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#129466;</span><div class="cl-b"><div class="cl-h">Feynman Analogy — The Bakery Robot</div><div class="cl-t">Imagine you own a bakery. A customer orders → you check ingredients → you bake → package → deliver. GitHub Actions automates all the repetitive steps. Every time a customer orders (code push), the robot does the work.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 3. CI vs CD -->
+<section id="s3" class="ds">
+<div class="dsey"><span class="eyn">3</span>Understanding CI/CD</div>
+<h2 class="dsh2">CI vs CD</h2>
+<div class="cg">
+  <div class="cgb">
+    <div class="cg-h" style="background:var(--chA);color:#6D28D9">CI — Continuous Integration</div>
+    <div class="cg-b" style="border-left:3px solid var(--ch)">Push code
+→ Automatically verify everything works
+→ Catch errors before they reach others
+
+Without CI: broken code enters the repo.
+With CI: error caught immediately.</div>
+  </div>
+  <div class="cgb">
+    <div class="cg-h" style="background:var(--gA);color:#059669">CD — Continuous Deployment</div>
+    <div class="cg-b" style="border-left:3px solid var(--green)">After checks pass:
+→ Automatically publish project
+
+Without CD: login manually, upload files.
+With CD: push code, website updates itself.</div>
+  </div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Simple Rule</div><div class="cl-t">CI checks that code <em>works</em>. CD publishes that working code to the world. The two work together as a quality gate followed by automatic publishing.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 4. WHY ci.yml -->
+<section id="s4" class="ds">
+<div class="dsey"><span class="eyn">4</span>Understanding CI/CD</div>
+<h2 class="dsh2">Why Create ci.yml?</h2>
+<p>GitHub needs instructions. The robot cannot guess whether to run tests, deploy, or build. You provide instructions in a workflow file:</p>
+<div class="tblk">.github/
+  workflows/
+    ci.yml
+    deploy.yml</div>
+<p>GitHub is designed to look <em>only</em> inside <code>.github/workflows/</code>. Think of it like a teacher who only checks the homework folder — work left elsewhere is ignored.</p>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">The workflow file tells GitHub</div><div class="cl-t">1. <strong>When</strong> to start the robot. 2. <strong>Which machine</strong> to use. 3. <strong>What commands</strong> to execute. That's it — three things.</div></div></div>
+</section>
+<div class="div"></div>
+<!-- 5. WHAT IS YAML -->
+<section id="s5" class="ds">
+<div class="dsey"><span class="eyn">5</span>YAML</div>
+<h2 class="dsh2">What is YAML?</h2>
+<p>YAML stands for <strong>"YAML Ain't Markup Language"</strong> — a human-readable format for describing structured information. It's used everywhere in modern DevOps: GitHub Actions, Docker, Kubernetes, CI/CD pipelines.</p>
+<p>The key advantage of YAML over JSON is readability:</p>
+<div class="cg">
+  <div class="cgb">
+    <div class="cg-h" style="background:rgba(239,68,68,.08);color:#DC2626">JSON — harder to read</div>
+    <div class="cg-b" style="border-left:3px solid var(--red)">{"name": "Satwik",
+ "age": 20,
+ "role": "developer"}</div>
+  </div>
+  <div class="cgb">
+    <div class="cg-h" style="background:var(--gA);color:#059669">YAML — easier to read</div>
+    <div class="cg-b" style="border-left:3px solid var(--green)">name: Satwik
+age: 20
+role: developer</div>
+  </div>
+</div>
+<p>Same information, YAML is far cleaner for configuration files.</p>
+</section>
+<div class="div"></div>
+
+<!-- 6. YAML RULES -->
+<section id="s6" class="ds">
+<div class="dsey"><span class="eyn">6</span>YAML</div>
+<h2 class="dsh2">YAML Rules &amp; Structure</h2>
+<h3 class="sh">&#9888;&#65039; Most Important Rule — Spaces Matter</h3>
+<p>In YAML, <strong>indentation shows relationships</strong>. Use spaces (never tabs). Wrong indentation causes GitHub to reject your workflow entirely.</p>
+<div class="cg">
+  <div class="cgb">
+    <div class="cg-h" style="background:var(--gA);color:#059669">&#10003; Correct indentation</div>
+    <div class="cg-b" style="border-left:3px solid var(--green)">jobs:
+  build:
+    runs-on: ubuntu-latest</div>
+  </div>
+  <div class="cgb">
+    <div class="cg-h" style="background:rgba(239,68,68,.08);color:#DC2626">&#10007; Wrong — no indentation</div>
+    <div class="cg-b" style="border-left:3px solid var(--red)">jobs:
+build:
+runs-on: ubuntu-latest</div>
+  </div>
+</div>
+<h3 class="sh">Parent-Child Relationships</h3>
+<p>Indentation in YAML shows that something belongs to something else — exactly like a folder structure:</p>
+<div class="cblk"><div class="cbar"><span class="clang">yaml — indentation = ownership</span></div><pre><code class="language-yaml">parent:
+  child:
+    grandchild: "value"</code></pre></div>
+<h3 class="sh">Lists use Hyphens ( - )</h3>
+<p>In YAML, a hyphen <code>-</code> at the start of a line means "this is one item in a list":</p>
+<div class="cblk"><div class="cbar"><span class="clang">yaml — list syntax</span></div><pre><code class="language-yaml">steps:
+  - name: Step One
+    run: echo "first"
+  - name: Step Two
+    run: echo "second"</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- 7. WORKFLOW KEYWORDS: name, on, jobs, runs-on -->
+<section id="s7" class="ds">
+<div class="dsey"><span class="eyn">7</span>Workflow Keywords</div>
+<h2 class="dsh2">name, on, jobs, runs-on</h2>
+<div class="kwcard">
+  <div class="kwcard-hd"><span class="kw-badge">name:</span><span class="kwcard-title">Give the workflow a human-readable name</span></div>
+  <div class="kwcard-body">Appears in the GitHub Actions tab so you can identify the workflow.<br><br>
+  <code>name: CI Workflow</code></div>
+</div>
+<div class="kwcard">
+  <div class="kwcard-hd"><span class="kw-badge">on:</span><span class="kwcard-title">When should the robot wake up?</span></div>
+  <div class="kwcard-body">Defines the trigger event. Most common options:
+  <div class="cblk" style="margin-top:12px"><div class="cbar"><span class="clang">yaml</span></div><pre><code class="language-yaml">on:
+  push:
+    branches: [main]      # on every push to main
+
+on:
+  pull_request:           # on every PR
+
+on:
+  schedule:
+    - cron: "0 0 * * *"  # every day at midnight</code></pre></div></div>
+</div>
+<div class="kwcard">
+  <div class="kwcard-hd"><span class="kw-badge">jobs:</span><span class="kwcard-title">What work should be performed?</span></div>
+  <div class="kwcard-body">A workflow can have multiple jobs running in parallel or sequentially. Each job is a separate task group — test, build, deploy are separate jobs.</div>
+</div>
+<div class="kwcard">
+  <div class="kwcard-hd"><span class="kw-badge">runs-on:</span><span class="kwcard-title">Which machine should run the job?</span></div>
+  <div class="kwcard-body">
+  <div class="cblk" style="margin-top:4px"><div class="cbar"><span class="clang">yaml</span></div><pre><code class="language-yaml">runs-on: ubuntu-latest   # Linux (recommended)
+runs-on: windows-latest  # Windows
+runs-on: macos-latest    # Mac</code></pre></div>
+  Most workflows use <code>ubuntu-latest</code> — it's fast, free, reliable, and most tools support Linux.</div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- 8. steps, run, uses -->
+<section id="s8" class="ds">
+<div class="dsey"><span class="eyn">8</span>Workflow Keywords</div>
+<h2 class="dsh2">steps, run, uses</h2>
+<div class="kwcard">
+  <div class="kwcard-hd"><span class="kw-badge">steps:</span><span class="kwcard-title">List of instructions to execute in order</span></div>
+  <div class="kwcard-body">Think of making tea: boil water → add tea → pour. GitHub Actions follows the same step-by-step pattern. Each <code>-</code> is one step.</div>
+</div>
+<div class="kwcard">
+  <div class="kwcard-hd"><span class="kw-badge">run:</span><span class="kwcard-title">Execute a shell command yourself</span></div>
+  <div class="kwcard-body">You write and execute the command directly.
+  <div class="cblk" style="margin-top:12px"><div class="cbar"><span class="clang">yaml</span></div><pre><code class="language-yaml">- name: Print a message
+  run: echo "CI is working!"
+
+- name: Install dependencies
+  run: npm install</code></pre></div></div>
+</div>
+<div class="kwcard">
+  <div class="kwcard-hd"><span class="kw-badge">uses:</span><span class="kwcard-title">Use a prebuilt action (order food instead of cooking)</span></div>
+  <div class="kwcard-body">Someone already built a reusable action. You just reference it.
+  <div class="cblk" style="margin-top:12px"><div class="cbar"><span class="clang">yaml</span></div><pre><code class="language-yaml">- name: Checkout Repository
+  uses: actions/checkout@v4</code></pre></div>
+  <code>actions/checkout@v4</code> downloads your repository files onto the GitHub machine. Without it, the Ubuntu machine starts empty with no project files.</div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">run vs uses in one sentence</div><div class="cl-t"><code>run</code> = cook the meal yourself. <code>uses</code> = order takeout. Both get food on the table — <code>uses</code> is faster for common tasks.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 9. COMPLETE CI WORKFLOW -->
+<section id="s9" class="ds">
+<div class="dsey"><span class="eyn">9</span>Workflow Keywords</div>
+<h2 class="dsh2">Complete CI Workflow</h2>
+<div class="cblk"><div class="cbar"><span class="clang">yaml — .github/workflows/ci.yml</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-yaml">name: CI WORKFLOW
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Message
+        run: echo "CI is Working!"</code></pre></div>
+<h3 class="sh">English Translation</h3>
+<div class="tblk">Workflow Name: CI WORKFLOW
+
+WHEN: Code is pushed to the main branch
+
+DO:
+  Create an Ubuntu machine
+  Print "CI is Working!"
+  Destroy the machine</div>
+<h3 class="sh">How It Runs</h3>
+<div class="tblk">git push origin main
+       ↓
+GitHub detects push to main
+       ↓
+Creates Ubuntu machine
+       ↓
+Runs steps in order
+       ↓
+Prints "CI is Working!"
+       ↓
+Shows ✓ green checkmark in Actions tab</div>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">What to check after pushing</div><div class="cl-t">Go to your repo → Actions tab. You'll see the workflow run. Green ✓ = success. Red ✗ = something failed. Click to see the full log output.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 1.0 DEPLOYMENT -->
+<section id="s10" class="ds">
+<div class="dsey"><span class="eyn">10</span>Deployment</div>
+<h2 class="dsh2">What is Deployment?</h2>
+<p>Deployment means <strong>uploading your project to the internet</strong> so anyone can access it. Before deployment, a website exists only on your laptop. After deployment, it's accessible worldwide.</p>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fip">&#128196;</div><h4>ci.yml — Verify</h4><p>Checks that code works before it goes anywhere. The quality gate.</p></div>
+  <div class="fcard"><div class="ficon fig">&#127760;</div><h4>deploy.yml — Publish</h4><p>Takes passing code and makes it live on the internet automatically.</p></div>
+</div>
+<h3 class="sh">Why Netlify?</h3>
+<p>Netlify is a static site hosting platform that supports HTML, CSS, JavaScript, React, and Vue. It has a free tier, automatic HTTPS, and integrates directly with GitHub — making it ideal for learning CD pipelines.</p>
+</section>
+<div class="div"></div>
+
+<!-- 1.1 SECRETS -->
+<section id="s11" class="ds">
+<div class="dsey"><span class="eyn">11</span>Deployment</div>
+<h2 class="dsh2">Secrets &amp; Security</h2>
+<p>Netlify requires an API token to verify who you are and a site ID to know which website to update. These credentials must <strong>never appear in your code</strong>.</p>
+<div class="cg">
+  <div class="cgb">
+    <div class="cg-h" style="background:rgba(239,68,68,.08);color:#DC2626">&#10007; Dangerous — token in code</div>
+    <div class="cg-b" style="border-left:3px solid var(--red)">token: abc123xyz
+# Anyone who sees this repo
+# can access your account!</div>
+  </div>
+  <div class="cgb">
+    <div class="cg-h" style="background:var(--gA);color:#059669">&#10003; Safe — token in GitHub Secrets</div>
+    <div class="cg-b" style="border-left:3px solid var(--green)">${{ secrets.NETLIFY_AUTH_TOKEN }}
+# GitHub hides the actual value.
+# Even you can't read it back.</div>
+  </div>
+</div>
+<h3 class="sh">Required Secrets for Netlify</h3>
+<p>Go to your repo → Settings → Secrets and variables → Actions → New repository secret:</p>
+<ul class="bl">
+  <li><strong>NETLIFY_AUTH_TOKEN</strong> — proves you own the Netlify account</li>
+  <li><strong>NETLIFY_SITE_ID</strong> — identifies which website to update</li>
+</ul>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Secret Analogy</div><div class="cl-t">Bad: house key taped to the front door. Good: house key stored in a safe. GitHub Secrets is the safe — only authorized workflows can use the key, and the value is never visible.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 1.2 COMPLETE DEPLOY WORKFLOW -->
+<section id="s12" class="ds">
+<div class="dsey"><span class="eyn">12</span>Deployment</div>
+<h2 class="dsh2">Complete Deploy Workflow</h2>
+<div class="cblk"><div class="cbar"><span class="clang">yaml — .github/workflows/deploy.yml</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-yaml">name: Deploy to Netlify
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Netlify CLI
+        run: npm install -g netlify-cli
+
+      - name: Deploy Website
+        run: |
+          netlify deploy --prod --dir=. \
+            --site=$NETLIFY_SITE_ID \
+            --auth=$NETLIFY_AUTH_TOKEN
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}</code></pre></div>
+<h3 class="sh">English Translation</h3>
+<div class="tblk">WHEN: Code pushed to main
+
+DO:
+  1. Create Ubuntu machine
+  2. Download repository (checkout)
+  3. Install Netlify command-line tool
+  4. Read hidden credentials from Secrets
+  5. Connect to Netlify account
+  6. Upload website files
+  7. ✓ Website is now live</div>
+</section>
+<div class="div"></div>
+
+<!-- 1.3 CHEAT SHEET -->
+<section id="s13" class="ds">
+<div class="dsey"><span class="eyn">13</span>Deployment</div>
+<h2 class="dsh2">Cheat Sheet</h2>
+<div class="tw"><table>
+<thead><tr><th>Keyword</th><th>Meaning</th><th>Mental Model</th></tr></thead>
+<tbody>
+<tr><td><code>name:</code></td><td>Workflow name</td><td>Label on the workflow</td></tr>
+<tr><td><code>on:</code></td><td>When workflow starts</td><td>Alarm clock trigger</td></tr>
+<tr><td><code>jobs:</code></td><td>Work to perform</td><td>List of tasks</td></tr>
+<tr><td><code>runs-on:</code></td><td>Machine used</td><td>Which computer to use</td></tr>
+<tr><td><code>steps:</code></td><td>List of instructions</td><td>Recipe steps</td></tr>
+<tr><td><code>run:</code></td><td>Execute shell command</td><td>Cook it yourself</td></tr>
+<tr><td><code>uses:</code></td><td>Use prebuilt action</td><td>Order takeout</td></tr>
+<tr><td><code>env:</code></td><td>Environment variables</td><td>Settings passed in</td></tr>
+<tr><td><code>secrets:</code></td><td>Hidden credentials</td><td>Key in a safe</td></tr>
+</tbody>
+</table></div>
+<div class="sbox">
+  <div class="sbox-h">&#127775; When reading any GitHub Actions file, ask:</div>
+  <ul class="slist">
+    <li><strong>When</strong> does the workflow start? (look at <code>on:</code>)</li>
+    <li><strong>Which machine</strong> runs it? (look at <code>runs-on:</code>)</li>
+    <li><strong>What job</strong> is being done? (look at job name under <code>jobs:</code>)</li>
+    <li><strong>What steps</strong> are executed? (look at each <code>- name:</code> under <code>steps:</code>)</li>
+  </ul>
+</div>
+</section>
+</div><!-- end .ca -->
+<div class="foot"><p>GitHub Actions &amp; YAML &#8212; Complete Beginner Guide &#183; Embedded Systems Foundations</p></div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
+<script>
+(function(){
+const pb=document.getElementById('pgbar'),links=[...document.querySelectorAll('#toc-list a.ta')],secs=links.map(a=>document.querySelector(a.hash)).filter(Boolean);
+const map={};links.forEach(a=>map[a.hash.slice(1)]=a);
+function act(id){links.forEach(l=>l.classList.remove('active'));if(map[id])map[id].classList.add('active');}
+addEventListener('scroll',()=>{const d=document.documentElement;pb.style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight))*100+'%';let id=secs[0]?.id,y=scrollY+120;secs.forEach(s=>{if(s.offsetTop<=y)id=s.id});if(id)act(id);},{passive:true});
+window.toggleSB=()=>{sb.classList.toggle('open');ov.classList.toggle('show');};
+window.filterTOC=v=>{v=v.toLowerCase();links.forEach(a=>a.style.display=a.textContent.toLowerCase().includes(v)?'':'none');};
+tocSearch.onkeydown=e=>{if(e.key==='Enter'){let f=links.find(a=>a.style.display!=='none');if(f)f.click();}};
+window.copyCode=btn=>navigator.clipboard.writeText(btn.closest('.cblk').querySelector('code').innerText).then(()=>{let t=btn.textContent;btn.textContent='Copied!';setTimeout(()=>btn.textContent=t,1500);});
+links.forEach(a=>a.onclick=e=>{e.preventDefault();act(a.hash.slice(1));document.querySelector(a.hash).scrollIntoView({behavior:'smooth'});scrollBy(0,-72);sb.classList.remove('open');ov.classList.remove('show');});
+})();
+</script></body></html>

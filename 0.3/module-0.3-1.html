@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git &amp; GitHub — Complete Beginner Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+<style>
+:root{--deep:#07101E;--dark:#0C1828;--page:#F1F5FA;--ch:#F59E0B;--chA:rgba(245,158,11,.10);--chAb:rgba(245,158,11,.28);--green:#10B981;--gA:rgba(16,185,129,.10);--gAb:rgba(16,185,129,.25);--sky:#0EA5E9;--skA:rgba(14,165,233,.10);--red:#EF4444;--rA:rgba(239,68,68,.08);--purple:#8B5CF6;--pA:rgba(139,92,246,.12);--t1:#111827;--t2:#374151;--t3:#6B7280;--t4:#9CA3AF;--br:#E5E7EB;--br2:#F3F4F6;--ff:'Space Grotesk',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif;--fm:'JetBrains Mono',monospace;--sw:272px;--r:12px;--rs:8px;--sh:0 1px 3px rgba(0,0,0,.06);--shm:0 4px 16px rgba(0,0,0,.07)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}body{font-family:var(--fb);background:var(--page);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+#pgbar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--ch),#F97316);z-index:2000;box-shadow:0 0 8px rgba(245,158,11,.6);transition:width .1s linear}
+.tnav{position:fixed;top:0;left:0;right:0;height:52px;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;padding:0 20px;z-index:1000;gap:10px}
+.tnav-brand{font-family:var(--ff);font-size:14px;font-weight:700;color:var(--ch);letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
+.tnav-sep{color:rgba(255,255,255,.18);font-size:12px}.tnav-page{font-size:12px;color:rgba(255,255,255,.35);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tnav-sp{flex:1}.tnav-sbox{position:relative;flex-shrink:0}
+.tnav-si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.22);font-size:12px;pointer-events:none}
+.tnav-s{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:6px;color:rgba(255,255,255,.8);font-size:12.5px;font-family:var(--fb);padding:5px 10px 5px 30px;outline:none;width:170px;transition:border-color .2s}
+.tnav-s:focus{border-color:var(--ch)}.tnav-s::placeholder{color:rgba(255,255,255,.22)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:rgba(255,255,255,.55);font-size:15px;padding:5px 8px;cursor:pointer}
+.burger:hover{background:rgba(255,255,255,.07);color:#fff}
+.wrap{display:flex;padding-top:52px;min-height:100vh}
+.sb{position:fixed;top:52px;left:0;bottom:0;width:var(--sw);background:var(--dark);overflow-y:auto;overflow-x:hidden;z-index:900;border-right:1px solid rgba(255,255,255,.04);transition:transform .3s;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.07) transparent}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.07)}
+.sbi{padding:14px 0 80px}.tg{margin-bottom:2px}
+.tgl{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.18);padding:14px 16px 4px;display:block}
+.ta{display:flex;align-items:center;gap:7px;padding:5px 16px;font-size:11.5px;color:rgba(255,255,255,.4);text-decoration:none;border-left:2px solid transparent;transition:color .15s,background .15s,border-color .15s;line-height:1.35}
+.ta:hover{color:rgba(255,255,255,.75);background:rgba(255,255,255,.04)}
+.ta.active{color:var(--ch);border-left-color:var(--ch);background:rgba(245,158,11,.06)}
+.tn{font-size:10px;font-weight:700;font-family:var(--fm);color:rgba(255,255,255,.35);min-width:26px;text-align:right}.ta.active .tn{color:rgba(245,158,11,.55)}
+.ov{display:none;position:fixed;inset:52px 0 0 0;background:rgba(7,16,30,.75);z-index:850;backdrop-filter:blur(2px)}.ov.show{display:block}
+.main{margin-left:var(--sw);flex:1;min-width:0}
+/* Hero */
+.hero{background:var(--deep);position:relative;overflow:hidden;padding:62px 72px 54px}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-c{position:relative}
+.htags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.htag{display:inline-flex;align-items:center;padding:3px 11px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ht-a{background:var(--chA);color:var(--ch);border:1px solid var(--chAb)}
+.ht-g{background:var(--gA);color:var(--green);border:1px solid var(--gAb)}
+.ht-s{background:var(--skA);color:var(--sky);border:1px solid rgba(14,165,233,.25)}
+.hero-h1{font-family:var(--ff);font-size:clamp(1.8rem,3.8vw,2.9rem);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.03em;margin-bottom:12px}
+.hero-h1 em{color:var(--ch);font-style:normal}
+.hero-sub{font-size:14.5px;color:rgba(255,255,255,.42);max-width:520px;margin-bottom:24px;line-height:1.65}
+.hero-meta{display:flex;flex-wrap:wrap;gap:22px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:16px 22px;max-width:660px}
+.hm-item{display:flex;flex-direction:column;gap:2px}
+.hm-lbl{font-family:var(--ff);font-size:9.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase}
+.hm-val{font-size:13px;color:rgba(255,255,255,.7)}
+/* Content */
+.ca{padding:50px 72px 70px;max-width:960px}
+.ds{margin-bottom:54px;scroll-margin-top:70px}
+.dsey{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase;margin-bottom:7px}
+.eyn{background:var(--ch);color:var(--deep);width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:900}
+.dsh2{font-family:var(--ff);font-size:1.75rem;font-weight:800;color:var(--t1);line-height:1.15;letter-spacing:-.02em}
+h3.sh{font-family:var(--ff);font-size:1.05rem;font-weight:700;color:var(--t1);margin:22px 0 10px}
+h4.sh4{font-family:var(--ff);font-size:.95rem;font-weight:700;color:var(--t2);margin:16px 0 8px}
+p{font-size:15px;color:var(--t2);margin-bottom:13px;line-height:1.72}
+strong{color:var(--t1);font-weight:600}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);margin:30px 0}
+/* Code blocks */
+.cblk{position:relative;margin:16px 0;border-radius:var(--rs);overflow:hidden;box-shadow:var(--shm)}
+.cbar{background:#18273D;padding:7px 13px;display:flex;align-items:center;justify-content:space-between}
+.clang{font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:rgba(255,255,255,.28);font-family:var(--fm)}
+.cpbtn{font-size:11px;font-family:var(--fb);font-weight:600;padding:3px 9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:4px;color:rgba(255,255,255,.38);cursor:pointer;transition:all .2s}
+.cpbtn:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+pre[class*="language-"]{margin:0!important;border-radius:0!important;font-size:13px!important;line-height:1.7!important;background:#101C2D!important;padding:16px 18px!important}
+code[class*="language-"]{font-family:var(--fm)!important}
+code:not([class]){font-family:var(--fm);font-size:.83em;background:#FFFBEB;color:#92400E;padding:1.5px 6px;border-radius:4px;font-weight:500}
+/* Terminal-style text blocks */
+.tblk{background:#0C1828;border-radius:var(--rs);padding:16px 18px;margin:14px 0;font-family:var(--fm);font-size:13px;color:rgba(255,255,255,.75);line-height:1.65;white-space:pre;overflow-x:auto;box-shadow:var(--shm)}
+/* Callouts */
+.cl{display:flex;gap:12px;padding:13px 16px;border-radius:var(--rs);margin:14px 0;border:1px solid;border-left-width:3px}
+.cl-ic{flex-shrink:0;font-size:15px;margin-top:1px}.cl-b{flex:1}
+.cl-h{font-family:var(--ff);font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px}
+.cl-t{font-size:13.5px;line-height:1.6;color:var(--t2)}
+.ci{background:var(--chA);border-color:var(--chAb);border-left-color:var(--ch)}.ci .cl-h{color:#92400E}
+.ct{background:var(--gA);border-color:var(--gAb);border-left-color:var(--green)}.ct .cl-h{color:#059669}
+.cw{background:var(--rA);border-color:rgba(239,68,68,.15);border-left-color:var(--red)}.cw .cl-h{color:#DC2626}
+.cp{background:var(--pA);border-color:rgba(139,92,246,.22);border-left-color:var(--purple)}.cp .cl-h{color:#7C3AED}
+/* Feature cards */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:13px;margin:16px 0}
+.fcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:18px;box-shadow:var(--sh)}
+.ficon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:16px}
+.fia{background:var(--chA)}.fig{background:var(--gA)}.fis{background:var(--skA)}.fip{background:var(--pA)}
+.fcard h4{font-family:var(--ff);font-size:13px;font-weight:700;margin-bottom:3px}
+.fcard p{font-size:12px;color:var(--t3);margin:0;line-height:1.5}
+/* Compare grid */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}
+.cgb{border-radius:var(--rs);overflow:hidden}
+.cg-h{padding:7px 13px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.cg-b{padding:11px 13px;font-family:var(--fm);font-size:12.5px;background:#fff;border:1px solid var(--br);border-top:none;line-height:1.6;white-space:pre-wrap}
+.ch-g{background:var(--gA);color:#059669}.ch-r{background:var(--rA);color:#DC2626}
+.cb-g{border-left:3px solid var(--green)}.cb-r{border-left:3px solid var(--red)}
+/* Table */
+.tw{overflow-x:auto;margin:16px 0;border-radius:var(--rs);box-shadow:var(--shm);border:1px solid var(--br)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
+thead tr{background:var(--dark)}
+th{padding:10px 15px;text-align:left;font-family:var(--ff);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+td{padding:10px 15px;color:var(--t2);border-bottom:1px solid var(--br2)}
+tr:last-child td{border-bottom:none}
+td code{font-size:.80em}
+/* Diagram */
+.diag{background:#fff;border:1px solid var(--br);border-radius:var(--r);padding:22px;margin:18px 0;box-shadow:var(--shm);overflow-x:auto}
+.diag-cap{text-align:center;font-size:11px;color:var(--t4);margin-top:10px;font-style:italic}
+/* Summary/dark box */
+.sbox{background:var(--dark);border-radius:var(--r);padding:24px 28px;margin:24px 0;position:relative}
+.sbox::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(90deg,var(--ch),#F97316)}
+.sbox-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--ch);margin-bottom:12px}
+.slist{list-style:none}.slist li{font-size:13.5px;color:rgba(255,255,255,.62);padding:5.5px 0 5.5px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.5}
+.slist li:last-child{border-bottom:none}.slist li::before{content:"→";position:absolute;left:0;color:var(--ch);font-weight:700;font-size:11px;top:8px}
+ul.bl{list-style:none;padding:0;margin:10px 0}
+ul.bl li{font-size:14.5px;color:var(--t2);padding:3.5px 0 3.5px 18px;position:relative;line-height:1.6}
+ul.bl li::before{content:"–";position:absolute;left:0;color:var(--ch);font-weight:700}
+/* Section divider */
+.sdiv{display:flex;align-items:center;gap:16px;margin:48px 0 30px}
+.sdiv .sl{flex:1;height:1px;background:linear-gradient(90deg,var(--br),transparent)}
+.sdiv .sl.r{background:linear-gradient(90deg,transparent,var(--br))}
+.sdiv .st{font-family:var(--ff);font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ch);white-space:nowrap}
+.foot{padding:28px 72px 46px;border-top:1px solid var(--br);text-align:center}
+.foot p{font-size:12.5px;color:var(--t4);margin:0}
+blockquote{border-left:3px solid var(--ch);padding:10px 18px;margin:16px 0;background:var(--chA);border-radius:0 var(--rs) var(--rs) 0}
+blockquote p{font-size:14.5px;font-style:italic;color:var(--t1);margin:0}
+@media(max-width:1100px){.sb{transform:translateX(-100%)}.sb.open{transform:translateX(0)}.main{margin-left:0}.burger{display:block}.hero{padding:48px 36px 44px}.ca{padding:40px 36px 58px}.foot{padding:24px 36px 38px}}
+@media(max-width:680px){.hero{padding:38px 20px 36px}.ca{padding:30px 20px 48px}.cg{grid-template-columns:1fr}.tnav-page,.tnav-sbox{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head><body>
+<div id="pgbar"></div>
+<nav class="tnav">
+  <span class="tnav-brand">Embedded Systems Foundations</span>
+  <span class="tnav-sep">/</span>
+  <span class="tnav-page">Git &amp; GitHub — Beginner Notes</span>
+  <div class="tnav-sp"></div>
+  <div class="tnav-sbox"><span class="tnav-si">&#128269;</span>
+    <input class="tnav-s" id="tocSearch" type="text" placeholder="Search&#8230;" oninput="filterTOC(this.value)">
+  </div>
+  <button class="burger" onclick="toggleSB()">&#9776;</button>
+</nav>
+<div class="ov" id="ov" onclick="toggleSB()"></div>
+<div class="wrap">
+<aside class="sb" id="sb"><div class="sbi" id="toc-list">
+  <div class="tg"><span class="tgl">Foundations</span>
+    <a class="ta active" href="#s1"><span class="tn">1.</span><span class="tt">Why Git Exists</span></a>
+    <a class="ta" href="#s2"><span class="tn">2.</span><span class="tt">Core Idea</span></a>
+    <a class="ta" href="#s3"><span class="tn">3.</span><span class="tt">Git vs GitHub</span></a>
+    <a class="ta" href="#s4"><span class="tn">4.</span><span class="tt">Repository</span></a>
+    <a class="ta" href="#s5"><span class="tn">5.</span><span class="tt">Four-Stage Model</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Core Concepts</span>
+    <a class="ta" href="#s6"><span class="tn">6.</span><span class="tt">Commits</span></a>
+    <a class="ta" href="#s7"><span class="tn">7.</span><span class="tt">Branches</span></a>
+    <a class="ta" href="#s8"><span class="tn">8.</span><span class="tt">Merge &amp; Rebase</span></a>
+    <a class="ta" href="#s9"><span class="tn">9.</span><span class="tt">.gitignore &amp; Remote</span></a>
+    <a class="ta" href="#s10"><span class="tn">1.0</span><span class="tt">Push, Pull &amp; Clone</span></a>
+    <a class="ta" href="#s11"><span class="tn">1.1</span><span class="tt">Stash, Restore &amp; Reset</span></a>
+    <a class="ta" href="#s12"><span class="tn">1.2</span><span class="tt">Tags &amp; SSH Keys</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Professional Practices</span>
+    <a class="ta" href="#s13"><span class="tn">1.3</span><span class="tt">Commit Messages</span></a>
+    <a class="ta" href="#s14"><span class="tn">1.4</span><span class="tt">Commands Reference</span></a>
+    <a class="ta" href="#s15"><span class="tn">1.5</span><span class="tt">Workflow &amp; Summary</span></a>
+  </div>
+</div></aside>
+<main class="main">
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true" style="background:linear-gradient(135deg,#07101E,#0C1828,#13263f)"></div>
+  <div class="hero-c">
+    <div class="htags">
+      <span class="htag ht-a">&#128196; Notes</span>
+      <span class="htag ht-g">Module 0.3</span>
+      <span class="htag ht-s">Git &amp; GitHub</span>
+    </div>
+    <h1 class="hero-h1">Git &amp; GitHub —<br><em>Complete Beginner Notes</em></h1>
+    <p class="hero-sub">Everything you need to use Git professionally — from the four-stage model to branching strategies, SSH keys, and GitHub workflows for embedded systems development.</p>
+    <div class="hero-meta">
+      <div class="hm-item"><span class="hm-lbl">Goal</span><span class="hm-val">Professional-level Git for Embedded / IoT</span></div>
+      <div class="hm-item"><span class="hm-lbl">Sections</span><span class="hm-val">15 topics</span></div>
+      <div class="hm-item"><span class="hm-lbl">Level</span><span class="hm-val">Beginner → Professional</span></div>
+    </div>
+  </div>
+</section>
+<div class="ca">
+<!-- 1. WHY GIT EXISTS -->
+<section id="s1" class="ds">
+<div class="dsey"><span class="eyn">1</span>Foundations</div>
+<h2 class="dsh2">Why Git Exists</h2>
+<p>Before Git, developers managed projects by duplicating files with different names:</p>
+<div class="tblk">project_final
+project_final2
+project_final_latest
+project_final_latest_REAL</div>
+<p>This becomes confusing and unmanageable extremely fast. Git was created to solve this problem entirely.</p>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fia">&#128190;</div><h4>Track Changes</h4><p>Know exactly what changed, when, and who made the change.</p></div>
+  <div class="fcard"><div class="ficon fig">&#128336;</div><h4>Save History</h4><p>Every commit is a permanent snapshot you can return to.</p></div>
+  <div class="fcard"><div class="ficon fis">&#127807;</div><h4>Feature Branches</h4><p>Work on new features safely without breaking working code.</p></div>
+  <div class="fcard"><div class="ficon fip">&#128101;</div><h4>Collaborate</h4><p>Multiple engineers can work on the same project simultaneously.</p></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- 2. CORE IDEA -->
+<section id="s2" class="ds">
+<div class="dsey"><span class="eyn">2</span>Foundations</div>
+<h2 class="dsh2">Core Idea</h2>
+<p>Think of Git as a <strong>save game system for code</strong>. Every save point is called a <strong>Commit</strong>.</p>
+<div class="tblk">Commit A → Working LED blink
+Commit B → Added UART driver
+Commit C → Added OLED support
+Commit D → Fixed initialization bug</div>
+<p>You can return to any commit at any time. This means you can experiment freely, knowing you can always get back to a working state.</p>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Mental Model</div><div class="cl-t">Git is a save game system. Every commit is a checkpoint. Bad change? Roll back to the last good commit instantly.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 3. GIT vs GITHUB -->
+<section id="s3" class="ds">
+<div class="dsey"><span class="eyn">3</span>Foundations</div>
+<h2 class="dsh2">Git vs GitHub</h2>
+<div class="cg">
+  <div class="cgb">
+    <div class="cg-h ch-g">Git — Local Software</div>
+    <div class="cg-b cb-g">Installed on your computer.
+Tracks file changes locally.
+Stores full commit history.
+Creates and manages branches.
+Works completely offline.</div>
+  </div>
+  <div class="cgb">
+    <div class="cg-h" style="background:var(--skA);color:#0369A1">GitHub — Cloud Platform</div>
+    <div class="cg-b" style="border-left:3px solid var(--sky)">Stores repositories online.
+Backs up your code.
+Enables team collaboration.
+Portfolio for employers.
+Hosts CI/CD pipelines.</div>
+  </div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Simple way to remember</div><div class="cl-t">Git = the tool. GitHub = the cloud service that hosts what Git tracks. You can use Git without GitHub, but most professionals use both together.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 4. REPOSITORY -->
+<section id="s4" class="ds">
+<div class="dsey"><span class="eyn">4</span>Foundations</div>
+<h2 class="dsh2">Repository (Repo)</h2>
+<p>A Repository is a <strong>project folder managed by Git</strong>. Once you run <code>git init</code>, Git creates a hidden <code>.git/</code> folder inside your project that stores the entire history.</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">cd ESP32_Project
+git init</code></pre></div>
+<p>After this, the folder becomes a Git repository. The <code>.git/</code> directory contains everything Git needs — commit history, branch information, remote connections, and configuration.</p>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">Never delete .git/</div><div class="cl-t">The <code>.git/</code> folder is the entire project history. Deleting it means losing every commit, branch, and tracked change permanently.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 5. FOUR-STAGE MODEL -->
+<section id="s5" class="ds">
+<div class="dsey"><span class="eyn">5</span>Foundations</div>
+<h2 class="dsh2">The Four-Stage Git Model</h2>
+<p>The most important concept in Git. Every file change moves through four stages before it reaches GitHub.</p>
+<div class="diag">
+<svg viewBox="0 0 760 152" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:740px;display:block;margin:0 auto" role="img" aria-label="Four-stage Git model: Working Directory to Staging via git add, Staging to Local Repo via git commit, Local Repo to Remote via git push, with git pull returning from Remote">
+  <defs><filter id="d1" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter>
+    <marker id="ah" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#F59E0B"/></marker>
+    <marker id="ahb" markerWidth="7" markerHeight="7" refX="1.5" refY="3" orient="auto"><path d="M6,0 L0,3 L6,6Z" fill="#94A3B8"/></marker></defs>
+  <rect width="760" height="152" rx="10" fill="#F8FAFC"/>
+  <g filter="url(#d1)"><rect x="10" y="34" width="148" height="56" rx="8" fill="#fff" stroke="#94A3B8" stroke-width="1.4"/></g>
+  <text x="84" y="58" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#374151">Working Directory</text>
+  <text x="84" y="74" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#94A3B8">edit &amp; create files</text>
+  <text x="193" y="24" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#F59E0B">git add</text>
+  <line x1="160" y1="62" x2="224" y2="62" stroke="#F59E0B" stroke-width="1.8" marker-end="url(#ah)"/>
+  <g filter="url(#d1)"><rect x="226" y="34" width="148" height="56" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/></g>
+  <text x="300" y="58" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#92400E">Staging Area</text>
+  <text x="300" y="74" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#B45309">selected changes</text>
+  <text x="409" y="24" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#F59E0B">git commit</text>
+  <line x1="376" y1="62" x2="440" y2="62" stroke="#F59E0B" stroke-width="1.8" marker-end="url(#ah)"/>
+  <g filter="url(#d1)"><rect x="442" y="34" width="148" height="56" rx="8" fill="#F0F9FF" stroke="#0EA5E9" stroke-width="1.5"/></g>
+  <text x="516" y="58" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#075985">Local Repository</text>
+  <text x="516" y="74" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#0284C7">commits on laptop</text>
+  <text x="625" y="24" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#F59E0B">git push</text>
+  <line x1="592" y1="62" x2="656" y2="62" stroke="#F59E0B" stroke-width="1.8" marker-end="url(#ah)"/>
+  <g filter="url(#d1)"><rect x="658" y="34" width="92" height="56" rx="8" fill="#07101E" stroke="#F59E0B" stroke-width="1.8"/></g>
+  <text x="704" y="58" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#F59E0B">Remote</text>
+  <text x="704" y="72" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#F59E0B">Repository</text>
+  <text x="704" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="rgba(245,158,11,.55)">GitHub</text>
+  <path d="M658,104 L580,104 L580,116 L176,116 L176,104 L160,104" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ahb)"/>
+  <text x="400" y="134" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#94A3B8">git pull / git fetch</text>
+</svg>
+<p class="diag-cap">Every code change flows through all four stages. <code>git add</code> selects, <code>git commit</code> snapshots, <code>git push</code> uploads.</p>
+</div>
+<h3 class="sh">Stage 1 — Working Directory</h3>
+<p>Your actual project files. This is where you write code. Changes here are <strong>not yet tracked by Git</strong> in any permanent way.</p>
+<h3 class="sh">Stage 2 — Staging Area</h3>
+<p>A temporary holding area. Think of it as a <strong>shopping cart</strong> — you choose which changes to include before checking out (committing).</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git add main.cpp          # add one file
+git add .                 # add all changes</code></pre></div>
+<h3 class="sh">Stage 3 — Local Repository</h3>
+<p>A permanent snapshot stored on your machine. The commit creates a unique ID (hash) and stores the snapshot with your message.</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git commit -m "Add UART driver"</code></pre></div>
+<h3 class="sh">Stage 4 — Remote Repository</h3>
+<p>Your commits uploaded to GitHub — accessible from anywhere, backed up, and shareable.</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git push origin main</code></pre></div>
+</section>
+<div class="div"></div>
+<!-- 6. COMMITS -->
+<section id="s6" class="ds">
+<div class="dsey"><span class="eyn">6</span>Core Concepts</div>
+<h2 class="dsh2">Commits</h2>
+<p>A commit is a <strong>permanent snapshot</strong> of your project. Every commit gets a unique hash ID, stores your message, the exact changes, who made them, and when.</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git commit -m "Add UART driver with baud rate config"</code></pre></div>
+<p>Every commit should represent <strong>one meaningful, logical change</strong>. Think of it as a save game checkpoint.</p>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Commit = Save Game</div><div class="cl-t">Every commit is a checkpoint you can return to. Commit early, commit often — at least after every feature or fix, not once at the end of the day.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 7. BRANCHES -->
+<section id="s7" class="ds">
+<div class="dsey"><span class="eyn">7</span>Core Concepts</div>
+<h2 class="dsh2">Branches</h2>
+<p>A branch is an <strong>alternate timeline</strong> for your project. The main project continues normally while you experiment freely on a branch without any risk to working code.</p>
+<div class="diag">
+<svg viewBox="0 0 540 170" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:500px;display:block;margin:0 auto" role="img" aria-label="Branching diagram: main branch A-B-C continues, feature/wifi branch diverges from C with commits D and E">
+  <defs><filter id="d2" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/></filter>
+    <marker id="ah2" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#94A3B8"/></marker></defs>
+  <rect width="540" height="170" rx="10" fill="#F8FAFC"/>
+  <!-- main line -->
+  <line x1="30" y1="100" x2="440" y2="100" stroke="#F59E0B" stroke-width="2.5"/>
+  <!-- A B C commits on main -->
+  <g filter="url(#d2)"><circle cx="60" cy="100" r="13" fill="#fff" stroke="#F59E0B" stroke-width="2"/></g>
+  <text x="60" y="105" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#F59E0B">A</text>
+  <g filter="url(#d2)"><circle cx="140" cy="100" r="13" fill="#fff" stroke="#F59E0B" stroke-width="2"/></g>
+  <text x="140" y="105" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#F59E0B">B</text>
+  <g filter="url(#d2)"><circle cx="220" cy="100" r="13" fill="#fff" stroke="#F59E0B" stroke-width="2"/></g>
+  <text x="220" y="105" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#F59E0B">C</text>
+  <!-- feature branch diverges from C -->
+  <path d="M229,91 L300,50 L420,50" fill="none" stroke="#10B981" stroke-width="1.8"/>
+  <g filter="url(#d2)"><circle cx="320" cy="50" r="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/></g>
+  <text x="320" y="54" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#065F46">D</text>
+  <g filter="url(#d2)"><circle cx="400" cy="50" r="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/></g>
+  <text x="400" y="54" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#065F46">E</text>
+  <!-- main continues -->
+  <g filter="url(#d2)"><circle cx="300" cy="100" r="13" fill="#fff" stroke="#F59E0B" stroke-width="2"/></g>
+  <text x="300" y="105" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#F59E0B">D</text>
+  <!-- labels -->
+  <text x="35" y="88" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700" fill="#F59E0B">main</text>
+  <text x="290" y="36" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#10B981">feature/wifi</text>
+</svg>
+<p class="diag-cap">The main branch stays stable. The feature/wifi branch develops independently. Both can advance simultaneously.</p>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash"># Create and switch to a new branch
+git switch -c feature/wifi
+
+# Switch back to main
+git switch main
+
+# List all branches
+git branch</code></pre></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Golden Rule</div><div class="cl-t">Never commit directly to <code>main</code>. Create a feature branch, develop and test there, then merge into main only after hardware testing passes.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 8. MERGE & REBASE -->
+<section id="s8" class="ds">
+<div class="dsey"><span class="eyn">8</span>Core Concepts</div>
+<h2 class="dsh2">Merge &amp; Rebase</h2>
+<h3 class="sh">Merge</h3>
+<p>Combines a feature branch back into main. It creates a <strong>merge commit</strong> that preserves the full history of both branches.</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git switch main
+git merge feature/wifi</code></pre></div>
+<h3 class="sh">Rebase</h3>
+<p>An alternative that replays commits on top of main, creating a <strong>cleaner linear history</strong> — but it rewrites commit hashes.</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git rebase main</code></pre></div>
+<div class="cg">
+  <div class="cgb">
+    <div class="cg-h ch-g">Merge — for beginners</div>
+    <div class="cg-b cb-g">Safe for shared repositories.
+Preserves complete history.
+Creates a merge commit.
+Best choice when learning Git.</div>
+  </div>
+  <div class="cgb">
+    <div class="cg-h ch-r">Rebase — advanced</div>
+    <div class="cg-b cb-r">Rewrites commit history.
+Never use on pushed commits.
+Creates cleaner history.
+Learn only after mastering merge.</div>
+  </div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- 9. .GITIGNORE & REMOTE -->
+<section id="s9" class="ds">
+<div class="dsey"><span class="eyn">9</span>Core Concepts</div>
+<h2 class="dsh2">.gitignore &amp; Remote</h2>
+<h3 class="sh">.gitignore</h3>
+<p>Some files should <strong>never be committed</strong> — build artifacts, editor settings, secrets, and large auto-generated files. The <code>.gitignore</code> file tells Git which paths to always skip.</p>
+<div class="cblk"><div class="cbar"><span class="clang">gitignore — .gitignore example for embedded projects</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">.pio/
+build/
+.vscode/settings.json
+*.log
+*.tmp
+wifi_credentials.h
+secrets.h</code></pre></div>
+<h3 class="sh">Remote</h3>
+<p>A <code>remote</code> is a named connection between your local repository and a GitHub repository. The default name is <code>origin</code>.</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash"># Connect local repo to GitHub
+git remote add origin https://github.com/user/project.git
+
+# See all remotes
+git remote -v</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- 1.0 PUSH, PULL & CLONE -->
+<section id="s10" class="ds">
+<div class="dsey"><span class="eyn">10</span>Core Concepts</div>
+<h2 class="dsh2">Push, Pull &amp; Clone</h2>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fia">&#11014;&#65039;</div><h4>Push — Laptop to GitHub</h4><p><code>git push</code> uploads all local commits to the remote repository.</p></div>
+  <div class="fcard"><div class="ficon fig">&#11015;&#65039;</div><h4>Pull — GitHub to Laptop</h4><p><code>git pull</code> downloads commits from GitHub and merges them into your local branch.</p></div>
+  <div class="fcard"><div class="ficon fis">&#128229;</div><h4>Clone — Copy a Repo</h4><p><code>git clone &lt;url&gt;</code> downloads the complete repository including all history.</p></div>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git push origin main          # upload to GitHub
+git pull origin main          # download from GitHub
+git clone https://github.com/user/project.git  # copy repo</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- 1.1 STASH, RESTORE, RESET & REVERT -->
+<section id="s11" class="ds">
+<div class="dsey"><span class="eyn">11</span>Core Concepts</div>
+<h2 class="dsh2">Stash, Restore, Reset &amp; Revert</h2>
+<h3 class="sh">Stash — Temporary Drawer</h3>
+<p>Save unfinished work without committing it. Useful when you need to switch branches mid-task.</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git stash          # save unfinished work
+git stash pop      # restore it later</code></pre></div>
+<h3 class="sh">Restore — Undo File Changes</h3>
+<p>Discard changes to a specific file, restoring it to the last committed state.</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git restore main.cpp</code></pre></div>
+<h3 class="sh">Reset — Dangerous Undo</h3>
+<p>Removes <em>all</em> uncommitted changes permanently. Use with extreme caution.</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git reset --hard HEAD   # nuclear button — cannot be undone</code></pre></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Warning</div><div class="cl-t"><code>git reset --hard</code> permanently destroys all uncommitted work. There is no undo. Use <code>git restore</code> for single files instead.</div></div></div>
+<h3 class="sh">Revert — Safe History Undo</h3>
+<p>Creates a <em>new commit</em> that reverses a previous commit — safe for shared repositories because it preserves history.</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git revert a3f8c1d    # safely undo a specific commit</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- 1.2 TAGS & SSH KEYS -->
+<section id="s12" class="ds">
+<div class="dsey"><span class="eyn">12</span>Core Concepts</div>
+<h2 class="dsh2">Tags &amp; SSH Keys</h2>
+<h3 class="sh">Tags — Permanent Version Markers</h3>
+<p>Tags mark important milestones — firmware releases, stable versions, deployment points.</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git tag -a v1.0.0 -m "First stable firmware release"
+git push origin v1.0.0</code></pre></div>
+<h3 class="sh">SSH Keys — Secure GitHub Login</h3>
+<p>SSH keys provide secure, password-free authentication with GitHub. A key pair consists of a private key (stays on your machine) and a public key (uploaded to GitHub).</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">ssh-keygen -t ed25519      # generate key pair
+ssh -T git@github.com      # test the connection</code></pre></div>
+<div class="cg">
+  <div class="cgb">
+    <div class="cg-h ch-r">Private Key (id_ed25519)</div>
+    <div class="cg-b cb-r">NEVER share this file.
+Stays on your computer only.
+Think: House key.</div>
+  </div>
+  <div class="cgb">
+    <div class="cg-h ch-g">Public Key (id_ed25519.pub)</div>
+    <div class="cg-b cb-g">Upload to GitHub Settings.
+Safe to share.
+Think: Lock design.</div>
+  </div>
+</div>
+</section>
+<div class="div"></div>
+<!-- 1.3 COMMIT MESSAGES -->
+<section id="s13" class="ds">
+<div class="dsey"><span class="eyn">13</span>Professional Practices</div>
+<h2 class="dsh2">Commit Message Rules</h2>
+<p>Commit messages are communication. They tell your future self and your teammates <em>what changed and why</em>.</p>
+<div class="cg">
+  <div class="cgb">
+    <div class="cg-h ch-r">&#10007; Bad commit messages</div>
+    <div class="cg-b cb-r">fix
+update
+changes
+final
+stuff
+wip</div>
+  </div>
+  <div class="cgb">
+    <div class="cg-h ch-g">&#10003; Good commit messages</div>
+    <div class="cg-b cb-g">Add UART driver
+Fix OLED initialization timing
+Implement WiFi reconnect logic
+Update README with pinout diagram</div>
+  </div>
+</div>
+<ul class="bl">
+  <li>Use the <strong>imperative mood</strong>: "Add UART driver" not "Added UART driver"</li>
+  <li>Keep the subject line under <strong>50 characters</strong></li>
+  <li>Each commit should represent <strong>one logical change</strong></li>
+  <li>Start with a capital letter, no period at the end</li>
+</ul>
+</section>
+<div class="div"></div>
+
+<!-- 1.4 COMMANDS REFERENCE -->
+<section id="s14" class="ds">
+<div class="dsey"><span class="eyn">14</span>Professional Practices</div>
+<h2 class="dsh2">Commands Reference</h2>
+<h3 class="sh">Daily Commands</h3>
+<div class="cblk"><div class="cbar"><span class="clang">bash — everyday workflow</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git status             # see what changed
+git add .              # stage all changes
+git commit -m "msg"    # commit with message
+git push               # upload to GitHub
+git pull               # download from GitHub</code></pre></div>
+<h3 class="sh">Branch Commands</h3>
+<div class="cblk"><div class="cbar"><span class="clang">bash — branching</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git switch -c feature/wifi   # create + switch
+git switch main              # switch to main
+git branch                   # list branches
+git merge feature/wifi       # merge into current</code></pre></div>
+<h3 class="sh">History Commands</h3>
+<div class="cblk"><div class="cbar"><span class="clang">bash — inspecting history</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git log --oneline      # compact history view
+git diff               # see unstaged changes
+git diff --staged      # see staged changes</code></pre></div>
+<h3 class="sh">Recovery Commands</h3>
+<div class="cblk"><div class="cbar"><span class="clang">bash — undoing things</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git stash              # temporarily save work
+git stash pop          # restore stashed work
+git restore &lt;file&gt;     # undo file changes
+git revert &lt;commit&gt;    # safely undo a commit</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- 1.5 WORKFLOW & SUMMARY -->
+<section id="s15" class="ds">
+<div class="dsey"><span class="eyn">15</span>Professional Practices</div>
+<h2 class="dsh2">Embedded Workflow &amp; Summary</h2>
+<h3 class="sh">Professional Workflow for Every Project</h3>
+<div class="tblk">Create Repository
+        ↓
+Create Feature Branch
+        ↓
+Write Code
+        ↓
+Commit Frequently
+        ↓
+Test on Hardware
+        ↓
+Merge to Main
+        ↓
+Tag Release
+        ↓
+Push to GitHub</div>
+<h3 class="sh">Mental Model Reference</h3>
+<div class="tw"><table>
+<thead><tr><th>Concept</th><th>Mental Model</th><th>Key Command</th></tr></thead>
+<tbody>
+<tr><td>Repository</td><td>Project folder with history</td><td><code>git init</code></td></tr>
+<tr><td>Commit</td><td>Save game checkpoint</td><td><code>git commit -m</code></td></tr>
+<tr><td>Branch</td><td>Alternate timeline</td><td><code>git switch -c</code></td></tr>
+<tr><td>Merge</td><td>Combine timelines</td><td><code>git merge</code></td></tr>
+<tr><td>Remote</td><td>GitHub connection</td><td><code>git remote add</code></td></tr>
+<tr><td>Push</td><td>Laptop → GitHub</td><td><code>git push</code></td></tr>
+<tr><td>Pull</td><td>GitHub → Laptop</td><td><code>git pull</code></td></tr>
+<tr><td>Clone</td><td>Copy repository</td><td><code>git clone</code></td></tr>
+<tr><td>Stash</td><td>Temporary drawer</td><td><code>git stash</code></td></tr>
+<tr><td>Tag</td><td>Version milestone</td><td><code>git tag -a</code></td></tr>
+<tr><td>SSH Key</td><td>Secure login credential</td><td><code>ssh-keygen</code></td></tr>
+</tbody>
+</table></div>
+<div class="sbox">
+  <div class="sbox-h">&#128640; Final Advice for Embedded Engineers</div>
+  <ul class="slist">
+    <li>Commit frequently — every feature, fix, or config change gets its own commit.</li>
+    <li>Write meaningful commit messages — your future self will thank you.</li>
+    <li>Keep <code>main</code> stable — only merge tested, hardware-validated code.</li>
+    <li>Push daily — GitHub is your backup, portfolio, and team communication tool.</li>
+    <li>Tag working releases — <code>v1.0.0</code>, <code>v1.1.0</code> — so you can always return to a known-good state.</li>
+    <li>Use Issues for planning — even solo developers benefit from tracking bugs and features.</li>
+  </ul>
+</div>
+<blockquote><p>Code proves you can program. Git history proves you can engineer.</p></blockquote>
+</section>
+</div><!-- end .ca -->
+<div class="foot"><p>Git &amp; GitHub &#8212; Complete Beginner Notes &#183; Embedded Systems Foundations</p></div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script>
+(function(){
+const pb=document.getElementById('pgbar'),links=[...document.querySelectorAll('#toc-list a.ta')],secs=links.map(a=>document.querySelector(a.hash)).filter(Boolean);
+const map={};links.forEach(a=>map[a.hash.slice(1)]=a);
+function active(id){links.forEach(l=>l.classList.remove('active'));if(map[id])map[id].classList.add('active');}
+addEventListener('scroll',()=>{const d=document.documentElement;pb.style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight))*100+'%';let c=secs[0]?.id,y=scrollY+120;secs.forEach(s=>{if(s.offsetTop<=y)c=s.id});if(c)active(c);},{passive:true});
+window.toggleSB=()=>{sb.classList.toggle('open');ov.classList.toggle('show');};
+window.filterTOC=v=>{v=v.toLowerCase();links.forEach(a=>a.style.display=a.textContent.toLowerCase().includes(v)?'':'none');};
+tocSearch.addEventListener('keydown',e=>{if(e.key==='Enter'){let f=links.find(a=>a.style.display!=='none');if(f)f.click();}});
+window.copyCode=btn=>navigator.clipboard.writeText(btn.closest('.cblk').querySelector('code').innerText).then(()=>{let o=btn.textContent;btn.textContent='Copied!';setTimeout(()=>btn.textContent=o,1500);});
+links.forEach(a=>a.onclick=e=>{e.preventDefault();active(a.hash.slice(1));document.querySelector(a.hash).scrollIntoView({behavior:'smooth',block:'start'});scrollBy(0,-72);sb.classList.remove('open');ov.classList.remove('show');});
+})();
+</script></body></html>

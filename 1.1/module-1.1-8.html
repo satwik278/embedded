@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Chapter 8: Embedded C Programming — C Programming for Embedded Systems. Memory-mapped I/O, hardware registers, volatile, bit manipulation, GPIO, interrupts, and coding standards.">
+<title>Chapter 8 — Embedded C Programming | C for Embedded Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+<style>
+:root{
+  --deep:#07101E;--dark:#0C1828;--mid:#192A3D;--page:#F1F5FA;--card:#FFFFFF;
+  --ch:#6366F1;--chA:rgba(99,102,241,.10);--chAb:rgba(99,102,241,.28);
+  --cyan:#00C6FF;--cA:rgba(0,198,255,.10);--cAb:rgba(0,198,255,.22);
+  --amber:#F59E0B;--aA:rgba(245,158,11,.10);--aAb:rgba(245,158,11,.25);
+  --green:#10B981;--gA:rgba(16,185,129,.10);--gAb:rgba(16,185,129,.25);
+  --red:#EF4444;--rA:rgba(239,68,68,.08);
+  --purple:#8B5CF6;--pA:rgba(139,92,246,.12);--pAb:rgba(139,92,246,.25);
+  --orange:#F97316;--orA:rgba(249,115,22,.10);
+  --t1:#111827;--t2:#374151;--t3:#6B7280;--t4:#9CA3AF;
+  --br:#E5E7EB;--br2:#F3F4F6;
+  --ff:'Space Grotesk',system-ui,sans-serif;
+  --fb:'Inter',system-ui,sans-serif;
+  --fm:'JetBrains Mono','Fira Code',monospace;
+  --sw:276px;--r:12px;--rs:8px;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shm:0 4px 16px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.04);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--fb);background:var(--page);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+#pgbar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--ch),var(--cyan));z-index:2000;box-shadow:0 0 8px rgba(99,102,241,.55);transition:width .1s linear}
+.tnav{position:fixed;top:0;left:0;right:0;height:52px;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;padding:0 20px;z-index:1000;gap:10px}
+.tnav-brand{font-family:var(--ff);font-size:14px;font-weight:700;color:var(--ch);letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
+.tnav-sep{color:rgba(255,255,255,.18);font-size:12px;flex-shrink:0}
+.tnav-page{font-size:12px;color:rgba(255,255,255,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnav-sp{flex:1}
+.tnav-sbox{position:relative;flex-shrink:0}
+.tnav-si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.22);font-size:12px;pointer-events:none}
+.tnav-s{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:6px;color:rgba(255,255,255,.8);font-size:12.5px;font-family:var(--fb);padding:5px 10px 5px 30px;outline:none;width:180px;transition:border-color .2s}
+.tnav-s::placeholder{color:rgba(255,255,255,.22)}
+.tnav-s:focus{border-color:var(--ch);background:rgba(99,102,241,.05)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:rgba(255,255,255,.55);font-size:15px;padding:5px 8px;cursor:pointer;flex-shrink:0;line-height:1}
+.burger:hover{background:rgba(255,255,255,.07);color:#fff}
+.wrap{display:flex;padding-top:52px;min-height:100vh}
+.sb{position:fixed;top:52px;left:0;bottom:0;width:var(--sw);background:var(--dark);overflow-y:auto;overflow-x:hidden;z-index:900;border-right:1px solid rgba(255,255,255,.04);transition:transform .3s cubic-bezier(.25,.46,.45,.94);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.07) transparent}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.07)}
+.sbi{padding:14px 0 80px}
+.tg{margin-bottom:2px}
+.tgl{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.18);padding:14px 16px 4px;display:block}
+.ta{display:flex;align-items:center;gap:7px;padding:6px 16px;font-size:12px;color:rgba(255,255,255,.42);text-decoration:none;border-left:2px solid transparent;transition:color .15s,background .15s,border-color .15s;line-height:1.35}
+.ta:hover{color:rgba(255,255,255,.75);background:rgba(255,255,255,.04)}
+.ta.active{color:var(--ch);border-left-color:var(--ch);background:rgba(99,102,241,.06)}
+.tn{font-size:9px;font-weight:800;font-family:var(--fm);color:rgba(255,255,255,.15);min-width:20px;flex-shrink:0}
+.ta.active .tn{color:rgba(99,102,241,.55)}
+.tt{line-height:1.35}
+.ov{display:none;position:fixed;inset:52px 0 0 0;background:rgba(7,16,30,.75);z-index:850;backdrop-filter:blur(2px)}
+.ov.show{display:block}
+.main{margin-left:var(--sw);flex:1;min-width:0}
+.hero{background:var(--deep);position:relative;overflow:hidden;padding:72px 72px 66px}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-c{position:relative}
+.htags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.htag{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ht-ch{background:var(--chA);color:var(--ch);border:1px solid var(--chAb)}
+.ht-bg{background:var(--orA);color:#F97316;border:1px solid rgba(249,115,22,.25)}
+.ht-cl{background:var(--cA);color:var(--cyan);border:1px solid var(--cAb)}
+.ht-star{background:var(--pA);color:var(--purple);border:1px solid var(--pAb)}
+.hero-h1{font-family:var(--ff);font-size:clamp(1.9rem,4vw,3.1rem);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.03em;margin-bottom:13px}
+.hero-h1 em{color:var(--ch);font-style:normal}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.42);max-width:520px;margin-bottom:34px;line-height:1.65}
+.hero-obj{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:20px 24px;max-width:660px}
+.obj-lbl{font-family:var(--ff);font-size:10.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase;margin-bottom:12px}
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 22px}
+.obj-i{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.4}
+.obj-arr{color:var(--ch);flex-shrink:0;font-weight:700;margin-top:1px}
+.ca{padding:54px 72px 70px;max-width:980px}
+.ds{margin-bottom:60px;scroll-margin-top:70px}
+.dsh{margin-bottom:22px}
+.dsey{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase;margin-bottom:7px}
+.eyn{background:var(--ch);color:#fff;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:900}
+.dsh2{font-family:var(--ff);font-size:1.8rem;font-weight:800;color:var(--t1);line-height:1.15;letter-spacing:-.02em}
+h3.sh{font-family:var(--ff);font-size:1.1rem;font-weight:700;color:var(--t1);margin:24px 0 10px}
+p{font-size:15px;color:var(--t2);margin-bottom:13px;line-height:1.72}
+strong{color:var(--t1);font-weight:600}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);margin:32px 0}
+.cl{display:flex;gap:13px;padding:14px 17px;border-radius:var(--rs);margin:16px 0;border:1px solid;border-left-width:3px}
+.cl-ic{flex-shrink:0;font-size:16px;margin-top:1px}
+.cl-b{flex:1}
+.cl-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.cl-t{font-size:13.5px;line-height:1.6;color:var(--t2)}
+.ci{background:var(--chA);border-color:var(--chAb);border-left-color:var(--ch)}.ci .cl-h{color:#4338CA}
+.ct{background:var(--gA);border-color:var(--gAb);border-left-color:var(--green)}.ct .cl-h{color:#059669}
+.cw{background:var(--aA);border-color:rgba(245,158,11,.20);border-left-color:var(--amber)}.cw .cl-h{color:#B45309}
+.cd{background:var(--rA);border-color:rgba(239,68,68,.15);border-left-color:var(--red)}.cd .cl-h{color:#DC2626}
+.cp{background:var(--orA);border-color:rgba(249,115,22,.22);border-left-color:var(--orange)}.cp .cl-h{color:#C2410C}
+.cblk{position:relative;margin:16px 0;border-radius:var(--rs);overflow:hidden;box-shadow:var(--shm)}
+.cbar{background:#18273D;padding:8px 13px;display:flex;align-items:center;justify-content:space-between}
+.clang{font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:rgba(255,255,255,.28);font-family:var(--fm)}
+.cpbtn{font-size:11px;font-family:var(--fb);font-weight:600;padding:3px 9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:4px;color:rgba(255,255,255,.38);cursor:pointer;transition:all .2s}
+.cpbtn:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+pre[class*="language-"]{margin:0!important;border-radius:0!important;font-size:13px!important;line-height:1.7!important;background:#101C2D!important;padding:16px 18px!important}
+code[class*="language-"]{font-family:var(--fm)!important}
+code:not([class]){font-family:var(--fm);font-size:.83em;background:#EEF2FF;color:#4338CA;padding:1.5px 6px;border-radius:4px;font-weight:500}
+.owrap{margin:10px 0 16px;border-radius:var(--rs);overflow:hidden;border:1px solid var(--br)}
+.olbl{background:var(--br2);padding:5px 13px;font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--br)}
+.obody{background:#fff;padding:12px 15px;font-family:var(--fm);font-size:13px;color:var(--t2);white-space:pre;overflow-x:auto;line-height:1.65}
+.tw{overflow-x:auto;margin:16px 0;border-radius:var(--rs);box-shadow:var(--shm);border:1px solid var(--br)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
+thead tr{background:var(--dark)}
+th{padding:10px 15px;text-align:left;font-family:var(--ff);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65);white-space:nowrap}
+td{padding:10px 15px;color:var(--t2);border-bottom:1px solid var(--br2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#FAFAFA}
+td code{font-size:.80em}
+.yes{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}
+.hi{background:rgba(99,102,241,.05)!important}
+.diag{background:#fff;border:1px solid var(--br);border-radius:var(--r);padding:26px 22px 18px;margin:20px 0;box-shadow:var(--shm);overflow-x:auto}
+.diag-cap{text-align:center;font-size:11.5px;color:var(--t4);margin-top:12px;font-style:italic}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:13px;margin:18px 0}
+.fcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:18px;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.fcard:hover{transform:translateY(-2px);box-shadow:var(--shm)}
+.ficon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:17px}
+.fic{background:var(--chA)}.fig{background:var(--gA)}.fia{background:var(--aA)}.fip{background:var(--pA)}.fir{background:var(--rA)}.firo{background:var(--orA)}
+.fcard h4{font-family:var(--ff);font-size:13.5px;font-weight:700;margin-bottom:4px}
+.fcard p{font-size:12.5px;color:var(--t3);margin:0;line-height:1.5}
+.gbg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:13px 0}
+.gbb{border-radius:var(--rs);overflow:hidden}
+.gb-lbl{padding:6px 13px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.bad-l{background:rgba(239,68,68,.08);color:#DC2626}.gd-l{background:rgba(16,185,129,.08);color:#059669}
+.gb-code{font-family:var(--fm);font-size:12.5px;padding:11px 13px;background:#fff;border:1px solid var(--br);border-top:none;color:var(--t1);white-space:pre-wrap;border-radius:0 0 var(--rs) var(--rs);line-height:1.55}
+.bad-c{border-left:3px solid var(--red)}.gd-c{border-left:3px solid var(--green)}
+.sbox{background:var(--dark);border-radius:var(--r);padding:26px 30px;margin:26px 0;position:relative}
+.sbox::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(90deg,var(--ch),var(--cyan))}
+.sbox-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--ch);margin-bottom:14px}
+.slist{list-style:none}
+.slist li{font-size:13.5px;color:rgba(255,255,255,.62);padding:6.5px 0 6.5px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.5}
+.slist li:last-child{border-bottom:none}
+.slist li::before{content:"✓";position:absolute;left:0;color:var(--ch);font-weight:800;font-size:11px;top:9px}
+.faq{background:#fff;border:1px solid var(--br);border-radius:var(--rs);margin-bottom:8px;overflow:hidden}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:13px 17px;cursor:pointer;user-select:none;font-family:var(--ff);font-size:14px;font-weight:600;color:var(--t1);transition:background .15s}
+.faq-q:hover{background:var(--br2)}
+.faq-v{color:var(--t4);transition:transform .3s;flex-shrink:0;font-size:11px}
+.faq.open .faq-v{transform:rotate(180deg);color:var(--ch)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq.open .faq-a{max-height:700px}
+.faq-ai{padding:12px 17px 15px;border-top:1px solid var(--br2);font-size:14px;color:var(--t2);line-height:1.65}
+.iqc{background:#fff;border:1px solid var(--br);border-radius:var(--rs);margin-bottom:9px}
+.iq-qr{display:flex;align-items:flex-start;gap:9px;padding:13px 17px 0}
+.iq-b{background:var(--ch);color:#fff;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:4px;flex-shrink:0;margin-top:2px;font-family:var(--fm)}
+.iq-q{font-size:14px;font-weight:600;color:var(--t1);line-height:1.45;padding-bottom:9px}
+.iq-a{padding:9px 17px 13px;border-top:1px solid var(--br2);font-size:13.5px;color:var(--t2);line-height:1.62}
+.iq-a ul{margin-top:5px;list-style:none;padding:0}
+.iq-a ul li{padding:3px 0 3px 16px;position:relative}
+.iq-a ul li::before{content:"→";position:absolute;left:0;color:var(--ch);font-weight:700}
+.pbox{background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;margin-bottom:13px;box-shadow:var(--sh)}
+.px-h{padding:10px 17px;background:var(--br2);font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--br)}
+.pxl{list-style:none;padding:8px 0;counter-reset:pq}
+.pxl li{counter-increment:pq;padding:6.5px 17px 6.5px 42px;position:relative;font-size:13.5px;color:var(--t2);border-bottom:1px solid var(--br2);line-height:1.5}
+.pxl li:last-child{border-bottom:none}
+.pxl li::before{content:counter(pq)".";position:absolute;left:17px;font-weight:700;color:var(--ch);font-family:var(--ff)}
+.mbox{background:linear-gradient(135deg,#1E1B4B 0%,#312E81 60%,#0D1928 100%);border:1px solid rgba(99,102,241,.3);border-radius:var(--r);padding:26px;margin:18px 0;text-align:center}
+.mltrs{font-family:var(--ff);font-size:1.8rem;font-weight:800;color:var(--ch);letter-spacing:.10em;margin-bottom:16px;text-shadow:0 0 30px rgba(99,102,241,.45)}
+.mgrid{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:15px}
+.mitm{text-align:center}
+.ml{font-size:1rem;font-weight:800;color:#fff;display:block}
+.mw{font-size:9px;color:rgba(255,255,255,.32);font-family:var(--fm);display:block;margin-top:1px}
+.mph{font-style:italic;color:rgba(255,255,255,.38);font-size:13.5px}
+.nxbox{background:linear-gradient(135deg,#0B1929 0%,#1A2A40 100%);border:1px solid rgba(99,102,241,.14);border-radius:var(--r);padding:30px;margin:22px 0}
+.nx-h{font-family:var(--ff);font-size:16px;font-weight:800;color:#fff;margin-bottom:5px;display:flex;align-items:center;gap:9px}
+.nx-s{font-size:12.5px;color:rgba(255,255,255,.38);margin-bottom:18px}
+.nxtps{display:flex;flex-wrap:wrap;gap:7px}
+.nxpill{background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.17);border-radius:20px;padding:4.5px 12px;font-size:12px;color:rgba(255,255,255,.58)}
+.chnav{display:flex;gap:13px;padding:30px 72px 44px;border-top:1px solid var(--br)}
+.chn{display:flex;align-items:center;gap:11px;padding:14px 20px;border:1px solid var(--br);border-radius:var(--rs);text-decoration:none;background:#fff;transition:border-color .2s,box-shadow .2s;box-shadow:var(--sh)}
+.chn-nxt{margin-left:auto;text-align:right}
+.chn:hover{border-color:var(--ch);box-shadow:0 0 0 3px rgba(99,102,241,.08)}
+.chn-dir{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t4);margin-bottom:2px}
+.chn-t{font-family:var(--ff);font-size:13.5px;font-weight:700;color:var(--t1)}
+.chn-ar{font-size:18px;color:var(--t4);transition:color .2s;flex-shrink:0}
+.chn:hover .chn-ar{color:var(--ch)}
+/* Bit register viz */
+.bitviz{background:#0C1828;border-radius:var(--rs);padding:16px 18px;margin:14px 0;font-family:var(--fm)}
+.bv-row{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.bv-row:last-child{margin-bottom:0}
+.bv-lbl{font-size:11px;color:rgba(255,255,255,.35);min-width:62px;text-align:right}
+.bv-bits{display:flex;gap:3px}
+.bit{width:28px;height:28px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.b1{background:rgba(99,102,241,.25);color:#A5B4FC;border:1px solid rgba(99,102,241,.4)}
+.b0{background:rgba(255,255,255,.05);color:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.08)}
+.br-lbl{font-size:11.5px;color:rgba(255,255,255,.45);padding-left:6px}
+.bv-divider{height:1px;background:rgba(255,255,255,.07);margin:8px 0}
+/* Inline compare */
+.ic-wrap{display:flex;gap:12px;flex-wrap:wrap;margin:13px 0}
+.ic-box{flex:1;min-width:180px;background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;box-shadow:var(--sh)}
+.ic-hd{padding:8px 14px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ic-hd-i{background:var(--chA);color:#4338CA}
+.ic-hd-g{background:var(--gA);color:#059669}
+.ic-hd-a{background:var(--aA);color:#B45309}
+.ic-hd-o{background:var(--orA);color:#C2410C}
+.ic-body{padding:11px 14px;font-family:var(--fm);font-size:12.5px;color:var(--t1);line-height:1.55}
+/* Rgrid */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}
+.rcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:13px 15px;display:flex;gap:11px;box-shadow:var(--sh)}
+.rnb{width:24px;height:24px;border-radius:50%;background:var(--dark);color:var(--ch);display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:11.5px;font-weight:800;flex-shrink:0}
+.rb h5{font-size:12.5px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.rb p{font-size:11.5px;color:var(--t3);margin:0;line-height:1.4}
+/* Pipeline / flow steps */
+.pipe{display:flex;align-items:center;gap:0;margin:18px 0;overflow-x:auto;flex-wrap:wrap}
+.pipe-s{background:#fff;border:1.5px solid var(--br);border-radius:8px;padding:11px 16px;text-align:center;min-width:110px}
+.pipe-s.acc{border-color:var(--ch);background:var(--chA)}
+.pipe-n{font-family:var(--ff);font-size:11.5px;font-weight:700;color:var(--t1)}
+.pipe-d{font-size:9.5px;color:var(--t4);margin-top:2px}
+.pipe-ar{font-size:16px;color:var(--t4);padding:0 8px;flex-shrink:0}
+/* Course complete grid */
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:11px;margin:20px 0}
+.course-item{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:13px 15px;box-shadow:var(--sh)}
+.course-check{width:24px;height:24px;border-radius:50%;background:var(--gA);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
+.course-txt{font-size:12.5px;font-weight:600;color:var(--t1)}
+ul.bl{list-style:none;padding:0;margin:10px 0}
+ul.bl li{font-size:14.5px;color:var(--t2);padding:4.5px 0 4.5px 18px;position:relative;line-height:1.6}
+ul.bl li::before{content:"–";position:absolute;left:0;color:var(--ch);font-weight:700}
+@media(max-width:1100px){.sb{transform:translateX(-100%)}.sb.open{transform:translateX(0)}.main{margin-left:0}.burger{display:block}.hero{padding:58px 36px 54px}.ca{padding:46px 36px 62px}.chnav{padding:26px 36px 40px}}
+@media(max-width:680px){.hero{padding:44px 20px 40px}.ca{padding:34px 20px 50px}.chnav{padding:22px 20px 34px;flex-direction:column}.chn-nxt{margin-left:0;text-align:left}.gbg,.rgrid{grid-template-columns:1fr}.obj-grid{grid-template-columns:1fr}.tnav-page,.tnav-sbox{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head><body>
+<div id="pgbar"></div>
+<nav class="tnav">
+  <span class="tnav-brand">C for Embedded Systems</span>
+  <span class="tnav-sep">/</span>
+  <span class="tnav-page">Chapter 8 &#8212; Embedded C Programming</span>
+  <div class="tnav-sp"></div>
+  <div class="tnav-sbox">
+    <span class="tnav-si">&#128269;</span>
+    <input class="tnav-s" id="tocSearch" type="text" placeholder="Search sections&#8230;" oninput="filterTOC(this.value)" onkeydown="if(event.key==='Enter'){const v=this.value.toLowerCase();const a=[...document.querySelectorAll('#toc-list .ta')].find(x=>x.textContent.toLowerCase().includes(v));if(a){a.click();}}">
+  </div>
+  <button class="burger" onclick="toggleSB()" aria-label="Toggle menu">&#9776;</button>
+</nav>
+<div class="ov" id="ov" onclick="toggleSB()"></div>
+<div class="wrap">
+<aside class="sb" id="sb">
+<div class="sbi" id="toc-list">
+  <div class="tg"><span class="tgl">Embedded Foundations</span>
+    <a class="ta active" href="#s1"><span class="tn">1</span><span class="tt">What is Embedded C?</span></a>
+    <a class="ta" href="#s2"><span class="tn">2</span><span class="tt">Embedded C vs Standard C</span></a>
+    <a class="ta" href="#s3"><span class="tn">3</span><span class="tt">CPU, Memory &amp; Memory-Mapped I/O</span></a>
+    <a class="ta" href="#s4"><span class="tn">4</span><span class="tt">Hardware Registers</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Register Access</span>
+    <a class="ta" href="#s5"><span class="tn">5</span><span class="tt">Reading &amp; Writing Registers</span></a>
+    <a class="ta" href="#s6"><span class="tn">6</span><span class="tt">Practical Register Example</span></a>
+    <a class="ta" href="#s7"><span class="tn">7</span><span class="tt">Mistakes &amp; Best Practices</span></a>
+  </div>
+  <div class="tg"><span class="tgl">volatile, const &amp; Bits</span>
+    <a class="ta" href="#s8"><span class="tn">8</span><span class="tt">The volatile Keyword</span></a>
+    <a class="ta" href="#s9"><span class="tn">9</span><span class="tt">const in Embedded Systems</span></a>
+    <a class="ta" href="#s10"><span class="tn">10</span><span class="tt">Bit Manipulation</span></a>
+    <a class="ta" href="#s11"><span class="tn">11</span><span class="tt">Bit Masks</span></a>
+  </div>
+  <div class="tg"><span class="tgl">GPIO &amp; Review</span>
+    <a class="ta" href="#s12"><span class="tn">12</span><span class="tt">GPIO Programming Concepts</span></a>
+    <a class="ta" href="#s13"><span class="tn">13</span><span class="tt">Mistakes &amp; Best Practices</span></a>
+    <a class="ta" href="#s14"><span class="tn">14</span><span class="tt">Interview Questions</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Interrupts</span>
+    <a class="ta" href="#s15"><span class="tn">15</span><span class="tt">Polling vs Interrupts</span></a>
+    <a class="ta" href="#s16"><span class="tn">16</span><span class="tt">Interrupt Service Routines</span></a>
+    <a class="ta" href="#s17"><span class="tn">17</span><span class="tt">Interrupt Vector Table</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Professional Practice</span>
+    <a class="ta" href="#s18"><span class="tn">18</span><span class="tt">Coding Standards &amp; MISRA C</span></a>
+    <a class="ta" href="#s19"><span class="tn">19</span><span class="tt">Best Practices &amp; Project Structure</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Review &amp; Completion</span>
+    <a class="ta" href="#s20"><span class="tn">20</span><span class="tt">Mistakes &amp; Memory Tricks</span></a>
+    <a class="ta" href="#s21"><span class="tn">21</span><span class="tt">Interview Questions</span></a>
+    <a class="ta" href="#s22"><span class="tn">22</span><span class="tt">Practice Programs</span></a>
+    <a class="ta" href="#s23"><span class="tn">23</span><span class="tt">Chapter Summary</span></a>
+    <a class="ta" href="#s24"><span class="tn">24</span><span class="tt">&#127881; Course Complete!</span></a>
+  </div>
+</div>
+</aside>
+<main class="main">
+
+<section class="hero">
+  <div class="hero-bg" style="background:radial-gradient(circle at top right, rgba(99,102,241,.12), transparent 45%),linear-gradient(135deg,#07101E,#0C1828);"></div>
+  <div class="hero-c">
+    <div class="htags">
+      <span class="htag ht-ch">&#128218; Chapter 8 &#8212; Final Chapter</span>
+      <span class="htag ht-bg">&#128308; Advanced</span>
+      <span class="htag ht-cl">&#9201; 60&#8211;90 min</span>
+    </div>
+    <h1 class="hero-h1">Embedded C<br><em>Programming</em></h1>
+    <p class="hero-sub">Everything you&#8217;ve learned converges here&#8202;&#8212;<code>volatile</code>, pointers, and bitwise operators come together to read sensors, drive GPIO pins, and respond to hardware interrupts.</p>
+    <div class="hero-obj">
+      <div class="obj-lbl">&#127919; Learning Objectives</div>
+      <div class="obj-grid">
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Explain memory-mapped I/O and hardware registers</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Read and write registers safely using pointers</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Master <code>volatile</code> and <code>const</code> in embedded code</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Set, clear, toggle, and check individual bits</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Compare polling vs interrupt-driven design</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Apply professional embedded coding standards</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ca">
+<!-- §1 WHAT IS EMBEDDED C -->
+<section id="s1" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">1</span>Embedded Foundations</div><h2 class="dsh2">What is Embedded C?</h2></div>
+<p>Embedded C is <strong>not a separate language</strong>. It is Standard C&#8202;&#8212;exactly what you&#8217;ve been learning since Chapter 1&#8202;&#8212;applied to programming hardware directly.</p>
+<div class="mbox">
+  <div class="mltrs">Embedded C</div>
+  <div class="mgrid">
+    <div class="mitm"><span class="ml">Standard C</span><span class="mw">variables, functions, pointers</span></div>
+    <div class="mitm"><span class="ml">+</span><span class="mw"></span></div>
+    <div class="mitm"><span class="ml">Hardware</span><span class="mw">registers, GPIO, interrupts</span></div>
+  </div>
+  <p class="mph">Same language, same syntax&#8202;&#8212;applied to a different target</p>
+</div>
+<p>Standard C teaches variables, functions, pointers, and structures. Embedded C builds on every one of those same concepts, then adds direct control over <strong>registers, microcontrollers, sensors, interrupts, timers, and GPIO pins</strong>.</p>
+<h3 class="sh">What is an Embedded System?</h3>
+<p>An embedded system is a computer designed to perform <strong>one specific task</strong>&#8202;&#8212;repeatedly and reliably&#8202;&#8212;rather than running general-purpose software like a laptop does.</p>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#128293;</div><h4>Microwave Oven</h4><p>Buttons &#8594; controller &#8594; display &#8594; heater. One job: heat food on command.</p></div>
+  <div class="fcard"><div class="ficon fig">&#128663;</div><h4>Car ABS</h4><p>Brake sensor &#8594; microcontroller &#8594; anti-lock braking system, running continuously.</p></div>
+  <div class="fcard"><div class="ficon fia">&#8987;</div><h4>Smart Watch</h4><p>Heart sensor &#8594; microcontroller &#8594; display, reading and rendering on a tight loop.</p></div>
+  <div class="fcard"><div class="ficon fip">&#128678;</div><h4>Traffic Light</h4><p>Timer &#8594; controller &#8594; LED signals, switching states on a fixed, reliable schedule.</p></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §2 EMBEDDED C VS STANDARD C -->
+<section id="s2" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">2</span>Embedded Foundations</div><h2 class="dsh2">Embedded C vs Standard C</h2></div>
+<div class="tw"><table>
+<thead><tr><th>Standard C</th><th>Embedded C</th></tr></thead>
+<tbody>
+<tr><td>Runs on a PC</td><td>Runs on a microcontroller</td></tr>
+<tr><td>Input from keyboard</td><td>Input from sensors</td></tr>
+<tr><td>Output to a monitor</td><td>Output to an LCD / LEDs</td></tr>
+<tr class="hi"><td>Uses files</td><td>Uses hardware registers</td></tr>
+<tr><td>Runs under an operating system</td><td>Often runs with no OS at all (bare-metal)</td></tr>
+</tbody>
+</table></div>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-i">Desktop C</div>
+    <div class="ic-body">printf("Hello");
+/* prints text to a terminal */</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-o">Embedded C</div>
+    <div class="ic-body">GPIO_PORT-&gt;ODR = 1;
+/* turns on physical hardware */</div>
+  </div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Same Syntax, Different Target</div><div class="cl-t">Instead of printing text to a screen, an embedded program writes a value into a hardware register&#8202;&#8212;and that write physically changes the state of an LED, motor, or relay. The C syntax is identical; only what the memory address represents has changed.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §3 CPU, MEMORY & MEMORY-MAPPED I/O -->
+<section id="s3" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">3</span>Embedded Foundations</div><h2 class="dsh2">CPU, Memory &amp; Memory-Mapped I/O</h2></div>
+<p>The CPU talks to RAM, ROM, and peripherals entirely through <strong>addresses</strong>. <strong>Memory-mapped I/O</strong> means hardware registers are assigned addresses within the same address space the CPU already uses for ordinary memory&#8202;&#8212;so the exact same load/store instructions that read a variable can also read or write a hardware register.</p>
+<div class="diag">
+<svg viewBox="0 0 560 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:420px;display:block;margin:0 auto" role="img" aria-label="Microcontroller memory map showing program memory, RAM, and peripheral registers as contiguous address ranges">
+  <defs><filter id="ds3a" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter></defs>
+  <rect width="560" height="240" rx="10" fill="#F8FAFC"/>
+  <text x="280" y="22" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#374151">Microcontroller Memory Map</text>
+  <g filter="url(#ds3a)"><rect x="160" y="34" width="240" height="32" fill="#fff" stroke="#94A3B8" stroke-width="1.3"/></g>
+  <text x="280" y="55" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#374151">Program Memory (Flash)</text>
+  <g filter="url(#ds3a)"><rect x="160" y="66" width="240" height="32" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.4"/></g>
+  <text x="280" y="87" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#4338CA">RAM</text>
+  <g filter="url(#ds3a)"><rect x="160" y="98" width="240" height="32" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/></g>
+  <text x="280" y="119" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#065F46">GPIO Registers</text>
+  <g filter="url(#ds3a)"><rect x="160" y="130" width="240" height="32" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/></g>
+  <text x="280" y="151" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#065F46">UART Registers</text>
+  <g filter="url(#ds3a)"><rect x="160" y="162" width="240" height="32" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/></g>
+  <text x="280" y="183" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#065F46">Timer Registers</text>
+  <g filter="url(#ds3a)"><rect x="160" y="194" width="240" height="32" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/></g>
+  <text x="280" y="215" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#065F46">ADC Registers</text>
+  <!-- address labels -->
+  <text x="150" y="55" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#94A3B8">0x08000000</text>
+  <text x="150" y="87" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#4338CA">0x20000000</text>
+  <text x="150" y="119" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#059669">0x40021000</text>
+  <text x="150" y="151" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#059669">0x40013800</text>
+  <text x="150" y="183" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#059669">0x40000000</text>
+  <text x="150" y="215" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#059669">0x40012400</text>
+</svg>
+<p class="diag-cap">Each peripheral occupies a fixed address range alongside RAM and program memory. The CPU treats all of these identically.</p>
+</div>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">Why This Design is Simpler</div><div class="cl-t">Without memory-mapped I/O, the CPU would need entirely separate instructions for every peripheral type. Because everything looks like ordinary memory, the same pointer dereference syntax (<code>*ptr</code>, <code>*ptr = value</code>) you already know from Chapter 5 works identically whether you&#8217;re touching RAM or a hardware register.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §4 HARDWARE REGISTERS -->
+<section id="s4" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">4</span>Embedded Foundations</div><h2 class="dsh2">Hardware Registers</h2></div>
+<p>A <strong>register</strong> is a small memory location inside a peripheral, dedicated to a specific control or status purpose.</p>
+<div class="tw"><table>
+<thead><tr><th>Peripheral</th><th>Typical registers</th></tr></thead>
+<tbody>
+<tr><td>GPIO</td><td>Direction Register, Output Register, Input Register</td></tr>
+<tr><td>UART</td><td>Status Register, Control Register, Data Register</td></tr>
+<tr><td>Timer</td><td>Counter, Prescaler, Control Register</td></tr>
+</tbody>
+</table></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">A Register Write Has a Physical Effect</div><div class="cl-t">If a GPIO output register lives at <code>0x40021014</code>, writing to that exact address physically energizes a pin on the chip. This is the fundamental difference from Standard C: a memory write here doesn&#8217;t just change a variable&#8202;&#8212;it changes the real world.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §5 READING & WRITING REGISTERS -->
+<section id="s5" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">5</span>Register Access</div><h2 class="dsh2">Reading &amp; Writing Registers</h2></div>
+<p>Because hardware registers live at known addresses, you access them through exactly the pointer syntax you mastered in Chapter 5&#8202;&#8212;just pointed at a specific hardware address instead of a normal variable.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Reading a button register</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">volatile unsigned int *BUTTON =
+    (volatile unsigned int *)0x40021010;
+
+unsigned int value = *BUTTON;   /* read the register's current value */</code></pre></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Writing an LED register</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">volatile unsigned int *LED =
+    (volatile unsigned int *)0x40021014;
+
+*LED = 1;     /* write 1 — turns the LED ON */</code></pre></div>
+<div class="cl ci"><span class="cl-ic">&#128279;</span><div class="cl-b"><div class="cl-h">The Pointer Connects Software to Hardware</div><div class="cl-t">A pointer stores an address; hardware registers <em>are</em> addresses. Therefore pointers are the natural, direct way to access hardware in C&#8202;&#8212;there&#8217;s no separate "hardware access" syntax to learn, just the pointer dereference you already know.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §6 PRACTICAL REGISTER EXAMPLE -->
+<section id="s6" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">6</span>Register Access</div><h2 class="dsh2">Practical Register Example: LED Control</h2></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Symbolic register macro + ON/OFF/toggle</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#define GPIO_ODR (*(volatile unsigned int *)0x40021014)
+
+GPIO_ODR = 1;    /* turn ON  */
+GPIO_ODR = 0;    /* turn OFF */
+GPIO_ODR ^= 1;   /* toggle   */</code></pre></div>
+<h3 class="sh">The Complete Memory Flow</h3>
+<div class="pipe">
+  <div class="pipe-s"><div class="pipe-n">CPU</div><div class="pipe-d">runs your code</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s acc"><div class="pipe-n">Pointer</div><div class="pipe-d">holds the address</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">Memory Address</div><div class="pipe-d">0x40021014</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s acc"><div class="pipe-n">Hardware Register</div><div class="pipe-d">inside GPIO peripheral</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">Peripheral</div><div class="pipe-d">physical LED pin</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §7 MISTAKES & BEST PRACTICES (REGISTER ACCESS) -->
+<section id="s7" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">7</span>Register Access</div><h2 class="dsh2">Common Mistakes &amp; Best Practices</h2></div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Using a normal variable, not a register address</div><div class="gb-code bad-c">int LED;
+LED = 1;
+/* changes only a RAM variable —
+   does NOT control hardware! */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Point at the actual register address</div><div class="gb-code gd-c">volatile unsigned int *LED =
+    (volatile unsigned int *)0x40021014;
+*LED = 1;
+/* writes the real hardware register */</div></div>
+</div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Forgetting volatile</div><div class="gb-code bad-c">unsigned int *STATUS =
+    (unsigned int *)0x40011000;
+/* compiler may cache the read and
+   never re-check the real hardware */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Mark hardware pointers volatile</div><div class="gb-code gd-c">volatile unsigned int *STATUS =
+    (volatile unsigned int *)0x40011000;
+/* every access forced to real memory */</div></div>
+</div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Always Use the Datasheet&#8217;s Exact Addresses</div><div class="cl-t">A wrong address may read incorrect data, fail to control the intended peripheral, or in some cases cause genuine hardware faults. Always copy register addresses directly from the microcontroller&#8217;s official reference manual.</div></div></div>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#9989;</div><h4>Use symbolic names</h4><p><code>#define GPIO_ODR (*(volatile unsigned int*)0x40021014)</code> instead of bare hex everywhere.</p></div>
+  <div class="fcard"><div class="ficon fig">&#9989;</div><h4>Centralize in headers</h4><p>Keep all register definitions for a peripheral in one <code>.h</code> file, reused across the project.</p></div>
+  <div class="fcard"><div class="ficon fia">&#9989;</div><h4>Always mark volatile</h4><p>Every pointer to a hardware register needs <code>volatile</code>&#8202;&#8212;no exceptions.</p></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §8 THE VOLATILE KEYWORD -->
+<section id="s8" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">8</span>volatile, const &amp; Bits</div><h2 class="dsh2">The volatile Keyword</h2></div>
+<p>Consider this innocent-looking loop:</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; A loop that may never see updates</span></div><pre><code class="language-c">while(flag == 0)
+{
+    /* wait */
+}</code></pre></div>
+<p>If <code>flag</code> can be changed by hardware, an interrupt, another CPU core, or DMA&#8202;&#8212;does the compiler know that? <strong>No.</strong> Without being told otherwise, the compiler may assume <code>flag</code> never changes during this loop and optimize the read away entirely, reading memory exactly once and then looping forever on a cached copy.</p>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-o">&#10007; Without volatile</div>
+    <div class="ic-body">int flag = 0;
+while(flag == 0) { }
+/* compiler assumes flag never
+   changes — reads memory ONCE,
+   then loops forever using a
+   cached register copy */</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-g">&#10003; With volatile</div>
+    <div class="ic-body">volatile int flag = 0;
+while(flag == 0) { }
+/* every iteration re-reads
+   the real memory location —
+   correct behavior */</div>
+  </div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">What volatile Tells the Compiler</div><div class="cl-t">&#8220;This variable may change unexpectedly. Always read it from memory. Never assume its value remains unchanged between accesses.&#8221; That single promise is the entire purpose of the keyword.</div></div></div>
+<h3 class="sh">Interrupt Example</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; A flag shared between main code and an interrupt</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">volatile int ready = 0;
+
+/* Main program */
+while(ready == 0)
+{
+    /* wait for the interrupt to set ready */
+}
+
+/* Interrupt (runs independently) */
+void someISR(void)
+{
+    ready = 1;
+}</code></pre></div>
+<p>Because <code>ready</code> is <code>volatile</code>, the main program is guaranteed to eventually observe the change made by the interrupt&#8202;&#8212;the compiler cannot optimize away the repeated check.</p>
+<h3 class="sh">When to Use (and Not Use) volatile</h3>
+<div class="rgrid">
+  <div class="rcard"><div class="rnb">&#10003;</div><div class="rb"><h5>Hardware registers</h5><p>Their value can change from outside your program's control flow at any time.</p></div></div>
+  <div class="rcard"><div class="rnb">&#10003;</div><div class="rb"><h5>Interrupt-shared variables</h5><p>Set by an ISR, read by the main loop&#8202;&#8212;or vice versa.</p></div></div>
+  <div class="rcard"><div class="rnb">&#10003;</div><div class="rb"><h5>Memory shared with DMA</h5><p>A peripheral writes to this memory independently of CPU instructions.</p></div></div>
+  <div class="rcard"><div class="rnb">&#10007;</div><div class="rb"><h5>Ordinary local variables</h5><p><code>volatile int age;</code> is wrong if only the current program ever modifies <code>age</code>&#8202;&#8212;it just disables useful optimizations.</p></div></div>
+</div>
+<div class="cl cd"><span class="cl-ic">&#10060;</span><div class="cl-b"><div class="cl-h">volatile Is Not a Synchronization Primitive</div><div class="cl-t"><code>volatile</code> does <strong>not</strong> make code thread-safe, does <strong>not</strong> prevent race conditions, does <strong>not</strong> make operations atomic, and does <strong>not</strong> replace mutexes or other synchronization mechanisms. It only controls compiler optimization of memory accesses&#8202;&#8212;nothing about timing or concurrency safety.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §9 CONST IN EMBEDDED SYSTEMS -->
+<section id="s9" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">9</span>volatile, const &amp; Bits</div><h2 class="dsh2">const in Embedded Systems</h2></div>
+<p><code>const</code> means <strong>read-only</strong>. Attempting to modify a <code>const</code> variable is a compile-time error&#8202;&#8212;catching accidental writes before they ever reach hardware.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; const basics and pointer variants (from Chapter 5, applied)</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">const float PI = 3.14159;
+/* PI = 5;  ← compile error: assignment of read-only variable */
+
+const int  *ptr1;   /* value can't change through ptr1; pointer itself can */
+int  *const ptr2;   /* pointer is fixed; the value it points to CAN change */
+const int *const ptr3; /* neither the pointer nor the value can change   */</code></pre></div>
+<div class="cl cp"><span class="cl-ic">&#9888;&#65049;</span><div class="cl-b"><div class="cl-h">const + volatile: The Status Register Combination</div><div class="cl-t">Some hardware registers are read-only from the program&#8217;s side, yet still change because the hardware itself updates them. <code>const volatile unsigned int STATUS;</code> captures both facts at once: the program cannot write to it (<code>const</code>), but its value can still change unexpectedly from outside (<code>volatile</code>). This combination is extremely common for status registers.</div></div></div>
+<div class="tw"><table>
+<thead><tr><th>Keyword</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>const</code></td><td>Program cannot write to it</td></tr>
+<tr><td><code>volatile</code></td><td>Value can still change from outside the program</td></tr>
+<tr class="hi"><td><code>const volatile</code></td><td>Both at once &#8212; the classic status-register pattern</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §10 BIT MANIPULATION -->
+<section id="s10" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">10</span>volatile, const &amp; Bits</div><h2 class="dsh2">Bit Manipulation</h2></div>
+<p>Embedded systems frequently control hardware <strong>one bit at a time</strong>. In an 8-bit register, each individual bit might enable a separate feature&#8202;&#8212;so you need to change exactly one bit without disturbing any of the others.</p>
+<div class="bitviz">
+  <div style="font-family:var(--fb);font-size:11px;color:rgba(255,255,255,.5);margin-bottom:10px">Setting bit 3: value |= (1 &lt;&lt; 3)</div>
+  <div class="bv-row">
+    <div class="bv-lbl">before</div>
+    <div class="bv-bits"><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div></div>
+  </div>
+  <div class="bv-row">
+    <div class="bv-lbl">after</div>
+    <div class="bv-bits"><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b1">1</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div></div>
+    <div class="br-lbl">only bit 3 changed</div>
+  </div>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Operation</th><th>Expression</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Set bit <code>n</code></td><td><code>x |= (1 &lt;&lt; n)</code></td><td>Forces bit <code>n</code> to 1, leaves all other bits untouched</td></tr>
+<tr><td>Clear bit <code>n</code></td><td><code>x &amp;= ~(1 &lt;&lt; n)</code></td><td>Forces bit <code>n</code> to 0, leaves all other bits untouched</td></tr>
+<tr><td>Toggle bit <code>n</code></td><td><code>x ^= (1 &lt;&lt; n)</code></td><td>Flips bit <code>n</code>: 0&#8594;1 or 1&#8594;0</td></tr>
+<tr><td>Check bit <code>n</code></td><td><code>x &amp; (1 &lt;&lt; n)</code></td><td>Non-zero if bit <code>n</code> is currently 1</td></tr>
+</tbody>
+</table></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; All four operations in one place</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">value |= (1 &lt;&lt; 3);    /* set bit 3:    00000000 → 00001000 */
+value &amp;= ~(1 &lt;&lt; 3);   /* clear bit 3:  11111111 → 11110111 */
+value ^= (1 &lt;&lt; 3);    /* toggle bit 3: flips whatever it currently is */
+
+if(value &amp; (1 &lt;&lt; 3))
+{
+    printf("Bit 3 is set\n");
+}</code></pre></div>
+<div class="cl cd"><span class="cl-ic">&#10060;</span><div class="cl-b"><div class="cl-h">Never Use = to Modify a Single Bit</div><div class="cl-t"><code>GPIO_ODR = (1 &lt;&lt; 5);</code> overwrites the <em>entire</em> register, clobbering every other bit&#8217;s value&#8202;&#8212;potentially disabling pins you never intended to touch. Always use <code>|=</code>, <code>&amp;=</code>, or <code>^=</code> to modify only the bit(s) you actually mean to change.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §11 BIT MASKS -->
+<section id="s11" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">11</span>volatile, const &amp; Bits</div><h2 class="dsh2">Bit Masks</h2></div>
+<p>A <strong>mask</strong> is a value used to select specific bits, leaving the rest untouched when combined with AND, OR, or XOR.</p>
+<div class="bitviz">
+  <div style="font-family:var(--fb);font-size:11px;color:rgba(255,255,255,.5);margin-bottom:10px">Isolating bit 2 with a mask: value &amp; mask</div>
+  <div class="bv-row">
+    <div class="bv-lbl">value</div>
+    <div class="bv-bits"><div class="bit b1">1</div><div class="bit b0">0</div><div class="bit b1">1</div><div class="bit b1">1</div><div class="bit b0">0</div><div class="bit b1">1</div><div class="bit b1">1</div><div class="bit b0">0</div></div>
+  </div>
+  <div class="bv-row">
+    <div class="bv-lbl">mask</div>
+    <div class="bv-bits"><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b1">1</div><div class="bit b0">0</div><div class="bit b0">0</div></div>
+    <div class="br-lbl">00000100 — only bit 2 set</div>
+  </div>
+  <div class="bv-divider"></div>
+  <div class="bv-row">
+    <div class="bv-lbl">result</div>
+    <div class="bv-bits"><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b0">0</div><div class="bit b1">1</div><div class="bit b0">0</div><div class="bit b0">0</div></div>
+    <div class="br-lbl">non-zero — bit 2 IS set</div>
+  </div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Why Masks Matter</div><div class="cl-t">Without a mask, you&#8217;d have to compare the entire register&#8217;s value against every possible combination of other bits. With a mask, ANDing against it cleanly isolates exactly the bit(s) you care about, regardless of what the rest of the register currently holds.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §12 GPIO PROGRAMMING CONCEPTS -->
+<section id="s12" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">12</span>GPIO &amp; Review</div><h2 class="dsh2">GPIO Programming Concepts</h2></div>
+<p><strong>GPIO</strong> stands for <em>General Purpose Input Output</em>&#8202;&#8212;the pins that let a microcontroller talk to the outside world.</p>
+<div class="tw"><table>
+<thead><tr><th>Register</th><th>Controls</th><th>Connected to</th></tr></thead>
+<tbody>
+<tr><td>Direction Register</td><td>Input vs Output mode</td><td>Configures pin behavior</td></tr>
+<tr><td>Output Register</td><td>Drives a pin HIGH or LOW</td><td>LED, motor, relay</td></tr>
+<tr><td>Input Register</td><td>Reads a pin&#8217;s current state</td><td>Button, sensor</td></tr>
+</tbody>
+</table></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Complete GPIO LED + button example</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#define GPIO_ODR (*(volatile unsigned int *)0x40021014)   /* output reg */
+#define GPIO_IDR (*(volatile unsigned int *)0x40021010)   /* input reg  */
+
+/* LED on bit 5 of the output register */
+GPIO_ODR |= (1 &lt;&lt; 5);    /* turn ON  */
+GPIO_ODR &amp;= ~(1 &lt;&lt; 5);   /* turn OFF */
+GPIO_ODR ^= (1 &lt;&lt; 5);    /* toggle   */
+
+/* Button on bit 2 of the input register */
+if(GPIO_IDR &amp; (1 &lt;&lt; 2))
+{
+    /* button pressed */
+}</code></pre></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Same Pattern, Every Peripheral</div><div class="cl-t">Whether it&#8217;s an LED, a motor, a relay, or a status flag, the pattern is identical: define the register&#8217;s address symbolically, then use <code>|=</code>/<code>&amp;=~</code>/<code>^=</code>/<code>&amp;</code> to set, clear, toggle, or check the specific bit that peripheral is wired to.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §13 MISTAKES & BEST PRACTICES (GPIO/VOLATILE/BITS) -->
+<section id="s13" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">13</span>GPIO &amp; Review</div><h2 class="dsh2">Common Mistakes &amp; Best Practices</h2></div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Overwriting the whole register</div><div class="gb-code bad-c">GPIO_ODR = (1 &lt;&lt; 5);
+/* clobbers EVERY other bit's
+   current state! */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Modify only the bit you mean to</div><div class="gb-code gd-c">GPIO_ODR |= (1 &lt;&lt; 5);
+/* every other bit untouched */</div></div>
+</div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Using volatile on ordinary variables</div><div class="gb-code bad-c">volatile int score;
+/* only modified by THIS program —
+   volatile here just disables
+   useful optimizations */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Reserve volatile for true external change</div><div class="gb-code gd-c">int score;
+/* normal variable — compiler
+   can optimize it freely */</div></div>
+</div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Always Verify Bit Positions Against the Datasheet</div><div class="cl-t">A bit number that&#8217;s off by one connects your code to the <em>wrong</em> physical pin or feature entirely. Never guess&#8202;&#8212;always confirm exact bit positions in the microcontroller&#8217;s reference manual before writing register code.</div></div></div>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#9989;</div><h4>Define bit positions with macros</h4><p><code>#define LED_PIN 5</code> instead of a bare <code>5</code> scattered through the code.</p></div>
+  <div class="fcard"><div class="ficon fig">&#9989;</div><h4>Use symbolic register names</h4><p><code>GPIO_ODR</code> reads far clearer than a raw hex literal at every call site.</p></div>
+  <div class="fcard"><div class="ficon fia">&#9989;</div><h4>volatile on every hardware pointer</h4><p>No exceptions for registers&#8202;&#8212;always mark the pointer (or the macro it expands from) <code>volatile</code>.</p></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §14 INTERVIEW QUESTIONS (PART 1) -->
+<section id="s14" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">14</span>GPIO &amp; Review</div><h2 class="dsh2">Interview Questions</h2></div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q1</span><div class="iq-q">What is Embedded C? Is it a different language from Standard C?</div></div>
+  <div class="iq-a">Embedded C is Standard C used to develop software for embedded systems&#8202;&#8212;it is not a different language. It uses the exact same syntax, types, and constructs as Standard C, applied to reading sensors, controlling actuators, and accessing hardware registers instead of files, keyboards, and monitors.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q2</span><div class="iq-q">What is Memory-Mapped I/O?</div></div>
+  <div class="iq-a">A technique where hardware peripheral registers are assigned addresses within the same memory address space the CPU uses for RAM and program memory. This lets the CPU access hardware using the exact same load/store instructions (and the exact same C pointer syntax) it uses for ordinary memory, rather than requiring entirely separate instructions for every peripheral.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q3</span><div class="iq-q">Why are pointers essential in embedded programming?</div></div>
+  <div class="iq-a">Hardware registers are accessed through fixed memory addresses. A pointer is, by definition, a variable that stores a memory address&#8202;&#8212;so pointers are the natural and direct mechanism C provides for reading from and writing to hardware. Without pointers, there would be no way in C to target a specific hardware address at all.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q4</span><div class="iq-q">Why must hardware register pointers be declared volatile?</div></div>
+  <div class="iq-a">A hardware register's value can change independently of the program's own instructions&#8202;&#8212;due to hardware events, interrupts, or DMA. Without <code>volatile</code>, the compiler may assume the value never changes between accesses and optimize away what it thinks are redundant reads, serving a stale cached value instead of the register's actual current state. <code>volatile</code> forces every access to go to real memory.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q5</span><div class="iq-q">Why use bit manipulation (|=, &amp;=~, ^=) instead of directly assigning a whole register?</div></div>
+  <div class="iq-a">A hardware register typically packs multiple independent features into different bits. Directly assigning the whole register (<code>REG = value;</code>) overwrites every bit at once, including bits controlling unrelated features you never meant to touch. Bit operators (<code>|=</code> to set, <code>&amp;= ~</code> to clear, <code>^=</code> to toggle) modify only the specific bit(s) you intend, leaving every other bit's current state untouched.</div>
+</div>
+
+<h3 class="sh">Frequently Asked Questions</h3>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Does volatile make a register access atomic or thread-safe? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">No. <code>volatile</code> only controls whether the compiler is allowed to optimize away or reorder a memory access&#8202;&#8212;it says nothing about atomicity or concurrency safety. Two interrupts (or an interrupt and the main loop) can still race on a <code>volatile</code> variable if the underlying read-modify-write sequence isn't otherwise protected. For true thread-safety on shared hardware resources, you need additional mechanisms like disabling interrupts during the critical section, or hardware-provided atomic operations.</div></div>
+</div>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Why combine const and volatile for some registers? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">Some hardware registers are read-only from software's perspective (the program should never write to them) yet their value still changes due to hardware activity (a status flag the peripheral updates on its own). <code>const</code> documents and enforces the "never write" rule at compile time, while <code>volatile</code> ensures every read goes to real memory rather than a stale cached value. Together they precisely describe a read-only-but-externally-changing register.</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §15 POLLING VS INTERRUPTS -->
+<section id="s15" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">15</span>Interrupts</div><h2 class="dsh2">Polling vs Interrupts</h2></div>
+<p>Suppose a button is wired to a microcontroller. How does the CPU find out when it&#8217;s pressed? There are two fundamentally different strategies.</p>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-o">Polling &#8212; CPU keeps asking</div>
+    <div class="ic-body">while(1)
+{
+    if(GPIO_IDR &amp; (1 &lt;&lt; 2))
+    {
+        /* button pressed */
+    }
+}
+/* CPU constantly checks,
+   over and over, forever */</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-i">Interrupt &#8212; hardware notifies the CPU</div>
+    <div class="ic-body">/* CPU does other work normally */
+/* button press fires hardware */
+/* CPU immediately jumps to ISR */
+void EXTI0_IRQHandler(void)
+{
+    /* handle button */
+}</div>
+  </div>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Property</th><th>Polling</th><th>Interrupt</th></tr></thead>
+<tbody>
+<tr><td>Detection mechanism</td><td>CPU continuously checks</td><td>Hardware notifies the CPU</td></tr>
+<tr><td>CPU time</td><td class="no">Wasted while waiting</td><td class="yes">Free for other work</td></tr>
+<tr><td>Response speed</td><td>Slower, especially with many devices</td><td class="yes">Fast &#8212; immediate notification</td></tr>
+<tr><td>Power consumption</td><td class="no">Higher (CPU always active)</td><td class="yes">Lower (CPU can sleep between events)</td></tr>
+<tr><td>Complexity</td><td class="yes">Simple, easy to debug</td><td>More complex</td></tr>
+</tbody>
+</table></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Polling Still Has Its Place</div><div class="cl-t">For simple, single-device systems, or while learning and debugging, polling&#8217;s simplicity is genuinely valuable. Interrupts become essential as a system grows to handle multiple time-sensitive events efficiently.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §16 INTERRUPT SERVICE ROUTINES -->
+<section id="s16" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">16</span>Interrupts</div><h2 class="dsh2">Interrupt Service Routines (ISR)</h2></div>
+<p>An <strong>ISR</strong> is a function automatically executed by the CPU when a specific interrupt occurs&#8202;&#8212;you never call it directly; the hardware does.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; A minimal ISR that sets a flag</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">volatile int buttonPressed = 0;
+
+void EXTI0_IRQHandler(void)      /* exact name depends on the MCU */
+{
+    buttonPressed = 1;            /* set a flag — that's it */
+}
+
+/* Main loop processes the flag, NOT the ISR itself */
+while(1)
+{
+    if(buttonPressed)
+    {
+        buttonPressed = 0;
+        /* process the button press here, in main code */
+    }
+}</code></pre></div>
+<div class="pipe">
+  <div class="pipe-s"><div class="pipe-n">Interrupt fires</div><div class="pipe-d">hardware event</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">CPU saves state</div><div class="pipe-d">current registers</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s acc"><div class="pipe-n">Execute ISR</div><div class="pipe-d">handler function</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">Restore state</div><div class="pipe-d">registers back</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">Resume program</div><div class="pipe-d">where it left off</div></div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Why buttonPressed Must Be volatile</div><div class="cl-t">The variable is modified by the ISR but read by the main loop&#8202;&#8212;two completely different execution contexts. Without <code>volatile</code>, the compiler might cache the main loop&#8217;s read of <code>buttonPressed</code> and never notice the ISR changed it.</div></div></div>
+<h3 class="sh">Good ISR Practices</h3>
+<div class="tw"><table>
+<thead><tr><th>ISRs should be</th><th>ISRs should avoid</th></tr></thead>
+<tbody>
+<tr><td class="yes">Short</td><td class="no">Long loops</td></tr>
+<tr><td class="yes">Fast</td><td class="no">Dynamic memory allocation</td></tr>
+<tr><td class="yes">Predictable</td><td class="no">Lengthy calculations</td></tr>
+<tr><td></td><td class="no">Blocking delays</td></tr>
+</tbody>
+</table></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Keep the Real Work Out of the ISR</div><div class="cl-t">The pattern above&#8202;&#8212;ISR sets a flag, main loop does the actual processing&#8202;&#8212;is the standard embedded idiom precisely because it keeps the ISR itself minimal. A long-running ISR delays every other interrupt waiting behind it, making the whole system feel sluggish or unresponsive.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §17 INTERRUPT VECTOR TABLE -->
+<section id="s17" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">17</span>Interrupts</div><h2 class="dsh2">Interrupt Vector Table</h2></div>
+<p>Every interrupt source has an associated handler address. The CPU stores all of these addresses together in the <strong>Interrupt Vector Table</strong>&#8202;&#8212;when an interrupt fires, the CPU looks up that source&#8217;s entry and jumps straight to the corresponding ISR.</p>
+<div class="diag">
+<svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:380px;display:block;margin:0 auto" role="img" aria-label="Interrupt vector table mapping interrupt sources to handler functions">
+  <defs><filter id="ds17a" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/></filter></defs>
+  <rect width="500" height="180" rx="10" fill="#F8FAFC"/>
+  <text x="250" y="22" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#374151">Interrupt Vector Table</text>
+  <g filter="url(#ds17a)"><rect x="140" y="34" width="220" height="26" fill="#fff" stroke="#94A3B8" stroke-width="1.2"/></g>
+  <text x="250" y="51" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#374151">Reset &#8594; Reset_Handler()</text>
+  <g filter="url(#ds17a)"><rect x="140" y="60" width="220" height="26" fill="#fff" stroke="#94A3B8" stroke-width="1.2"/></g>
+  <text x="250" y="77" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#374151">Timer &#8594; TIM_IRQHandler()</text>
+  <g filter="url(#ds17a)"><rect x="140" y="86" width="220" height="26" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.6"/></g>
+  <text x="250" y="103" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#4338CA">UART &#8594; UART_IRQHandler()</text>
+  <g filter="url(#ds17a)"><rect x="140" y="112" width="220" height="26" fill="#fff" stroke="#94A3B8" stroke-width="1.2"/></g>
+  <text x="250" y="129" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#374151">GPIO &#8594; EXTI0_IRQHandler()</text>
+  <g filter="url(#ds17a)"><rect x="140" y="138" width="220" height="26" fill="#fff" stroke="#94A3B8" stroke-width="1.2"/></g>
+  <text x="250" y="155" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#374151">ADC &#8594; ADC_IRQHandler()</text>
+</svg>
+<p class="diag-cap">A UART interrupt fires &#8594; the CPU looks up the table &#8594; jumps directly to <code>UART_IRQHandler()</code>.</p>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §18 CODING STANDARDS & MISRA C -->
+<section id="s18" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">18</span>Professional Practice</div><h2 class="dsh2">Embedded Coding Standards &amp; MISRA C</h2></div>
+<p>Professional embedded software follows formal coding standards&#8202;&#8212;published rule sets that catch dangerous patterns before they ship in safety-critical or hard-to-update hardware. Popular standards include <strong>MISRA C</strong>, <strong>CERT C</strong>, and company-specific internal guidelines.</p>
+<h3 class="sh">Why Coding Standards?</h3>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#128274;</div><h4>Safer Code</h4><p>Rules specifically target patterns known to cause real-world hardware bugs and safety incidents.</p></div>
+  <div class="fcard"><div class="ficon fig">&#128295;</div><h4>Easier Maintenance</h4><p>A consistent style across an entire codebase means any engineer can read any file confidently.</p></div>
+  <div class="fcard"><div class="ficon fia">&#128064;</div><h4>Better Readability</h4><p>Descriptive names and consistent structure make intent obvious at a glance.</p></div>
+  <div class="fcard"><div class="ficon fip">&#128030;</div><h4>Fewer Bugs</h4><p>Many standards exist specifically because certain patterns have historically caused field failures.</p></div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#127939;</span><div class="cl-b"><div class="cl-h">MISRA C &#8212; Motor Industry Software Reliability Association</div><div class="cl-t">Originally created for the automotive industry, MISRA C is now widely adopted across aerospace, medical devices, and other safety-critical embedded fields. It defines a set of rules for writing safe, reliable, and maintainable embedded software.</div></div></div>
+<h3 class="sh">Examples of MISRA Guidelines</h3>
+<ul class="bl">
+  <li>Minimize use of global variables.</li>
+  <li>Avoid recursion (stack depth is hard to bound on constrained hardware).</li>
+  <li>Avoid unchecked pointer arithmetic.</li>
+  <li>Use explicit type conversions rather than relying on implicit ones.</li>
+  <li>Always initialize variables.</li>
+  <li>Always check function return values.</li>
+</ul>
+</section>
+<div class="div"></div>
+
+<!-- §19 BEST PRACTICES & PROJECT STRUCTURE -->
+<section id="s19" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">19</span>Professional Practice</div><h2 class="dsh2">Embedded Best Practices &amp; Project Structure</h2></div>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-o">Poor naming</div>
+    <div class="ic-body">int x;
+int a, b;
+delay(500);</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-g">Self-documenting naming</div>
+    <div class="ic-body">uint32_t timerCount;
+int motorSpeed, buttonState;
+#define LED_DELAY_MS 500
+delay(LED_DELAY_MS);</div>
+  </div>
+</div>
+<div class="rgrid">
+  <div class="rcard"><div class="rnb">1</div><div class="rb"><h5>Always initialize variables</h5><p><code>int count = 0;</code> not <code>int count;</code>&#8202;&#8212;eliminate the entire class of garbage-value bugs.</p></div></div>
+  <div class="rcard"><div class="rnb">2</div><div class="rb"><h5>Check function results</h5><p><code>if(fp == NULL) { /* handle error */ }</code> after every call that can fail.</p></div></div>
+  <div class="rcard"><div class="rnb">3</div><div class="rb"><h5>Keep functions small</h5><p><code>readSensor(); processData(); displayResult();</code> instead of one sprawling function.</p></div></div>
+  <div class="rcard"><div class="rnb">4</div><div class="rb"><h5>Document the "why," not the "what"</h5><p><code>/* Configure UART for 115200 baud */</code> explains intent, not a restatement of the code.</p></div></div>
+</div>
+<h3 class="sh">Typical Embedded Project Structure</h3>
+<div class="cblk"><div class="cbar"><span class="clang">A real-world embedded firmware layout</span></div><pre><code class="language-c">Project/
+├── main.c
+├── gpio.c       gpio.h
+├── uart.c       uart.h
+├── adc.c        adc.h
+├── timer.c      timer.h
+├── interrupt.c  interrupt.h
+└── startup.s</code></pre></div>
+<h3 class="sh">Embedded Firmware Development Flow</h3>
+<div class="pipe">
+  <div class="pipe-s"><div class="pipe-n">Requirements</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">Hardware Design</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s acc"><div class="pipe-n">Write Firmware</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">Compile</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">Flash MCU</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s acc"><div class="pipe-n">Test &amp; Debug</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">Deploy</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §20 MISTAKES & MEMORY TRICKS -->
+<section id="s20" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">20</span>Review &amp; Completion</div><h2 class="dsh2">Common Mistakes &amp; Memory Tricks</h2></div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Using delays inside an ISR</div><div class="gb-code bad-c">void TIM_IRQHandler(void) {
+    delay(100);   /* blocks everything! */
+}</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Set a flag, handle it in main</div><div class="gb-code gd-c">volatile int eventFlag = 0;
+void TIM_IRQHandler(void) {
+    eventFlag = 1;   /* fast, no blocking */
+}</div></div>
+</div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Ignoring compiler warnings</div><div class="gb-code bad-c">/* warning: comparison between
+   signed and unsigned —
+   "it still compiles, ship it" */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Treat warnings as potential bugs</div><div class="gb-code gd-c">/* fix the type mismatch —
+   warnings often reveal real,
+   subtle hardware bugs */</div></div>
+</div>
+<div class="mbox">
+  <div class="mltrs">Polling &amp; ISR</div>
+  <div class="mgrid">
+    <div class="mitm"><span class="ml">Polling</span><span class="mw">CPU checks</span></div>
+    <div class="mitm"><span class="ml">Interrupt</span><span class="mw">hardware tells CPU</span></div>
+    <div class="mitm"><span class="ml">ISR</span><span class="mw">runs automatically</span></div>
+  </div>
+  <p class="mph">&#8220;Don&#8217;t ask repeatedly &#8212; wait to be told&#8221;</p>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Concept</th><th>Memory hook</th></tr></thead>
+<tbody>
+<tr><td><code>volatile</code></td><td>Always read memory &#8212; never trust the cache</td></tr>
+<tr><td><code>const</code></td><td>Read-only &#8212; the program can&#8217;t write here</td></tr>
+<tr><td><code>|</code></td><td>Set bit</td></tr>
+<tr><td><code>&amp; ~</code></td><td>Clear bit</td></tr>
+<tr><td><code>^</code></td><td>Toggle bit</td></tr>
+<tr><td><code>&amp;</code> alone</td><td>Check bit</td></tr>
+<tr><td>Bit mask</td><td>One bit at a time, without disturbing the rest</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §21 INTERVIEW QUESTIONS (PART 2) -->
+<section id="s21" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">21</span>Review &amp; Completion</div><h2 class="dsh2">Interview Questions</h2></div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q1</span><div class="iq-q">What's the difference between polling and interrupts?</div></div>
+  <div class="iq-a">Polling has the CPU continuously check a device's status in a loop, wasting CPU cycles while waiting and consuming more power. Interrupts let the hardware notify the CPU only when an actual event occurs, freeing the CPU to do other work in the meantime and responding faster once an event does happen, at the cost of additional design complexity.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q2</span><div class="iq-q">Why should ISRs be kept short?</div></div>
+  <div class="iq-a">A long-running ISR delays the CPU from servicing any other pending interrupts until it finishes&#8202;&#8212;increasing overall system latency and potentially causing missed events on time-sensitive peripherals. The standard idiom is to have the ISR do the absolute minimum (typically just setting a flag or copying a small piece of data) and defer all substantial processing to the main program loop.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q3</span><div class="iq-q">What is an Interrupt Vector Table?</div></div>
+  <div class="iq-a">A table the CPU maintains that maps each interrupt source to the memory address of its corresponding handler (ISR) function. When an interrupt fires, the CPU automatically looks up that source's entry in the table and jumps directly to the associated handler&#8202;&#8212;there's no manual dispatch logic needed in application code.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q4</span><div class="iq-q">Why does professional embedded code follow standards like MISRA C?</div></div>
+  <div class="iq-a">Embedded software often runs in safety-critical, hard-to-update, or resource-constrained environments where bugs can have serious real-world consequences and patching deployed devices may be impossible or extremely costly. Standards like MISRA C codify rules&#8202;&#8212;avoiding recursion, minimizing globals, always checking return values, always initializing variables&#8202;&#8212;that are known from real-world experience to reduce the likelihood of dangerous defects.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q5</span><div class="iq-q">Summarize the complete journey from a button press to LED toggle using an interrupt.</div></div>
+  <div class="iq-a">The button press triggers a hardware interrupt; the CPU finishes its current instruction, saves its state, and consults the interrupt vector table to find the matching ISR address. The CPU jumps to that ISR, which (ideally) does minimal work&#8202;&#8212;perhaps just setting a <code>volatile</code> flag. The CPU restores its saved state and resumes the interrupted code. On its next loop iteration, the main program checks the flag, clears it, and performs the actual LED toggle (e.g. <code>GPIO_ODR ^= (1 &lt;&lt; 5);</code>) using bit manipulation on the output register.</div>
+</div>
+
+<h3 class="sh">Frequently Asked Questions</h3>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Is bare-metal embedded C (no operating system) still relevant today? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">Yes, extensively. Many microcontrollers&#8202;&#8212;especially in cost-sensitive, power-constrained, or safety-critical applications&#8202;&#8212;run with no operating system at all, executing a single firmware binary directly on the hardware. Even systems running an RTOS (Real-Time Operating System) like FreeRTOS still rely on the exact same register-level, bare-metal techniques covered in this chapter underneath the OS abstraction.</div></div>
+</div>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Why do many embedded teams disable interrupts during certain critical sections? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">If a variable is being updated across multiple instructions and an interrupt fires partway through, the ISR could observe (or modify) the variable in an inconsistent, half-updated state&#8202;&#8212;a race condition. Temporarily disabling interrupts around such a critical section guarantees the update completes atomically from the ISR's point of view, at the cost of briefly delaying any interrupts that occur during that window. This is a deliberate, carefully-scoped trade-off, not something to do casually throughout a codebase.</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §22 PRACTICE PROGRAMS -->
+<section id="s22" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">22</span>Review &amp; Completion</div><h2 class="dsh2">Practice Programs</h2></div>
+<div class="pbox"><div class="px-h">&#128994; Easy</div><ul class="pxl">
+  <li>Write a pointer to a register at address <code>0x40000000</code> and print the value it currently holds.</li>
+  <li>Set bit 4 of a register, clear bit 2, toggle bit 7, and check whether bit 1 is set&#8202;&#8212;all in one program.</li>
+  <li>Explain in your own words why a pointer to a hardware register must be marked <code>volatile</code>.</li>
+</ul></div>
+<div class="pbox"><div class="px-h">&#128309; Medium</div><ul class="pxl">
+  <li>Write macros for LED ON and LED OFF using bit masks, then use them to blink an LED in a loop.</li>
+  <li>Write an example demonstrating <code>const volatile</code> on a simulated status register, explaining what each keyword contributes.</li>
+  <li>Draw (or describe step by step) the complete path from a CPU instruction to a physical hardware register.</li>
+</ul></div>
+<div class="pbox"><div class="px-h">&#128308; Challenge</div><ul class="pxl">
+  <li>An LED is connected to bit 6 of a GPIO output register at <code>0x40020014</code>. Define the register, then write code to turn the LED ON, turn it OFF, toggle it, and check whether the bit is currently HIGH&#8202;&#8212;explaining each statement.</li>
+  <li>Design firmware for a push button controlling an LED: use an interrupt for the button, toggle the LED on each press, keep the ISR minimal (just setting a flag), and perform the actual LED control in the main loop. Walk through the complete execution flow from press to toggle.</li>
+</ul></div>
+</section>
+<div class="div"></div>
+
+<!-- §23 CHAPTER SUMMARY -->
+<section id="s23" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">23</span>Review &amp; Completion</div><h2 class="dsh2">Chapter Summary</h2></div>
+<div class="sbox">
+  <div class="sbox-h">&#9989; What you mastered in Chapter 8</div>
+  <ul class="slist">
+    <li>Embedded C is Standard C applied to hardware&#8202;&#8212;not a separate language, just the same syntax controlling registers instead of files and screens.</li>
+    <li>Memory-mapped I/O places hardware registers in the same address space as RAM, so ordinary pointer dereference syntax reads and writes hardware directly.</li>
+    <li>A hardware register write has a physical effect&#8202;&#8212;turning on an LED, energizing a relay, configuring a peripheral.</li>
+    <li><code>volatile</code> forces every access to go to real memory, essential for hardware registers, interrupt-shared variables, and DMA buffers&#8202;&#8212;but it does not provide thread-safety or atomicity.</li>
+    <li><code>const</code> marks data as read-only by the program; <code>const volatile</code> together describe registers that are read-only from software yet still change due to hardware.</li>
+    <li>Bit operators (<code>|=</code> set, <code>&amp;= ~</code> clear, <code>^=</code> toggle, <code>&amp;</code> check) modify individual bits without disturbing the rest of a register&#8202;&#8212;never overwrite a whole register with <code>=</code> when only one bit should change.</li>
+    <li>Bit masks isolate specific bits of interest, regardless of the surrounding bits' current state.</li>
+    <li>GPIO direction, output, and input registers let a microcontroller drive actuators and read sensors using the exact same bit-manipulation patterns.</li>
+    <li>Polling continuously checks for events at the cost of CPU time; interrupts let hardware notify the CPU only when needed, freeing the CPU otherwise.</li>
+    <li>An ISR runs automatically on an interrupt; it should be short, fast, and predictable&#8202;&#8212;defer real work to the main loop via a <code>volatile</code> flag.</li>
+    <li>The Interrupt Vector Table maps each interrupt source to its handler's address, letting the CPU dispatch automatically.</li>
+    <li>Coding standards (MISRA C, CERT C) and disciplined practices&#8202;&#8212;meaningful names, initialized variables, checked return values, small functions&#8202;&#8212;produce safer, more maintainable embedded software.</li>
+  </ul>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §24 COURSE COMPLETE -->
+<section id="s24" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">24</span>Review &amp; Completion</div><h2 class="dsh2">&#127881; Congratulations &#8212; Course Complete!</h2></div>
+<p>You have now completed the entire <strong>C Programming for Embedded Systems</strong> handbook&#8202;&#8212;from your very first <code>printf("Hello World")</code> to reading and writing hardware registers, handling interrupts, and following professional embedded coding standards.</p>
+
+<div class="course-grid">
+  <div class="course-item"><div class="course-check">&#10003;</div><div class="course-txt">Chapter 1 &#8212; Introduction to C</div></div>
+  <div class="course-item"><div class="course-check">&#10003;</div><div class="course-txt">Chapter 2 &#8212; Data Types &amp; Operators</div></div>
+  <div class="course-item"><div class="course-check">&#10003;</div><div class="course-txt">Chapter 3 &#8212; Control Statements</div></div>
+  <div class="course-item"><div class="course-check">&#10003;</div><div class="course-txt">Chapter 4 &#8212; Functions, Arrays &amp; Strings</div></div>
+  <div class="course-item"><div class="course-check">&#10003;</div><div class="course-txt">Chapter 5 &#8212; Pointers &amp; Dynamic Memory</div></div>
+  <div class="course-item"><div class="course-check">&#10003;</div><div class="course-txt">Chapter 6 &#8212; Structures, Unions, Enums &amp; typedef</div></div>
+  <div class="course-item"><div class="course-check">&#10003;</div><div class="course-txt">Chapter 7 &#8212; File Handling &amp; Preprocessor</div></div>
+  <div class="course-item"><div class="course-check">&#10003;</div><div class="course-txt">Chapter 8 &#8212; Embedded C Programming</div></div>
+</div>
+
+<div class="mbox">
+  <div class="mltrs">&#127881; You Did It! &#127881;</div>
+  <p class="mph">From variables to volatile pointers &#8212; eight chapters, one complete foundation in C for embedded systems.</p>
+</div>
+
+<h3 class="sh">&#128640; Recommended Next Learning Path</h3>
+<p>This handbook gave you the complete foundation of the C language as it applies to embedded hardware. Here&#8217;s where most engineers go next:</p>
+<div class="rgrid">
+  <div class="rcard"><div class="rnb">1</div><div class="rb"><h5>Data Structures in C</h5><p>Linked lists, stacks, queues, trees&#8202;&#8212;built directly on the pointers from Chapter 5.</p></div></div>
+  <div class="rcard"><div class="rnb">2</div><div class="rb"><h5>A Real Microcontroller Family</h5><p>STM32, AVR, or PIC&#8202;&#8212;apply every register concept from Chapter 8 on actual hardware.</p></div></div>
+  <div class="rcard"><div class="rnb">3</div><div class="rb"><h5>UART, SPI, I&#178;C Communication</h5><p>The standard protocols for talking to sensors, displays, and other chips.</p></div></div>
+  <div class="rcard"><div class="rnb">4</div><div class="rb"><h5>Timers &amp; PWM</h5><p>Precise timing and motor/LED brightness control using hardware timer registers.</p></div></div>
+  <div class="rcard"><div class="rnb">5</div><div class="rb"><h5>ADC &amp; DAC</h5><p>Converting between the analog and digital worlds&#8202;&#8212;reading real sensors, driving real outputs.</p></div></div>
+  <div class="rcard"><div class="rnb">6</div><div class="rb"><h5>Interrupt Programming (Deep Dive)</h5><p>Going beyond Chapter 8&#8217;s basics into priority levels, nested interrupts, and latency tuning.</p></div></div>
+  <div class="rcard"><div class="rnb">7</div><div class="rb"><h5>RTOS (FreeRTOS)</h5><p>Task scheduling, queues, and semaphores for systems juggling many concurrent responsibilities.</p></div></div>
+  <div class="rcard"><div class="rnb">8</div><div class="rb"><h5>Embedded Linux</h5><p>When your project needs a full OS&#8202;&#8212;device trees, kernel modules, and user-space drivers.</p></div></div>
+  <div class="rcard"><div class="rnb">9</div><div class="rb"><h5>Device Drivers</h5><p>Writing the software layer that lets an OS (or your own firmware) talk to a specific chip.</p></div></div>
+  <div class="rcard"><div class="rnb">10</div><div class="rb"><h5>Bootloaders</h5><p>The code that runs before your application&#8202;&#8212;flashing, recovery, and firmware updates.</p></div></div>
+  <div class="rcard"><div class="rnb">11</div><div class="rb"><h5>ARM Cortex-M Architecture</h5><p>The most widely deployed embedded CPU architecture&#8202;&#8212;understanding it deeply pays off everywhere.</p></div></div>
+  <div class="rcard"><div class="rnb">12</div><div class="rb"><h5>Firmware Design Patterns</h5><p>State machines, the observer pattern, and other proven structures for organizing larger firmware projects.</p></div></div>
+</div>
+
+<div class="cl ct"><span class="cl-ic">&#127942;</span><div class="cl-b"><div class="cl-h">Thank You for Completing This Handbook</div><div class="cl-t">Every concept in this course&#8202;&#8212;variables, control flow, functions, pointers, structures, file handling, and embedded register access&#8202;&#8212;builds directly on the one before it. You now have the complete C foundation that every one of the topics above is built on top of. Go build something real.</div></div></div>
+</section>
+
+</div><!-- end .ca -->
+
+<nav class="chnav">
+  <a class="chn" href="ch7.html">
+    <span class="chn-ar">&#8592;</span>
+    <div><div class="chn-dir">Previous Chapter</div><div class="chn-t">Chapter 7 &#8212; File Handling &amp; Preprocessor</div></div>
+  </a>
+  <a class="chn chn-nxt" href="index.html">
+    <div><div class="chn-dir">Back to Start</div><div class="chn-t">Chapter 1 &#8212; Introduction to C</div></div>
+    <span class="chn-ar">&#8634;</span>
+  </a>
+</nav>
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+<script>
+(function(){
+  const pb = document.getElementById('pgbar');
+  function updPB(){const el=document.documentElement;pb.style.width=Math.min(100,el.scrollTop/(el.scrollHeight-el.clientHeight)*100)+'%';}
+  window.addEventListener('scroll',updPB,{passive:true});
+
+  window.toggleSB=function(){document.getElementById('sb').classList.toggle('open');document.getElementById('ov').classList.toggle('show');};
+
+  window.filterTOC=function(val){const q=val.toLowerCase();document.querySelectorAll('#toc-list a.ta').forEach(el=>{el.style.display=el.textContent.toLowerCase().includes(q)?'':'none';});};
+  document.getElementById('tocSearch').addEventListener('input',function(){filterTOC(this.value);});
+
+  const tocLinks={};
+  document.querySelectorAll('#toc-list a.ta').forEach(a=>{const id=a.getAttribute('href').replace('#','');if(id)tocLinks[id]=a;});
+  const io=new IntersectionObserver(entries=>{entries.forEach(e=>{const a=tocLinks[e.target.id];if(a&&e.isIntersecting){document.querySelectorAll('#toc-list a.active').forEach(x=>x.classList.remove('active'));a.classList.add('active');}});},{rootMargin:'-8% 0px -82% 0px',threshold:0});
+  document.querySelectorAll('section.ds[id]').forEach(s=>io.observe(s));
+
+  window.copyCode=function(btn){const pre=btn.closest('.cblk').querySelector('pre code');if(!pre)return;navigator.clipboard.writeText(pre.innerText).then(()=>{const o=btn.textContent;btn.textContent='Copied!';btn.style.cssText='background:rgba(99,102,241,.22);border-color:#6366F1;color:#6366F1';setTimeout(()=>{btn.textContent=o;btn.style.cssText='';},1800);}).catch(()=>{const s=window.getSelection(),r=document.createRange();r.selectNodeContents(pre);s.removeAllRanges();s.addRange(r);});};
+
+  window.toggleFAQ=function(el){const isOpen=el.classList.contains('open');el.parentElement&&el.parentElement.querySelectorAll('.faq.open').forEach(o=>{if(o!==el)o.classList.remove('open');});el.classList.toggle('open',!isOpen);};
+
+  document.querySelectorAll('#toc-list a.ta').forEach(a=>{a.addEventListener('click',()=>{document.getElementById('sb').classList.remove('open');document.getElementById('ov').classList.remove('show');});});
+  document.querySelectorAll('a[href^="#"]').forEach(anchor=>{anchor.addEventListener('click',function(e){const id=this.getAttribute('href');if(id==='#')return;const t=document.querySelector(id);if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-72,behavior:'smooth'});}});});
+})();
+</script>
+</body>
+</html>

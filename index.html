@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Course Index — Embedded Systems & C Programming. Navigate all modules, notes, and assessments.">
+<title>Course Index — Embedded Systems &amp; C Programming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   DESIGN TOKENS
+══════════════════════════════════════ */
+:root {
+  --deep:#07101E; --dark:#0C1828; --mid:#192A3D; --page:#F1F5FA; --card:#FFFFFF;
+  --cyan:#00C6FF; --cA:rgba(0,198,255,.12); --cAb:rgba(0,198,255,.25);
+  --amber:#F59E0B; --aA:rgba(245,158,11,.10);
+  --green:#10B981; --gA:rgba(16,185,129,.10); --gAb:rgba(16,185,129,.25);
+  --red:#EF4444; --rA:rgba(239,68,68,.08);
+  --purple:#8B5CF6; --pA:rgba(139,92,246,.12);
+  --blue:#2563EB; --bA:rgba(37,99,235,.10);
+  --sky:#0EA5E9; --skA:rgba(14,165,233,.10);
+  --orange:#F97316; --oA:rgba(249,115,22,.10);
+  --t1:#111827; --t2:#374151; --t3:#6B7280; --t4:#9CA3AF;
+  --br:#E5E7EB; --br2:#F3F4F6;
+  --ff:'Space Grotesk',system-ui,sans-serif;
+  --fb:'Inter',system-ui,sans-serif;
+  --fm:'JetBrains Mono','Fira Code',monospace;
+  --r:12px; --rs:8px;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shm:0 4px 16px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.04);
+  --shL:0 12px 40px rgba(0,0,0,.12),0 4px 8px rgba(0,0,0,.06);
+}
+
+/* ══════════════════════════════════════
+   BASE RESET
+══════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--fb);background:var(--page);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{text-decoration:none}
+
+/* ══════════════════════════════════════
+   SCROLL PROGRESS BAR
+══════════════════════════════════════ */
+#pgbar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--cyan),var(--purple));z-index:3000;box-shadow:0 0 10px rgba(0,198,255,.6);transition:width .1s linear}
+
+/* ══════════════════════════════════════
+   TOP NAV
+══════════════════════════════════════ */
+.tnav{position:fixed;top:0;left:0;right:0;height:52px;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;padding:0 28px;z-index:1000;gap:12px}
+.tnav-logo{width:28px;height:28px;background:var(--cA);border:1px solid var(--cAb);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.tnav-brand{font-family:var(--ff);font-size:13.5px;font-weight:800;color:#fff;letter-spacing:.01em;white-space:nowrap}
+.tnav-brand em{color:var(--cyan);font-style:normal}
+.tnav-sep{color:rgba(255,255,255,.12);font-size:18px;font-weight:200;flex-shrink:0}
+.tnav-page{font-size:12px;color:rgba(255,255,255,.28);white-space:nowrap;font-family:var(--fm)}
+.tnav-sp{flex:1}
+.tnav-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:4px 12px;flex-shrink:0}
+.tnav-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(16,185,129,.4)}50%{opacity:.7;box-shadow:0 0 0 4px rgba(16,185,129,0)}}
+.tnav-pill span{font-size:11px;color:rgba(255,255,255,.38);font-family:var(--fm);font-weight:600}
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+.hero{background:var(--deep);padding:82px 64px 72px;position:relative;overflow:hidden;margin-top:52px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 80% -10%,rgba(0,198,255,.10),transparent),radial-gradient(ellipse 60% 80% at -10% 80%,rgba(139,92,246,.08),transparent),linear-gradient(155deg,#07101E 0%,#0C1828 50%,#131E30 100%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.hero-c{position:relative;max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 480px;gap:56px;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(0,198,255,.07);border:1px solid rgba(0,198,255,.18);border-radius:20px;padding:5px 14px;margin-bottom:22px}
+.hero-eyebrow span{font-family:var(--fm);font-size:10.5px;font-weight:700;color:var(--cyan);letter-spacing:.10em;text-transform:uppercase}
+.hero-h1{font-family:var(--ff);font-size:clamp(2rem,3.8vw,3.2rem);font-weight:800;color:#fff;line-height:1.08;letter-spacing:-.03em;margin-bottom:16px}
+.hero-h1 em{color:var(--cyan);font-style:normal}
+.hero-sub{font-size:14.5px;color:rgba(255,255,255,.38);max-width:480px;margin-bottom:38px;line-height:1.70}
+.hero-stats{display:flex;gap:0}
+.hstat{padding:0 28px 0 0;border-right:1px solid rgba(255,255,255,.07)}
+.hstat:first-child{padding-left:0}
+.hstat:last-child{border-right:none}
+.hstat-n{font-family:var(--ff);font-size:2.2rem;font-weight:800;color:#fff;line-height:1;margin-bottom:2px}
+.hstat-n em{color:var(--cyan);font-style:normal}
+.hstat-l{font-size:11px;color:rgba(255,255,255,.30);line-height:1.3;font-family:var(--fm);text-transform:uppercase;letter-spacing:.06em}
+
+/* Hero SVG diagram panel */
+.hero-diagram{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:24px;overflow:hidden}
+
+/* ══════════════════════════════════════
+   SEARCH BAR
+══════════════════════════════════════ */
+.search-section{max-width:1160px;margin:0 auto;padding:38px 64px 0}
+.search-wrap{position:relative;max-width:520px}
+.search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--t4);font-size:15px;pointer-events:none}
+.search-inp{width:100%;background:#fff;border:1.5px solid var(--br);border-radius:10px;color:var(--t1);font-size:14px;font-family:var(--fb);padding:12px 15px 12px 44px;outline:none;box-shadow:var(--shm);transition:border-color .2s,box-shadow .2s}
+.search-inp::placeholder{color:var(--t4)}
+.search-inp:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,198,255,.09)}
+.search-kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:var(--br2);border:1px solid var(--br);border-radius:4px;font-family:var(--fm);font-size:10px;color:var(--t4);padding:2px 6px}
+#noResult{display:none;font-size:14px;color:var(--t3);padding:14px 4px}
+
+/* ══════════════════════════════════════
+   MAIN CONTENT WRAPPER
+══════════════════════════════════════ */
+.content{max-width:1160px;margin:0 auto;padding:40px 64px 90px}
+
+/* ══════════════════════════════════════
+   SECTION HEADERS
+══════════════════════════════════════ */
+.sec-hdr{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-badge{font-family:var(--fm);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);background:var(--cA);border:1px solid rgba(0,198,255,.2);border-radius:4px;padding:3px 9px;white-space:nowrap}
+.sec-title{font-family:var(--ff);font-size:1.4rem;font-weight:800;color:var(--t1);letter-spacing:-.02em;white-space:nowrap}
+.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--br),transparent)}
+
+/* ══════════════════════════════════════
+   QUICK ACCESS STRIP
+══════════════════════════════════════ */
+.qa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:52px}
+.qa-card{background:var(--card);border:1.5px solid var(--br);border-radius:var(--rs);padding:15px 17px;display:flex;align-items:center;gap:13px;transition:all .18s;box-shadow:var(--sh)}
+.qa-card:hover{border-color:var(--qa-accent,var(--cyan));box-shadow:var(--shm);transform:translateY(-2px)}
+.qa-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:var(--qa-bg,var(--cA))}
+.qa-text{flex:1;min-width:0}
+.qa-mod{font-family:var(--fm);font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--t4);margin-bottom:2px}
+.qa-title{font-family:var(--ff);font-size:13px;font-weight:700;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qa-arr{font-size:14px;color:var(--t4);flex-shrink:0;transition:transform .18s,color .18s}
+.qa-card:hover .qa-arr{transform:translateX(3px);color:var(--qa-accent,var(--cyan))}
+
+/* ══════════════════════════════════════
+   DIVIDER
+══════════════════════════════════════ */
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);margin:40px 0}
+
+/* ══════════════════════════════════════
+   MODULE CARDS
+══════════════════════════════════════ */
+.mod-group{margin-bottom:22px}
+.mod-card{background:var(--card);border:1.5px solid var(--br);border-radius:var(--r);box-shadow:var(--shm);overflow:hidden;transition:box-shadow .22s,transform .22s,border-color .22s}
+.mod-card:hover{box-shadow:var(--shL);transform:translateY(-3px)}
+.mod-header{padding:24px 28px 20px;border-bottom:1px solid var(--br2);display:flex;align-items:flex-start;gap:18px}
+.mod-icon-wrap{position:relative;flex-shrink:0}
+.mod-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;border:1px solid var(--mi-border,var(--br))}
+.mod-info{flex:1;min-width:0}
+.mod-num{font-family:var(--fm);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.mod-title-h{font-family:var(--ff);font-size:1.15rem;font-weight:800;color:var(--t1);margin-bottom:5px;letter-spacing:-.01em}
+.mod-desc{font-size:13px;color:var(--t3);line-height:1.55;max-width:560px}
+.mod-meta{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.mod-tag{font-family:var(--fm);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.mod-fc{font-size:11px;color:var(--t4);background:var(--br2);border:1px solid var(--br);border-radius:20px;padding:3px 10px;font-family:var(--fm);white-space:nowrap}
+
+/* ══════════════════════════════════════
+   FILE LINKS GRID
+══════════════════════════════════════ */
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;padding:20px 24px 22px}
+.file-link{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:var(--rs);border:1.5px solid var(--br);background:var(--br2);transition:all .18s}
+.file-link:hover{border-color:var(--fl-accent,var(--cyan));background:var(--fl-bg,var(--cA));transform:translateX(2px);box-shadow:var(--sh)}
+.fl-icon{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;transition:background .18s}
+.fl-body{flex:1;min-width:0}
+.fl-name{font-family:var(--ff);font-size:12.5px;font-weight:700;color:var(--t1);margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-meta{display:flex;align-items:center;gap:5px}
+.fl-type-badge{font-family:var(--fm);font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:1px 5px;border-radius:3px}
+.fl-type-notes{background:rgba(0,198,255,.08);color:#0284C7;border:1px solid rgba(0,198,255,.15)}
+.fl-type-assessment{background:rgba(245,158,11,.08);color:#92400E;border:1px solid rgba(245,158,11,.18)}
+.fl-type-chapter{background:rgba(139,92,246,.08);color:#5B21B6;border:1px solid rgba(139,92,246,.15)}
+.fl-sub{font-size:10px;color:var(--t4);font-family:var(--fm)}
+.fl-arr{font-size:11px;color:var(--t4);flex-shrink:0;transition:transform .18s,color .18s}
+.file-link:hover .fl-arr{transform:translateX(2px);color:var(--fl-accent,var(--cyan))}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+.foot{background:var(--dark);border-top:1px solid rgba(255,255,255,.05);padding:28px 64px}
+.foot-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot-brand{font-family:var(--ff);font-size:13px;font-weight:700;color:rgba(255,255,255,.5)}
+.foot-brand em{color:var(--cyan);font-style:normal}
+.foot-info{font-size:11.5px;color:rgba(255,255,255,.20);font-family:var(--fm)}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media(max-width:1100px){
+  .hero-c{grid-template-columns:1fr;gap:40px}
+  .hero-diagram{display:none}
+  .hero{padding:68px 36px 58px}
+  .search-section{padding:32px 36px 0}
+  .content{padding:34px 36px 70px}
+}
+@media(max-width:768px){
+  .hero{padding:56px 22px 48px}
+  .search-section{padding:28px 22px 0}
+  .content{padding:28px 22px 60px}
+  .mod-header{flex-wrap:wrap;gap:14px}
+  .mod-meta{width:100%}
+  .files{grid-template-columns:1fr 1fr}
+  .hstat{padding:0 18px 0 0}
+  .tnav-pill,.tnav-page{display:none}
+  .foot{padding:22px 22px}
+}
+@media(max-width:520px){
+  .files{grid-template-columns:1fr}
+  .qa-grid{grid-template-columns:1fr}
+  .hero-h1{font-size:1.8rem}
+  .hero-stats{gap:0;flex-wrap:wrap}
+  .hstat{padding:0 16px 0 0;min-width:80px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div id="pgbar"></div>
+
+<!-- TOP NAV -->
+<nav class="tnav" role="navigation" aria-label="Site navigation">
+  <div class="tnav-logo">⚡</div>
+  <span class="tnav-brand">Embedded Systems &amp; <em>C</em></span>
+  <span class="tnav-sep">/</span>
+  <span class="tnav-page">index.html</span>
+  <div class="tnav-sp"></div>
+  <div class="tnav-pill">
+    <span class="tnav-dot"></span>
+    <span>5 modules · 23 files</span>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<header class="hero" role="banner">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-c">
+
+    <!-- Left: Text -->
+    <div>
+      <div class="hero-eyebrow">
+        <span>Course Navigation Index</span>
+      </div>
+      <h1 class="hero-h1">Embedded Systems<br>&amp; <em>C Programming</em></h1>
+      <p class="hero-sub">All module notes, practical guides, and assessments — structured for clear progression from tooling and version control through systems networking and C language fundamentals.</p>
+      <div class="hero-stats">
+        <div class="hstat" style="padding-left:0;padding-right:26px">
+          <div class="hstat-n"><em>5</em></div>
+          <div class="hstat-l">Modules</div>
+        </div>
+        <div class="hstat" style="padding:0 26px">
+          <div class="hstat-n">23</div>
+          <div class="hstat-l">Total Files</div>
+        </div>
+        <div class="hstat" style="padding:0 26px">
+          <div class="hstat-n">4</div>
+          <div class="hstat-l">Assessments</div>
+        </div>
+        <div class="hstat" style="padding-left:26px;border:none">
+          <div class="hstat-n">19</div>
+          <div class="hstat-l">Notes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: SVG Learning Path Diagram -->
+    <div class="hero-diagram" aria-label="Course learning path from Module 0.2 to 1.1">
+      <svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block" role="img" aria-label="Linear learning path diagram showing all five modules in sequence">
+        <defs>
+          <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#00C6FF" flood-opacity="0.25"/>
+          </filter>
+          <filter id="ds" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.15"/>
+          </filter>
+          <linearGradient id="pathGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#00C6FF" stop-opacity="0.6"/>
+            <stop offset="1" stop-color="#8B5CF6" stop-opacity="0.6"/>
+          </linearGradient>
+          <marker id="arH" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L6,3 L0,6 Z" fill="rgba(255,255,255,0.25)"/>
+          </marker>
+          <style>
+            .mlbl{font-family:Space Grotesk,system-ui,sans-serif;font-size:13px;font-weight:800;fill:#ffffff}
+            .msub{font-family:Inter,system-ui,sans-serif;font-size:10px;fill:rgba(255,255,255,0.45)}
+            .mnum{font-family:JetBrains Mono,monospace;font-size:9.5px;font-weight:700;letter-spacing:.08em;fill:rgba(255,255,255,0.30)}
+            .mfc{font-family:JetBrains Mono,monospace;font-size:8.5px;fill:rgba(255,255,255,0.35)}
+          </style>
+        </defs>
+
+        <!-- Vertical spine -->
+        <line x1="32" y1="30" x2="32" y2="295" stroke="url(#pathGrad)" stroke-width="2" stroke-dasharray="4 4"/>
+
+        <!-- MODULE 0.2 -->
+        <circle cx="32" cy="36" r="7" fill="#0EA5E9" filter="url(#glow)"/>
+        <g filter="url(#ds)">
+          <rect x="54" y="20" width="352" height="46" rx="9" fill="rgba(14,165,233,0.12)" stroke="rgba(14,165,233,0.30)" stroke-width="1.2"/>
+        </g>
+        <text x="74" y="40" class="mnum" fill="rgba(14,165,233,0.8)">MODULE 0.2</text>
+        <text x="74" y="55" class="mlbl">Development Environment Setup</text>
+        <text x="350" y="49" class="mfc" text-anchor="end">2 files</text>
+
+        <!-- Arrow -->
+        <line x1="32" y1="43" x2="32" y2="88" stroke="url(#pathGrad)" stroke-width="2" marker-end="url(#arH)"/>
+
+        <!-- MODULE 0.3 -->
+        <circle cx="32" cy="95" r="7" fill="#10B981" filter="url(#glow)"/>
+        <g filter="url(#ds)">
+          <rect x="54" y="79" width="352" height="46" rx="9" fill="rgba(16,185,129,0.10)" stroke="rgba(16,185,129,0.28)" stroke-width="1.2"/>
+        </g>
+        <text x="74" y="99" class="mnum" fill="rgba(16,185,129,0.8)">MODULE 0.3</text>
+        <text x="74" y="114" class="mlbl">Git &amp; GitHub Version Control</text>
+        <text x="350" y="108" class="mfc" text-anchor="end">5 files</text>
+
+        <!-- Arrow -->
+        <line x1="32" y1="102" x2="32" y2="148" stroke="url(#pathGrad)" stroke-width="2" marker-end="url(#arH)"/>
+
+        <!-- MODULE 0.4 -->
+        <circle cx="32" cy="155" r="7" fill="#F97316" filter="url(#glow)"/>
+        <g filter="url(#ds)">
+          <rect x="54" y="139" width="352" height="46" rx="9" fill="rgba(249,115,22,0.10)" stroke="rgba(249,115,22,0.28)" stroke-width="1.2"/>
+        </g>
+        <text x="74" y="159" class="mnum" fill="rgba(249,115,22,0.8)">MODULE 0.4</text>
+        <text x="74" y="174" class="mlbl">Linux Command Line Interface</text>
+        <text x="350" y="168" class="mfc" text-anchor="end">3 files</text>
+
+        <!-- Arrow -->
+        <line x1="32" y1="162" x2="32" y2="208" stroke="url(#pathGrad)" stroke-width="2" marker-end="url(#arH)"/>
+
+        <!-- MODULE 0.5 -->
+        <circle cx="32" cy="215" r="7" fill="#2563EB" filter="url(#glow)"/>
+        <g filter="url(#ds)">
+          <rect x="54" y="199" width="352" height="46" rx="9" fill="rgba(37,99,235,0.10)" stroke="rgba(37,99,235,0.28)" stroke-width="1.2"/>
+        </g>
+        <text x="74" y="219" class="mnum" fill="rgba(99,150,235,0.9)">MODULE 0.5</text>
+        <text x="74" y="234" class="mlbl">Networking Fundamentals</text>
+        <text x="350" y="228" class="mfc" text-anchor="end">5 files</text>
+
+        <!-- Arrow -->
+        <line x1="32" y1="222" x2="32" y2="265" stroke="url(#pathGrad)" stroke-width="2" marker-end="url(#arH)"/>
+
+        <!-- MODULE 1.1 -->
+        <circle cx="32" cy="272" r="9" fill="#00C6FF" filter="url(#glow)"/>
+        <g filter="url(#ds)">
+          <rect x="54" y="254" width="352" height="52" rx="9" fill="rgba(0,198,255,0.10)" stroke="rgba(0,198,255,0.35)" stroke-width="1.5"/>
+        </g>
+        <text x="74" y="272" class="mnum" fill="rgba(0,198,255,0.85)">MODULE 1.1</text>
+        <text x="74" y="287" class="mlbl">C Programming for Embedded Systems</text>
+        <text x="350" y="281" class="mfc" text-anchor="end">8 files</text>
+        <!-- star for largest -->
+        <text x="406" y="286" font-size="11" fill="#F59E0B" text-anchor="middle">★</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════
+     SEARCH
+══════════════════════════════════════ -->
+<div class="search-section">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input
+      type="search"
+      class="search-inp"
+      id="searchInp"
+      placeholder="Search modules, topics, or file names…"
+      aria-label="Search course modules and files"
+      oninput="filterContent(this.value)"
+      autocomplete="off">
+    <span class="search-kbd">/ to focus</span>
+  </div>
+  <p id="noResult" role="status" aria-live="polite">No results matched your search.</p>
+</div>
+
+<!-- ══════════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════════ -->
+<main class="content" id="main" role="main">
+
+  <!-- QUICK JUMP -->
+  <div class="sec-hdr">
+    <span class="sec-badge">Quick Jump</span>
+    <span class="sec-title">Start Here</span>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="qa-grid" id="qaGrid">
+    <a class="qa-card" href="0.2/module-0.2-notes.html" style="--qa-accent:#0EA5E9;--qa-bg:rgba(14,165,233,.10)" data-search="0.2 environment setup notes">
+      <div class="qa-icon" style="background:rgba(14,165,233,.10)">🖥️</div>
+      <div class="qa-text">
+        <div class="qa-mod">Module 0.2</div>
+        <div class="qa-title">Environment Setup — Notes</div>
+      </div>
+      <span class="qa-arr">→</span>
+    </a>
+    <a class="qa-card" href="0.3/module-0.3-1.html" style="--qa-accent:#10B981;--qa-bg:rgba(16,185,129,.10)" data-search="0.3 git basics beginner">
+      <div class="qa-icon" style="background:rgba(16,185,129,.10)">🌿</div>
+      <div class="qa-text">
+        <div class="qa-mod">Module 0.3 · Part 1</div>
+        <div class="qa-title">Git Basics — Start Here</div>
+      </div>
+      <span class="qa-arr">→</span>
+    </a>
+    <a class="qa-card" href="0.4/module-0.4-1.html" style="--qa-accent:#F97316;--qa-bg:rgba(249,115,22,.10)" data-search="0.4 linux cli part 1">
+      <div class="qa-icon" style="background:rgba(249,115,22,.10)">🐧</div>
+      <div class="qa-text">
+        <div class="qa-mod">Module 0.4 · Part 1</div>
+        <div class="qa-title">Linux CLI — OS to Disk Usage</div>
+      </div>
+      <span class="qa-arr">→</span>
+    </a>
+    <a class="qa-card" href="0.5/module-0.5-1.html" style="--qa-accent:#2563EB;--qa-bg:rgba(37,99,235,.10)" data-search="0.5 networking physical layer">
+      <div class="qa-icon" style="background:rgba(37,99,235,.10)">🌐</div>
+      <div class="qa-text">
+        <div class="qa-mod">Module 0.5 · Part 1</div>
+        <div class="qa-title">Networking — Physical Layer</div>
+      </div>
+      <span class="qa-arr">→</span>
+    </a>
+    <a class="qa-card" href="1.1/module-1.1-1.html" style="--qa-accent:#00C6FF;--qa-bg:rgba(0,198,255,.10)" data-search="1.1 introduction to C chapter 1">
+      <div class="qa-icon" style="background:rgba(0,198,255,.10)">⚙️</div>
+      <div class="qa-text">
+        <div class="qa-mod">Module 1.1 · Chapter 1</div>
+        <div class="qa-title">Introduction to C Language</div>
+      </div>
+      <span class="qa-arr">→</span>
+    </a>
+    <a class="qa-card" href="0.3/module-0.3-assessment-1.html" style="--qa-accent:#F59E0B;--qa-bg:rgba(245,158,11,.10)" data-search="0.3 assessment git github">
+      <div class="qa-icon" style="background:rgba(245,158,11,.10)">📋</div>
+      <div class="qa-text">
+        <div class="qa-mod">Assessments</div>
+        <div class="qa-title">Git &amp; GitHub Assessment 1</div>
+      </div>
+      <span class="qa-arr">→</span>
+    </a>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- ALL MODULES -->
+  <div class="sec-hdr">
+    <span class="sec-badge">All Modules</span>
+    <span class="sec-title">Complete Index</span>
+    <div class="sec-line"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MODULE 0.2
+  ══════════════════════════════════════ -->
+  <div class="mod-group" id="mod02" data-search="0.2 development environment setup tools installation vscode gcc compiler">
+    <div class="mod-card" style="--mi-border:rgba(14,165,233,.25)">
+      <div class="mod-header">
+        <div class="mod-icon-wrap">
+          <div class="mod-icon" style="background:rgba(14,165,233,.10);border-color:rgba(14,165,233,.25)">🖥️</div>
+        </div>
+        <div class="mod-info">
+          <div class="mod-num" style="color:#0EA5E9">Module 0.2 · Development Environment</div>
+          <div class="mod-title-h">Module 0.2</div>
+          <div class="mod-desc">Tools installation, IDE configuration, compiler setup, and an introductory assessment to validate your development environment is correctly configured and ready for embedded systems work.</div>
+        </div>
+        <div class="mod-meta">
+          <span class="mod-tag" style="background:rgba(14,165,233,.10);color:#0284C7;border:1px solid rgba(14,165,233,.2)">0.2</span>
+          <span class="mod-fc">2 files</span>
+        </div>
+      </div>
+      <div class="files">
+        <a class="file-link" href="0.2/module-0.2-notes.html" style="--fl-accent:#0EA5E9;--fl-bg:rgba(14,165,233,.07)">
+          <div class="fl-icon" style="background:rgba(14,165,233,.10)">📄</div>
+          <div class="fl-body">
+            <div class="fl-name">module-0.2-notes.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-notes">Notes</span>
+              <span class="fl-sub">Full reference</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+        <a class="file-link" href="0.2/module-0.2-assessment.html" style="--fl-accent:#0EA5E9;--fl-bg:rgba(14,165,233,.07)">
+          <div class="fl-icon" style="background:rgba(245,158,11,.10)">📋</div>
+          <div class="fl-body">
+            <div class="fl-name">module-0.2-assessment.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-assessment">Assessment</span>
+              <span class="fl-sub">Q &amp; A</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MODULE 0.3
+  ══════════════════════════════════════ -->
+  <div class="mod-group" id="mod03" data-search="0.3 git github version control branching pull request yaml actions fork submodule workflow ci cd">
+    <div class="mod-card" style="--mi-border:rgba(16,185,129,.25)">
+      <div class="mod-header">
+        <div class="mod-icon-wrap">
+          <div class="mod-icon" style="background:rgba(16,185,129,.10);border-color:rgba(16,185,129,.25)">🌿</div>
+        </div>
+        <div class="mod-info">
+          <div class="mod-num" style="color:#10B981">Module 0.3 · Version Control</div>
+          <div class="mod-title-h">Module 0.3</div>
+          <div class="mod-desc">From basic commits and branching strategies through GitHub Actions and YAML pipelines to advanced Git workflows — forks, pull requests, submodules, and branch protection. Includes two hands-on assessments.</div>
+        </div>
+        <div class="mod-meta">
+          <span class="mod-tag" style="background:rgba(16,185,129,.10);color:#059669;border:1px solid rgba(16,185,129,.22)">0.3</span>
+          <span class="mod-fc">5 files</span>
+        </div>
+      </div>
+      <div class="files">
+        <a class="file-link" href="0.3/module-0.3-1.html" style="--fl-accent:#10B981;--fl-bg:rgba(16,185,129,.07)">
+          <div class="fl-icon" style="background:rgba(16,185,129,.10)">📄</div>
+          <div class="fl-body">
+            <div class="fl-name">module-0.3-1.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-notes">Notes</span>
+              <span class="fl-sub">Beginner · commits · branches</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+        <a class="file-link" href="0.3/module-0.3-2.html" style="--fl-accent:#10B981;--fl-bg:rgba(16,185,129,.07)">
+          <div class="fl-icon" style="background:rgba(16,185,129,.10)">📄</div>
+          <div class="fl-body">
+            <div class="fl-name">module-0.3-2.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-notes">Notes</span>
+              <span class="fl-sub">YAML · CI/CD workflows</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+        <a class="file-link" href="0.3/module-0.3-3.html" style="--fl-accent:#10B981;--fl-bg:rgba(16,185,129,.07)">
+          <div class="fl-icon" style="background:rgba(16,185,129,.10)">📄</div>
+          <div class="fl-body">
+            <div class="fl-name">module-0.3-3.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-notes">Notes</span>
+              <span class="fl-sub">Forks · PRs · submodules</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+        <a class="file-link" href="0.3/module-0.3-assessment-1.html" style="--fl-accent:#F59E0B;--fl-bg:rgba(245,158,11,.07)">
+          <div class="fl-icon" style="background:rgba(245,158,11,.10)">📋</div>
+          <div class="fl-body">
+            <div class="fl-name">module-0.3-assessment-1.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-assessment">Assessment</span>
+              <span class="fl-sub">Git &amp; GitHub Q&amp;A</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+        <a class="file-link" href="0.3/module-0.3-assessment-2.html" style="--fl-accent:#F59E0B;--fl-bg:rgba(245,158,11,.07)">
+          <div class="fl-icon" style="background:rgba(245,158,11,.10)">📋</div>
+          <div class="fl-body">
+            <div class="fl-name">module-0.3-assessment-2.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-assessment">Assessment</span>
+              <span class="fl-sub">Screenshots · practical</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MODULE 0.4
+  ══════════════════════════════════════ -->
+  <div class="mod-group" id="mod04" data-search="0.4 linux cli command line bash scripting terminal tmux serial uart hardware processes permissions disk filesystem">
+    <div class="mod-card" style="--mi-border:rgba(249,115,22,.25)">
+      <div class="mod-header">
+        <div class="mod-icon-wrap">
+          <div class="mod-icon" style="background:rgba(249,115,22,.10);border-color:rgba(249,115,22,.25)">🐧</div>
+        </div>
+        <div class="mod-info">
+          <div class="mod-num" style="color:#F97316">Module 0.4 · Linux CLI</div>
+          <div class="mod-title-h">Module 0.4</div>
+          <div class="mod-desc">Complete Linux CLI guide — OS concepts, filesystem navigation, disk usage, process management, file permissions, bash scripting, tmux multiplexing, serial/UART communication, and hardware utilities. Plus a practical assessment.</div>
+        </div>
+        <div class="mod-meta">
+          <span class="mod-tag" style="background:rgba(249,115,22,.10);color:#C2410C;border:1px solid rgba(249,115,22,.22)">0.4</span>
+          <span class="mod-fc">3 files</span>
+        </div>
+      </div>
+      <div class="files">
+        <a class="file-link" href="0.4/module-0.4-1.html" style="--fl-accent:#F97316;--fl-bg:rgba(249,115,22,.07)">
+          <div class="fl-icon" style="background:rgba(249,115,22,.10)">📄</div>
+          <div class="fl-body">
+            <div class="fl-name">module-0.4-1.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-notes">Notes</span>
+              <span class="fl-sub">Parts 1–3 · filesystem · nav</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+        <a class="file-link" href="0.4/module-0.4-2.html" style="--fl-accent:#F97316;--fl-bg:rgba(249,115,22,.07)">
+          <div class="fl-icon" style="background:rgba(249,115,22,.10)">📄</div>
+          <div class="fl-body">
+            <div class="fl-name">module-0.4-2.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-notes">Notes</span>
+              <span class="fl-sub">Parts 4–6 · bash · tmux · UART</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+        <a class="file-link" href="0.4/module-0.4-assessment.html" style="--fl-accent:#F59E0B;--fl-bg:rgba(245,158,11,.07)">
+          <div class="fl-icon" style="background:rgba(245,158,11,.10)">📋</div>
+          <div class="fl-body">
+            <div class="fl-name">module-0.4-assessment.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-assessment">Assessment</span>
+              <span class="fl-sub">Linux CLI Q&amp;A</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MODULE 0.5
+  ══════════════════════════════════════ -->
+  <div class="mod-group" id="mod05" data-search="0.5 networking fundamentals IP addressing subnetting protocols routing VLAN physical layer cables signals TCP UDP OSI model">
+    <div class="mod-card" style="--mi-border:rgba(37,99,235,.25)">
+      <div class="mod-header">
+        <div class="mod-icon-wrap">
+          <div class="mod-icon" style="background:rgba(37,99,235,.10);border-color:rgba(37,99,235,.25)">🌐</div>
+        </div>
+        <div class="mod-info">
+          <div class="mod-num" style="color:#2563EB">Module 0.5 · Networking</div>
+          <div class="mod-title-h">Module 0.5</div>
+          <div class="mod-desc">Five-part deep dive into networking for embedded systems — from physical layer cables and signals through IP addressing and subnetting, protocols, routing algorithms, VLANs, and advanced network architecture concepts.</div>
+        </div>
+        <div class="mod-meta">
+          <span class="mod-tag" style="background:rgba(37,99,235,.10);color:#1D4ED8;border:1px solid rgba(37,99,235,.22)">0.5</span>
+          <span class="mod-fc">5 files</span>
+        </div>
+      </div>
+      <div class="files">
+        <a class="file-link" href="0.5/module-0.5-1.html" style="--fl-accent:#2563EB;--fl-bg:rgba(37,99,235,.07)">
+          <div class="fl-icon" style="background:rgba(37,99,235,.10)">📄</div>
+          <div class="fl-body">
+            <div class="fl-name">module-0.5-1.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-notes">Notes</span>
+              <span class="fl-sub">Cables · signals · media</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+        <a class="file-link" href="0.5/module-0.5-2.html" style="--fl-accent:#2563EB;--fl-bg:rgba(37,99,235,.07)">
+          <div class="fl-icon" style="background:rgba(37,99,235,.10)">📄</div>
+          <div class="fl-body">
+            <div class="fl-name">module-0.5-2.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-notes">Notes</span>
+              <span class="fl-sub">IPv4 · IPv6 · subnetting</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+        <a class="file-link" href="0.5/module-0.5-3.html" style="--fl-accent:#2563EB;--fl-bg:rgba(37,99,235,.07)">
+          <div class="fl-icon" style="background:rgba(37,99,235,.10)">📄</div>
+          <div class="fl-body">
+            <div class="fl-name">module-0.5-3.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-notes">Notes</span>
+              <span class="fl-sub">TCP/UDP · VLAN · routing</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+        <a class="file-link" href="0.5/module-0.5-4.html" style="--fl-accent:#2563EB;--fl-bg:rgba(37,99,235,.07)">
+          <div class="fl-icon" style="background:rgba(37,99,235,.10)">📄</div>
+          <div class="fl-body">
+            <div class="fl-name">module-0.5-4.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-notes">Notes</span>
+              <span class="fl-sub">Advanced networking</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+        <a class="file-link" href="0.5/module-0.5-5.html" style="--fl-accent:#2563EB;--fl-bg:rgba(37,99,235,.07)">
+          <div class="fl-icon" style="background:rgba(37,99,235,.10)">📄</div>
+          <div class="fl-body">
+            <div class="fl-name">module-0.5-5.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-notes">Notes</span>
+              <span class="fl-sub">Advanced networking</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MODULE 1.1
+  ══════════════════════════════════════ -->
+  <div class="mod-group" id="mod11" data-search="1.1 C programming embedded systems introduction data types variables operators control flow functions arrays pointers structures file io chapter">
+    <div class="mod-card" style="--mi-border:rgba(0,198,255,.28)">
+      <div class="mod-header">
+        <div class="mod-icon-wrap">
+          <div class="mod-icon" style="background:rgba(0,198,255,.10);border-color:rgba(0,198,255,.28)">⚙️</div>
+        </div>
+        <div class="mod-info">
+          <div class="mod-num" style="color:#00C6FF">Module 1.1 · C Language</div>
+          <div class="mod-title-h">Module 1.1</div>
+          <div class="mod-desc">The flagship C programming course — eight chapters covering the complete language from history and syntax through data types, control flow, functions, arrays, pointers, structures, and file I/O with embedded hardware focus throughout.</div>
+        </div>
+        <div class="mod-meta">
+          <span class="mod-tag" style="background:rgba(0,198,255,.10);color:#0284C7;border:1px solid rgba(0,198,255,.22)">1.1</span>
+          <span class="mod-fc" style="color:#00C6FF;border-color:rgba(0,198,255,.2);background:rgba(0,198,255,.07)">8 chapters</span>
+        </div>
+      </div>
+      <div class="files" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">
+        <a class="file-link" href="1.1/module-1.1-1.html" style="--fl-accent:#00C6FF;--fl-bg:rgba(0,198,255,.07)">
+          <div class="fl-icon" style="background:rgba(0,198,255,.10)">📘</div>
+          <div class="fl-body">
+            <div class="fl-name">module-1.1-1.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-chapter">Chapter</span>
+              <span class="fl-sub">History · structure · tokens</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+        <a class="file-link" href="1.1/module-1.1-2.html" style="--fl-accent:#00C6FF;--fl-bg:rgba(0,198,255,.07)">
+          <div class="fl-icon" style="background:rgba(0,198,255,.10)">📘</div>
+          <div class="fl-body">
+            <div class="fl-name">module-1.1-2.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-chapter">Chapter</span>
+              <span class="fl-sub">Types · variables · operators</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+        <a class="file-link" href="1.1/module-1.1-3.html" style="--fl-accent:#00C6FF;--fl-bg:rgba(0,198,255,.07)">
+          <div class="fl-icon" style="background:rgba(0,198,255,.10)">📘</div>
+          <div class="fl-body">
+            <div class="fl-name">module-1.1-3.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-chapter">Chapter</span>
+              <span class="fl-sub">if · loops · switch</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+        <a class="file-link" href="1.1/module-1.1-4.html" style="--fl-accent:#00C6FF;--fl-bg:rgba(0,198,255,.07)">
+          <div class="fl-icon" style="background:rgba(0,198,255,.10)">📘</div>
+          <div class="fl-body">
+            <div class="fl-name">module-1.1-4.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-chapter">Chapter</span>
+              <span class="fl-sub">Scope · recursion · headers</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+        <a class="file-link" href="1.1/module-1.1-5.html" style="--fl-accent:#00C6FF;--fl-bg:rgba(0,198,255,.07)">
+          <div class="fl-icon" style="background:rgba(0,198,255,.10)">📘</div>
+          <div class="fl-body">
+            <div class="fl-name">module-1.1-5.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-chapter">Chapter</span>
+              <span class="fl-sub">1D · 2D arrays · strings</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+        <a class="file-link" href="1.1/module-1.1-6.html" style="--fl-accent:#00C6FF;--fl-bg:rgba(0,198,255,.07)">
+          <div class="fl-icon" style="background:rgba(0,198,255,.10)">📘</div>
+          <div class="fl-body">
+            <div class="fl-name">module-1.1-6.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-chapter">Chapter</span>
+              <span class="fl-sub">Memory · arithmetic · ptrs</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+        <a class="file-link" href="1.1/module-1.1-7.html" style="--fl-accent:#00C6FF;--fl-bg:rgba(0,198,255,.07)">
+          <div class="fl-icon" style="background:rgba(0,198,255,.10)">📘</div>
+          <div class="fl-body">
+            <div class="fl-name">module-1.1-7.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-chapter">Chapter</span>
+              <span class="fl-sub">structs · unions · enums</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+        <a class="file-link" href="1.1/module-1.1-8.html" style="--fl-accent:#00C6FF;--fl-bg:rgba(0,198,255,.07)">
+          <div class="fl-icon" style="background:rgba(0,198,255,.10)">📘</div>
+          <div class="fl-body">
+            <div class="fl-name">module-1.1-8.html</div>
+            <div class="fl-meta">
+              <span class="fl-type-badge fl-type-chapter">Chapter</span>
+              <span class="fl-sub">Files · streams · embedded</span>
+            </div>
+          </div>
+          <span class="fl-arr">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</main><!-- end main -->
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer class="foot" role="contentinfo">
+  <div class="foot-inner">
+    <span class="foot-brand">⚡ Embedded Systems &amp; <em>C Programming</em></span>
+    <span class="foot-info">5 modules · 23 files · 4 assessments · 19 notes</span>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ── Scroll progress bar ── */
+  const pb = document.getElementById('pgbar');
+  function updateProgress() {
+    const d = document.documentElement;
+    const pct = (d.scrollTop / (d.scrollHeight - d.clientHeight)) * 100 || 0;
+    pb.style.width = Math.min(pct, 100) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  /* ── Search / filter ── */
+  const modGroups = [...document.querySelectorAll('.mod-group')];
+  const qaCards   = [...document.querySelectorAll('#qaGrid .qa-card')];
+  const noResult  = document.getElementById('noResult');
+
+  window.filterContent = function (raw) {
+    const q = raw.trim().toLowerCase();
+    let anyMod = false;
+
+    modGroups.forEach(g => {
+      const haystack = (g.dataset.search || '') + ' ' + g.textContent;
+      const match = !q || haystack.toLowerCase().includes(q);
+      g.style.display = match ? '' : 'none';
+      if (match) anyMod = true;
+    });
+
+    qaCards.forEach(c => {
+      const haystack = (c.dataset.search || '') + ' ' + c.textContent;
+      c.style.display = (!q || haystack.toLowerCase().includes(q)) ? '' : 'none';
+    });
+
+    noResult.style.display = (!q || anyMod) ? 'none' : 'block';
+  };
+
+  /* ── Keyboard shortcut: "/" focuses search ── */
+  document.addEventListener('keydown', function (e) {
+    const inp = document.getElementById('searchInp');
+    if (e.key === '/' && document.activeElement !== inp) {
+      e.preventDefault();
+      inp.focus();
+      inp.select();
+    }
+    if (e.key === 'Escape' && document.activeElement === inp) {
+      inp.blur();
+      inp.value = '';
+      window.filterContent('');
+    }
+  });
+})();
+</script>
+</body>
+</html>

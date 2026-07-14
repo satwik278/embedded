@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git &amp; GitHub — Advanced Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+<style>
+:root{--deep:#07101E;--dark:#0C1828;--page:#F1F5FA;--ch:#06B6D4;--chA:rgba(6,182,212,.10);--chAb:rgba(6,182,212,.28);--green:#10B981;--gA:rgba(16,185,129,.10);--gAb:rgba(16,185,129,.25);--amber:#F59E0B;--aA:rgba(245,158,11,.10);--red:#EF4444;--rA:rgba(239,68,68,.08);--purple:#8B5CF6;--pA:rgba(139,92,246,.12);--t1:#111827;--t2:#374151;--t3:#6B7280;--t4:#9CA3AF;--br:#E5E7EB;--br2:#F3F4F6;--ff:'Space Grotesk',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif;--fm:'JetBrains Mono',monospace;--sw:268px;--r:12px;--rs:8px;--sh:0 1px 3px rgba(0,0,0,.06);--shm:0 4px 16px rgba(0,0,0,.07)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}body{font-family:var(--fb);background:var(--page);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+#pgbar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--ch),#10B981);z-index:2000;box-shadow:0 0 8px rgba(6,182,212,.6);transition:width .1s linear}
+.tnav{position:fixed;top:0;left:0;right:0;height:52px;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;padding:0 20px;z-index:1000;gap:10px}
+.tnav-brand{font-family:var(--ff);font-size:14px;font-weight:700;color:var(--ch);letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
+.tnav-sep{color:rgba(255,255,255,.18);font-size:12px}.tnav-page{font-size:12px;color:rgba(255,255,255,.35);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tnav-sp{flex:1}
+.tnav-sbox{position:relative;flex-shrink:0}.tnav-si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.22);font-size:12px;pointer-events:none}
+.tnav-s{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:6px;color:rgba(255,255,255,.8);font-size:12.5px;padding:5px 10px 5px 30px;outline:none;width:170px;transition:border-color .2s}
+.tnav-s:focus{border-color:var(--ch)}.tnav-s::placeholder{color:rgba(255,255,255,.22)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:rgba(255,255,255,.55);font-size:15px;padding:5px 8px;cursor:pointer}
+.wrap{display:flex;padding-top:52px;min-height:100vh}
+.sb{position:fixed;top:52px;left:0;bottom:0;width:var(--sw);background:var(--dark);overflow-y:auto;z-index:900;border-right:1px solid rgba(255,255,255,.04);transition:transform .3s;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.07) transparent}
+.sbi{padding:14px 0 80px}.tg{margin-bottom:2px}
+.tgl{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.18);padding:14px 16px 4px;display:block}
+.ta{display:flex;align-items:center;gap:7px;padding:5px 16px;font-size:11.5px;color:rgba(255,255,255,.4);text-decoration:none;border-left:2px solid transparent;transition:color .15s,background .15s,border-color .15s;line-height:1.35}
+.ta:hover{color:rgba(255,255,255,.75);background:rgba(255,255,255,.04)}
+.ta.active{color:var(--ch);border-left-color:var(--ch);background:rgba(6,182,212,.06)}
+.tn{font-size:10px;font-weight:700;font-family:var(--fm);color:rgba(255,255,255,.35);min-width:26px;text-align:right}.ta.active .tn{color:rgba(6,182,212,.55)}
+.ov{display:none;position:fixed;inset:52px 0 0 0;background:rgba(7,16,30,.75);z-index:850;backdrop-filter:blur(2px)}.ov.show{display:block}
+.main{margin-left:var(--sw);flex:1;min-width:0}
+.hero{background:var(--deep);position:relative;overflow:hidden;padding:62px 72px 54px}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-c{position:relative}
+.htags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.htag{display:inline-flex;align-items:center;padding:3px 11px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ht-c{background:var(--chA);color:var(--ch);border:1px solid var(--chAb)}.ht-g{background:var(--gA);color:var(--green);border:1px solid var(--gAb)}.ht-p{background:var(--pA);color:var(--purple);border:1px solid rgba(139,92,246,.25)}
+.hero-h1{font-family:var(--ff);font-size:clamp(1.8rem,3.8vw,2.9rem);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.03em;margin-bottom:12px}
+.hero-h1 em{color:var(--ch);font-style:normal}
+.hero-sub{font-size:14.5px;color:rgba(255,255,255,.42);max-width:520px;margin-bottom:24px;line-height:1.65}
+.hero-meta{display:flex;flex-wrap:wrap;gap:22px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:16px 22px;max-width:660px}
+.hm-item{display:flex;flex-direction:column;gap:2px}
+.hm-lbl{font-family:var(--ff);font-size:9.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase}
+.hm-val{font-size:13px;color:rgba(255,255,255,.7)}
+.ca{padding:50px 72px 70px;max-width:960px}
+.ds{margin-bottom:54px;scroll-margin-top:70px}
+.dsey{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase;margin-bottom:7px}
+.eyn{background:var(--ch);color:var(--deep);width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:900}
+.dsh2{font-family:var(--ff);font-size:1.75rem;font-weight:800;color:var(--t1);line-height:1.15;letter-spacing:-.02em}
+h3.sh{font-family:var(--ff);font-size:1.05rem;font-weight:700;color:var(--t1);margin:22px 0 10px}
+p{font-size:15px;color:var(--t2);margin-bottom:13px;line-height:1.72}
+strong{color:var(--t1);font-weight:600}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);margin:30px 0}
+.cblk{position:relative;margin:16px 0;border-radius:var(--rs);overflow:hidden;box-shadow:var(--shm)}
+.cbar{background:#18273D;padding:7px 13px;display:flex;align-items:center;justify-content:space-between}
+.clang{font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:rgba(255,255,255,.28);font-family:var(--fm)}
+.cpbtn{font-size:11px;font-family:var(--fb);font-weight:600;padding:3px 9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:4px;color:rgba(255,255,255,.38);cursor:pointer;transition:all .2s}
+.cpbtn:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+pre[class*="language-"]{margin:0!important;border-radius:0!important;font-size:13px!important;line-height:1.7!important;background:#101C2D!important;padding:16px 18px!important}
+code[class*="language-"]{font-family:var(--fm)!important}
+code:not([class]){font-family:var(--fm);font-size:.83em;background:var(--chA);color:#0E7490;padding:1.5px 6px;border-radius:4px;font-weight:500}
+.tblk{background:#0C1828;border-radius:var(--rs);padding:16px 18px;margin:14px 0;font-family:var(--fm);font-size:13px;color:rgba(255,255,255,.75);line-height:1.65;white-space:pre;overflow-x:auto;box-shadow:var(--shm)}
+.cl{display:flex;gap:12px;padding:13px 16px;border-radius:var(--rs);margin:14px 0;border:1px solid;border-left-width:3px}
+.cl-ic{flex-shrink:0;font-size:15px;margin-top:1px}.cl-b{flex:1}
+.cl-h{font-family:var(--ff);font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px}
+.cl-t{font-size:13.5px;line-height:1.6;color:var(--t2)}
+.ci{background:var(--chA);border-color:var(--chAb);border-left-color:var(--ch)}.ci .cl-h{color:#0E7490}
+.ct{background:var(--gA);border-color:var(--gAb);border-left-color:var(--green)}.ct .cl-h{color:#059669}
+.cp{background:var(--pA);border-color:rgba(139,92,246,.22);border-left-color:var(--purple)}.cp .cl-h{color:#7C3AED}
+.cw{background:var(--aA);border-color:rgba(245,158,11,.20);border-left-color:var(--amber)}.cw .cl-h{color:#B45309}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:13px;margin:16px 0}
+.fcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:18px;box-shadow:var(--sh)}
+.ficon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:16px}
+.fic{background:var(--chA)}.fig{background:var(--gA)}.fip{background:var(--pA)}.fia{background:var(--aA)}
+.fcard h4{font-family:var(--ff);font-size:13px;font-weight:700;margin-bottom:3px}
+.fcard p{font-size:12px;color:var(--t3);margin:0;line-height:1.5}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}
+.cgb{border-radius:var(--rs);overflow:hidden}.cg-h{padding:7px 13px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.cg-b{padding:11px 13px;font-family:var(--fm);font-size:12.5px;background:#fff;border:1px solid var(--br);border-top:none;line-height:1.6;white-space:pre-wrap}
+.tw{overflow-x:auto;margin:16px 0;border-radius:var(--rs);box-shadow:var(--shm);border:1px solid var(--br)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
+thead tr{background:var(--dark)}
+th{padding:10px 15px;text-align:left;font-family:var(--ff);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+td{padding:10px 15px;color:var(--t2);border-bottom:1px solid var(--br2)}
+tr:last-child td{border-bottom:none}
+.diag{background:#fff;border:1px solid var(--br);border-radius:var(--r);padding:22px;margin:18px 0;box-shadow:var(--shm);overflow-x:auto}
+.diag-cap{text-align:center;font-size:11px;color:var(--t4);margin-top:10px;font-style:italic}
+.sbox{background:var(--dark);border-radius:var(--r);padding:24px 28px;margin:24px 0;position:relative}
+.sbox::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(90deg,var(--ch),var(--green))}
+.sbox-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--ch);margin-bottom:12px}
+.slist{list-style:none}.slist li{font-size:13.5px;color:rgba(255,255,255,.62);padding:5.5px 0 5.5px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.5}
+.slist li:last-child{border-bottom:none}.slist li::before{content:"→";position:absolute;left:0;color:var(--ch);font-weight:700;font-size:11px;top:8px}
+ul.bl{list-style:none;padding:0;margin:10px 0}
+ul.bl li{font-size:14.5px;color:var(--t2);padding:3.5px 0 3.5px 18px;position:relative;line-height:1.6}
+ul.bl li::before{content:"–";position:absolute;left:0;color:var(--ch);font-weight:700}
+.pipe{display:flex;flex-direction:column;align-items:center;gap:0;margin:18px 0}
+.pstep{background:#fff;border:1.5px solid var(--br);border-radius:8px;padding:10px 18px;width:100%;max-width:340px;text-align:center}
+.pstep.acc{border-color:var(--ch);background:var(--chA)}
+.pstep-n{font-family:var(--ff);font-size:12px;font-weight:700;color:var(--t1)}
+.pstep-d{font-size:10px;color:var(--t3);margin-top:2px}
+.parr{font-size:16px;color:var(--t4);padding:4px 0;transform:rotate(0deg)}
+.foot{padding:28px 72px 46px;border-top:1px solid var(--br);text-align:center}
+.foot p{font-size:12.5px;color:var(--t4);margin:0}
+@media(max-width:1100px){.sb{transform:translateX(-100%)}.sb.open{transform:translateX(0)}.main{margin-left:0}.burger{display:block}.hero{padding:48px 36px 44px}.ca{padding:40px 36px 58px}}
+@media(max-width:680px){.hero{padding:38px 20px 36px}.ca{padding:30px 20px 48px}.cg{grid-template-columns:1fr}.tnav-page,.tnav-sbox{display:none}}
+</style>
+</head><body>
+<div id="pgbar"></div>
+<nav class="tnav">
+  <span class="tnav-brand">Embedded Systems Foundations</span>
+  <span class="tnav-sep">/</span>
+  <span class="tnav-page">Git &amp; GitHub — Advanced Concepts</span>
+  <div class="tnav-sp"></div>
+  <div class="tnav-sbox"><span class="tnav-si">&#128269;</span>
+    <input class="tnav-s" id="tocSearch" type="text" placeholder="Search&#8230;" oninput="filterTOC(this.value)">
+  </div>
+  <button class="burger" onclick="toggleSB()">&#9776;</button>
+</nav>
+<div class="ov" id="ov" onclick="toggleSB()"></div>
+<div class="wrap">
+<aside class="sb" id="sb"><div class="sbi" id="toc-list">
+  <div class="tg"><span class="tgl">Collaboration</span>
+    <a class="ta active" href="#s1"><span class="tn">1.</span><span class="tt">Fork a Repository</span></a>
+    <a class="ta" href="#s2"><span class="tn">2.</span><span class="tt">Pull Requests</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Advanced Features</span>
+    <a class="ta" href="#s3"><span class="tn">3.</span><span class="tt">Git Submodules</span></a>
+    <a class="ta" href="#s4"><span class="tn">4.</span><span class="tt">GitHub Discussions</span></a>
+    <a class="ta" href="#s5"><span class="tn">5.</span><span class="tt">Git Tags</span></a>
+    <a class="ta" href="#s6"><span class="tn">6.</span><span class="tt">Branch Protection</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Summary</span>
+    <a class="ta" href="#s7"><span class="tn">7.</span><span class="tt">Professional Workflow</span></a>
+  </div>
+</div></aside>
+<main class="main">
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true" style="background:linear-gradient(135deg,#07101E,#0C1828,#17364a)"></div>
+  <div class="hero-c">
+    <div class="htags">
+      <span class="htag ht-c">&#128293; Advanced</span>
+      <span class="htag ht-g">Tasks 15–20</span>
+      <span class="htag ht-p">Open Source</span>
+    </div>
+    <h1 class="hero-h1">Git &amp; GitHub —<br><em>Advanced Concepts</em></h1>
+    <p class="hero-sub">Fork workflows, pull requests, submodules, discussions, tags, and branch protection — the professional tools used in open-source and embedded firmware projects worldwide.</p>
+    <div class="hero-meta">
+      <div class="hm-item"><span class="hm-lbl">Covers</span><span class="hm-val">Tasks 15–20 from the assessment</span></div>
+      <div class="hm-item"><span class="hm-lbl">Sections</span><span class="hm-val">7 topics</span></div>
+      <div class="hm-item"><span class="hm-lbl">Level</span><span class="hm-val">Intermediate → Professional</span></div>
+    </div>
+  </div>
+</section>
+<div class="ca">
+
+<!-- 1. FORK -->
+<section id="s1" class="ds">
+<div class="dsey"><span class="eyn">1</span>Collaboration</div>
+<h2 class="dsh2">Fork a Repository</h2>
+<p>A <strong>Fork</strong> is your personal copy of someone else's GitHub repository. You cannot directly modify a repository you don't own — forking creates your own copy where you have full write access.</p>
+<div class="diag">
+<svg viewBox="0 0 560 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;display:block;margin:0 auto" role="img" aria-label="Fork flow: original repo john/ESP32 is forked to satwik/ESP32, changes are made, a Pull Request is sent back to the original">
+  <defs><filter id="dC1" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter>
+    <marker id="ahC" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#06B6D4"/></marker>
+    <marker id="ahCg" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#10B981"/></marker></defs>
+  <rect width="560" height="160" rx="10" fill="#F8FAFC"/>
+  <g filter="url(#dC1)"><rect x="20" y="26" width="160" height="52" rx="8" fill="#fff" stroke="#94A3B8" stroke-width="1.4"/></g>
+  <text x="100" y="48" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#374151">john/ESP32-Dashboard</text>
+  <text x="100" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#94A3B8">original repository</text>
+  <line x1="180" y1="52" x2="218" y2="52" stroke="#06B6D4" stroke-width="1.6" marker-end="url(#ahC)"/>
+  <text x="199" y="44" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#06B6D4">Fork</text>
+  <g filter="url(#dC1)"><rect x="220" y="26" width="160" height="52" rx="8" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.6"/></g>
+  <text x="300" y="48" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#0E7490">satwik/ESP32-Dashboard</text>
+  <text x="300" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#06B6D4">your copy — full access</text>
+  <line x1="380" y1="52" x2="418" y2="52" stroke="#06B6D4" stroke-width="1.6" marker-end="url(#ahC)"/>
+  <text x="399" y="44" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#06B6D4">Modify</text>
+  <g filter="url(#dC1)"><rect x="420" y="26" width="120" height="52" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/></g>
+  <text x="480" y="48" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#065F46">Your Changes</text>
+  <text x="480" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#059669">improved code</text>
+  <path d="M480,78 L480,118 L100,118 L100,80" fill="none" stroke="#10B981" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ahCg)"/>
+  <text x="280" y="138" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#10B981">Pull Request — "Please merge my improvements"</text>
+</svg>
+<p class="diag-cap">Fork → Modify → Pull Request. The standard open-source contribution workflow.</p>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">bash — after forking on GitHub</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash"># Clone YOUR fork (not the original)
+git clone https://github.com/satwik/ESP32-IoT-Dashboard.git
+
+# Always create a feature branch — never work on main
+git switch -c fix-readme-typo</code></pre></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Fork = Personal Sandbox</div><div class="cl-t">You can experiment freely in your fork. Break things, try new ideas, make mistakes — none of it affects the original project until you deliberately send a Pull Request.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 2. PULL REQUESTS -->
+<section id="s2" class="ds">
+<div class="dsey"><span class="eyn">2</span>Collaboration</div>
+<h2 class="dsh2">Pull Requests</h2>
+<p>A Pull Request (PR) is a formal request to merge your changes into another repository. It's how open-source contribution works worldwide.</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash — the PR workflow</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git status                           # check what changed
+git add README.md                    # stage the file
+git commit -m "Fix typo in README"   # commit
+git push origin fix-readme-typo     # push the branch</code></pre></div>
+<p>Then on GitHub, navigate to your fork. GitHub shows a <strong>Compare &amp; Pull Request</strong> banner. Click it, write a clear title and description, and click <strong>Create Pull Request</strong>.</p>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#128270;</div><h4>Code Review</h4><p>Maintainers read your changes and can leave comments, suggestions, or approve them.</p></div>
+  <div class="fcard"><div class="ficon fig">&#127775;</div><h4>Quality Gate</h4><p>CI checks run automatically on PRs — code must pass before it can be merged.</p></div>
+  <div class="fcard"><div class="ficon fip">&#128101;</div><h4>Portfolio Proof</h4><p>Merged PRs are visible on your GitHub profile and prove real-world collaboration experience to recruiters.</p></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- 3. SUBMODULES -->
+<section id="s3" class="ds">
+<div class="dsey"><span class="eyn">3</span>Advanced Features</div>
+<h2 class="dsh2">Git Submodules</h2>
+<p>A Submodule allows one Git repository to <strong>contain another Git repository</strong>. Used in embedded projects to include shared libraries (FreeRTOS, LVGL, OLED drivers) as tracked dependencies.</p>
+<div class="diag">
+<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:380px;display:block;margin:0 auto" role="img" aria-label="Submodule structure: ESP32 Weather Station project contains a lib/oled directory which is itself a separate Git repository tracking the OLED library at a specific version">
+  <defs><filter id="dC2" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter></defs>
+  <rect width="400" height="160" rx="10" fill="#F8FAFC"/>
+  <g filter="url(#dC2)"><rect x="14" y="16" width="372" height="130" rx="9" fill="#fff" stroke="#06B6D4" stroke-width="1.6"/></g>
+  <text x="200" y="36" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#0E7490">ESP32-Weather-Station (main project)</text>
+  <g filter="url(#dC2)"><rect x="30" y="48" width="100" height="28" rx="6" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1.2"/></g>
+  <text x="80" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#374151">src/</text>
+  <g filter="url(#dC2)"><rect x="148" y="48" width="100" height="28" rx="6" fill="#F0F9FF" stroke="#94A3B8" stroke-width="1.2"/></g>
+  <text x="198" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#374151">platformio.ini</text>
+  <g filter="url(#dC2)"><rect x="150" y="90" width="220" height="44" rx="7" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.7"/></g>
+  <text x="260" y="110" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#0E7490">lib/oled-library/</text>
+  <text x="260" y="126" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#06B6D4">Separate Git repo &#183; pinned to commit abc123</text>
+  <line x1="80" y1="76" x2="80" y2="92" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="3 2"/>
+  <path d="M80,92 L155,92 L155,96" fill="none" stroke="#06B6D4" stroke-width="1.3" stroke-dasharray="3 2"/>
+</svg>
+<p class="diag-cap">The parent project tracks the submodule at a specific commit — always pinned to the version you tested with.</p>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">bash — adding a submodule</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git submodule add https://github.com/user/oled-library.git lib/oled
+git commit -m "Add OLED library as submodule"
+git push</code></pre></div>
+<p>Git creates a <code>.gitmodules</code> file tracking the URL and version. Common in embedded projects for FreeRTOS, LVGL, TensorFlow Lite, and ESP-IDF components.</p>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Real-Life Analogy</div><div class="cl-t">Building a car — you don't manufacture the tyres, battery, or GPS yourself. You use components made by specialists and track which version of each part you used. Submodules work identically.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 4. DISCUSSIONS -->
+<section id="s4" class="ds">
+<div class="dsey"><span class="eyn">4</span>Advanced Features</div>
+<h2 class="dsh2">GitHub Discussions</h2>
+<p>Discussions are community forums built directly into repositories — a space for conversations that aren't bug reports or feature requests.</p>
+<div class="cg">
+  <div class="cgb">
+    <div class="cg-h" style="background:var(--chA);color:#0E7490">Issues — work tracking</div>
+    <div class="cg-b" style="border-left:3px solid var(--ch)">Bug Reports
+Feature Requests
+Assigned Tasks
+Example: "Fix UART timeout bug"</div>
+  </div>
+  <div class="cgb">
+    <div class="cg-h" style="background:var(--pA);color:#7C3AED">Discussions — conversations</div>
+    <div class="cg-b" style="border-left:3px solid var(--purple)">Ideas and Suggestions
+Community Q&amp;A
+Design Decisions
+Example: "Should we add MQTT support?"</div>
+  </div>
+</div>
+<h3 class="sh">Enable Discussions</h3>
+<p>Repository → Settings → Features → Discussions → Enable. Then open the Discussions tab, click <strong>New Discussion</strong>, select a category (General, Ideas, Q&amp;A), and start the conversation.</p>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">Why Discussions Matter</div><div class="cl-t">They help gather user feedback, engage your community, generate ideas, and give users a place to ask questions without cluttering the Issues tracker with non-bug content.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 5. TAGS -->
+<section id="s5" class="ds">
+<div class="dsey"><span class="eyn">5</span>Advanced Features</div>
+<h2 class="dsh2">Git Tags</h2>
+<p>A Tag is a <strong>permanent label attached to a specific commit</strong>. Unlike branches (which move forward), tags stay fixed — making them perfect for marking firmware releases.</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash — tagging a release</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">git tag -a v1.0.0 -m "First stable firmware release"
+git push origin v1.0.0    # push this specific tag
+git push --tags            # push all tags at once
+git tag                    # list all tags</code></pre></div>
+<div class="tw"><table>
+<thead><tr><th>Feature</th><th>Branch</th><th>Tag</th></tr></thead>
+<tbody>
+<tr><td>Moves forward?</td><td>&#9989; Yes</td><td>&#10060; No — stays fixed</td></tr>
+<tr><td>Used for development?</td><td>&#9989; Yes</td><td>&#10060; No</td></tr>
+<tr><td>Used for releases?</td><td>&#10060; Usually no</td><td>&#9989; Yes</td></tr>
+<tr><td>Can receive new commits?</td><td>&#9989; Yes</td><td>&#10060; No</td></tr>
+</tbody>
+</table></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Memory trick</div><div class="cl-t">Branch = moving pointer. Tag = permanent milestone marker. For embedded firmware: tag every build you flash onto a customer device so you can always reproduce that exact version.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 6. BRANCH PROTECTION -->
+<section id="s6" class="ds">
+<div class="dsey"><span class="eyn">6</span>Advanced Features</div>
+<h2 class="dsh2">Branch Protection Rules</h2>
+<p>Branch Protection prevents unsafe changes from being pushed directly to important branches like <code>main</code>. Without protection, any team member can accidentally push broken code directly to the stable branch.</p>
+<h3 class="sh">Configure Protection</h3>
+<p>Repository → Settings → Branches → Add branch protection rule → select <code>main</code>.</p>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#128203;</div><h4>Require Pull Requests</h4><p>No direct pushes to main. All changes must go through a PR with review.</p></div>
+  <div class="fcard"><div class="ficon fig">&#9989;</div><h4>Require Status Checks</h4><p>GitHub Actions must pass (build, tests, lint) before any merge is allowed.</p></div>
+  <div class="fcard"><div class="ficon fip">&#128101;</div><h4>Require Reviews</h4><p>At least one approving review required. No self-merging.</p></div>
+  <div class="fcard"><div class="ficon fia">&#128260;</div><h4>Require Up-to-Date</h4><p>Branch must include latest main before merging — prevents stale PRs.</p></div>
+</div>
+<h3 class="sh">Professional Workflow With Protection</h3>
+<div class="tblk">Developer creates feature branch
+         ↓
+Makes commits, pushes to GitHub
+         ↓
+Opens Pull Request
+         ↓
+GitHub Actions run automatically (CI)
+         ↓
+Team reviews the code
+         ↓
+All checks pass + review approved
+         ↓
+Merge into protected main branch</div>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">Benefits</div><div class="cl-t">Prevents accidental changes, improves code quality through review, keeps main always stable and deployable, ensures CI passes before any merge, and builds professional team habits.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 7. PROFESSIONAL WORKFLOW SUMMARY -->
+<section id="s7" class="ds">
+<div class="dsey"><span class="eyn">7</span>Summary</div>
+<h2 class="dsh2">Professional Workflow Summary</h2>
+<div class="tblk">Fork (for open-source)
+      ↓
+Clone
+      ↓
+Create Feature Branch
+      ↓
+Commit (frequently, with clear messages)
+      ↓
+Push
+      ↓
+Pull Request (with description)
+      ↓
+Code Review
+      ↓
+GitHub Actions checks pass
+      ↓
+Approval received
+      ↓
+Merge into Protected Main Branch
+      ↓
+Tag the Release
+      ↓
+Deploy (automated via Actions)</div>
+<div class="tw"><table>
+<thead><tr><th>Concept</th><th>Purpose</th><th>Key Command/Action</th></tr></thead>
+<tbody>
+<tr><td>Fork</td><td>Personal copy of another repo</td><td>GitHub UI → Fork button</td></tr>
+<tr><td>Pull Request</td><td>Request to merge changes</td><td>GitHub UI → Compare &amp; PR</td></tr>
+<tr><td>Submodule</td><td>Repo inside another repo</td><td><code>git submodule add</code></td></tr>
+<tr><td>Discussions</td><td>Community conversations</td><td>Repo → Discussions tab</td></tr>
+<tr><td>Tag</td><td>Permanent release marker</td><td><code>git tag -a v1.0.0</code></td></tr>
+<tr><td>Branch Protection</td><td>Prevent unsafe changes</td><td>Settings → Branches</td></tr>
+</tbody>
+</table></div>
+<div class="sbox">
+  <div class="sbox-h">&#128640; Golden Rule</div>
+  <ul class="slist">
+    <li>Always work on feature branches — never commit directly to <code>main</code>.</li>
+    <li>Use PRs for everything — code review makes code better, always.</li>
+    <li>Protect <code>main</code> with branch rules — keep it always stable and flashable.</li>
+    <li>Tag every release — you must be able to reproduce any firmware version exactly.</li>
+    <li>Use submodules for shared libraries — pin external dependencies to known-good versions.</li>
+    <li>This is the workflow used in professional software, firmware, embedded systems, DevOps, and open-source projects worldwide.</li>
+  </ul>
+</div>
+</section>
+</div><!-- end .ca -->
+<div class="foot"><p>Git &amp; GitHub &#8212; Advanced Concepts &#183; Embedded Systems Foundations</p></div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script>
+(function(){
+const pb=document.getElementById('pgbar');
+const links=[...document.querySelectorAll('#toc-list a.ta')];
+const sections=links.map(a=>document.querySelector(a.hash)).filter(Boolean);
+const map={};links.forEach(a=>map[a.hash.slice(1)]=a);
+
+function setActive(id){
+ links.forEach(l=>l.classList.remove('active'));
+ if(map[id]) map[id].classList.add('active');
+}
+
+addEventListener('scroll',()=>{
+ const d=document.documentElement;
+ pb.style.width=((d.scrollTop/(d.scrollHeight-d.clientHeight))*100)+'%';
+ let current=sections[0]?.id;
+ const pos=scrollY+120;
+ sections.forEach(s=>{if(s.offsetTop<=pos) current=s.id;});
+ if(current) setActive(current);
+},{passive:true});
+
+window.toggleSB=()=>{sb.classList.toggle('open');ov.classList.toggle('show');};
+
+window.filterTOC=v=>{
+ v=v.toLowerCase().trim();
+ links.forEach(a=>a.style.display=a.textContent.toLowerCase().includes(v)?'':'none');
+};
+
+tocSearch.addEventListener('keydown',e=>{
+ if(e.key==='Enter'){
+   const first=links.find(a=>a.style.display!=='none');
+   if(first) first.click();
+ }
+});
+
+window.copyCode=btn=>{
+ const code=btn.closest('.cblk').querySelector('code').innerText;
+ navigator.clipboard.writeText(code).then(()=>{
+   const t=btn.textContent;
+   btn.textContent='Copied!';
+   setTimeout(()=>btn.textContent=t,1500);
+ });
+};
+
+links.forEach(a=>a.addEventListener('click',e=>{
+ e.preventDefault();
+ const sec=document.querySelector(a.hash);
+ if(sec){
+   setActive(sec.id);
+   window.scrollTo({top:sec.offsetTop-72,behavior:'smooth'});
+   sb.classList.remove('open');
+   ov.classList.remove('show');
+ }
+}));
+})();
+</script></body></html>

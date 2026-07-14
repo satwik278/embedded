@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Chapter 1: Introduction to C — C Programming for Embedded Systems. Master the fundamentals from basics to embedded hardware access.">
+<title>Chapter 1 — Introduction to C | C for Embedded Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+<style>
+/* === TOKENS === */
+:root{
+  --deep:#07101E; --dark:#0C1828; --mid:#192A3D; --page:#F1F5FA; --card:#FFFFFF;
+  --cyan:#00C6FF; --cA:rgba(0,198,255,.12); --cAb:rgba(0,198,255,.25);
+  --amber:#F59E0B; --aA:rgba(245,158,11,.10);
+  --green:#10B981; --gA:rgba(16,185,129,.10); --gAb:rgba(16,185,129,.25);
+  --red:#EF4444; --rA:rgba(239,68,68,.08);
+  --purple:#8B5CF6; --pA:rgba(139,92,246,.12);
+  --t1:#111827; --t2:#374151; --t3:#6B7280; --t4:#9CA3AF;
+  --br:#E5E7EB; --br2:#F3F4F6;
+  --ff:'Space Grotesk',system-ui,sans-serif;
+  --fb:'Inter',system-ui,sans-serif;
+  --fm:'JetBrains Mono','Fira Code',monospace;
+  --sw:270px; --r:12px; --rs:8px;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shm:0 4px 16px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.04);
+  --shL:0 8px 32px rgba(0,0,0,.10);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--fb);background:var(--page);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+
+/* PROGRESS */
+#pgbar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--cyan),var(--purple));z-index:2000;box-shadow:0 0 8px rgba(0,198,255,.55);transition:width .1s linear}
+
+/* TOP NAV */
+.tnav{position:fixed;top:0;left:0;right:0;height:52px;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;padding:0 20px;z-index:1000;gap:10px}
+.tnav-brand{font-family:var(--ff);font-size:14px;font-weight:700;color:var(--cyan);letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
+.tnav-sep{color:rgba(255,255,255,.18);font-size:12px;flex-shrink:0}
+.tnav-page{font-size:12px;color:rgba(255,255,255,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnav-sp{flex:1}
+.tnav-sbox{position:relative;flex-shrink:0}
+.tnav-si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.22);font-size:12px;pointer-events:none}
+.tnav-s{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:6px;color:rgba(255,255,255,.8);font-size:12.5px;font-family:var(--fb);padding:5px 10px 5px 30px;outline:none;width:180px;transition:border-color .2s,background .2s}
+.tnav-s::placeholder{color:rgba(255,255,255,.22)}
+.tnav-s:focus{border-color:var(--cyan);background:rgba(0,198,255,.05)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:rgba(255,255,255,.55);font-size:15px;padding:5px 8px;cursor:pointer;flex-shrink:0;line-height:1}
+.burger:hover{background:rgba(255,255,255,.07);color:#fff}
+
+/* LAYOUT */
+.wrap{display:flex;padding-top:52px;min-height:100vh}
+
+/* SIDEBAR */
+.sb{position:fixed;top:52px;left:0;bottom:0;width:var(--sw);background:var(--dark);overflow-y:auto;overflow-x:hidden;z-index:900;border-right:1px solid rgba(255,255,255,.04);transition:transform .3s cubic-bezier(.25,.46,.45,.94);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.07) transparent}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.07)}
+.sbi{padding:14px 0 80px}
+.tg{margin-bottom:2px}
+.tgl{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.18);padding:14px 16px 4px;display:block}
+.ta{display:flex;align-items:center;gap:7px;padding:6px 16px;font-size:12px;color:rgba(255,255,255,.42);text-decoration:none;border-left:2px solid transparent;transition:color .15s,background .15s,border-color .15s;line-height:1.35}
+.ta:hover{color:rgba(255,255,255,.75);background:rgba(255,255,255,.04)}
+.ta.active{color:var(--cyan);border-left-color:var(--cyan);background:rgba(0,198,255,.06)}
+.tn{font-size:9px;font-weight:800;font-family:var(--fm);color:rgba(255,255,255,.15);min-width:20px;flex-shrink:0}
+.ta.active .tn{color:rgba(0,198,255,.55)}
+.tt{line-height:1.35}
+
+/* OVERLAY */
+.ov{display:none;position:fixed;inset:52px 0 0 0;background:rgba(7,16,30,.75);z-index:850;backdrop-filter:blur(2px)}
+.ov.show{display:block}
+
+/* MAIN */
+.main{margin-left:var(--sw);flex:1;min-width:0}
+
+/* HERO */
+.hero{background:var(--deep);position:relative;overflow:hidden;padding:72px 72px 66px}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:radial-gradient(circle at top right, rgba(0,198,255,.10), transparent 35%),linear-gradient(135deg,#07101E 0%,#0C1828 55%,#192A3D 100%);}
+.hero-c{position:relative}
+.htags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.htag{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ht-ch{background:var(--cA);color:var(--cyan);border:1px solid var(--cAb)}
+.ht-bg{background:var(--gA);color:#34D399;border:1px solid var(--gAb)}
+.ht-cl{background:var(--aA);color:#FCD34D;border:1px solid rgba(245,158,11,.25)}
+.hero-h1{font-family:var(--ff);font-size:clamp(1.9rem,4vw,3.1rem);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.03em;margin-bottom:13px}
+.hero-h1 em{color:var(--cyan);font-style:normal}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.42);max-width:500px;margin-bottom:34px;line-height:1.65}
+.hero-obj{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:20px 24px;max-width:640px}
+.obj-lbl{font-family:var(--ff);font-size:10.5px;font-weight:700;color:var(--cyan);letter-spacing:.10em;text-transform:uppercase;margin-bottom:12px}
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 22px}
+.obj-i{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.4}
+.obj-arr{color:var(--cyan);flex-shrink:0;font-weight:700;margin-top:1px}
+
+/* CONTENT AREA */
+.ca{padding:54px 72px 70px;max-width:960px}
+
+/* SECTION */
+.ds{margin-bottom:60px;scroll-margin-top:70px}
+.dsh{margin-bottom:22px}
+.dsey{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--cyan);letter-spacing:.10em;text-transform:uppercase;margin-bottom:7px}
+.eyn{background:var(--cyan);color:var(--deep);width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:900}
+.dsh2{font-family:var(--ff);font-size:1.8rem;font-weight:800;color:var(--t1);line-height:1.15;letter-spacing:-.02em}
+h3.sh{font-family:var(--ff);font-size:1.1rem;font-weight:700;color:var(--t1);margin:24px 0 10px}
+h4.mh{font-family:var(--ff);font-size:.97rem;font-weight:700;color:var(--t2);margin:18px 0 7px}
+p{font-size:15px;color:var(--t2);margin-bottom:13px;line-height:1.72}
+strong{color:var(--t1);font-weight:600}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);margin:32px 0}
+
+/* CALLOUTS */
+.cl{display:flex;gap:13px;padding:14px 17px;border-radius:var(--rs);margin:16px 0;border:1px solid;border-left-width:3px}
+.cl-ic{flex-shrink:0;font-size:16px;margin-top:1px}
+.cl-b{flex:1}
+.cl-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.cl-t{font-size:13.5px;line-height:1.6;color:var(--t2)}
+.ci{background:rgba(0,198,255,.06);border-color:rgba(0,198,255,.18);border-left-color:var(--cyan)}.ci .cl-h{color:#0284C7}
+.ct{background:var(--gA);border-color:rgba(16,185,129,.18);border-left-color:var(--green)}.ct .cl-h{color:#059669}
+.cw{background:var(--aA);border-color:rgba(245,158,11,.20);border-left-color:var(--amber)}.cw .cl-h{color:#B45309}
+.cd{background:var(--rA);border-color:rgba(239,68,68,.15);border-left-color:var(--red)}.cd .cl-h{color:#DC2626}
+
+/* CODE */
+.cblk{position:relative;margin:16px 0;border-radius:var(--rs);overflow:hidden;box-shadow:var(--shm)}
+.cbar{background:#18273D;padding:8px 13px;display:flex;align-items:center;justify-content:space-between}
+.clang{font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:rgba(255,255,255,.28);font-family:var(--fm)}
+.cpbtn{font-size:11px;font-family:var(--fb);font-weight:600;padding:3px 9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:4px;color:rgba(255,255,255,.38);cursor:pointer;transition:all .2s}
+.cpbtn:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+.cpbtn.ok{color:var(--green);border-color:rgba(16,185,129,.38)}
+pre[class*="language-"]{margin:0!important;border-radius:0!important;font-size:13px!important;line-height:1.7!important;background:#101C2D!important;padding:16px 18px!important}
+code[class*="language-"]{font-family:var(--fm)!important}
+code:not([class]){font-family:var(--fm);font-size:.83em;background:#EEF2FF;color:#3B30CC;padding:1.5px 6px;border-radius:4px;font-weight:500}
+
+/* OUTPUT */
+.owrap{margin:10px 0 16px;border-radius:var(--rs);overflow:hidden;border:1px solid var(--br)}
+.olbl{background:var(--br2);padding:5px 13px;font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--br)}
+.obody{background:#fff;padding:12px 15px;font-family:var(--fm);font-size:13px;color:var(--t2);white-space:pre;overflow-x:auto;line-height:1.65}
+
+/* TABLES */
+.tw{overflow-x:auto;margin:16px 0;border-radius:var(--rs);box-shadow:var(--shm);border:1px solid var(--br)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
+thead tr{background:var(--dark)}
+th{padding:10px 15px;text-align:left;font-family:var(--ff);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65);white-space:nowrap}
+td{padding:10px 15px;color:var(--t2);border-bottom:1px solid var(--br2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#FAFAFA}
+td code{font-size:.80em}
+.yes{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}
+
+/* DIAGRAMS */
+.diag{background:#fff;border:1px solid var(--br);border-radius:var(--r);padding:26px 22px 18px;margin:20px 0;box-shadow:var(--shm);overflow-x:auto}
+.diag-cap{text-align:center;font-size:11.5px;color:var(--t4);margin-top:12px;font-style:italic}
+
+/* FEATURE CARDS */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px;margin:18px 0}
+.fcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:18px;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.fcard:hover{transform:translateY(-2px);box-shadow:var(--shm)}
+.ficon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:17px}
+.fic{background:var(--cA)}.fig{background:var(--gA)}.fia{background:var(--aA)}.fip{background:var(--pA)}.fir{background:var(--rA)}
+.fcard h4{font-family:var(--ff);font-size:13.5px;font-weight:700;margin-bottom:4px}
+.fcard p{font-size:12.5px;color:var(--t3);margin:0;line-height:1.5}
+
+/* APP CARDS */
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:11px;margin:18px 0}
+.acard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:16px;text-align:center;box-shadow:var(--sh)}
+.aemj{font-size:24px;margin-bottom:7px}
+.aname{font-family:var(--ff);font-size:13px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.aex{font-size:11px;color:var(--t4);line-height:1.4}
+
+/* PRO/CON */
+.pcgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:18px 0}
+.pcbox{background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;box-shadow:var(--sh)}
+.pch{padding:11px 17px;font-family:var(--ff);font-size:12.5px;font-weight:700;border-bottom:1px solid var(--br2)}
+.prh{background:rgba(16,185,129,.08);color:#059669}.cnh{background:rgba(239,68,68,.06);color:#DC2626}
+.pcl{list-style:none;padding:10px 0}
+.pcl li{padding:5.5px 17px 5.5px 36px;font-size:13px;color:var(--t2);position:relative;border-bottom:1px solid var(--br2)}
+.pcl li:last-child{border-bottom:none}
+.prl li::before{content:"✓";position:absolute;left:15px;color:var(--green);font-weight:700}
+.cnl li::before{content:"✗";position:absolute;left:15px;color:var(--red);font-weight:700}
+
+/* MEMORY TIP */
+.mtip{background:linear-gradient(135deg,#0B1929 0%,#1A2A40 100%);border:1px solid rgba(0,198,255,.15);border-radius:var(--r);padding:26px;margin:22px 0;text-align:center}
+.mtip-c{font-family:var(--fm);font-size:1.35rem;font-weight:700;color:var(--cyan);margin-bottom:9px}
+.mtip p{color:rgba(255,255,255,.42);font-size:13px;margin:0}
+
+/* SUMMARY BOX */
+.sbox{background:var(--dark);border-radius:var(--r);padding:26px 30px;margin:26px 0;position:relative}
+.sbox::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(90deg,var(--cyan),var(--purple))}
+.sbox-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+.slist{list-style:none}
+.slist li{font-size:13.5px;color:rgba(255,255,255,.62);padding:6.5px 0 6.5px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.5}
+.slist li:last-child{border-bottom:none}
+.slist li::before{content:"✓";position:absolute;left:0;color:var(--cyan);font-weight:800;font-size:11px;top:9px}
+
+/* FAQ */
+.faq{background:#fff;border:1px solid var(--br);border-radius:var(--rs);margin-bottom:8px;overflow:hidden}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:13px 17px;cursor:pointer;user-select:none;font-family:var(--ff);font-size:14px;font-weight:600;color:var(--t1);transition:background .15s}
+.faq-q:hover{background:var(--br2)}
+.faq-v{color:var(--t4);transition:transform .3s;flex-shrink:0;font-size:11px}
+.faq.open .faq-v{transform:rotate(180deg);color:var(--cyan)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq.open .faq-a{max-height:600px}
+.faq-ai{padding:12px 17px 15px;border-top:1px solid var(--br2);font-size:14px;color:var(--t2);line-height:1.65}
+
+/* INTERVIEW */
+.iqc{background:#fff;border:1px solid var(--br);border-radius:var(--rs);margin-bottom:9px}
+.iq-qr{display:flex;align-items:flex-start;gap:9px;padding:13px 17px 0}
+.iq-b{background:var(--cyan);color:var(--deep);font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:4px;flex-shrink:0;margin-top:2px;font-family:var(--fm)}
+.iq-q{font-size:14px;font-weight:600;color:var(--t1);line-height:1.45;padding-bottom:9px}
+.iq-a{padding:9px 17px 13px;border-top:1px solid var(--br2);font-size:13.5px;color:var(--t2);line-height:1.62}
+.iq-a ul{margin-top:5px;list-style:none;padding:0}
+.iq-a ul li{padding:3px 0 3px 16px;position:relative}
+.iq-a ul li::before{content:"→";position:absolute;left:0;color:var(--cyan);font-weight:700}
+
+/* PRACTICE */
+.pbox{background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;margin-bottom:13px;box-shadow:var(--sh)}
+.px-h{padding:10px 17px;background:var(--br2);font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--br)}
+.pxl{list-style:none;padding:8px 0;counter-reset:pq}
+.pxl li{counter-increment:pq;padding:6.5px 17px 6.5px 42px;position:relative;font-size:13.5px;color:var(--t2);border-bottom:1px solid var(--br2);line-height:1.5}
+.pxl li:last-child{border-bottom:none}
+.pxl li::before{content:counter(pq)".";position:absolute;left:17px;font-weight:700;color:var(--cyan);font-family:var(--ff)}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:26px;margin:18px 0}
+.tl::before{content:"";position:absolute;left:8px;top:5px;bottom:5px;width:2px;background:linear-gradient(180deg,var(--cyan) 0%,var(--purple) 100%)}
+.tl-i{position:relative;padding:0 0 20px 20px}
+.tl-i::before{content:"";position:absolute;left:-19px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 2px var(--dark),0 0 0 4px rgba(0,198,255,.3)}
+.tl-i:last-child{padding-bottom:0}
+.tl-yr{font-family:var(--fm);font-size:11px;font-weight:700;color:var(--cyan);margin-bottom:2px}
+.tl-ev{font-size:14px;font-weight:600;color:var(--t1);margin-bottom:2px}
+.tl-d{font-size:12px;color:var(--t3)}
+
+/* KEYWORD GRID */
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:7px;margin:14px 0}
+.kpill{background:#F5F3FF;border:1px solid #DDD6FE;border-radius:6px;padding:7px 11px}
+.km{font-family:var(--fm);font-size:12.5px;font-weight:700;color:#5B21B6;display:block}
+.kl{font-size:10px;color:var(--t4);display:block;margin-top:1.5px;line-height:1.3}
+
+/* RULES GRID */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}
+.rcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:13px 15px;display:flex;gap:11px;box-shadow:var(--sh)}
+.rnb{width:24px;height:24px;border-radius:50%;background:var(--dark);color:var(--cyan);display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:11.5px;font-weight:800;flex-shrink:0}
+.rb h5{font-size:12.5px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.rb p{font-size:11.5px;color:var(--t3);margin:0;line-height:1.4}
+
+/* GOOD/BAD */
+.gbg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:13px 0}
+.gbb{border-radius:var(--rs);overflow:hidden}
+.gb-lbl{padding:6px 13px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.bad-l{background:rgba(239,68,68,.08);color:#DC2626}.gd-l{background:rgba(16,185,129,.08);color:#059669}
+.gb-code{font-family:var(--fm);font-size:12.5px;padding:11px 13px;background:#fff;border:1px solid var(--br);border-top:none;color:var(--t1);white-space:pre-wrap;border-radius:0 0 var(--rs) var(--rs);line-height:1.55}
+.bad-c{border-left:3px solid var(--red)}.gd-c{border-left:3px solid var(--green)}
+
+/* TOKEN BOX */
+.tkbox{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:20px;margin:16px 0;box-shadow:var(--sh)}
+.tk-src{font-family:var(--fm);font-size:16px;color:var(--t1);background:var(--br2);padding:11px 15px;border-radius:6px;margin-bottom:16px;display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.tk{padding:2px 7px;border-radius:4px;font-weight:600;cursor:default;font-size:.9em}
+.tkk{background:#EDE9FE;color:#5B21B6;border:1px solid #C4B5FD}
+.tki{background:#E0F2FE;color:#075985;border:1px solid #BAE6FD}
+.tko{background:#FEF3C7;color:#92400E;border:1px solid #FDE68A}
+.tkc{background:#D1FAE5;color:#065F46;border:1px solid #A7F3D0}
+.tks{background:#FEE2E2;color:#991B1B;border:1px solid #FECACA}
+.tk-leg{display:flex;flex-wrap:wrap;gap:7px}
+.tkleg-i{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--t2)}
+.tkdot{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+.tdk-k{background:#C4B5FD}.tdk-i{background:#BAE6FD}.tdk-o{background:#FDE68A}.tdk-c{background:#A7F3D0}.tdk-s{background:#FECACA}
+
+/* MNEMONIC */
+.mbox{background:linear-gradient(135deg,#2E1065 0%,#1E1B4B 50%,#0D1928 100%);border:1px solid rgba(139,92,246,.3);border-radius:var(--r);padding:26px;margin:18px 0;text-align:center}
+.mltrs{font-family:var(--ff);font-size:2.8rem;font-weight:800;color:var(--purple);letter-spacing:.18em;margin-bottom:16px;text-shadow:0 0 30px rgba(139,92,246,.45)}
+.mgrid{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-bottom:15px}
+.mitm{text-align:center}
+.ml{font-size:1.2rem;font-weight:800;color:#fff;display:block}
+.mw{font-size:9.5px;color:rgba(255,255,255,.32);font-family:var(--fm);display:block;margin-top:1px}
+.mph{font-style:italic;color:rgba(255,255,255,.38);font-size:13.5px}
+
+/* VAR VIZ */
+.vviz{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:22px;margin:16px 0;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.mc{border:2px solid var(--cyan);border-radius:8px;padding:13px 20px;text-align:center;background:rgba(0,198,255,.04)}
+.mc-n{font-family:var(--fm);font-size:11.5px;font-weight:700;color:var(--cyan);margin-bottom:3px}
+.mc-v{font-family:var(--fm);font-size:21px;font-weight:700;color:var(--t1)}
+.mc-t{font-size:10px;color:var(--t4);margin-top:2px}
+.varr{font-size:20px;color:var(--t4)}
+.vsn{font-family:var(--fm);font-size:14px;color:var(--t2);background:var(--br2);padding:9px 13px;border-radius:6px}
+
+/* ESC SEQ */
+.escg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:9px;margin:14px 0}
+.escc{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:13px;text-align:center;box-shadow:var(--sh)}
+.escs{font-family:var(--fm);font-size:17px;font-weight:700;color:var(--purple);margin-bottom:3px}
+.escn{font-size:11.5px;color:var(--t3)}
+
+/* FORMAT SPEC */
+.fmtg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:9px;margin:14px 0}
+.fmtc{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:13px 15px;box-shadow:var(--sh)}
+.fmts{font-family:var(--fm);font-size:16px;font-weight:700;color:var(--cyan);margin-bottom:3px}
+.fmtt{font-size:12.5px;font-weight:600;color:var(--t1);margin-bottom:1px}
+.fmte{font-family:var(--fm);font-size:10.5px;color:var(--t4)}
+
+/* WHAT'S NEXT */
+.nxbox{background:linear-gradient(135deg,#0B1929 0%,#1A2A40 100%);border:1px solid rgba(0,198,255,.14);border-radius:var(--r);padding:30px;margin:22px 0}
+.nx-h{font-family:var(--ff);font-size:16px;font-weight:800;color:#fff;margin-bottom:5px;display:flex;align-items:center;gap:9px}
+.nx-s{font-size:12.5px;color:rgba(255,255,255,.38);margin-bottom:18px}
+.nxtps{display:flex;flex-wrap:wrap;gap:7px}
+.nxpill{background:rgba(0,198,255,.08);border:1px solid rgba(0,198,255,.17);border-radius:20px;padding:4.5px 12px;font-size:12px;color:rgba(255,255,255,.58)}
+
+/* CHAPTER NAV */
+.chnav{display:flex;gap:13px;padding:30px 72px 44px;border-top:1px solid var(--br)}
+.chn{display:flex;align-items:center;gap:11px;padding:14px 20px;border:1px solid var(--br);border-radius:var(--rs);text-decoration:none;background:#fff;transition:border-color .2s,box-shadow .2s;box-shadow:var(--sh)}
+.chn-nxt{margin-left:auto;text-align:right}
+.chn:hover{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,198,255,.08)}
+.chn-dir{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t4);margin-bottom:2px}
+.chn-t{font-family:var(--ff);font-size:13.5px;font-weight:700;color:var(--t1)}
+.chn-ar{font-size:18px;color:var(--t4);transition:color .2s;flex-shrink:0}
+.chn:hover .chn-ar{color:var(--cyan)}
+
+/* BULLET LIST */
+ul.bl{list-style:none;padding:0;margin:10px 0}
+ul.bl li{font-size:14.5px;color:var(--t2);padding:4.5px 0 4.5px 18px;position:relative;line-height:1.6}
+ul.bl li::before{content:"–";position:absolute;left:0;color:var(--cyan);font-weight:700}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.sb{transform:translateX(-100%)}.sb.open{transform:translateX(0)}.main{margin-left:0}.burger{display:block}.hero{padding:58px 36px 54px}.ca{padding:46px 36px 62px}.chnav{padding:26px 36px 40px}}
+@media(max-width:680px){.hero{padding:44px 20px 40px}.ca{padding:34px 20px 50px}.chnav{padding:22px 20px 34px;flex-direction:column}.chn-nxt{margin-left:0;text-align:left}.pcgrid,.rgrid,.gbg{grid-template-columns:1fr}.obj-grid{grid-template-columns:1fr}.tnav-page,.tnav-sbox{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="pb"></div>
+<nav class="tnav">
+  <span class="tnav-brand">C for Embedded Systems</span>
+  <span class="tnav-sep">/</span>
+  <span class="tnav-page">Chapter 1 — Introduction to C</span>
+  <div class="tnav-sp"></div>
+  <div class="tnav-sbox">
+    <span class="tnav-si">&#128269;</span>
+    <input class="tnav-s" id="tocSearch" type="text" placeholder="Search sections&#8230;" oninput="filterTOC(this.value)">
+  </div>
+  <button class="burger" onclick="toggleSB()" aria-label="Toggle menu">&#9776;</button>
+</nav>
+<div class="ov" id="ov" onclick="toggleSB()"></div>
+<div class="wrap">
+<aside class="sb" id="sb">
+<div class="sbi">
+  <div class="tg"><span class="tgl">Introduction</span>
+    <a class="ta active" href="#s1"><span class="tn">1</span><span class="tt">What is C?</span></a>
+    <a class="ta" href="#s2"><span class="tn">2</span><span class="tt">Why C Was Created</span></a>
+    <a class="ta" href="#s3"><span class="tn">3</span><span class="tt">History of C</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Language Profile</span>
+    <a class="ta" href="#s4"><span class="tn">4</span><span class="tt">Features of C</span></a>
+    <a class="ta" href="#s5"><span class="tn">5</span><span class="tt">Applications of C</span></a>
+    <a class="ta" href="#s6"><span class="tn">6</span><span class="tt">Advantages &amp; Disadvantages</span></a>
+  </div>
+  <div class="tg"><span class="tgl">How C Works</span>
+    <a class="ta" href="#s7"><span class="tn">7</span><span class="tt">Compilation Process</span></a>
+    <a class="ta" href="#s8"><span class="tn">8</span><span class="tt">Program Structure</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Syntax Basics</span>
+    <a class="ta" href="#s9"><span class="tn">9</span><span class="tt">Comments</span></a>
+    <a class="ta" href="#s10"><span class="tn">10</span><span class="tt">Header Files</span></a>
+    <a class="ta" href="#s11"><span class="tn">11</span><span class="tt">Macros &amp; Definitions</span></a>
+    <a class="ta" href="#s12"><span class="tn">12</span><span class="tt">Global Variables</span></a>
+    <a class="ta" href="#s13"><span class="tn">13</span><span class="tt">The main() Function</span></a>
+  </div>
+  <div class="tg"><span class="tgl">First Program</span>
+    <a class="ta" href="#s14"><span class="tn">14</span><span class="tt">Hello, World!</span></a>
+    <a class="ta" href="#s15"><span class="tn">15</span><span class="tt">printf() Function</span></a>
+    <a class="ta" href="#s16"><span class="tn">16</span><span class="tt">scanf() Function</span></a>
+    <a class="ta" href="#s17"><span class="tn">17</span><span class="tt">Semicolons</span></a>
+    <a class="ta" href="#s18"><span class="tn">18</span><span class="tt">Case Sensitivity</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Tokens &amp; Blocks</span>
+    <a class="ta" href="#s19"><span class="tn">19</span><span class="tt">Tokens in C</span></a>
+    <a class="ta" href="#s20"><span class="tn">20</span><span class="tt">Keywords</span></a>
+    <a class="ta" href="#s21"><span class="tn">21</span><span class="tt">Identifiers</span></a>
+    <a class="ta" href="#s22"><span class="tn">22</span><span class="tt">Variables</span></a>
+    <a class="ta" href="#s23"><span class="tn">23</span><span class="tt">Constants</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Best Practices</span>
+    <a class="ta" href="#s24"><span class="tn">24</span><span class="tt">Good Coding Practices</span></a>
+    <a class="ta" href="#s25"><span class="tn">25</span><span class="tt">Common Mistakes</span></a>
+    <a class="ta" href="#s26"><span class="tn">26</span><span class="tt">Memory Tricks</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Review</span>
+    <a class="ta" href="#s27"><span class="tn">27</span><span class="tt">Interview Questions</span></a>
+    <a class="ta" href="#s28"><span class="tn">28</span><span class="tt">Practice Questions</span></a>
+    <a class="ta" href="#s29"><span class="tn">29</span><span class="tt">Chapter Summary</span></a>
+    <a class="ta" href="#s30"><span class="tn">30</span><span class="tt">What&#8217;s Next</span></a>
+  </div>
+</div>
+</aside>
+<main class="main">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-c">
+    <div class="htags">
+      <span class="htag ht-ch">&#128216; Chapter 1</span>
+      <span class="htag ht-bg">&#128994; Beginner</span>
+      <span class="htag ht-cl">&#9201; 30&#8211;45 min</span>
+    </div>
+    <h1 class="hero-h1">Introduction to <em>C Language</em></h1>
+    <p class="hero-sub">From Bell Labs in 1972 to powering every microcontroller on the planet&#8202;&#8212;&#8202;a complete foundation in the language that runs the world&#8217;s hardware.</p>
+    <div class="hero-obj">
+      <div class="obj-lbl">&#127919; Learning Objectives</div>
+      <div class="obj-grid">
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Explain what C is and why it was created</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Trace the complete history of C</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>List all major features of C</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Understand the full compilation pipeline</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Write and explain a first C program</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Use printf, scanf, tokens, and variables</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ca">
+<!-- §1 WHAT IS C -->
+<section id="s1" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">1</span>Introduction</div><h2 class="dsh2">What is C?</h2></div>
+<p><strong>C is a general-purpose, procedural, compiled programming language</strong> developed for writing efficient and portable software. It enables programmers to communicate with a computer using human-readable instructions that are then translated into machine code the hardware executes directly.</p>
+<p>Unlike natural languages, computers understand only binary&#8202;&#8212;&#8202;sequences of 0s and 1s. C acts as a precise bridge: you write instructions a human can read, and the compiler converts them into instructions a machine can run.</p>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Simple Definition</div><div class="cl-t">C is a language that lets humans tell computers <em>exactly</em> what to do&#8202;&#8212;&#8202;step by step, with full control over memory and hardware.</div></div></div>
+<p>Instead of writing raw binary:</p>
+<div class="cblk"><div class="cbar"><span class="clang">Binary</span></div><pre><code class="language-none">010010010101010100110010...</code></pre></div>
+<p>You write readable C code:</p>
+<div class="cblk"><div class="cbar"><span class="clang">C</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">printf("Hello");</code></pre></div>
+<p>The compiler automatically converts your C source code into machine-executable instructions.</p>
+<h3 class="sh">Why Learn C?</h3>
+<p>Many of the most important modern programming languages were directly influenced by or built upon C. Learning C means understanding the shared foundation they all rest on.</p>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#9881;</div><h4>C++</h4><p>Extends C with object-oriented programming. Used in game engines, operating systems, and embedded systems.</p></div>
+  <div class="fcard"><div class="ficon fig">&#9749;</div><h4>Java</h4><p>Syntax heavily inspired by C. Runs on billions of devices from Android phones to bank servers.</p></div>
+  <div class="fcard"><div class="ficon fia">&#127919;</div><h4>C# &amp; Go</h4><p>Microsoft&#8217;s C# and Google&#8217;s Go both borrowed their syntax and philosophy directly from C.</p></div>
+  <div class="fcard"><div class="ficon fip">&#129408;</div><h4>Rust</h4><p>The modern systems language. C-inspired syntax, designed to solve C&#8217;s memory safety challenges.</p></div>
+  <div class="fcard"><div class="ficon fir">&#128013;</div><h4>Python</h4><p>CPython, the most popular Python interpreter, is written entirely in C for maximum performance.</p></div>
+  <div class="fcard"><div class="ficon fic">&#128241;</div><h4>Objective-C</h4><p>The original language behind Apple&#8217;s software. A strict superset of the C language.</p></div>
+</div>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">Key Takeaway</div><div class="cl-t">Even today, C is among the most important programming languages ever created. It runs operating systems, firmware, microcontrollers, and the infrastructure of the modern internet.</div></div></div>
+</section>
+
+<div class="div"></div>
+
+<!-- §2 WHY C WAS CREATED -->
+<section id="s2" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">2</span>Origin</div><h2 class="dsh2">Why Was C Created?</h2></div>
+<p>Before C existed, programmers who needed control over hardware had to write software directly in <strong>Assembly Language</strong>&#8202;&#8212;&#8202;machine-specific low-level instructions:</p>
+<div class="cblk"><div class="cbar"><span class="clang">Assembly (x86)</span></div><pre><code class="language-none">MOV AX, 5
+ADD AX, 10
+MOV [result], AX</code></pre></div>
+<p>Assembly language was powerful but came with serious problems that limited what programmers could realistically accomplish:</p>
+<div class="pcgrid">
+  <div class="pcbox"><div class="pch prh">&#10003; Assembly Strengths</div><ul class="pcl prl"><li>Extremely fast execution</li><li>Direct hardware control</li><li>Precise memory access</li><li>Minimal overhead</li></ul></div>
+  <div class="pcbox"><div class="pch cnh">&#10007; Assembly Weaknesses</div><ul class="pcl cnl"><li>Extremely difficult to write</li><li>Different for every processor</li><li>Nearly impossible to maintain</li><li>Not portable between machines</li></ul></div>
+</div>
+<p>Programmers needed a new language that combined the best of both worlds:</p>
+<ul class="bl">
+  <li>Easier to write than Assembly Language</li>
+  <li>Faster than existing high-level languages like FORTRAN or COBOL</li>
+  <li>Portable across different hardware architectures</li>
+  <li>Efficient enough to write a complete operating system</li>
+</ul>
+<div class="diag">
+<svg viewBox="0 0 700 190" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto" role="img" aria-label="The problem C solved: from machine code to assembly to C">
+  <defs>
+    <filter id="ds1" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity=".08"/></filter>
+    <marker id="ah1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="#64748B"/></marker>
+    <marker id="ah2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="#00C6FF"/></marker>
+  </defs>
+  <rect x="0" y="0" width="700" height="190" rx="10" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="700" height="190" rx="10" fill="url(#dotsRef)" opacity=".5"/>
+  <defs><pattern id="dotsRef" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#0f172a" opacity=".03"/></pattern></defs>
+  <!-- Box 1 -->
+  <g filter="url(#ds1)"><rect x="16" y="55" width="160" height="80" rx="9" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/></g>
+  <text x="96" y="88" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12.5" font-weight="700" fill="#374151">Machine Language</text>
+  <text x="96" y="107" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#475569">01001000 11000101</text>
+  <text x="96" y="123" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#EF4444">&#9679; Impossible to read</text>
+  <!-- Arrow 1 -->
+  <line x1="178" y1="95" x2="230" y2="95" stroke="#64748B" stroke-width="1.5" marker-end="url(#ah1)"/>
+  <text x="204" y="88" text-anchor="middle" font-size="9.5" fill="#94A3B8" font-family="Inter,sans-serif">led to</text>
+  <!-- Box 2 -->
+  <g filter="url(#ds1)"><rect x="232" y="55" width="160" height="80" rx="9" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/></g>
+  <text x="312" y="88" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12.5" font-weight="700" fill="#374151">Assembly Language</text>
+  <text x="312" y="107" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#475569">MOV AX, 5</text>
+  <text x="312" y="123" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#F59E0B">&#9679; Still very hard</text>
+  <!-- Arrow 2 -->
+  <line x1="394" y1="95" x2="447" y2="95" stroke="#00C6FF" stroke-width="1.8" marker-end="url(#ah2)"/>
+  <text x="420" y="88" text-anchor="middle" font-size="9.5" fill="#64748B" font-family="Inter,sans-serif">solution</text>
+  <!-- Box 3 (C) -->
+  <g filter="url(#ds1)"><rect x="449" y="35" width="222" height="120" rx="9" fill="#07101E" stroke="#00C6FF" stroke-width="1.8"/></g>
+  <text x="560" y="78" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="17" font-weight="800" fill="#00C6FF">C Language</text>
+  <text x="560" y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#7EC8E3">printf("Hello");</text>
+  <text x="560" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#10B981">&#10003; Human-readable</text>
+  <text x="560" y="133" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#10B981">&#10003; Portable &amp; Fast</text>
+  <text x="560" y="152" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" fill="#00C6FF" font-weight="700">1972 &#8212; Bell Labs</text>
+</svg>
+<p class="diag-cap">The evolution from unreadable machine code to Assembly to C&#8202;&#8212;&#8202;each step made programming more accessible and powerful</p>
+</div>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">C Solved All the Problems</div><div class="cl-t">C was easier than Assembly, faster than other high-level languages, portable across processors, and powerful enough to rewrite the entire UNIX operating system.</div></div></div>
+</section>
+
+<div class="div"></div>
+
+<!-- §3 HISTORY OF C -->
+<section id="s3" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">3</span>History</div><h2 class="dsh2">History of C</h2></div>
+<h3 class="sh">Timeline</h3>
+<div class="tl">
+  <div class="tl-i"><div class="tl-yr">1966</div><div class="tl-ev">BCPL Developed</div><div class="tl-d">Martin Richards at Cambridge develops BCPL (Basic Combined Programming Language), a typeless systems language that pioneered many ideas C would later adopt.</div></div>
+  <div class="tl-i"><div class="tl-yr">1969</div><div class="tl-ev">B Language Created</div><div class="tl-d">Ken Thompson at Bell Labs creates B, directly inspired by BCPL, to write early versions of UNIX on the PDP-7. B was also typeless.</div></div>
+  <div class="tl-i"><div class="tl-yr">1972</div><div class="tl-ev">C Language Born &#128197;</div><div class="tl-d">Dennis Ritchie at Bell Labs develops C by adding data types, structures, and improved features to B. C was designed specifically to rewrite UNIX.</div></div>
+  <div class="tl-i"><div class="tl-yr">1973</div><div class="tl-ev">UNIX Rewritten in C</div><div class="tl-d">The UNIX operating system is successfully rewritten in C. This was a landmark&#8202;&#8212;&#8202;for the first time, a complete OS was portable across different machines.</div></div>
+  <div class="tl-i"><div class="tl-yr">1978</div><div class="tl-ev">The C Programming Language Book</div><div class="tl-d">Brian Kernighan and Dennis Ritchie publish "The C Programming Language" (K&amp;R C), which becomes the de facto standard for a decade.</div></div>
+  <div class="tl-i"><div class="tl-yr">1989</div><div class="tl-ev">ANSI C Standard (C89)</div><div class="tl-d">ANSI formally standardizes C, ending years of dialect fragmentation. Also called C89 or ANSI C, this is still the baseline for portable C code.</div></div>
+  <div class="tl-i"><div class="tl-yr">1999</div><div class="tl-ev">C99 Standard</div><div class="tl-d">Major update adding inline functions, new data types (long long int), variable-length arrays, and the <code>//</code> single-line comment.</div></div>
+  <div class="tl-i"><div class="tl-yr">2011</div><div class="tl-ev">C11 Standard</div><div class="tl-d">Adds multi-threading support, anonymous structures/unions, improved Unicode support, and atomic operations for embedded and concurrent programming.</div></div>
+  <div class="tl-i"><div class="tl-yr">2018</div><div class="tl-ev">C17 Standard</div><div class="tl-d">A maintenance release clarifying defects in C11 without adding major new features. The current stable widely-supported standard.</div></div>
+  <div class="tl-i"><div class="tl-yr">2023</div><div class="tl-ev">C23 Standard</div><div class="tl-d">The latest standard adding new keywords (true, false, nullptr), improvements to type inference, enhanced preprocessor features, and more.</div></div>
+</div>
+<h3 class="sh">Dennis Ritchie &#8212; Creator of C</h3>
+<p>Dennis Ritchie developed C at <strong>Bell Laboratories</strong> in New Jersey. His primary motivation was to rewrite the UNIX operating system in a language that was simultaneously efficient and portable. Before C, operating systems were written entirely in Assembly Language, which meant rewriting them from scratch for every new processor architecture.</p>
+<p>Ritchie&#8217;s decision to write UNIX in C changed computer science permanently. It proved that a high-level language could produce code efficient enough for systems programming, a belief that had previously been considered impossible.</p>
+<div class="cl ci"><span class="cl-ic">&#128218;</span><div class="cl-b"><div class="cl-h">Historical Note</div><div class="cl-t">Dennis Ritchie and Ken Thompson were jointly awarded the Turing Award in 1983 for their development of generic operating systems theory and specifically for the implementation of the UNIX operating system.</div></div></div>
+<h3 class="sh">Language Evolution</h3>
+<div class="diag">
+<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:0 auto" role="img" aria-label="Language evolution tree: BCPL to B to C to C++ and influenced languages">
+  <defs>
+    <filter id="ds2" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="#0f172a" flood-opacity=".09"/></filter>
+    <marker id="ah3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="#64748B"/></marker>
+    <marker id="ah4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="#00C6FF"/></marker>
+  </defs>
+  <rect width="680" height="300" rx="10" fill="#F8FAFC"/>
+  <defs><pattern id="dp2" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#0f172a" opacity=".03"/></pattern></defs>
+  <rect width="680" height="300" rx="10" fill="url(#dp2)"/>
+  <!-- BCPL -->
+  <g filter="url(#ds2)"><rect x="270" y="12" width="140" height="50" rx="8" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/></g>
+  <text x="340" y="35" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="13" font-weight="700" fill="#334155">BCPL</text>
+  <text x="340" y="52" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#64748B">1966 &#8212; M. Richards</text>
+  <!-- B -->
+  <g filter="url(#ds2)"><rect x="270" y="97" width="140" height="50" rx="8" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/></g>
+  <text x="340" y="120" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="13" font-weight="700" fill="#334155">B Language</text>
+  <text x="340" y="137" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#64748B">1969 &#8212; K. Thompson</text>
+  <!-- C (center) -->
+  <g filter="url(#ds2)"><rect x="255" y="182" width="170" height="60" rx="8" fill="#07101E" stroke="#00C6FF" stroke-width="2"/></g>
+  <text x="340" y="210" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="16" font-weight="800" fill="#00C6FF">C Language</text>
+  <text x="340" y="230" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#7EC8E3">1972 &#8212; D. Ritchie</text>
+  <!-- BCPL to B arrow -->
+  <line x1="340" y1="62" x2="340" y2="95" stroke="#64748B" stroke-width="1.5" marker-end="url(#ah3)"/>
+  <!-- B to C arrow -->
+  <line x1="340" y1="147" x2="340" y2="180" stroke="#00C6FF" stroke-width="1.8" marker-end="url(#ah4)"/>
+  <!-- Descendants -->
+  <g filter="url(#ds2)"><rect x="12" y="248" width="115" height="40" rx="7" fill="#fff" stroke="#CBD5E1" stroke-width="1.3"/></g>
+  <text x="69" y="265" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#374151">C++</text>
+  <text x="69" y="280" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#64748B">1985 &#8212; Stroustrup</text>
+  <g filter="url(#ds2)"><rect x="139" y="248" width="115" height="40" rx="7" fill="#fff" stroke="#CBD5E1" stroke-width="1.3"/></g>
+  <text x="196" y="265" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#374151">Objective-C</text>
+  <text x="196" y="280" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#64748B">1984 &#8212; Cox</text>
+  <g filter="url(#ds2)"><rect x="427" y="248" width="115" height="40" rx="7" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.3"/></g>
+  <text x="484" y="265" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#4338CA">Java / C#</text>
+  <text x="484" y="280" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6366F1">influenced</text>
+  <g filter="url(#ds2)"><rect x="554" y="248" width="115" height="40" rx="7" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.3"/></g>
+  <text x="611" y="265" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#4338CA">Go / Rust</text>
+  <text x="611" y="280" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6366F1">inspired by</text>
+  <!-- C to descendants arrows -->
+  <line x1="280" y1="242" x2="200" y2="248" stroke="#64748B" stroke-width="1.3" marker-end="url(#ah3)"/>
+  <line x1="266" y1="242" x2="140" y2="248" stroke="#64748B" stroke-width="1.3" marker-end="url(#ah3)"/>
+  <line x1="400" y1="242" x2="480" y2="248" stroke="#6366F1" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#ah3)"/>
+  <line x1="415" y1="242" x2="565" y2="248" stroke="#6366F1" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#ah3)"/>
+</svg>
+<p class="diag-cap">Evolution from BCPL (1966) to B (1969) to C (1972). C directly spawned C++ and Objective-C, and heavily influenced nearly every modern language.</p>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §4 FEATURES OF C -->
+<section id="s4" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">4</span>Language Profile</div><h2 class="dsh2">Features of C</h2></div>
+<p>C became the dominant systems programming language because of a unique combination of features. Each one addresses a specific engineering need.</p>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#128200;</div><h4>Simple</h4><p>C has a small, focused keyword set compared to modern languages. The syntax is clean and easy to learn. Even complex programs follow predictable patterns.</p></div>
+  <div class="fcard"><div class="ficon fig">&#9889;</div><h4>Fast</h4><p>C compiles directly to native machine code with minimal abstraction overhead. This is why operating systems and real-time embedded systems are written in C.</p></div>
+  <div class="fcard"><div class="ficon fia">&#127758;</div><h4>Portable</h4><p>A C program written on Windows typically needs little or no modification to compile and run on Linux, macOS, or an ARM microcontroller.</p></div>
+  <div class="fcard"><div class="ficon fip">&#127959;</div><h4>Structured</h4><p>Programs are organized into functions. Each function is a self-contained unit with clear inputs and outputs, improving readability and maintainability.</p></div>
+  <div class="fcard"><div class="ficon fic">&#129527;</div><h4>Modular</h4><p>Large programs are broken into smaller modules&#8202;&#8212;&#8202;separate .c files. Each module can be written, tested, and debugged independently.</p></div>
+  <div class="fcard"><div class="ficon fig">&#129518;</div><h4>Middle-Level</h4><p>C combines high-level constructs (functions, loops, if/else) with low-level capabilities (direct memory access, pointer arithmetic, bit manipulation).</p></div>
+  <div class="fcard"><div class="ficon fia">&#128190;</div><h4>Efficient Memory</h4><p>Programmers control exactly how memory is allocated, used, and freed. There is no hidden garbage collector consuming resources in the background.</p></div>
+  <div class="fcard"><div class="ficon fip">&#128296;</div><h4>Extensible</h4><p>C programs can call assembly routines for hardware-critical operations. The language can be extended with external libraries and standard headers.</p></div>
+</div>
+<h3 class="sh">Middle-Level Language: The Sweet Spot</h3>
+<p>One of C&#8217;s defining characteristics is that it sits between low-level Assembly and high-level languages like Python. This gives it a unique combination of power and accessibility:</p>
+<div class="pcgrid">
+  <div class="pcbox"><div class="pch prh">High-Level Capability</div><ul class="pcl prl"><li>Human-readable syntax</li><li>Functions and structured code</li><li>Standard library functions</li><li>Portable across platforms</li></ul></div>
+  <div class="pcbox"><div class="pch" style="background:rgba(0,198,255,.08);color:#0284C7">Low-Level Capability</div><ul class="pcl" style="list-style:none;padding:10px 0"><li style="padding:5.5px 17px 5.5px 36px;position:relative;font-size:13px;color:#374151;border-bottom:1px solid #F3F4F6"><span style="position:absolute;left:15px;color:#00C6FF;font-weight:700">&#8594;</span>Direct memory access via pointers</li><li style="padding:5.5px 17px 5.5px 36px;position:relative;font-size:13px;color:#374151;border-bottom:1px solid #F3F4F6"><span style="position:absolute;left:15px;color:#00C6FF;font-weight:700">&#8594;</span>Hardware register access</li><li style="padding:5.5px 17px 5.5px 36px;position:relative;font-size:13px;color:#374151;border-bottom:1px solid #F3F4F6"><span style="position:absolute;left:15px;color:#00C6FF;font-weight:700">&#8594;</span>Bit-level manipulation</li><li style="padding:5.5px 17px 5.5px 36px;position:relative;font-size:13px;color:#374151"><span style="position:absolute;left:15px;color:#00C6FF;font-weight:700">&#8594;</span>Manual memory management</li></ul></div>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; High-level capability</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">printf("Hello, World!");</code></pre></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Low-level capability (hardware register)</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int *ptr = (int *)0x40021000;  /* Access hardware register directly */
+*ptr = 0xFF;                   /* Write to hardware */</code></pre></div>
+</section>
+
+<div class="div"></div>
+
+<!-- §5 APPLICATIONS OF C -->
+<section id="s5" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">5</span>Language Profile</div><h2 class="dsh2">Applications of C</h2></div>
+<p>C is used almost everywhere that performance, reliability, or hardware control is required. Here are the major domains where C is irreplaceable:</p>
+<div class="agrid">
+  <div class="acard"><div class="aemj">&#128187;</div><div class="aname">Operating Systems</div><div class="aex">Linux Kernel, Windows NT Core, UNIX, macOS kernel (XNU)</div></div>
+  <div class="acard"><div class="aemj">&#128268;</div><div class="aname">Embedded Systems</div><div class="aex">Washing machines, microwaves, smart TVs, AC controllers, automotive ECUs</div></div>
+  <div class="acard"><div class="aemj">&#127760;</div><div class="aname">Networking</div><div class="aex">Routers, switches, network drivers, TCP/IP stack implementations</div></div>
+  <div class="acard"><div class="aemj">&#128190;</div><div class="aname">Device Drivers</div><div class="aex">USB drivers, graphics drivers, storage controllers, peripheral interfaces</div></div>
+  <div class="acard"><div class="aemj">&#127918;</div><div class="aname">Game Engines</div><div class="aex">Performance-critical game engine cores, physics engines, graphics APIs</div></div>
+  <div class="acard"><div class="aemj">&#128300;</div><div class="aname">Scientific Computing</div><div class="aex">Numerical libraries (BLAS, LAPACK), simulation software, signal processing</div></div>
+  <div class="acard"><div class="aemj">&#128451;</div><div class="aname">Database Systems</div><div class="aex">MySQL, SQLite, PostgreSQL core engines are written in C</div></div>
+  <div class="acard"><div class="aemj">&#128295;</div><div class="aname">Compilers</div><div class="aex">GCC (GNU Compiler Collection), the original CLANG front-end, TinyCC</div></div>
+</div>
+<h3 class="sh">Real-World Examples</h3>
+<div class="tw"><table>
+<thead><tr><th>Device / System</th><th>Uses C?</th><th>What C Powers</th></tr></thead>
+<tbody>
+<tr><td>ATM Machine</td><td class="yes">&#9989; Yes</td><td>Transaction logic, hardware interface, secure I/O</td></tr>
+<tr><td>Car ECU (Engine Control Unit)</td><td class="yes">&#9989; Yes</td><td>Real-time sensor processing, fuel injection control</td></tr>
+<tr><td>Arduino (Libraries)</td><td class="yes">&#9989; Yes</td><td>Core libraries, hardware abstraction layer</td></tr>
+<tr><td>Linux Kernel</td><td class="yes">&#9989; Yes</td><td>Entirely written in C (~99.9%)</td></tr>
+<tr><td>Printer Firmware</td><td class="yes">&#9989; Yes</td><td>Print queue management, hardware control</td></tr>
+<tr><td>Drone Flight Controller</td><td class="yes">&#9989; Yes</td><td>PID algorithms, sensor fusion, real-time control</td></tr>
+<tr><td>Medical Devices (pacemakers)</td><td class="yes">&#9989; Yes</td><td>Safety-critical real-time embedded firmware</td></tr>
+<tr><td>Satellite Software</td><td class="yes">&#9989; Yes</td><td>Guidance systems, telemetry, reliable low-overhead code</td></tr>
+</tbody>
+</table></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Why Embedded Systems Love C</div><div class="cl-t">Embedded systems have constrained resources (kilobytes of RAM, limited CPU). C programs are tiny, fast, and allow programmers to control exactly how much memory and CPU time each operation uses.</div></div></div>
+</section>
+
+<div class="div"></div>
+
+<!-- §6 ADVANTAGES & DISADVANTAGES -->
+<section id="s6" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">6</span>Language Profile</div><h2 class="dsh2">Advantages &amp; Disadvantages</h2></div>
+<p>Every language is a set of tradeoffs. Understanding C&#8217;s strengths and weaknesses helps you decide when to use it and what pitfalls to watch for.</p>
+<div class="pcgrid">
+  <div class="pcbox">
+    <div class="pch prh">&#9989; Advantages of C</div>
+    <ul class="pcl prl">
+      <li>Very fast execution speed</li>
+      <li>Highly portable across platforms</li>
+      <li>Small runtime footprint</li>
+      <li>Highly efficient memory use</li>
+      <li>Direct hardware and memory access</li>
+      <li>Large mature ecosystem of libraries</li>
+      <li>Ideal for embedded systems</li>
+      <li>Foundation for learning other languages</li>
+    </ul>
+  </div>
+  <div class="pcbox">
+    <div class="pch cnh">&#10060; Disadvantages of C</div>
+    <ul class="pcl cnl">
+      <li>No garbage collection (manual memory management)</li>
+      <li>No built-in object-oriented programming</li>
+      <li>Weak type safety &#8212; easy to misuse pointers</li>
+      <li>Buffer overflow security vulnerabilities</li>
+      <li>Less abstraction than modern languages</li>
+      <li>Harder to debug complex memory issues</li>
+      <li>No built-in exception handling</li>
+      <li>Standard library is relatively minimal</li>
+    </ul>
+  </div>
+</div>
+<h3 class="sh">Advantages vs Disadvantages (Comparison Table)</h3>
+<div class="tw"><table>
+<thead><tr><th>Advantage</th><th>Corresponding Disadvantage</th></tr></thead>
+<tbody>
+<tr><td>Fast execution</td><td>Manual memory management required</td></tr>
+<tr><td>Portable across platforms</td><td>No garbage collector &#8212; memory leaks possible</td></tr>
+<tr><td>Efficient memory usage</td><td>Pointer-related bugs can be difficult to trace</td></tr>
+<tr><td>Direct hardware access</td><td>Buffer overflow creates security vulnerabilities</td></tr>
+<tr><td>Small executable size</td><td>Less abstraction than Java, Python, or C#</td></tr>
+</tbody>
+</table></div>
+<div class="mtip">
+  <div class="mtip-c">C = Power + Responsibility</div>
+  <p>C gives you enormous power over the computer. It also expects you to use that power carefully. Every byte of memory you allocate, you must also free. Every pointer you use, you must make sure is valid.</p>
+</div>
+<h3 class="sh">Frequently Asked Questions</h3>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Is C still worth learning in 2024 and beyond? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">Absolutely. C remains one of the most important programming languages. Operating systems, embedded systems, and firmware are still overwhelmingly written in C. It also gives you the deep understanding of how computers work that makes you a better programmer in any language.</div></div>
+</div>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Is C difficult to learn? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">The basic syntax is easy and beginner-friendly. The challenging parts &#8212; pointers, memory management, and low-level programming &#8212; require practice and careful thinking, but are not beyond any motivated learner.</div></div>
+</div>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Is C an object-oriented language? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">No. C is a <strong>procedural</strong> programming language. It organizes code into functions and procedures. If you need object-oriented features, C++ (which extends C) adds classes, inheritance, and polymorphism.</div></div>
+</div>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Why is C called a middle-level language? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">Because C supports both high-level constructs (like functions, loops, if/else, and formatted I/O) and low-level capabilities (like pointer arithmetic, bit manipulation, and direct memory addressing). It bridges the gap between Assembly and purely high-level languages.</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §7 COMPILATION PROCESS -->
+<section id="s7" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">7</span>How C Works</div><h2 class="dsh2">The Compilation Process</h2></div>
+<p>When you write C code and run it, several things happen behind the scenes. The source code you type cannot run directly&#8202;&#8212;&#8202;it goes through a multi-stage <strong>compilation pipeline</strong> that transforms it into a machine-executable program.</p>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">How it works at a glance</div><div class="cl-t">You write human-readable C source code. The compiler transforms it into binary machine code. The computer executes that machine code at hardware speed.</div></div></div>
+<h3 class="sh">The Four Stages</h3>
+<div class="diag" style="padding-bottom:24px">
+<svg viewBox="0 0 860 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:860px;display:block;margin:0 auto" role="img" aria-label="C compilation pipeline: source file to preprocessor to compiler to assembler to linker to executable">
+  <defs>
+    <filter id="ds3" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity=".08"/></filter>
+    <marker id="ahc" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="#64748B"/></marker>
+    <linearGradient id="pipeGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00C6FF"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+  </defs>
+  <rect width="860" height="200" rx="10" fill="#F8FAFC"/>
+  <defs><pattern id="dp3" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#0f172a" opacity=".025"/></pattern></defs>
+  <rect width="860" height="200" rx="10" fill="url(#dp3)"/>
+  <!-- Stage 1: Source -->
+  <g filter="url(#ds3)"><rect x="12" y="65" width="90" height="70" rx="7" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/></g>
+  <text x="57" y="93" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#374151">hello.c</text>
+  <text x="57" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#64748B">Source</text>
+  <text x="57" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#94A3B8">C code you</text>
+  <text x="57" y="133" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#94A3B8">write</text>
+  <!-- Arrow -->
+  <line x1="103" y1="100" x2="128" y2="100" stroke="#64748B" stroke-width="1.5" marker-end="url(#ahc)"/>
+  <!-- Stage 2: Preprocessor -->
+  <g filter="url(#ds3)"><rect x="130" y="45" width="105" height="110" rx="7" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.5"/></g>
+  <text x="182" y="75" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#4338CA">Preprocessor</text>
+  <text x="182" y="89" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#6366F1">cpp</text>
+  <text x="182" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#4338CA">Expands #include</text>
+  <text x="182" y="120" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#4338CA">Expands #define</text>
+  <text x="182" y="132" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#4338CA">Removes comments</text>
+  <text x="182" y="148" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#6366F1">&#8594; hello.i</text>
+  <!-- Arrow -->
+  <line x1="237" y1="100" x2="262" y2="100" stroke="#64748B" stroke-width="1.5" marker-end="url(#ahc)"/>
+  <!-- Stage 3: Compiler -->
+  <g filter="url(#ds3)"><rect x="264" y="45" width="105" height="110" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/></g>
+  <text x="316" y="75" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#065F46">Compiler</text>
+  <text x="316" y="89" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#059669">cc / gcc</text>
+  <text x="316" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#065F46">Syntax checking</text>
+  <text x="316" y="120" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#065F46">Optimization</text>
+  <text x="316" y="132" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#065F46">C &#8594; Assembly</text>
+  <text x="316" y="148" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#059669">&#8594; hello.s</text>
+  <!-- Arrow -->
+  <line x1="371" y1="100" x2="396" y2="100" stroke="#64748B" stroke-width="1.5" marker-end="url(#ahc)"/>
+  <!-- Stage 4: Assembler -->
+  <g filter="url(#ds3)"><rect x="398" y="45" width="105" height="110" rx="7" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/></g>
+  <text x="450" y="75" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#92400E">Assembler</text>
+  <text x="450" y="89" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#B45309">as</text>
+  <text x="450" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#92400E">Assembly &#8594;</text>
+  <text x="450" y="120" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#92400E">Machine code</text>
+  <text x="450" y="132" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#92400E">Binary object file</text>
+  <text x="450" y="148" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#B45309">&#8594; hello.o</text>
+  <!-- Arrow -->
+  <line x1="505" y1="100" x2="530" y2="100" stroke="#64748B" stroke-width="1.5" marker-end="url(#ahc)"/>
+  <!-- Stage 5: Linker -->
+  <g filter="url(#ds3)"><rect x="532" y="45" width="105" height="110" rx="7" fill="#FDF4FF" stroke="#E9D5FF" stroke-width="1.5"/></g>
+  <text x="584" y="75" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#6B21A8">Linker</text>
+  <text x="584" y="89" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#7C3AED">ld</text>
+  <text x="584" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6B21A8">Combines objects</text>
+  <text x="584" y="120" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6B21A8">Links libraries</text>
+  <text x="584" y="132" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6B21A8">(libc for printf)</text>
+  <text x="584" y="148" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#7C3AED">&#8594; ./hello</text>
+  <!-- Arrow -->
+  <line x1="639" y1="100" x2="665" y2="100" stroke="url(#pipeGrad)" stroke-width="2" marker-end="url(#ahc)"/>
+  <!-- Final: Executable -->
+  <g filter="url(#ds3)"><rect x="667" y="55" width="105" height="90" rx="7" fill="#07101E" stroke="#00C6FF" stroke-width="2"/></g>
+  <text x="719" y="85" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="800" fill="#00C6FF">./hello</text>
+  <text x="719" y="103" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#7EC8E3">Executable</text>
+  <text x="719" y="117" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#64748B">Machine code</text>
+  <text x="719" y="130" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#64748B">runs on CPU</text>
+  <!-- GCC one-liner label at bottom -->
+  <text x="430" y="182" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#475569">gcc hello.c -o hello</text>
+  <text x="430" y="196" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#94A3B8">GCC runs all four stages automatically when you compile</text>
+</svg>
+<p class="diag-cap">The four-stage C compilation pipeline. GCC runs all stages automatically with a single command.</p>
+</div>
+<h4 class="mh">Stage 1: Preprocessing</h4>
+<p>The preprocessor handles all lines starting with <code>#</code>. It copies the contents of header files into your source, expands macros (<code>#define</code>), removes all comments, and handles conditional compilation (<code>#ifdef</code>). The output is a larger, pure C file (<code>.i</code> extension).</p>
+<h4 class="mh">Stage 2: Compilation</h4>
+<p>The compiler takes the preprocessed C code and translates it into <strong>assembly language</strong>&#8202;&#8212;&#8202;a human-readable form of the machine&#8217;s instruction set. This stage also performs syntax checking and optimization.</p>
+<h4 class="mh">Stage 3: Assembly</h4>
+<p>The assembler converts assembly language into <strong>binary machine code</strong> (0s and 1s). The output is an <em>object file</em> (<code>.o</code>) that contains machine code but is not yet ready to run because it has unresolved references to library functions.</p>
+<h4 class="mh">Stage 4: Linking</h4>
+<p>The linker combines your object file(s) with the necessary library code (like the C standard library that contains <code>printf()</code>). It resolves all external references and produces the final <strong>executable program</strong>.</p>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Important</div><div class="cl-t">When you call <code>printf()</code>, the <em>declaration</em> is in <code>&lt;stdio.h&gt;</code> (header file), but the actual compiled code for printf lives in the C standard library (<code>libc</code>). The linker connects them at link time.</div></div></div>
+</section>
+
+<div class="div"></div>
+
+<!-- §8 PROGRAM STRUCTURE -->
+<section id="s8" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">8</span>How C Works</div><h2 class="dsh2">Structure of a C Program</h2></div>
+<p>Every C program, no matter how large or complex, follows the same fundamental organizational structure. Think of these as the six layers that make up any C program:</p>
+<div class="diag">
+<svg viewBox="0 0 580 390" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:580px;display:block;margin:0 auto" role="img" aria-label="C program structure showing 6 sections stacked">
+  <defs>
+    <filter id="ds4" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity=".08"/></filter>
+  </defs>
+  <rect width="580" height="390" rx="10" fill="#F8FAFC"/>
+  <defs><pattern id="dp4" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#0f172a" opacity=".025"/></pattern></defs>
+  <rect width="580" height="390" rx="10" fill="url(#dp4)"/>
+  <text x="290" y="30" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700" fill="#334155">Structure of a C Program</text>
+  <!-- Section 1: Documentation -->
+  <g filter="url(#ds4)"><rect x="40" y="42" width="500" height="48" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/></g>
+  <text x="65" y="64" font-family="JetBrains Mono,monospace" font-size="11" fill="#475569">1.</text>
+  <text x="90" y="64" font-family="Space Grotesk,sans-serif" font-size="12.5" font-weight="700" fill="#374151">Documentation Section</text>
+  <text x="90" y="79" font-family="Inter,sans-serif" font-size="10.5" fill="#64748B">/* Program Name, Author, Date */ &#8212; Comments explaining the program</text>
+  <!-- Section 2: Link -->
+  <g filter="url(#ds4)"><rect x="40" y="100" width="500" height="48" rx="7" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.3"/></g>
+  <text x="65" y="122" font-family="JetBrains Mono,monospace" font-size="11" fill="#6366F1">2.</text>
+  <text x="90" y="122" font-family="Space Grotesk,sans-serif" font-size="12.5" font-weight="700" fill="#4338CA">Link Section</text>
+  <text x="90" y="137" font-family="Inter,sans-serif" font-size="10.5" fill="#6366F1">#include &lt;stdio.h&gt; &#8212; Include standard library header files</text>
+  <!-- Section 3: Definition -->
+  <g filter="url(#ds4)"><rect x="40" y="158" width="500" height="48" rx="7" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.3"/></g>
+  <text x="65" y="180" font-family="JetBrains Mono,monospace" font-size="11" fill="#B45309">3.</text>
+  <text x="90" y="180" font-family="Space Grotesk,sans-serif" font-size="12.5" font-weight="700" fill="#92400E">Definition Section</text>
+  <text x="90" y="195" font-family="Inter,sans-serif" font-size="10.5" fill="#92400E">#define PI 3.14 &#8212; Define constants and macros</text>
+  <!-- Section 4: Global -->
+  <g filter="url(#ds4)"><rect x="40" y="216" width="500" height="48" rx="7" fill="#FDF4FF" stroke="#E9D5FF" stroke-width="1.3"/></g>
+  <text x="65" y="238" font-family="JetBrains Mono,monospace" font-size="11" fill="#7C3AED">4.</text>
+  <text x="90" y="238" font-family="Space Grotesk,sans-serif" font-size="12.5" font-weight="700" fill="#6B21A8">Global Declaration Section</text>
+  <text x="90" y="253" font-family="Inter,sans-serif" font-size="10.5" fill="#7C3AED">int totalStudents = 100; &#8212; Variables accessible to all functions</text>
+  <!-- Section 5: main() -->
+  <g filter="url(#ds4)"><rect x="40" y="274" width="500" height="55" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.6"/></g>
+  <text x="65" y="298" font-family="JetBrains Mono,monospace" font-size="11" fill="#059669">5.</text>
+  <text x="90" y="298" font-family="Space Grotesk,sans-serif" font-size="12.5" font-weight="700" fill="#065F46">main() Function</text>
+  <text x="90" y="313" font-family="Inter,sans-serif" font-size="10.5" fill="#065F46">int main() { ... return 0; } &#8212; Program entry point, execution starts here</text>
+  <rect x="50" y="270" width="4" height="63" rx="2" fill="#10B981"/>
+  <!-- Section 6: User Functions -->
+  <g filter="url(#ds4)"><rect x="40" y="339" width="500" height="38" rx="7" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.3"/></g>
+  <text x="65" y="361" font-family="JetBrains Mono,monospace" font-size="11" fill="#0369A1">6.</text>
+  <text x="90" y="361" font-family="Space Grotesk,sans-serif" font-size="12.5" font-weight="700" fill="#075985">User-Defined Functions</text>
+  <text x="90" y="375" font-family="Inter,sans-serif" font-size="10" fill="#0369A1">int add(int a, int b) { return a + b; } &#8212; Helper functions called from main()</text>
+</svg>
+<p class="diag-cap">The six structural sections of a C program, in order from top to bottom</p>
+</div>
+<p>Here is the simplest complete C program that demonstrates this structure:</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Complete Program Structure</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/*
+    Program Name : Hello World
+    Author       : Student
+    Date         : 2024
+*/                              /* 1. Documentation Section */
+
+#include &lt;stdio.h&gt;              /* 2. Link Section          */
+
+#define MAX_SIZE 100            /* 3. Definition Section    */
+
+int total = 0;                  /* 4. Global Declaration    */
+
+int main()                      /* 5. main() Function       */
+{
+    printf("Hello, World!\n");
+    return 0;
+}
+
+int add(int a, int b)           /* 6. User-defined Function */
+{
+    return a + b;
+}</code></pre></div>
+<div class="cl ct"><span class="cl-ic">&#128218;</span><div class="cl-b"><div class="cl-h">Not All Sections Are Required</div><div class="cl-t">A minimal C program only needs the <strong>main() function</strong> with the appropriate header included. The other sections are used as your program grows in complexity.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §9 COMMENTS -->
+<section id="s9" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">9</span>Syntax Basics</div><h2 class="dsh2">Documentation &amp; Comments</h2></div>
+<p>The documentation section contains <strong>comments</strong>&#8202;&#8212;&#8202;text that is completely ignored by the compiler but is invaluable for human readers. Good comments explain <em>why</em> something is done, not just what.</p>
+<h3 class="sh">Single-Line Comments</h3>
+<p>Use <code>//</code> to comment out everything from that point to the end of the line:</p>
+<div class="cblk"><div class="cbar"><span class="clang">C</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">// This is a single-line comment
+
+// Store student marks
+marks = 95;</code></pre></div>
+<h3 class="sh">Multi-Line Comments</h3>
+<p>Use <code>/*</code> to start and <code>*/</code> to end a block comment. Useful for documentation blocks, explanations, and temporarily disabling code:</p>
+<div class="cblk"><div class="cbar"><span class="clang">C</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/*
+    Program Name : Student Grade Calculator
+    Author       : Naveen Kumar
+    Date         : 2024-01-15
+    Description  : Reads student marks and calculates grades
+*/
+
+/*
+    This is
+    a multi-line
+    comment block.
+*/</code></pre></div>
+<h3 class="sh">Writing Good Comments</h3>
+<p>Comments should add information that isn&#8217;t obvious from the code itself. Commenting what the code does (when it&#8217;s already clear) is noise. Commenting <em>why</em> adds real value:</p>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Bad Comment (states the obvious)</div><div class="gb-code bad-c">x = x + 1;  // Increment x by 1</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Good Comment (explains intent)</div><div class="gb-code gd-c">// Retry communication after timeout
+retry++;</div></div>
+</div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Common Mistake</div><div class="cl-t">Multi-line comments <strong>cannot be nested</strong> in C. Writing <code>/* outer /* inner */ still outer */</code> will cause a compiler error because the first <code>*/</code> closes the comment.</div></div></div>
+</section>
+
+<div class="div"></div>
+
+<!-- §10 HEADER FILES -->
+<section id="s10" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">10</span>Syntax Basics</div><h2 class="dsh2">Header Files &amp; the Link Section</h2></div>
+<p>The line <code>#include &lt;stdio.h&gt;</code> tells the preprocessor to include a <strong>header file</strong>. Think of header files as toolboxes that contain declarations for useful functions and types you can use in your program.</p>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Analogy</div><div class="cl-t">Suppose you want to build a house. Instead of manufacturing your own hammer, saw, and drill, you borrow existing tools. Header files work the same way &#8212; they give you access to pre-built, pre-tested functions.</div></div></div>
+<div class="cblk"><div class="cbar"><span class="clang">C</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;    /* Standard Input/Output */
+#include &lt;stdlib.h&gt;   /* General Utilities     */
+#include &lt;string.h&gt;   /* String Functions      */
+#include &lt;math.h&gt;     /* Mathematical Functions */</code></pre></div>
+<h3 class="sh">Common Header Files</h3>
+<div class="tw"><table>
+<thead><tr><th>Header File</th><th>Purpose</th><th>Key Functions</th></tr></thead>
+<tbody>
+<tr><td><code>stdio.h</code></td><td>Standard Input/Output</td><td>printf, scanf, fopen, fclose</td></tr>
+<tr><td><code>stdlib.h</code></td><td>General Utilities</td><td>malloc, free, exit, atoi</td></tr>
+<tr><td><code>string.h</code></td><td>String Functions</td><td>strlen, strcpy, strcmp, strcat</td></tr>
+<tr><td><code>math.h</code></td><td>Math Functions</td><td>sqrt, pow, sin, cos, abs</td></tr>
+<tr><td><code>ctype.h</code></td><td>Character Handling</td><td>isalpha, isdigit, toupper, tolower</td></tr>
+<tr><td><code>stdint.h</code></td><td>Fixed-Width Integer Types</td><td>int8_t, uint16_t, uint32_t</td></tr>
+<tr><td><code>stdbool.h</code></td><td>Boolean Type</td><td>bool, true, false</td></tr>
+</tbody>
+</table></div>
+<h4 class="mh">Angle Brackets vs. Quotes</h4>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl" style="background:rgba(0,198,255,.08);color:#0284C7">&#128209; System / Standard Library</div><div class="gb-code" style="border-left:3px solid var(--cyan)">#include &lt;stdio.h&gt;</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#128193; Your Own Header File</div><div class="gb-code gd-c">#include "myheader.h"</div></div>
+</div>
+</section>
+
+<div class="div"></div>
+
+<!-- §11 DEFINITIONS / MACROS -->
+<section id="s11" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">11</span>Syntax Basics</div><h2 class="dsh2">Macros &amp; the Definition Section</h2></div>
+<p>The <strong>definition section</strong> uses <code>#define</code> to create named constants and macros. Unlike variables, <code>#define</code> values are replaced textually by the preprocessor <em>before</em> compilation&#8202;&#8212;&#8202;they exist at zero runtime cost.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#define PI         3.14159
+#define MAX_SIZE   100
+#define TRUE       1
+#define FALSE      0</code></pre></div>
+<p>When the compiler sees <code>MAX_SIZE</code>, it substitutes the value <code>100</code> directly. After preprocessing, the code looks like this:</p>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">Before Preprocessing</div><div class="gb-code bad-c">int arr[MAX_SIZE];
+float area = PI * r * r;</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">After Preprocessing</div><div class="gb-code gd-c">int arr[100];
+float area = 3.14159 * r * r;</div></div>
+</div>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">Best Practice for Embedded Systems</div><div class="cl-t">In embedded C, <code>#define</code> is extensively used for hardware register addresses, bit masks, and configuration values. For example: <code>#define LED_PORT 0x40020000</code></div></div></div>
+</section>
+
+<div class="div"></div>
+
+<!-- §12 GLOBAL VARIABLES -->
+<section id="s12" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">12</span>Syntax Basics</div><h2 class="dsh2">Global Declaration Section</h2></div>
+<p>Variables declared <strong>outside all functions</strong> are called <em>global variables</em>. They can be accessed by any function in the same file (and with <code>extern</code>, across files).</p>
+<div class="cblk"><div class="cbar"><span class="clang">C</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int total = 10;          /* Global variable: accessible everywhere */
+
+void printTotal()
+{
+    printf("Total: %d\n", total);   /* Can access 'total' */
+}
+
+int main()
+{
+    printf("%d\n", total);          /* Can also access 'total' */
+    total = 20;                     /* Can modify it too */
+    printTotal();                   /* Prints: Total: 20 */
+    return 0;
+}</code></pre></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Use Globals With Care</div><div class="cl-t">Global variables make programs harder to reason about because any function can modify them. Prefer local variables (declared inside functions) when possible. In embedded systems, globals are sometimes necessary for sharing state between interrupt handlers and main code.</div></div></div>
+</section>
+
+<div class="div"></div>
+
+<!-- §13 MAIN FUNCTION -->
+<section id="s13" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">13</span>Syntax Basics</div><h2 class="dsh2">The main() Function</h2></div>
+<p>Every standard C program <strong>must have exactly one <code>main()</code> function</strong>. This is the entry point&#8202;&#8212;&#8202;the operating system calls <code>main()</code> first when your program starts, regardless of how many other functions exist.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int main()
+{
+    return 0;
+}</code></pre></div>
+<h3 class="sh">Anatomy of main()</h3>
+<div class="tw"><table>
+<thead><tr><th>Part</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>int</code></td><td>The function returns an integer value to the operating system</td></tr>
+<tr><td><code>main</code></td><td>The required name&#8202;&#8212;&#8202;the OS specifically looks for this name</td></tr>
+<tr><td><code>()</code></td><td>Parentheses indicate this is a function (can contain parameters)</td></tr>
+<tr><td><code>{ }</code></td><td>Curly braces define the function body&#8202;&#8212;&#8202;everything inside belongs to main()</td></tr>
+<tr><td><code>return 0;</code></td><td>Returns 0 to the OS, indicating successful program completion</td></tr>
+</tbody>
+</table></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Return Values</div><div class="cl-t">By convention, returning <code>0</code> signals success to the OS. Returning any non-zero value signals an error. You can check this from the command line after running your program: <code>echo $?</code> on Linux/macOS.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §14 HELLO WORLD -->
+<section id="s14" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">14</span>First Program</div><h2 class="dsh2">Your First C Program</h2></div>
+<p>Every programmer&#8217;s journey begins with Hello, World. Here is the complete, minimal C program:</p>
+<div class="cblk"><div class="cbar"><span class="clang">C</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    printf("Hello World");
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">Hello World</div></div>
+<h3 class="sh">Line-by-Line Explanation</h3>
+<div class="tw"><table>
+<thead><tr><th>Line</th><th>Code</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>#include &lt;stdio.h&gt;</code></td><td>Include the Standard Input/Output library so printf is available</td></tr>
+<tr><td>2</td><td>(blank line)</td><td>Whitespace for readability&#8202;&#8212;&#8202;ignored by the compiler</td></tr>
+<tr><td>3</td><td><code>int main()</code></td><td>Define the main function. Program execution begins here.</td></tr>
+<tr><td>4</td><td><code>{</code></td><td>Open curly brace&#8202;&#8212;&#8202;begin the function body</td></tr>
+<tr><td>5</td><td><code>printf("Hello World");</code></td><td>Call printf to display text on the screen</td></tr>
+<tr><td>6</td><td><code>return 0;</code></td><td>Return 0 to the OS indicating successful completion</td></tr>
+<tr><td>7</td><td><code>}</code></td><td>Close curly brace&#8202;&#8212;&#8202;end the function body</td></tr>
+</tbody>
+</table></div>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">How to Compile &amp; Run (Linux/macOS/WSL)</div><div class="cl-t">Save as <code>hello.c</code>, then run: <code>gcc hello.c -o hello</code> to compile, then <code>./hello</code> to execute.</div></div></div>
+</section>
+
+<div class="div"></div>
+
+<!-- §15 PRINTF -->
+<section id="s15" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">15</span>First Program</div><h2 class="dsh2">The printf() Function</h2></div>
+<p><code>printf()</code> (print formatted) is the primary output function in C. It displays text and values to the standard output (your terminal screen).</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Basic Syntax</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">printf("Text to display");
+printf("Value: %d", someVariable);</code></pre></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Multiple statements</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">printf("Hello");
+printf("World");</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">HelloWorld</div></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">No Automatic Newline</div><div class="cl-t"><code>printf()</code> does <strong>not</strong> automatically move to the next line. You must explicitly use <code>\n</code> (the newline escape sequence) to break lines.</div></div></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; With newlines</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">printf("Hello\n");
+printf("World");</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">Hello
+World</div></div>
+<h3 class="sh">Escape Sequences</h3>
+<p>Escape sequences are special character combinations that represent non-printable characters or special formatting:</p>
+<div class="escg">
+  <div class="escc"><div class="escs">\n</div><div class="escn">New Line</div></div>
+  <div class="escc"><div class="escs">\t</div><div class="escn">Horizontal Tab</div></div>
+  <div class="escc"><div class="escs">\\</div><div class="escn">Backslash</div></div>
+  <div class="escc"><div class="escs">\"</div><div class="escn">Double Quote</div></div>
+  <div class="escc"><div class="escs">\'</div><div class="escn">Single Quote</div></div>
+  <div class="escc"><div class="escs">\r</div><div class="escn">Carriage Return</div></div>
+  <div class="escc"><div class="escs">\0</div><div class="escn">Null Character</div></div>
+  <div class="escc"><div class="escs">\a</div><div class="escn">Alert / Bell</div></div>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Escape sequence example</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">printf("Name\tMarks\n");
+printf("Alice\t95\n");
+printf("Bob\t88\n");</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">Name    Marks
+Alice   95
+Bob     88</div></div>
+<h3 class="sh">Format Specifiers</h3>
+<p>When you want to print values stored in variables, you use <strong>format specifiers</strong> as placeholders inside the string:</p>
+<div class="fmtg">
+  <div class="fmtc"><div class="fmts">%d</div><div class="fmtt">int (decimal)</div><div class="fmte">printf("%d", 42);</div></div>
+  <div class="fmtc"><div class="fmts">%f</div><div class="fmtt">float / double</div><div class="fmte">printf("%f", 3.14);</div></div>
+  <div class="fmtc"><div class="fmts">%c</div><div class="fmtt">char (character)</div><div class="fmte">printf("%c", 'A');</div></div>
+  <div class="fmtc"><div class="fmts">%s</div><div class="fmtt">string</div><div class="fmte">printf("%s", "Hi");</div></div>
+  <div class="fmtc"><div class="fmts">%lf</div><div class="fmtt">double (scanf)</div><div class="fmte">scanf("%lf", &x);</div></div>
+  <div class="fmtc"><div class="fmts">%u</div><div class="fmtt">unsigned int</div><div class="fmte">printf("%u", 42u);</div></div>
+  <div class="fmtc"><div class="fmts">%x</div><div class="fmtt">hexadecimal</div><div class="fmte">printf("%x", 255);</div></div>
+  <div class="fmtc"><div class="fmts">%p</div><div class="fmtt">pointer address</div><div class="fmte">printf("%p", ptr);</div></div>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Format specifiers in action</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int age = 20;
+    float gpa = 3.85;
+    char grade = 'A';
+
+    printf("Age:   %d\n",   age);
+    printf("GPA:   %.2f\n", gpa);
+    printf("Grade: %c\n",   grade);
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">Age:   20
+GPA:   3.85
+Grade: A</div></div>
+</section>
+
+<div class="div"></div>
+
+<!-- §16 SCANF -->
+<section id="s16" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">16</span>First Program</div><h2 class="dsh2">The scanf() Function</h2></div>
+<p><code>scanf()</code> (scan formatted) reads input from the user via the keyboard. It pauses execution and waits for the user to type a value and press Enter.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Syntax</span></div><pre><code class="language-c">scanf("format_specifier", &variable);</code></pre></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Complete Example</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int age;
+
+    printf("Enter your age: ");
+    scanf("%d", &age);
+    printf("Your age is: %d\n", age);
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Input / Output</div><div class="obody">Enter your age: 20
+Your age is: 20</div></div>
+<h3 class="sh">Why the &amp; (Ampersand)?</h3>
+<p>The <code>&amp;</code> symbol is the <strong>address-of operator</strong>. It gives <code>scanf()</code> the <em>memory address</em> of the variable, not the variable&#8217;s current value. <code>scanf()</code> needs this address so it knows exactly <em>where in memory</em> to write the input value.</p>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Analogy</div><div class="cl-t">Imagine you want to send a letter. You need to know the <em>address</em> of the house, not just the person&#8217;s name. The <code>&amp;</code> gives scanf the exact memory address where the value should be delivered.</div></div></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Important</div><div class="cl-t">Forgetting the <code>&amp;</code> with <code>scanf()</code> is one of the most common beginner mistakes. Without it, your program may crash with a segmentation fault at runtime&#8202;&#8212;&#8202;the compiler often won&#8217;t warn you.</div></div></div>
+<h3 class="sh">Reading Multiple Values</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int    age;
+    float  marks;
+    char   grade;
+
+    printf("Enter age, marks, and grade: ");
+    scanf("%d %f %c", &age, &marks, &grade);
+
+    printf("Age: %d, Marks: %.1f, Grade: %c\n", age, marks, grade);
+
+    return 0;
+}</code></pre></div>
+</section>
+
+<div class="div"></div>
+
+<!-- §17 SEMICOLONS -->
+<section id="s17" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">17</span>First Program</div><h2 class="dsh2">Semicolons</h2></div>
+<p>In C, <strong>every statement must end with a semicolon</strong> (<code>;</code>). The semicolon is the statement terminator&#8202;&#8212;&#8202;it tells the compiler that a statement has ended. Think of it as the full stop (period) at the end of an English sentence.</p>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Wrong &#8212; Missing Semicolons</div><div class="gb-code bad-c">int x = 5
+printf("Hello")</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Correct &#8212; Semicolons Present</div><div class="gb-code gd-c">int x = 5;
+printf("Hello");</div></div>
+</div>
+<div class="cl cd"><span class="cl-ic">&#10060;</span><div class="cl-b"><div class="cl-h">Missing Semicolons = Compiler Error</div><div class="cl-t">Forgetting a semicolon is one of the most common beginner errors. The compiler will report an error on the <em>next</em> line (because it keeps reading until it finds one), which can be confusing at first.</div></div></div>
+<p>Exceptions&#8202;&#8212;&#8202;these do NOT end with semicolons:</p>
+<ul class="bl">
+  <li>Preprocessor directives: <code>#include &lt;stdio.h&gt;</code></li>
+  <li>Function definitions: <code>int main() { ... }</code></li>
+  <li>Control flow blocks: <code>if(...) { ... }</code>, <code>for(...) { ... }</code></li>
+</ul>
+</section>
+
+<div class="div"></div>
+
+<!-- §18 CASE SENSITIVITY -->
+<section id="s18" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">18</span>First Program</div><h2 class="dsh2">Case Sensitivity</h2></div>
+<p>C is a <strong>case-sensitive language</strong>. This means that uppercase and lowercase letters are treated as completely different characters. The following three are three <em>different</em> identifiers:</p>
+<div class="cblk"><div class="cbar"><span class="clang">C</span></div><pre><code class="language-c">marks    /* identifier 1 */
+Marks    /* identifier 2 */
+MARKS    /* identifier 3 */</code></pre></div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Wrong &#8212; Wrong Case</div><div class="gb-code bad-c">Printf("Hello");    /* Capital P */
+PRINTF("Hello");    /* All caps  */
+Scanf("%d", &x);   /* Capital S */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Correct &#8212; All Lowercase</div><div class="gb-code gd-c">printf("Hello");    /* Correct */
+scanf("%d", &x);   /* Correct */</div></div>
+</div>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">Convention</div><div class="cl-t">By convention, all C keywords and standard library function names are <strong>lowercase</strong>. Variables typically use <code>camelCase</code> (like <code>studentAge</code>) or <code>snake_case</code> (like <code>student_age</code>). Constants defined with <code>#define</code> use <code>ALL_CAPS</code>.</div></div></div>
+<h3 class="sh">Common Beginner Mistakes (Syntax)</h3>
+<div class="tw"><table>
+<thead><tr><th>Mistake</th><th>Wrong Code</th><th>Correct Code</th></tr></thead>
+<tbody>
+<tr><td>Forgetting semicolons</td><td><code>printf("Hello")</code></td><td><code>printf("Hello");</code></td></tr>
+<tr><td>Missing header file</td><td><code>int main() { printf("Hi"); }</code></td><td><code>#include &lt;stdio.h&gt;</code> first</td></tr>
+<tr><td>Wrong case for printf</td><td><code>Printf("Hello");</code></td><td><code>printf("Hello");</code></td></tr>
+<tr><td>Missing &amp; in scanf</td><td><code>scanf("%d", age);</code></td><td><code>scanf("%d", &amp;age);</code></td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §19 TOKENS -->
+<section id="s19" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">19</span>Tokens &amp; Blocks</div><h2 class="dsh2">Tokens in C</h2></div>
+<p>Before the compiler can process your code, it must break it down into its smallest meaningful pieces. These pieces are called <strong>tokens</strong>.</p>
+<div class="cl ci"><span class="cl-ic">&#128218;</span><div class="cl-b"><div class="cl-h">Definition</div><div class="cl-t">A <strong>token</strong> is the smallest meaningful unit in a C program that the compiler recognizes and can act upon. Just as words are the smallest units of meaning in English sentences, tokens are the smallest units of meaning in C programs.</div></div></div>
+<p>Consider this English sentence: <em>"I love programming."</em> &#8212; the individual words <em>I</em>, <em>love</em>, <em>programming</em> are the meaningful units.</p>
+<p>Similarly, when the C compiler sees <code>int age = 20;</code>, it breaks it into these tokens:</p>
+<div class="tkbox">
+  <div class="tk-src">
+    <span class="tk tkk">int</span>
+    <span style="margin:0 4px;color:#94A3B8;font-size:0.8em">&#9658;</span>
+    <span class="tk tki">age</span>
+    <span style="margin:0 4px;color:#94A3B8;font-size:0.8em">&#9658;</span>
+    <span class="tk tko">=</span>
+    <span style="margin:0 4px;color:#94A3B8;font-size:0.8em">&#9658;</span>
+    <span class="tk tkc">20</span>
+    <span style="margin:0 4px;color:#94A3B8;font-size:0.8em">&#9658;</span>
+    <span class="tk tks">;</span>
+  </div>
+  <div class="tk-leg">
+    <div class="tkleg-i"><div class="tkdot tdk-k"></div>Keyword</div>
+    <div class="tkleg-i"><div class="tkdot tdk-i"></div>Identifier</div>
+    <div class="tkleg-i"><div class="tkdot tdk-o"></div>Operator</div>
+    <div class="tkleg-i"><div class="tkdot tdk-c"></div>Constant</div>
+    <div class="tkleg-i"><div class="tkdot tdk-s"></div>Special Symbol</div>
+  </div>
+</div>
+<h3 class="sh">The Six Types of Tokens</h3>
+<div class="tw"><table>
+<thead><tr><th>Token Type</th><th>Examples</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>Keywords</strong></td><td><code>int</code>, <code>if</code>, <code>while</code>, <code>return</code></td><td>Reserved words with predefined meaning</td></tr>
+<tr><td><strong>Identifiers</strong></td><td><code>sum</code>, <code>studentAge</code>, <code>main</code></td><td>Names you give to variables, functions, etc.</td></tr>
+<tr><td><strong>Constants</strong></td><td><code>10</code>, <code>3.14</code>, <code>'A'</code></td><td>Literal values that don&#8217;t change</td></tr>
+<tr><td><strong>String Literals</strong></td><td><code>"Hello"</code>, <code>"C Programming"</code></td><td>Sequences of characters in double quotes</td></tr>
+<tr><td><strong>Operators</strong></td><td><code>+</code>, <code>-</code>, <code>*</code>, <code>=</code>, <code>==</code></td><td>Symbols that perform operations</td></tr>
+<tr><td><strong>Special Symbols</strong></td><td><code>( )</code>, <code>{ }</code>, <code>;</code>, <code>[ ]</code>, <code>,</code></td><td>Punctuation with structural meaning</td></tr>
+</tbody>
+</table></div>
+<div class="mbox">
+  <div class="mltrs">K I C S O S</div>
+  <div class="mgrid">
+    <div class="mitm"><span class="ml">K</span><span class="mw">Keywords</span></div>
+    <div class="mitm"><span class="ml">I</span><span class="mw">Identifiers</span></div>
+    <div class="mitm"><span class="ml">C</span><span class="mw">Constants</span></div>
+    <div class="mitm"><span class="ml">S</span><span class="mw">Strings</span></div>
+    <div class="mitm"><span class="ml">O</span><span class="mw">Operators</span></div>
+    <div class="mitm"><span class="ml">S</span><span class="mw">Symbols</span></div>
+  </div>
+  <div class="mph">&#8220;Kind Intelligent Cats Sing Opera Softly.&#8221;</div>
+</div>
+</section>
+
+<div class="div"></div>
+
+<!-- §20 KEYWORDS -->
+<section id="s20" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">20</span>Tokens &amp; Blocks</div><h2 class="dsh2">Keywords</h2></div>
+<p><strong>Keywords</strong> are reserved words that already have a fixed, predefined meaning in the C language. The compiler uses them to understand program structure. You <strong>cannot use them as variable names or identifiers</strong>.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Error example</span></div><pre><code class="language-c">int int = 10;     /* Error: "int" is a keyword */
+int while = 5;    /* Error: "while" is a keyword */</code></pre></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Correct</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int number = 10;   /* Correct: "number" is a valid identifier */
+int count = 5;     /* Correct: "count" is a valid identifier */</code></pre></div>
+<h3 class="sh">Common C Keywords</h3>
+<div class="kgrid">
+  <div class="kpill"><span class="km">int</span><span class="kl">Integer type</span></div>
+  <div class="kpill"><span class="km">float</span><span class="kl">Float type</span></div>
+  <div class="kpill"><span class="km">char</span><span class="kl">Character type</span></div>
+  <div class="kpill"><span class="km">double</span><span class="kl">Double precision</span></div>
+  <div class="kpill"><span class="km">void</span><span class="kl">No return value</span></div>
+  <div class="kpill"><span class="km">if</span><span class="kl">Decision making</span></div>
+  <div class="kpill"><span class="km">else</span><span class="kl">Alternative branch</span></div>
+  <div class="kpill"><span class="km">while</span><span class="kl">Loop</span></div>
+  <div class="kpill"><span class="km">for</span><span class="kl">Count-controlled loop</span></div>
+  <div class="kpill"><span class="km">do</span><span class="kl">Do-while loop</span></div>
+  <div class="kpill"><span class="km">break</span><span class="kl">Exit loop/switch</span></div>
+  <div class="kpill"><span class="km">continue</span><span class="kl">Skip iteration</span></div>
+  <div class="kpill"><span class="km">return</span><span class="kl">Return from function</span></div>
+  <div class="kpill"><span class="km">switch</span><span class="kl">Multi-way selection</span></div>
+  <div class="kpill"><span class="km">case</span><span class="kl">Switch option</span></div>
+  <div class="kpill"><span class="km">default</span><span class="kl">Default case</span></div>
+  <div class="kpill"><span class="km">struct</span><span class="kl">Structure type</span></div>
+  <div class="kpill"><span class="km">typedef</span><span class="kl">Type alias</span></div>
+  <div class="kpill"><span class="km">const</span><span class="kl">Constant</span></div>
+  <div class="kpill"><span class="km">static</span><span class="kl">Static storage</span></div>
+  <div class="kpill"><span class="km">extern</span><span class="kl">External linkage</span></div>
+  <div class="kpill"><span class="km">sizeof</span><span class="kl">Size in bytes</span></div>
+  <div class="kpill"><span class="km">unsigned</span><span class="kl">No sign bit</span></div>
+  <div class="kpill"><span class="km">signed</span><span class="kl">With sign bit</span></div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">How Many Keywords?</div><div class="cl-t">Standard C (C11) has <strong>44 keywords</strong>. C23 adds a few more. This is far fewer than most modern languages, contributing to C&#8217;s simplicity and learnability.</div></div></div>
+</section>
+
+<div class="div"></div>
+
+<!-- §21 IDENTIFIERS -->
+<section id="s21" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">21</span>Tokens &amp; Blocks</div><h2 class="dsh2">Identifiers</h2></div>
+<p><strong>Identifiers</strong> are names that <em>you</em> create to identify variables, functions, arrays, structures, and other user-defined elements in your program.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Examples of Identifiers</span></div><pre><code class="language-c">age
+marks
+studentName
+totalSalary
+calculateAverage</code></pre></div>
+<h3 class="sh">Rules for Naming Identifiers</h3>
+<p>There are exactly five rules. Violating any one of them causes a compiler error:</p>
+<div class="rgrid">
+  <div class="rcard"><div class="rnb">1</div><div class="rb"><h5>Valid Characters</h5><p>Can contain letters (A-Z, a-z), digits (0-9), and underscore (_). No other characters allowed.</p></div></div>
+  <div class="rcard"><div class="rnb">2</div><div class="rb"><h5>Cannot Start with a Digit</h5><p><code>student1</code> is valid. <code>1student</code> is not. Must begin with a letter or underscore.</p></div></div>
+  <div class="rcard"><div class="rnb">3</div><div class="rb"><h5>No Spaces Allowed</h5><p><code>studentMarks</code> is valid. <code>student marks</code> is not. Use camelCase or snake_case instead.</p></div></div>
+  <div class="rcard"><div class="rnb">4</div><div class="rb"><h5>Keywords Forbidden</h5><p><code>int while = 5;</code> is illegal. Reserved words cannot be used as identifiers.</p></div></div>
+  <div class="rcard" style="grid-column:1/-1;"><div class="rnb">5</div><div class="rb"><h5>C is Case-Sensitive</h5><p><code>marks</code>, <code>Marks</code>, and <code>MARKS</code> are three completely different identifiers.</p></div></div>
+</div>
+<h3 class="sh">Good Naming Style</h3>
+<p>Meaningful names make your code self-documenting and dramatically easier to maintain:</p>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Bad (cryptic names)</div><div class="gb-code bad-c">int a;
+float b;
+char x;</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Good (descriptive names)</div><div class="gb-code gd-c">int studentAge;
+float examScore;
+char studentGrade;</div></div>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Identifier</th><th>Valid?</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><td><code>student</code></td><td class="yes">&#9989;</td><td>Letters only &#8212; valid</td></tr>
+<tr><td><code>student1</code></td><td class="yes">&#9989;</td><td>Letters and digit &#8212; valid</td></tr>
+<tr><td><code>_count</code></td><td class="yes">&#9989;</td><td>Starts with underscore &#8212; valid</td></tr>
+<tr><td><code>1student</code></td><td class="no">&#10060;</td><td>Starts with digit &#8212; invalid</td></tr>
+<tr><td><code>student marks</code></td><td class="no">&#10060;</td><td>Contains space &#8212; invalid</td></tr>
+<tr><td><code>while</code></td><td class="no">&#10060;</td><td>Is a keyword &#8212; reserved</td></tr>
+<tr><td><code>my-var</code></td><td class="no">&#10060;</td><td>Hyphen not allowed &#8212; invalid</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §22 VARIABLES -->
+<section id="s22" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">22</span>Tokens &amp; Blocks</div><h2 class="dsh2">Variables</h2></div>
+<p>A <strong>variable</strong> is a named memory location that stores data. You give the memory location a name (the variable name) so you can refer to it in your program. When the value changes, the contents of that memory location change.</p>
+<div class="vviz">
+  <div class="vsn">int age = 20;</div>
+  <div class="varr">&#8594;</div>
+  <div class="mc"><div class="mc-n">age</div><div class="mc-v">20</div><div class="mc-t">int &#8226; 4 bytes</div></div>
+  <div style="font-size:12px;color:var(--t3);line-height:1.5">The name <code>age</code> labels<br>a location in RAM<br>holding the value <code>20</code></div>
+</div>
+<h3 class="sh">Variable Declaration</h3>
+<p>Before using a variable you must <strong>declare</strong> it&#8202;&#8212;&#8202;tell the compiler its name and data type:</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Syntax</span></div><pre><code class="language-c">datatype variableName;</code></pre></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Examples</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int    age;         /* declare an integer variable */
+float  salary;      /* declare a float variable    */
+char   grade;       /* declare a character variable */
+double pi;          /* declare a double variable   */</code></pre></div>
+<h3 class="sh">Initialization</h3>
+<p>Giving a variable its first value is called <strong>initialization</strong>. It can be done at declaration or separately:</p>
+<div class="cblk"><div class="cbar"><span class="clang">C</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/* Declaration only */
+int age;
+
+/* Initialization after declaration */
+age = 20;
+
+/* Declaration AND initialization in one line */
+int score = 95;</code></pre></div>
+<h3 class="sh">Declaration vs Initialization</h3>
+<div class="tw"><table>
+<thead><tr><th>Operation</th><th>Code</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td><strong>Declaration</strong></td><td><code>int age;</code></td><td>Creates the variable; value is undefined (garbage)</td></tr>
+<tr><td><strong>Initialization</strong></td><td><code>age = 20;</code></td><td>Assigns the first value to an existing variable</td></tr>
+<tr><td><strong>Combined</strong></td><td><code>int age = 20;</code></td><td>Declares and initializes in one step</td></tr>
+</tbody>
+</table></div>
+<h3 class="sh">Multiple Variables</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Multiple declarations</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/* Separate declarations */
+int a = 10;
+int b = 20;
+int c = 30;
+
+/* Combined on one line */
+int a = 10, b = 20, c = 30;</code></pre></div>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">Best Practice: Always Initialize</div><div class="cl-t">Declaring a variable without initializing it leaves it with a garbage (undefined) value. In embedded systems, this can cause unpredictable hardware behavior. Always initialize: <code>int count = 0;</code></div></div></div>
+</section>
+
+<div class="div"></div>
+
+<!-- §23 CONSTANTS -->
+<section id="s23" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">23</span>Tokens &amp; Blocks</div><h2 class="dsh2">Constants</h2></div>
+<p>A <strong>constant</strong> is a value that <em>cannot be changed</em> during program execution. Once defined, it remains fixed for the program&#8217;s lifetime. Attempting to modify a <code>const</code> variable causes a compiler error.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">const float PI = 3.14159;
+const int   MAX = 100;
+
+PI = 5;     /* ERROR: cannot modify a const variable */
+MAX = 200;  /* ERROR: cannot modify a const variable */</code></pre></div>
+<h3 class="sh">Types of Constants</h3>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#128290;</div><h4>Integer Constants</h4><p>Whole numbers without decimal points: <code>10</code>, <code>200</code>, <code>-15</code>, <code>0</code></p></div>
+  <div class="fcard"><div class="ficon fig">&#128291;</div><h4>Floating Constants</h4><p>Numbers with decimal points: <code>3.14</code>, <code>5.67</code>, <code>100.25</code>, <code>-0.5</code></p></div>
+  <div class="fcard"><div class="ficon fia">&#128288;</div><h4>Character Constants</h4><p>Single characters in single quotes: <code>'A'</code>, <code>'Z'</code>, <code>'9'</code>, <code>'$'</code></p></div>
+  <div class="fcard"><div class="ficon fip">&#128172;</div><h4>String Constants</h4><p>Characters in double quotes: <code>"Hello"</code>, <code>"C Programming"</code>, <code>"Embedded"</code></p></div>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; All constant types</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/* Integer constant */
+const int MAX_STUDENTS = 50;
+
+/* Floating constant */
+const float PI = 3.14159;
+
+/* Character constant */
+const char PASS_GRADE = 'A';
+
+/* String constant (stored as char array) */
+const char SCHOOL_NAME[] = "Embedded Systems Institute";</code></pre></div>
+<h3 class="sh">Variable vs Constant</h3>
+<div class="tw"><table>
+<thead><tr><th>Property</th><th>Variable</th><th>Constant</th></tr></thead>
+<tbody>
+<tr><td>Can be changed?</td><td class="yes">&#10003; Yes</td><td class="no">&#10007; No</td></tr>
+<tr><td>Declared with</td><td><code>int x;</code></td><td><code>const int x;</code></td></tr>
+<tr><td>Storage</td><td>Regular RAM</td><td>Often in read-only memory (ROM)</td></tr>
+<tr><td>Use case</td><td>Data that changes during execution</td><td>Fixed values like PI, MAX_SIZE</td></tr>
+<tr><td>Reassignable?</td><td class="yes">&#10003; Yes</td><td class="no">&#10007; Compiler error</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<div class="div"></div>
+
+<!-- §24 GOOD PRACTICES -->
+<section id="s24" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">24</span>Best Practices</div><h2 class="dsh2">Good Coding Practices</h2></div>
+<p>Writing code that works is the minimum. Writing code that is readable, maintainable, and reliable is the professional standard. These practices apply from your first program onwards:</p>
+<h3 class="sh">&#10003; Use Meaningful Names</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Bad</div><div class="gb-code bad-c">int a;
+float b;
+char x;</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Good</div><div class="gb-code gd-c">int studentAge;
+float examScore;
+char letterGrade;</div></div>
+</div>
+<h3 class="sh">&#10003; Always Initialize Variables</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Bad (undefined value)</div><div class="gb-code bad-c">int age;        /* contains garbage */
+float score;    /* could be anything */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Good (defined value)</div><div class="gb-code gd-c">int age   = 0;
+float score = 0.0f;</div></div>
+</div>
+<h3 class="sh">&#10003; Keep Naming Consistent</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Bad (inconsistent style)</div><div class="gb-code bad-c">int A;
+float Age1;
+char student_grade;
+double S;</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Good (consistent camelCase)</div><div class="gb-code gd-c">int studentAge;
+float examScore;
+char studentGrade;
+double totalSalary;</div></div>
+</div>
+<h3 class="sh">&#10003; Write Comments That Explain Intent</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Bad (states the obvious)</div><div class="gb-code bad-c">x = x + 1; // Increment x</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Good (explains why)</div><div class="gb-code gd-c">// Retry after communication timeout
+retryCount++;</div></div>
+</div>
+</section>
+
+<div class="div"></div>
+
+<!-- §25 COMMON MISTAKES -->
+<section id="s25" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">25</span>Best Practices</div><h2 class="dsh2">Common Beginner Mistakes</h2></div>
+<div class="cl cd"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Learn From These First</div><div class="cl-t">These are the mistakes almost every beginner makes. Knowing them in advance will save you hours of debugging.</div></div></div>
+<h4 class="mh">Mistake 1: Using Keywords as Variable Names</h4>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Error</div><div class="gb-code bad-c">int return;    /* "return" is a keyword */
+int while = 5; /* "while" is a keyword */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Correct</div><div class="gb-code gd-c">int result = 0;
+int count = 5;</div></div>
+</div>
+<h4 class="mh">Mistake 2: Starting Identifiers with Numbers</h4>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Error</div><div class="gb-code bad-c">int 123marks;
+float 1stResult;</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Correct</div><div class="gb-code gd-c">int marks123;
+float firstResult;</div></div>
+</div>
+<h4 class="mh">Mistake 3: Spaces in Identifiers</h4>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Error</div><div class="gb-code bad-c">int student marks;
+float total salary;</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Correct</div><div class="gb-code gd-c">int studentMarks;
+float totalSalary;</div></div>
+</div>
+<h4 class="mh">Mistake 4: Using Confusing Single-Letter Names</h4>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Bad (unreadable)</div><div class="gb-code bad-c">int abc;
+float x1;
+char y;</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Better (self-documenting)</div><div class="gb-code gd-c">int totalMarks;
+float examPercentage;
+char gradeCategory;</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §26 MEMORY TRICKS -->
+<section id="s26" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">26</span>Best Practices</div><h2 class="dsh2">Memory Tricks &amp; Mnemonics</h2></div>
+<h3 class="sh">Remember the Six Token Types</h3>
+<p>Use the mnemonic <strong>&#8220;Kind Intelligent Cats Sing Opera Softly&#8221;</strong> to remember all six token types:</p>
+<div class="mbox">
+  <div class="mltrs">K I C S O S</div>
+  <div class="mgrid">
+    <div class="mitm"><span class="ml">K</span><span class="mw">Keywords</span></div>
+    <div class="mitm"><span class="ml">I</span><span class="mw">Identifiers</span></div>
+    <div class="mitm"><span class="ml">C</span><span class="mw">Constants</span></div>
+    <div class="mitm"><span class="ml">S</span><span class="mw">Strings</span></div>
+    <div class="mitm"><span class="ml">O</span><span class="mw">Operators</span></div>
+    <div class="mitm"><span class="ml">S</span><span class="mw">Symbols</span></div>
+  </div>
+  <div class="mph">&#8220;Kind Intelligent Cats Sing Opera Softly&#8221;</div>
+</div>
+<h3 class="sh">Remember Identifier Rules</h3>
+<p>Ask these four questions before naming an identifier&#8202;&#8212;&#8202;if you answer YES to all of them, the name is valid:</p>
+<div class="tw"><table>
+<thead><tr><th>Question</th><th>Must Be</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Contains only letters, digits, underscore?</td><td class="yes">YES</td><td><code>student_1</code> &#9989;</td></tr>
+<tr><td>Does it start with a letter or underscore?</td><td class="yes">YES</td><td><code>age</code>, <code>_count</code> &#9989;</td></tr>
+<tr><td>No spaces anywhere?</td><td class="yes">YES</td><td><code>studentAge</code> &#9989;</td></tr>
+<tr><td>Is it NOT a keyword?</td><td class="yes">YES</td><td><code>count</code> (not <code>while</code>) &#9989;</td></tr>
+</tbody>
+</table></div>
+<h3 class="sh">Remember C Program Structure</h3>
+<div class="mtip">
+  <div class="mtip-c" style="font-family:'Space Grotesk',sans-serif;font-size:1rem;letter-spacing:.05em">Comments &#8594; Headers &#8594; Definitions &#8594; Globals &#8594; main() &#8594; Functions</div>
+  <p>Each section appears in this order, from top to bottom of the file</p>
+</div>
+</section>
+
+<div class="div"></div>
+
+<!-- §27 INTERVIEW QUESTIONS -->
+<section id="s27" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">27</span>Review</div><h2 class="dsh2">Interview Questions</h2></div>
+<p>These questions frequently appear in entrance tests, university exams, and technical interviews for embedded systems and systems programming roles.</p>
+<div class="iqc"><div class="iq-qr"><span class="iq-b">Q1</span><div class="iq-q">What is a token?</div></div><div class="iq-a">A token is the smallest meaningful unit in a C program that the compiler recognizes. C has six types: Keywords, Identifiers, Constants, Strings, Operators, and Special Symbols. For example, in <code>int age = 20;</code>, each of <code>int</code>, <code>age</code>, <code>=</code>, <code>20</code>, and <code>;</code> is a separate token.</div></div>
+<div class="iqc"><div class="iq-qr"><span class="iq-b">Q2</span><div class="iq-q">Can a keyword be used as an identifier?</div></div><div class="iq-a">No. Keywords are reserved words with predefined meaning in C. Using them as identifiers causes a compiler error. Example: <code>int while = 5;</code> is invalid because <code>while</code> is a keyword.</div></div>
+<div class="iqc"><div class="iq-qr"><span class="iq-b">Q3</span><div class="iq-q">What is the difference between declaration and initialization?</div></div><div class="iq-a"><ul><li><strong>Declaration</strong> creates the variable and reserves memory: <code>int age;</code></li><li><strong>Initialization</strong> assigns an initial value: <code>age = 20;</code></li><li>Both can be done together: <code>int age = 20;</code></li></ul></div></div>
+<div class="iqc"><div class="iq-qr"><span class="iq-b">Q4</span><div class="iq-q">Why should variables have meaningful names?</div></div><div class="iq-a">Meaningful names improve code readability, reduce programming errors, make debugging easier, and help other programmers (and your future self) understand the code without needing extensive comments. A name like <code>totalMarks</code> is instantly understandable; a name like <code>t</code> or <code>x</code> is not.</div></div>
+<div class="iqc"><div class="iq-qr"><span class="iq-b">Q5</span><div class="iq-q">Is C case-sensitive?</div></div><div class="iq-a">Yes. C is fully case-sensitive. The compiler treats <code>marks</code>, <code>Marks</code>, and <code>MARKS</code> as three completely different identifiers. This is also why <code>printf</code> must be all lowercase &#8212; writing <code>Printf</code> or <code>PRINTF</code> will cause a compiler error.</div></div>
+<div class="iqc"><div class="iq-qr"><span class="iq-b">Q6</span><div class="iq-q">What is the purpose of #include in a C program?</div></div><div class="iq-a">The <code>#include</code> directive tells the preprocessor to include the contents of a header file in your source code. This makes functions like <code>printf()</code> and <code>scanf()</code> available. Without <code>#include &lt;stdio.h&gt;</code>, the compiler would not recognize standard I/O functions.</div></div>
+<div class="iqc"><div class="iq-qr"><span class="iq-b">Q7</span><div class="iq-q">Why is C called a middle-level language?</div></div><div class="iq-a">C is called a middle-level language because it bridges the gap between: <ul><li><strong>High-level languages</strong> (like Python, Java) &#8212; C supports functions, loops, if/else, and formatted I/O.</li><li><strong>Low-level languages</strong> (like Assembly) &#8212; C supports direct memory access via pointers, bit manipulation, and hardware register access.</li></ul>This dual nature makes C uniquely suited for systems programming and embedded development.</div></div>
+<div class="iqc"><div class="iq-qr"><span class="iq-b">Q8</span><div class="iq-q">What does return 0; mean in main()?</div></div><div class="iq-a">By convention, <code>return 0;</code> in <code>main()</code> signals to the operating system that the program completed <em>successfully</em>. Any non-zero return value indicates an error. Many shell scripts and build systems check this return code to determine if a program ran correctly.</div></div>
+</section>
+
+<div class="div"></div>
+
+<!-- §28 PRACTICE QUESTIONS -->
+<section id="s28" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">28</span>Review</div><h2 class="dsh2">Practice Questions</h2></div>
+<div class="pbox"><div class="px-h">&#128994; Easy</div><ul class="pxl">
+  <li>Define a token in C. Give one example of each of the six types.</li>
+  <li>What is a keyword? List five C keywords and their purpose.</li>
+  <li>What is an identifier? What are the five rules for naming one?</li>
+  <li>What is a variable? How do you declare and initialize one?</li>
+  <li>What is a constant? How is it different from a variable?</li>
+  <li>What is the purpose of <code>#include &lt;stdio.h&gt;</code>?</li>
+  <li>Write a C program that displays the message "I am learning C".</li>
+</ul></div>
+<div class="pbox"><div class="px-h">&#128992; Medium</div><ul class="pxl">
+  <li>Differentiate between variables and constants with code examples.</li>
+  <li>Explain all five rules for naming identifiers with valid and invalid examples.</li>
+  <li>Explain the difference between declaration and initialization. Show three ways to initialize a variable.</li>
+  <li>List the different types of tokens with one example of each.</li>
+  <li>What is the compilation process? Describe each of the four stages.</li>
+  <li>Explain the six structural sections of a C program with an annotated example.</li>
+</ul></div>
+<div class="pbox"><div class="px-h">&#128296; Programming Exercises</div><ul class="pxl">
+  <li>Declare variables for: Student Name (string), Student Age (int), Student Marks (float). Initialize them with sample values and print them using <code>printf()</code>.</li>
+  <li>Write a program that asks the user to enter their name and age, then prints a greeting: "Hello [Name], you are [Age] years old."</li>
+  <li>Declare one variable of each type: <code>int</code>, <code>float</code>, <code>char</code>, <code>double</code>. Initialize all four with appropriate values and print each with the correct format specifier.</li>
+  <li>Write a program that defines constants for PI (3.14159) and MAX_STUDENTS (50). Print both values with descriptive labels. Try assigning a new value to PI and observe the compiler error.</li>
+</ul></div>
+</section>
+
+<div class="div"></div>
+
+<!-- §29 CHAPTER SUMMARY -->
+<section id="s29" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">29</span>Review</div><h2 class="dsh2">Chapter Summary</h2></div>
+<div class="sbox">
+  <div class="sbox-h">&#10003; Chapter 1 Completion Checklist</div>
+  <ul class="slist">
+    <li>C is a general-purpose, procedural, compiled programming language created by Dennis Ritchie at Bell Labs in 1972</li>
+    <li>C was created to rewrite the UNIX operating system in a portable, efficient language superior to Assembly</li>
+    <li>The language has evolved through BCPL (1966) &#8594; B (1969) &#8594; C (1972) and continues to be standardized (C23)</li>
+    <li>C&#8217;s key features: simple, fast, portable, structured, modular, middle-level, and memory-efficient</li>
+    <li>C is used in operating systems, embedded systems, device drivers, compilers, databases, and networking</li>
+    <li>The compilation pipeline has four stages: Preprocessor &#8594; Compiler &#8594; Assembler &#8594; Linker</li>
+    <li>A C program has six structural sections: Documentation, Link, Definition, Global, main(), Functions</li>
+    <li>printf() displays output; scanf() reads input; both use format specifiers (%d, %f, %c, %s)</li>
+    <li>C has six token types: Keywords, Identifiers, Constants, Strings, Operators, Special Symbols (KICSОС)</li>
+    <li>Identifier rules: letters/digits/underscore only; no leading digit; no spaces; not a keyword; case-sensitive</li>
+    <li>Variables store changeable data; constants store fixed values declared with <code>const</code></li>
+    <li>C = Power + Responsibility &#8212; great control over hardware requires careful, intentional programming</li>
+  </ul>
+</div>
+</section>
+
+<div class="div"></div>
+
+<!-- §30 WHAT'S NEXT -->
+<section id="s30" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">30</span>Review</div><h2 class="dsh2">What&#8217;s Next?</h2></div>
+<p>You have completed Chapter 1 and built a solid foundation. Chapter 2 dives into the heart of C programming&#8202;&#8212;&#8202;the data model that makes the language so expressive and powerful in embedded systems:</p>
+<div class="nxbox">
+  <div class="nx-h">&#128218; Chapter 2 &#8212; Data Types, Variables &amp; Operators</div>
+  <div class="nx-s">Building on your Chapter 1 foundation with the complete C type system</div>
+  <div class="nxtps">
+    <div class="nxpill">Data Types &amp; Memory Sizes</div>
+    <div class="nxpill">Type Modifiers (short, long, unsigned)</div>
+    <div class="nxpill">Variables in Depth</div>
+    <div class="nxpill">Literals &amp; Numeric Systems</div>
+    <div class="nxpill">Type Conversion</div>
+    <div class="nxpill">Type Casting</div>
+    <div class="nxpill">All Arithmetic Operators</div>
+    <div class="nxpill">Relational &amp; Logical Operators</div>
+    <div class="nxpill">Bitwise Operators</div>
+    <div class="nxpill">Operator Precedence &amp; Associativity</div>
+    <div class="nxpill">Expressions &amp; Evaluation Rules</div>
+    <div class="nxpill">Practice Programs &amp; Interview Questions</div>
+  </div>
+</div>
+</section>
+
+</div><!-- end .ca -->
+
+<!-- CHAPTER NAVIGATION -->
+<nav class="chnav">
+  <a class="chn" href="#" style="opacity:.4;pointer-events:none">
+    <span class="chn-ar">&#8592;</span>
+    <div><div class="chn-dir">Previous</div><div class="chn-t">No Previous Chapter</div></div>
+  </a>
+  <a class="chn chn-nxt" href="#">
+    <div><div class="chn-dir">Next Chapter</div><div class="chn-t">Chapter 2 &#8212; Data Types &amp; Operators</div></div>
+    <span class="chn-ar">&#8594;</span>
+  </a>
+</nav>
+
+</main>
+</div><!-- end .wrap -->
+
+<!-- ═══════════════ SCRIPTS ═══════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+<script>
+(function(){
+const pb=document.getElementById('pb');
+const links=[...document.querySelectorAll('.sb .ta')];
+const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function updPB(){const d=document.documentElement;pb.style.width=((d.scrollTop/(d.scrollHeight-d.clientHeight))*100||0)+'%';}
+window.addEventListener('scroll',()=>{updPB();requestAnimationFrame(updateActive);},{passive:true});
+updPB();
+function setActive(link){links.forEach(l=>{l.classList.remove('active');l.removeAttribute('aria-current');});if(link){link.classList.add('active');link.setAttribute('aria-current','true');}}
+function updateActive(){let y=scrollY+90,cur=links[0];sections.forEach((s,i)=>{if(s.offsetTop<=y)cur=links[i];});setActive(cur);}
+updateActive();
+window.toggleSB=function(){document.getElementById('sb').classList.toggle('open');document.getElementById('ov').classList.toggle('show');}
+links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});setActive(a);document.getElementById('sb').classList.remove('open');document.getElementById('ov').classList.remove('show');}));
+window.filterTOC=function(v){const q=v.trim().toLowerCase();links.forEach(a=>{const ok=a.textContent.toLowerCase().includes(q);a.style.display=ok?'':'none';});};
+document.getElementById('tocSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){const vis=links.find(a=>a.style.display!=='none');if(vis)vis.click();}});
+window.copyCode=function(btn){const code=btn.closest('.cblk').querySelector('code').innerText;navigator.clipboard.writeText(code).then(()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1200);});}
+window.toggleFAQ=function(el){el.classList.toggle('open');}
+})();
+</script>
+</body>
+</html>

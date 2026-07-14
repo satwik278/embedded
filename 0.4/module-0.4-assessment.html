@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 0.4 — Assessment Answers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+<style>
+:root{
+  --deep:#07101E;--dark:#0C1828;--page:#F1F5FA;
+  --ch:#F97316;--chA:rgba(249,115,22,.10);--chAb:rgba(249,115,22,.28);
+  --green:#10B981;--gA:rgba(16,185,129,.10);--gAb:rgba(16,185,129,.26);
+  --sky:#0EA5E9;--skA:rgba(14,165,233,.10);--skAb:rgba(14,165,233,.25);
+  --red:#EF4444;--rA:rgba(239,68,68,.08);
+  --purple:#8B5CF6;--pA:rgba(139,92,246,.10);--pAb:rgba(139,92,246,.22);
+  --amber:#F59E0B;--aA:rgba(245,158,11,.10);
+  --t1:#111827;--t2:#374151;--t3:#6B7280;--t4:#9CA3AF;
+  --br:#E5E7EB;--br2:#F3F4F6;
+  --ff:'Space Grotesk',system-ui,sans-serif;
+  --fb:'Inter',system-ui,sans-serif;
+  --fm:'JetBrains Mono',monospace;
+  --sw:266px;--r:12px;--rs:8px;
+  --sh:0 1px 3px rgba(0,0,0,.06);--shm:0 4px 16px rgba(0,0,0,.08)
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--page);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+#pgbar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--ch),var(--green));z-index:2000;box-shadow:0 0 8px rgba(249,115,22,.5);transition:width .1s linear}
+/* NAV */
+.tnav{position:fixed;top:0;left:0;right:0;height:52px;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;padding:0 20px;z-index:1000;gap:10px}
+.tnav-brand{font-family:var(--ff);font-size:14px;font-weight:700;color:var(--ch);letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
+.tnav-sep{color:rgba(255,255,255,.18);font-size:12px;flex-shrink:0}
+.tnav-page{font-size:12px;color:rgba(255,255,255,.35);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tnav-sp{flex:1}
+.tnav-sbox{position:relative;flex-shrink:0}
+.tnav-si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.22);font-size:12px;pointer-events:none}
+.tnav-s{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:6px;color:rgba(255,255,255,.8);font-size:12.5px;padding:5px 10px 5px 30px;outline:none;width:166px;transition:border-color .2s}
+.tnav-s:focus{border-color:var(--ch)}.tnav-s::placeholder{color:rgba(255,255,255,.22)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:rgba(255,255,255,.55);font-size:15px;padding:5px 8px;cursor:pointer}
+.burger:hover{background:rgba(255,255,255,.07);color:#fff}
+/* SIDEBAR */
+.wrap{display:flex;padding-top:52px;min-height:100vh}
+.sb{position:fixed;top:52px;left:0;bottom:0;width:var(--sw);background:var(--dark);overflow-y:auto;z-index:900;border-right:1px solid rgba(255,255,255,.04);transition:transform .3s;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.07) transparent}
+.sbi{padding:14px 0 80px}.tg{margin-bottom:2px}
+.tgl{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.18);padding:14px 16px 4px;display:block}
+.ta{display:flex;align-items:center;gap:7px;padding:5px 16px;font-size:11.5px;color:rgba(255,255,255,.4);text-decoration:none;border-left:2px solid transparent;transition:color .15s,background .15s,border-color .15s;line-height:1.35}
+.ta:hover{color:rgba(255,255,255,.75);background:rgba(255,255,255,.04)}
+.ta.active{color:var(--ch);border-left-color:var(--ch);background:rgba(249,115,22,.06)}
+.tn{font-size:9px;font-weight:800;font-family:var(--fm);color:rgba(255,255,255,.15);min-width:24px;flex-shrink:0}.ta.active .tn{color:rgba(249,115,22,.55)}
+.ov{display:none;position:fixed;inset:52px 0 0 0;background:rgba(7,16,30,.75);z-index:850;backdrop-filter:blur(2px)}.ov.show{display:block}
+.main{margin-left:var(--sw);flex:1;min-width:0}
+/* HERO */
+.hero{background:var(--deep);position:relative;overflow:hidden;padding:58px 72px 50px}
+.hero-bg{position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#07101E,#0C1828,#10233b)}
+.hero-c{position:relative}
+.htags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.htag{display:inline-flex;align-items:center;padding:3px 11px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ht-o{background:var(--chA);color:var(--ch);border:1px solid var(--chAb)}
+.ht-g{background:var(--gA);color:var(--green);border:1px solid var(--gAb)}
+.ht-p{background:var(--pA);color:var(--purple);border:1px solid var(--pAb)}
+.hero-h1{font-family:var(--ff);font-size:clamp(1.75rem,3.8vw,2.8rem);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.03em;margin-bottom:12px}
+.hero-h1 em{color:var(--ch);font-style:normal}
+.hero-sub{font-size:14.5px;color:rgba(255,255,255,.42);max-width:520px;margin-bottom:24px;line-height:1.65}
+.score-strip{display:flex;gap:12px;flex-wrap:wrap}
+.sc-pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:8px;padding:9px 16px}
+.sc-pill-lbl{font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--t4)}
+.sc-pill-val{font-family:var(--ff);font-size:15px;font-weight:800;color:#fff}
+.sc-pill-val.g{color:var(--green)}.sc-pill-val.o{color:var(--ch)}.sc-pill-val.p{color:var(--purple)}
+/* CONTENT */
+.ca{padding:48px 72px 72px;max-width:960px}
+/* Part dividers */
+.pdiv{display:flex;align-items:center;gap:16px;margin:52px 0 32px}
+.pdiv .pl{flex:1;height:1px;background:linear-gradient(90deg,var(--br),transparent)}
+.pdiv .pl.r{background:linear-gradient(90deg,transparent,var(--br))}
+.pdiv .pt{font-family:var(--ff);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.pdiv-a .pt{color:#10B981}
+.pdiv-b .pt{color:var(--ch)}
+.pdiv-c .pt{color:var(--purple)}
+/* Section label */
+.slbl{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;margin-bottom:7px}
+.slbl-a{color:var(--green)}.slbl-b{color:var(--ch)}.slbl-c{color:var(--purple)}
+.eyn-g{background:var(--green);color:#fff;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:900}
+.eyn-o{background:var(--ch);color:#fff;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:900}
+.eyn-p{background:var(--purple);color:#fff;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:900}
+p{font-size:15px;color:var(--t2);margin-bottom:12px;line-height:1.72}
+strong{color:var(--t1);font-weight:600}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);margin:20px 0}
+/* MCQ CARDS */
+.mcq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:8px}
+.mcq-card{background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;box-shadow:var(--sh);scroll-margin-top:70px}
+.mcq-hd{background:var(--deep);padding:10px 16px;display:flex;align-items:center;gap:10px}
+.mcq-num{font-family:var(--fm);font-size:12px;font-weight:700;color:rgba(255,255,255,.4);flex-shrink:0}
+.mcq-q{font-family:var(--ff);font-size:12px;color:rgba(255,255,255,.55);line-height:1.35;flex:1}
+.mcq-body{padding:12px 16px}
+.ans-badge{display:inline-flex;align-items:center;gap:6px;background:var(--gA);border:1.5px solid var(--gAb);border-radius:6px;padding:5px 12px;margin-bottom:8px}
+.ans-letter{font-family:var(--ff);font-size:12px;font-weight:800;color:var(--green)}
+.ans-text{font-family:var(--fm);font-size:11.5px;color:#065F46;font-weight:600}
+.mcq-note{font-size:12.5px;color:var(--t3);line-height:1.5;margin-top:4px}
+/* SHORT ANSWER CARDS */
+.sq-card{background:#fff;border:1px solid var(--br);border-radius:var(--r);margin-bottom:18px;overflow:hidden;box-shadow:var(--shm);scroll-margin-top:70px}
+.sq-hd{background:var(--deep);padding:14px 20px;display:flex;align-items:flex-start;gap:12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.sq-num{font-family:var(--ff);font-size:13px;font-weight:800;color:var(--ch);flex-shrink:0;margin-top:1px}
+.sq-q{font-family:var(--ff);font-size:13.5px;font-weight:600;color:rgba(255,255,255,.8);line-height:1.45;flex:1}
+.sq-body{padding:18px 20px}
+/* SCENARIO CARDS */
+.sc-card{background:#fff;border:1px solid var(--br);border-radius:var(--r);margin-bottom:18px;overflow:hidden;box-shadow:var(--shm);scroll-margin-top:70px}
+.sc-hd{background:var(--deep);padding:14px 20px;display:flex;align-items:flex-start;gap:12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.sc-num{font-family:var(--ff);font-size:13px;font-weight:800;color:var(--purple);flex-shrink:0;margin-top:1px}
+.sc-q{font-family:var(--ff);font-size:13.5px;font-weight:600;color:rgba(255,255,255,.8);line-height:1.45;flex:1}
+.sc-body{padding:18px 20px}
+/* Code blocks */
+.cblk{position:relative;margin:12px 0;border-radius:var(--rs);overflow:hidden;box-shadow:var(--shm)}
+.cbar{background:#18273D;padding:7px 13px;display:flex;align-items:center;justify-content:space-between}
+.clang{font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:rgba(255,255,255,.28);font-family:var(--fm)}
+.cpbtn{font-size:11px;font-family:var(--fb);font-weight:600;padding:3px 9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:4px;color:rgba(255,255,255,.38);cursor:pointer;transition:all .2s}
+.cpbtn:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+pre[class*="language-"]{margin:0!important;border-radius:0!important;font-size:13px!important;line-height:1.7!important;background:#101C2D!important;padding:16px 18px!important}
+code[class*="language-"]{font-family:var(--fm)!important}
+code:not([class]){font-family:var(--fm);font-size:.83em;background:#FFF7ED;color:#9A3412;padding:1.5px 6px;border-radius:4px;font-weight:500}
+/* Callouts */
+.cl{display:flex;gap:12px;padding:12px 15px;border-radius:var(--rs);margin:12px 0;border:1px solid;border-left-width:3px}
+.cl-ic{flex-shrink:0;font-size:14px;margin-top:1px}.cl-b{flex:1}
+.cl-h{font-family:var(--ff);font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px}
+.cl-t{font-size:13.5px;line-height:1.6;color:var(--t2)}
+.ci{background:var(--chA);border-color:var(--chAb);border-left-color:var(--ch)}.ci .cl-h{color:#9A3412}
+.ct{background:var(--gA);border-color:var(--gAb);border-left-color:var(--green)}.ct .cl-h{color:#059669}
+.cp{background:var(--pA);border-color:var(--pAb);border-left-color:var(--purple)}.cp .cl-h{color:#7C3AED}
+/* Explanation list */
+.expl{list-style:none;padding:0;margin:10px 0}
+.expl li{font-size:13.5px;color:var(--t2);padding:4px 0 4px 18px;position:relative;line-height:1.6;border-bottom:1px solid var(--br2)}
+.expl li:last-child{border-bottom:none}
+.expl li::before{content:"–";position:absolute;left:0;color:var(--t4);font-weight:700}
+.expl li code{font-size:.80em}
+/* Table */
+.tw{overflow-x:auto;margin:12px 0;border-radius:var(--rs);box-shadow:var(--shm);border:1px solid var(--br)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
+thead tr{background:var(--dark)}
+th{padding:9px 14px;text-align:left;font-family:var(--ff);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+td{padding:9px 14px;color:var(--t2);border-bottom:1px solid var(--br2)}
+tr:last-child td{border-bottom:none}
+td code{font-size:.82em}
+h3.sh{font-family:var(--ff);font-size:.97rem;font-weight:700;color:var(--t1);margin:16px 0 8px}
+.foot{padding:28px 72px 46px;border-top:1px solid var(--br);text-align:center}
+.foot p{font-size:12.5px;color:var(--t4);margin:0}
+@media(max-width:1100px){.sb{transform:translateX(-100%)}.sb.open{transform:translateX(0)}.main{margin-left:0}.burger{display:block}.hero{padding:48px 36px 44px}.ca{padding:36px 36px 56px}.foot{padding:22px 36px 36px}}
+@media(max-width:680px){.hero{padding:36px 20px 36px}.ca{padding:26px 20px 46px}.mcq-grid{grid-template-columns:1fr}.tnav-page,.tnav-sbox{display:none}}
+</style>
+</head><body>
+<div id="pgbar"></div>
+<nav class="tnav">
+  <span class="tnav-brand">Embedded Systems Foundations</span>
+  <span class="tnav-sep">/</span>
+  <span class="tnav-page">Module 0.4 — Assessment Answers</span>
+  <div class="tnav-sp"></div>
+  <div class="tnav-sbox"><span class="tnav-si">&#128269;</span>
+    <input class="tnav-s" id="tocSearch" type="text" placeholder="Search&#8230;" oninput="filterTOC(this.value)">
+  </div>
+  <button class="burger" onclick="toggleSB()">&#9776;</button>
+</nav>
+<div class="ov" id="ov" onclick="toggleSB()"></div>
+<div class="wrap">
+<aside class="sb" id="sb"><div class="sbi" id="toc-list">
+  <div class="tg"><span class="tgl">Section A — Multiple Choice</span>
+    <a class="ta active" href="#secA"><span class="tn">A</span><span class="tt">All 10 Answers</span></a>
+    <a class="ta" href="#a1"><span class="tn">A1</span><span class="tt">tail -f options</span></a>
+    <a class="ta" href="#a2"><span class="tn">A2</span><span class="tt">Fastest search tool</span></a>
+    <a class="ta" href="#a3"><span class="tn">A3</span><span class="tt">Ctrl+C signal</span></a>
+    <a class="ta" href="#a4"><span class="tn">A4</span><span class="tt">Ctrl+Z effect</span></a>
+    <a class="ta" href="#a5"><span class="tn">A5</span><span class="tt">dialout group</span></a>
+    <a class="ta" href="#a6"><span class="tn">A6</span><span class="tt">set -euo pipefail</span></a>
+    <a class="ta" href="#a7"><span class="tn">A7</span><span class="tt">tmux prefix key</span></a>
+    <a class="ta" href="#a8"><span class="tn">A8</span><span class="tt">chmod 644</span></a>
+    <a class="ta" href="#a9"><span class="tn">A9</span><span class="tt">Active ports command</span></a>
+    <a class="ta" href="#a10"><span class="tn">A10</span><span class="tt">dmesg usage</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Section B — Short Answer</span>
+    <a class="ta" href="#b1"><span class="tn">B1</span><span class="tt">picocom vs Arduino IDE</span></a>
+    <a class="ta" href="#b2"><span class="tn">B2</span><span class="tt">Top 10 .c files by lines</span></a>
+    <a class="ta" href="#b3"><span class="tn">B3</span><span class="tt">&gt; vs &gt;&gt; redirection</span></a>
+    <a class="ta" href="#b4"><span class="tn">B4</span><span class="tt">tmux debugging setup</span></a>
+    <a class="ta" href="#b5"><span class="tn">B5</span><span class="tt">2&gt;&amp;1 explained</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Section C — Scenarios</span>
+    <a class="ta" href="#c1"><span class="tn">C1</span><span class="tt">ESP32 not detected</span></a>
+    <a class="ta" href="#c2"><span class="tn">C2</span><span class="tt">Find all TODOs</span></a>
+    <a class="ta" href="#c3"><span class="tn">C3</span><span class="tt">Capture UART 30s</span></a>
+    <a class="ta" href="#c4"><span class="tn">C4</span><span class="tt">Long test over SSH</span></a>
+  </div>
+</div></aside>
+<main class="main">
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-c">
+    <div class="htags">
+      <span class="htag ht-o">&#128039; Module 0.4</span>
+      <span class="htag ht-g">&#9989; Assessment Answers</span>
+      <span class="htag ht-p">Linux CLI</span>
+    </div>
+    <h1 class="hero-h1">Module 0.4 —<br><em>Assessment Answers</em></h1>
+    <p class="hero-sub">Complete answers for all three sections — multiple choice, short answer, and scenario-based questions on Linux command line for embedded systems.</p>
+    <div class="score-strip">
+      <div class="sc-pill"><span class="sc-pill-lbl">Section A</span><span class="sc-pill-val g">10 MCQs</span></div>
+      <div class="sc-pill"><span class="sc-pill-lbl">Section B</span><span class="sc-pill-val o">5 Short Answers</span></div>
+      <div class="sc-pill"><span class="sc-pill-lbl">Section C</span><span class="sc-pill-val p">4 Scenarios</span></div>
+    </div>
+  </div>
+</section>
+<div class="ca">
+<!-- SECTION A -->
+<div id="secA" class="pdiv pdiv-a" style="margin-top:0"><div class="pl"></div><div class="pt">&#9989;&nbsp; Section A — Multiple Choice Questions</div><div class="pl r"></div></div>
+<div class="slbl slbl-a" style="margin-bottom:14px"><span class="eyn-g">A</span>Select the single best answer for each question</div>
+
+<div class="mcq-grid">
+<!-- A1 -->
+<div class="mcq-card" id="a1">
+  <div class="mcq-hd"><span class="mcq-num">A1</span><span class="mcq-q">How do you display the last 50 lines of a log file and follow new output?</span></div>
+  <div class="mcq-body">
+    <div class="ans-badge"><span class="ans-letter">&#9989; (b)</span><span class="ans-text">tail -n 50 -f log.txt</span></div>
+    <p class="mcq-note"><code>-n 50</code> sets the line count; <code>-f</code> follows new lines in real time. Press <strong>Ctrl+C</strong> to stop.</p>
+  </div>
+</div>
+<!-- A2 -->
+<div class="mcq-card" id="a2">
+  <div class="mcq-hd"><span class="mcq-num">A2</span><span class="mcq-q">Which tool searches source code recursively and is significantly faster than grep?</span></div>
+  <div class="mcq-body">
+    <div class="ans-badge"><span class="ans-letter">&#9989; (b)</span><span class="ans-text">rg (Ripgrep)</span></div>
+    <p class="mcq-note"><code>rg</code> is purpose-built for source code, searches recursively by default, and respects <code>.gitignore</code>.</p>
+  </div>
+</div>
+<!-- A3 -->
+<div class="mcq-card" id="a3">
+  <div class="mcq-hd"><span class="mcq-num">A3</span><span class="mcq-q">Which signal does Ctrl+C send to the foreground process?</span></div>
+  <div class="mcq-body">
+    <div class="ans-badge"><span class="ans-letter">&#9989; (c)</span><span class="ans-text">SIGINT</span></div>
+    <p class="mcq-note"><strong>SIGINT</strong> (signal 2) — interrupt request. The process can catch and handle it. Ctrl+Z sends SIGTSTP (suspend).</p>
+  </div>
+</div>
+<!-- A4 -->
+<div class="mcq-card" id="a4">
+  <div class="mcq-hd"><span class="mcq-num">A4</span><span class="mcq-q">What happens when you press Ctrl+Z in the terminal?</span></div>
+  <div class="mcq-body">
+    <div class="ans-badge"><span class="ans-letter">&#9989; (b)</span><span class="ans-text">Suspends the foreground process (SIGTSTP); resume with fg</span></div>
+    <p class="mcq-note">The process is <em>paused</em>, not killed. Use <code>fg</code> to bring it back or <code>bg</code> to continue it in the background.</p>
+  </div>
+</div>
+<!-- A5 -->
+<div class="mcq-card" id="a5">
+  <div class="mcq-hd"><span class="mcq-num">A5</span><span class="mcq-q">Why must your Linux user be in the dialout group?</span></div>
+  <div class="mcq-body">
+    <div class="ans-badge"><span class="ans-letter">&#9989; (b)</span><span class="ans-text">To use serial devices like /dev/ttyUSB0 without sudo</span></div>
+    <p class="mcq-note">Serial device files in <code>/dev/</code> are owned by the <code>dialout</code> group. Without membership, access is denied unless you use <code>sudo</code>.</p>
+  </div>
+</div>
+<!-- A6 -->
+<div class="mcq-card" id="a6">
+  <div class="mcq-hd"><span class="mcq-num">A6</span><span class="mcq-q">What does set -euo pipefail do in a Bash script?</span></div>
+  <div class="mcq-body">
+    <div class="ans-badge"><span class="ans-letter">&#9989; (b)</span><span class="ans-text">-e: exit on error, -u: no unset vars, pipefail: pipe errors</span></div>
+    <p class="mcq-note">All three flags together make scripts safe: they fail loudly instead of continuing with broken state.</p>
+  </div>
+</div>
+<!-- A7 -->
+<div class="mcq-card" id="a7">
+  <div class="mcq-hd"><span class="mcq-num">A7</span><span class="mcq-q">What is the tmux prefix key used before every shortcut?</span></div>
+  <div class="mcq-body">
+    <div class="ans-badge"><span class="ans-letter">&#9989; (b)</span><span class="ans-text">Ctrl + B</span></div>
+    <p class="mcq-note">Press <code>Ctrl+B</code> first, then the command key. e.g., <code>Ctrl+B D</code> to detach, <code>Ctrl+B %</code> to split vertically.</p>
+  </div>
+</div>
+<!-- A8 -->
+<div class="mcq-card" id="a8">
+  <div class="mcq-hd"><span class="mcq-num">A8</span><span class="mcq-q">What permissions does chmod 644 give a file?</span></div>
+  <div class="mcq-body">
+    <div class="ans-badge"><span class="ans-letter">&#9989; (a)</span><span class="ans-text">Owner: read+write; Group &amp; Others: read-only</span></div>
+    <p class="mcq-note"><code>644</code> = <code>rw-r--r--</code>. Owner (6=4+2): read+write. Group/Others (4): read only. Standard for config files.</p>
+  </div>
+</div>
+<!-- A9 -->
+<div class="mcq-card" id="a9">
+  <div class="mcq-hd"><span class="mcq-num">A9</span><span class="mcq-q">Which command shows active listening ports with their process names?</span></div>
+  <div class="mcq-body">
+    <div class="ans-badge"><span class="ans-letter">&#9989; (b)</span><span class="ans-text">ss -tlnp</span></div>
+    <p class="mcq-note"><code>-t</code> TCP, <code>-l</code> listening only, <code>-n</code> numeric ports, <code>-p</code> process names. Use this to debug which program is using a port.</p>
+  </div>
+</div>
+<!-- A10 -->
+<div class="mcq-card" id="a10">
+  <div class="mcq-hd"><span class="mcq-num">A10</span><span class="mcq-q">What is the primary use of dmesg | tail in embedded development?</span></div>
+  <div class="mcq-body">
+    <div class="ans-badge"><span class="ans-letter">&#9989; (b)</span><span class="ans-text">Check kernel messages to confirm USB device was detected</span></div>
+    <p class="mcq-note">Run immediately after plugging in a board. Linux logs the driver load and device file assignment (<code>/dev/ttyUSB0</code>) here.</p>
+  </div>
+</div>
+</div><!-- end mcq-grid -->
+<!-- SECTION B -->
+<div class="pdiv pdiv-b"><div class="pl"></div><div class="pt">&#128196;&nbsp; Section B — Short Answer Questions</div><div class="pl r"></div></div>
+
+<!-- B1 -->
+<div class="sq-card" id="b1">
+  <div class="sq-hd"><span class="sq-num">B1</span><span class="sq-q">Explain why picocom is preferred over the Arduino IDE Serial Monitor for serious embedded work.</span></div>
+  <div class="sq-body">
+    <p><code>picocom</code> is a lightweight serial terminal designed for direct terminal use. Unlike the Arduino IDE's Serial Monitor, it works seamlessly over SSH, inside tmux sessions, and in automation scripts. It allows serial data to be <strong>logged, redirected, and processed</strong> using standard Linux commands.</p>
+    <div class="cl ct"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Key Advantages</div><div class="cl-t">Works over SSH — log into a remote build server and still monitor your board. Runs inside tmux — stays active even if the terminal is closed. Pipeable output — <code>picocom | grep ERROR</code> filters live serial data.</div></div></div>
+  </div>
+</div>
+
+<!-- B2 -->
+<div class="sq-card" id="b2">
+  <div class="sq-hd"><span class="sq-num">B2</span><span class="sq-q">Write a one-line pipe that finds all .c files, counts lines in each, sorts by descending length, and shows the top 10.</span></div>
+  <div class="sq-body">
+    <div class="cblk"><div class="cbar"><span class="clang">bash — answer</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">find . -name "*.c" -exec wc -l {} \; | sort -rn | head -10</code></pre></div>
+    <h3 class="sh">How each part works</h3>
+    <div class="tw"><table>
+    <thead><tr><th>Part</th><th>Meaning</th></tr></thead>
+    <tbody>
+    <tr><td><code>find . -name "*.c"</code></td><td>Search all <code>.c</code> files from current directory</td></tr>
+    <tr><td><code>-exec wc -l {} \;</code></td><td>Run <code>wc -l</code> (line count) on every file found</td></tr>
+    <tr><td><code>| sort -rn</code></td><td>Sort numerically (<code>-n</code>) in reverse/descending (<code>-r</code>) order</td></tr>
+    <tr><td><code>| head -10</code></td><td>Keep only the top 10 results</td></tr>
+    </tbody>
+    </table></div>
+    <h3 class="sh">Workflow summary</h3>
+    <ul style="list-style:none;padding:0;margin:8px 0">
+      <li style="font-size:13.5px;color:var(--t2);padding:3px 0 3px 18px;position:relative"><span style="position:absolute;left:0;color:var(--ch)">1.</span>Find all <code>.c</code> source files.</li>
+      <li style="font-size:13.5px;color:var(--t2);padding:3px 0 3px 18px;position:relative"><span style="position:absolute;left:0;color:var(--ch)">2.</span>Count lines in each file.</li>
+      <li style="font-size:13.5px;color:var(--t2);padding:3px 0 3px 18px;position:relative"><span style="position:absolute;left:0;color:var(--ch)">3.</span>Sort by line count, largest first.</li>
+      <li style="font-size:13.5px;color:var(--t2);padding:3px 0 3px 18px;position:relative"><span style="position:absolute;left:0;color:var(--ch)">4.</span>Display only the top 10 files.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- B3 -->
+<div class="sq-card" id="b3">
+  <div class="sq-hd"><span class="sq-num">B3</span><span class="sq-q">What is the difference between > and >> in shell redirection?</span></div>
+  <div class="sq-body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+      <div style="background:#ECFDF5;border:1.5px solid var(--green);border-radius:var(--rs);padding:13px 16px">
+        <div style="font-family:var(--fm);font-size:12px;font-weight:700;color:var(--green);margin-bottom:6px"><code>&gt;</code> — Overwrite</div>
+        <p style="font-size:13px;color:var(--t2);margin:0;line-height:1.55">Redirects stdout to a file. If the file exists, its content is <strong>erased first</strong>. If it doesn't exist, it is created.</p>
+        <div style="font-family:var(--fm);font-size:12px;color:#065F46;margin-top:8px">ls &gt; files.txt</div>
+      </div>
+      <div style="background:#FFF7ED;border:1.5px solid var(--ch);border-radius:var(--rs);padding:13px 16px">
+        <div style="font-family:var(--fm);font-size:12px;font-weight:700;color:var(--ch);margin-bottom:6px"><code>&gt;&gt;</code> — Append</div>
+        <p style="font-size:13px;color:var(--t2);margin:0;line-height:1.55">Adds new output to the <strong>end of an existing file</strong>. Does not erase previous content. Creates the file if it doesn't exist.</p>
+        <div style="font-family:var(--fm);font-size:12px;color:#9A3412;margin-top:8px">date &gt;&gt; log.txt</div>
+      </div>
+    </div>
+    <div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">When to use each</div><div class="cl-t">Use <code>&gt;</code> for fresh output you want to overwrite on each run (e.g., latest build status). Use <code>&gt;&gt;</code> for cumulative logs where you need to keep all history (e.g., firmware run logs).</div></div></div>
+  </div>
+</div>
+
+<!-- B4 -->
+<div class="sq-card" id="b4">
+  <div class="sq-hd"><span class="sq-num">B4</span><span class="sq-q">Describe a real-life tmux setup you would use during STM32 driver debugging.</span></div>
+  <div class="sq-body">
+    <p>A practical tmux setup uses three panes running simultaneously:</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash — set up the session</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">tmux new -s stm32-debug     # create a named session
+# Ctrl+B %  → split to get Pane 2
+# Ctrl+B "  → split to get Pane 3</code></pre></div>
+    <div class="tw"><table>
+    <thead><tr><th>Pane</th><th>Command</th><th>Purpose</th></tr></thead>
+    <tbody>
+    <tr><td>Pane 1</td><td><code>make</code> / <code>pio run</code></td><td>Build firmware — see compile errors immediately</td></tr>
+    <tr><td>Pane 2</td><td><code>st-flash write</code> / <code>west flash</code></td><td>Flash the latest build to the board</td></tr>
+    <tr><td>Pane 3</td><td><code>picocom -b 115200 /dev/ttyACM0</code></td><td>Monitor UART output from the STM32</td></tr>
+    </tbody>
+    </table></div>
+    <div class="cl ct"><span class="cl-ic">&#10003;</span><div class="cl-b"><div class="cl-h">SSH Resilience</div><div class="cl-t">Since tmux sessions survive SSH disconnects, you can detach (<code>Ctrl+B D</code>) and reconnect later with <code>tmux attach -t stm32-debug</code> — the build and monitor stay running.</div></div></div>
+  </div>
+</div>
+
+<!-- B5 -->
+<div class="sq-card" id="b5">
+  <div class="sq-hd"><span class="sq-num">B5</span><span class="sq-q">What does the 2>&amp;1 part of cmd > out.txt 2>&amp;1 do, and why does the order matter?</span></div>
+  <div class="sq-body">
+    <p>In Linux, every process has numbered file descriptors: <strong>stdout = 1</strong> and <strong>stderr = 2</strong>. The notation <code>2&gt;&amp;1</code> means: <em>"redirect file descriptor 2 (stderr) to wherever file descriptor 1 (stdout) currently points."</em></p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">make > build.log 2>&1    # stdout goes to file, then stderr follows stdout</code></pre></div>
+    <h3 class="sh">Why the order matters</h3>
+    <div class="tw"><table>
+    <thead><tr><th>Command</th><th>Result</th></tr></thead>
+    <tbody>
+    <tr><td><code>cmd &gt; out.txt 2&gt;&amp;1</code></td><td>stdout → file, then stderr → same file ✓ Both captured</td></tr>
+    <tr><td><code>cmd 2&gt;&amp;1 &gt; out.txt</code></td><td>stderr → terminal (old stdout), stdout → file ✗ Errors on screen</td></tr>
+    </tbody>
+    </table></div>
+    <div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Embedded Use</div><div class="cl-t"><code>west build &gt; build.log 2&gt;&amp;1</code> — captures everything including compiler errors into one log file. Then <code>grep error build.log</code> to find failures quickly.</div></div></div>
+  </div>
+</div>
+<!-- SECTION C -->
+<div class="pdiv pdiv-c"><div class="pl"></div><div class="pt">&#128268;&nbsp; Section C — Scenario-Based Questions</div><div class="pl r"></div></div>
+
+<!-- C1 -->
+<div class="sc-card" id="c1">
+  <div class="sc-hd"><span class="sc-num">C1</span><span class="sc-q">Your ESP32 does not appear as a serial port after connecting. Describe your diagnostic steps.</span></div>
+  <div class="sc-body">
+    <p>Work through these steps in order — each one narrows down the cause:</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash — step 1: check kernel detection</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">dmesg | tail</code></pre></div>
+    <div class="cl ci"><span class="cl-ic">&#128269;</span><div class="cl-b"><div class="cl-h">What to look for</div><div class="cl-t">A successful detection shows: <code>usb X-X: new full-speed USB device</code> followed by <code>cp210x converter now attached to ttyUSB0</code>. If nothing appears, Linux didn't detect the hardware at all — try a different USB cable or port.</div></div></div>
+    <div class="cblk"><div class="cbar"><span class="clang">bash — step 2: list serial device files</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">ls /dev/ttyUSB* /dev/ttyACM*</code></pre></div>
+    <div class="cblk"><div class="cbar"><span class="clang">bash — step 3: confirm USB is detected</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">lsusb</code></pre></div>
+    <div class="cblk"><div class="cbar"><span class="clang">bash — step 4: check group membership</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">groups $USER</code></pre></div>
+    <div class="cblk"><div class="cbar"><span class="clang">bash — step 5: check device file permissions</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">ls -l /dev/ttyUSB0</code></pre></div>
+    <div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">Common Fixes</div><div class="cl-t">Not in dialout group → <code>sudo usermod -aG dialout $USER</code> then log out and back in. Driver not installed → <code>sudo apt install cp210x-dkms</code>. Cable only provides power (no data lines) → swap for a data USB cable.</div></div></div>
+  </div>
+</div>
+
+<!-- C2 -->
+<div class="sc-card" id="c2">
+  <div class="sc-hd"><span class="sc-num">C2</span><span class="sc-q">Find every TODO comment across the entire project, with line numbers.</span></div>
+  <div class="sc-body">
+    <p><strong>Primary answer — using Ripgrep:</strong></p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash — recommended</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">rg -n TODO</code></pre></div>
+    <div class="tw"><table>
+    <thead><tr><th>Flag</th><th>Meaning</th></tr></thead>
+    <tbody>
+    <tr><td><code>rg</code></td><td>Run Ripgrep (searches recursively by default)</td></tr>
+    <tr><td><code>-n</code></td><td>Show line numbers alongside each match</td></tr>
+    <tr><td><code>TODO</code></td><td>The search pattern</td></tr>
+    </tbody>
+    </table></div>
+    <p><strong>Alternative — using grep:</strong></p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash — alternative</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">grep -rn TODO .</code></pre></div>
+    <div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Why rg is preferred here</div><div class="cl-t"><code>rg</code> automatically skips <code>build/</code>, <code>.git/</code>, and other directories in <code>.gitignore</code>, so results contain only real source code matches — not false positives from build artifacts.</div></div></div>
+  </div>
+</div>
+
+<!-- C3 -->
+<div class="sc-card" id="c3">
+  <div class="sc-hd"><span class="sc-num">C3</span><span class="sc-q">Capture raw UART output from /dev/ttyACM0 at 921600 baud for exactly 30 seconds into a log file.</span></div>
+  <div class="sc-body">
+    <div class="cblk"><div class="cbar"><span class="clang">bash — answer</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">stty -F /dev/ttyACM0 921600 raw && timeout 30 cat /dev/ttyACM0 > capture.log</code></pre></div>
+    <div class="tw"><table>
+    <thead><tr><th>Part</th><th>Purpose</th></tr></thead>
+    <tbody>
+    <tr><td><code>stty -F /dev/ttyACM0 921600 raw</code></td><td>Configure serial port: set baud rate 921600, enable raw mode (no line processing)</td></tr>
+    <tr><td><code>&amp;&amp;</code></td><td>Run the next command only if stty succeeded (exit status 0)</td></tr>
+    <tr><td><code>timeout 30</code></td><td>Automatically stop after exactly 30 seconds</td></tr>
+    <tr><td><code>cat /dev/ttyACM0</code></td><td>Read raw bytes from the serial device file</td></tr>
+    <tr><td><code>&gt; capture.log</code></td><td>Redirect all output into the log file</td></tr>
+    </tbody>
+    </table></div>
+    <div class="cl ct"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Why raw mode matters</div><div class="cl-t">Without <code>raw</code> mode, the terminal driver processes the data — interpreting control characters, adding newlines, etc. <code>raw</code> passes bytes through completely unmodified, which is what you want for binary firmware logs.</div></div></div>
+  </div>
+</div>
+
+<!-- C4 -->
+<div class="sc-card" id="c4">
+  <div class="sc-hd"><span class="sc-num">C4</span><span class="sc-q">Run a long automated test over SSH that must survive SSH disconnects and remain accessible when you reconnect.</span></div>
+  <div class="sc-body">
+    <div class="cblk"><div class="cbar"><span class="clang">bash — step 1: create a tmux session</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">tmux new -s test</code></pre></div>
+    <p>Inside the tmux session, start your test script or long-running process normally:</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash — step 2: run the test</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">./run_long_test.sh</code></pre></div>
+    <p>Detach from the session (the process keeps running in the background):</p>
+    <div class="cblk"><div class="cbar"><span class="clang">keyboard — step 3: detach</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">Ctrl+B, then D    # session keeps running after SSH disconnects</code></pre></div>
+    <p>Reconnect at any time — even after SSH drops:</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash — step 4: reattach</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">tmux attach -t test</code></pre></div>
+    <div class="cl cp"><span class="cl-ic">&#127775;</span><div class="cl-b"><div class="cl-h">Why tmux solves this</div><div class="cl-t">When an SSH connection drops, all processes attached to that terminal session die — including your test. tmux runs sessions independently of SSH connections. The session lives on the remote server, not inside the SSH tunnel. Detach → disconnect → reconnect → reattach, and the test has been running the whole time.</div></div></div>
+  </div>
+</div>
+
+</div><!-- end .ca -->
+<div class="foot"><p>Module 0.4 &#8212; Linux Command Line Assessment Answers &#183; Embedded Systems Foundations</p></div>
+</main></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script>
+(function(){
+  const pb=document.getElementById('pgbar');
+  window.addEventListener('scroll',()=>{const e=document.documentElement;pb.style.width=Math.min(100,e.scrollTop/(e.scrollHeight-e.clientHeight)*100)+'%';},{passive:true});
+  window.toggleSB=function(){document.getElementById('sb').classList.toggle('open');document.getElementById('ov').classList.toggle('show');};
+  window.filterTOC=function(v){const q=v.toLowerCase();document.querySelectorAll('#toc-list a.ta').forEach(a=>{a.style.display=a.textContent.toLowerCase().includes(q)?'':'none';});};
+  document.getElementById('tocSearch').addEventListener('input',function(){filterTOC(this.value);});
+  const search=document.getElementById('tocSearch');
+search.addEventListener('keydown',e=>{if(e.key==='Enter'){const v=[...document.querySelectorAll('#toc-list a.ta')].filter(a=>a.style.display!=='none');if(v.length)v[0].click();}});
+const links=[...document.querySelectorAll('#toc-list a.ta')];
+const secs=[...document.querySelectorAll('[id^="a"],[id^="b"],[id^="c"],#secA')].filter(el=>/^(a\d+|b\d+|c\d+|secA)$/.test(el.id));
+let ticking=false;
+function sync(){let cur=secs[0],y=scrollY+90;for(const s of secs){if(s.offsetTop<=y)cur=s;else break;}links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+cur.id));ticking=false;}
+addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(sync);ticking=true;}},{passive:true});
+links.forEach(l=>l.addEventListener('click',()=>{links.forEach(x=>x.classList.remove('active'));l.classList.add('active');}));
+sync();
+window.copyCode=function(btn){const pre=btn.closest('.cblk').querySelector('pre code');if(!pre)return;navigator.clipboard.writeText(pre.innerText).then(()=>{const o=btn.textContent;btn.textContent='Copied!';btn.style.cssText='background:rgba(249,115,22,.22);border-color:#F97316;color:#F97316';setTimeout(()=>{btn.textContent=o;btn.style.cssText='';},1800);});};
+  document.querySelectorAll('#toc-list a.ta').forEach(a=>a.addEventListener('click',()=>{document.getElementById('sb').classList.remove('open');document.getElementById('ov').classList.remove('show');}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+pageYOffset-70,behavior:'smooth'});}}));
+})();
+</script>
+</body>
+</html>

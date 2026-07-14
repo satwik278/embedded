@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 0.4 (Parts 4–6) — Processes, Permissions, Bash &amp; Serial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+<style>
+:root{
+  --deep:#07101E;--dark:#0C1828;--page:#F1F5FA;
+  --ch:#F97316;--chA:rgba(249,115,22,.10);--chAb:rgba(249,115,22,.28);
+  --green:#10B981;--gA:rgba(16,185,129,.10);--gAb:rgba(16,185,129,.25);
+  --sky:#0EA5E9;--skA:rgba(14,165,233,.10);--skAb:rgba(14,165,233,.25);
+  --red:#EF4444;--rA:rgba(239,68,68,.08);
+  --purple:#8B5CF6;--pA:rgba(139,92,246,.12);
+  --amber:#F59E0B;--aA:rgba(245,158,11,.10);
+  --t1:#111827;--t2:#374151;--t3:#6B7280;--t4:#9CA3AF;
+  --br:#E5E7EB;--br2:#F3F4F6;
+  --ff:'Space Grotesk',system-ui,sans-serif;
+  --fb:'Inter',system-ui,sans-serif;
+  --fm:'JetBrains Mono',monospace;
+  --sw:276px;--r:12px;--rs:8px;
+  --sh:0 1px 3px rgba(0,0,0,.06);--shm:0 4px 16px rgba(0,0,0,.07)
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--page);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+#pgbar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--ch),#EF4444);z-index:2000;box-shadow:0 0 8px rgba(249,115,22,.6);transition:width .1s linear}
+.tnav{position:fixed;top:0;left:0;right:0;height:52px;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;padding:0 20px;z-index:1000;gap:10px}
+.tnav-brand{font-family:var(--ff);font-size:14px;font-weight:700;color:var(--ch);letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
+.tnav-sep{color:rgba(255,255,255,.18);font-size:12px;flex-shrink:0}
+.tnav-page{font-size:12px;color:rgba(255,255,255,.35);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tnav-sp{flex:1}
+.tnav-sbox{position:relative;flex-shrink:0}
+.tnav-si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.22);font-size:12px;pointer-events:none}
+.tnav-s{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:6px;color:rgba(255,255,255,.8);font-size:12.5px;padding:5px 10px 5px 30px;outline:none;width:170px;transition:border-color .2s}
+.tnav-s:focus{border-color:var(--ch)}.tnav-s::placeholder{color:rgba(255,255,255,.22)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:rgba(255,255,255,.55);font-size:15px;padding:5px 8px;cursor:pointer}
+.burger:hover{background:rgba(255,255,255,.07);color:#fff}
+.wrap{display:flex;padding-top:52px;min-height:100vh}
+.sb{position:fixed;top:52px;left:0;bottom:0;width:var(--sw);background:var(--dark);overflow-y:auto;overflow-x:hidden;z-index:900;border-right:1px solid rgba(255,255,255,.04);transition:transform .3s cubic-bezier(.25,.46,.45,.94);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.07) transparent}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.07)}
+.sbi{padding:14px 0 80px}.tg{margin-bottom:2px}
+.tgl{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.18);padding:14px 16px 4px;display:block}
+.ta{display:flex;align-items:center;gap:7px;padding:5px 16px;font-size:11.5px;color:rgba(255,255,255,.4);text-decoration:none;border-left:2px solid transparent;transition:color .15s,background .15s,border-color .15s;line-height:1.35}
+.ta:hover{color:rgba(255,255,255,.75);background:rgba(255,255,255,.04)}
+.ta.active{color:var(--ch);border-left-color:var(--ch);background:rgba(249,115,22,.06)}
+.tn{font-size:9px;font-weight:800;font-family:var(--fm);color:rgba(255,255,255,.15);min-width:22px;flex-shrink:0}.ta.active .tn{color:rgba(249,115,22,.55)}
+.ov{display:none;position:fixed;inset:52px 0 0 0;background:rgba(7,16,30,.75);z-index:850;backdrop-filter:blur(2px)}.ov.show{display:block}
+.main{margin-left:var(--sw);flex:1;min-width:0}
+/* Hero */
+.hero{background:var(--deep);position:relative;overflow:hidden;padding:60px 72px 52px}
+.hero-bg{position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#07101E,#0C1828,#10233b)}
+.hero-c{position:relative}
+.htags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.htag{display:inline-flex;align-items:center;padding:3px 11px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ht-o{background:var(--chA);color:var(--ch);border:1px solid var(--chAb)}
+.ht-g{background:var(--gA);color:var(--green);border:1px solid var(--gAb)}
+.ht-s{background:var(--skA);color:var(--sky);border:1px solid var(--skAb)}
+.hero-h1{font-family:var(--ff);font-size:clamp(1.8rem,3.8vw,2.9rem);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.03em;margin-bottom:12px}
+.hero-h1 em{color:var(--ch);font-style:normal}
+.hero-sub{font-size:14.5px;color:rgba(255,255,255,.42);max-width:520px;margin-bottom:24px;line-height:1.65}
+.hero-pills{display:flex;flex-wrap:wrap;gap:9px}
+.hpill{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:6px;padding:6px 13px;font-family:var(--ff);font-size:11.5px;font-weight:600;color:rgba(255,255,255,.55)}
+.hpill span{color:var(--ch);margin-right:5px}
+/* Content */
+.ca{padding:48px 72px 70px;max-width:960px}
+/* Part dividers */
+.pdiv{display:flex;align-items:center;gap:16px;margin:54px 0 34px}
+.pdiv .pl{flex:1;height:1px;background:linear-gradient(90deg,var(--br),transparent)}
+.pdiv .pl.r{background:linear-gradient(90deg,transparent,var(--br))}
+.pdiv .pt{font-family:var(--ff);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ch);white-space:nowrap}
+/* Sections */
+.ds{margin-bottom:52px;scroll-margin-top:70px}
+.dsey{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase;margin-bottom:7px}
+.eyn{background:var(--ch);color:#fff;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:900}
+.dsh2{font-family:var(--ff);font-size:1.75rem;font-weight:800;color:var(--t1);line-height:1.15;letter-spacing:-.02em}
+h3.sh{font-family:var(--ff);font-size:1.05rem;font-weight:700;color:var(--t1);margin:20px 0 9px}
+h4.sh4{font-family:var(--ff);font-size:.95rem;font-weight:700;color:var(--t2);margin:14px 0 7px}
+p{font-size:15px;color:var(--t2);margin-bottom:12px;line-height:1.72}
+strong{color:var(--t1);font-weight:600}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);margin:28px 0}
+/* Code blocks */
+.cblk{position:relative;margin:14px 0;border-radius:var(--rs);overflow:hidden;box-shadow:var(--shm)}
+.cbar{background:#18273D;padding:7px 13px;display:flex;align-items:center;justify-content:space-between}
+.clang{font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:rgba(255,255,255,.28);font-family:var(--fm)}
+.cpbtn{font-size:11px;font-family:var(--fb);font-weight:600;padding:3px 9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:4px;color:rgba(255,255,255,.38);cursor:pointer;transition:all .2s}
+.cpbtn:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+pre[class*="language-"]{margin:0!important;border-radius:0!important;font-size:13px!important;line-height:1.7!important;background:#101C2D!important;padding:16px 18px!important}
+code[class*="language-"]{font-family:var(--fm)!important}
+code:not([class]){font-family:var(--fm);font-size:.83em;background:#FFF7ED;color:#9A3412;padding:1.5px 6px;border-radius:4px;font-weight:500}
+/* ASCII / text blocks */
+.tblk{background:#0C1828;border-radius:var(--rs);padding:16px 18px;margin:14px 0;font-family:var(--fm);font-size:13px;color:#A5F3FC;line-height:1.65;white-space:pre;overflow-x:auto;box-shadow:var(--shm)}
+/* Callouts */
+.cl{display:flex;gap:12px;padding:13px 16px;border-radius:var(--rs);margin:14px 0;border:1px solid;border-left-width:3px}
+.cl-ic{flex-shrink:0;font-size:15px;margin-top:1px}.cl-b{flex:1}
+.cl-h{font-family:var(--ff);font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px}
+.cl-t{font-size:13.5px;line-height:1.6;color:var(--t2)}
+.ci{background:var(--chA);border-color:var(--chAb);border-left-color:var(--ch)}.ci .cl-h{color:#9A3412}
+.ct{background:var(--gA);border-color:var(--gAb);border-left-color:var(--green)}.ct .cl-h{color:#059669}
+.cw{background:var(--rA);border-color:rgba(239,68,68,.15);border-left-color:var(--red)}.cw .cl-h{color:#DC2626}
+.cp{background:var(--pA);border-color:rgba(139,92,246,.22);border-left-color:var(--purple)}.cp .cl-h{color:#7C3AED}
+/* Command card */
+.cmdcard{background:#fff;border:1px solid var(--br);border-radius:var(--r);margin-bottom:20px;overflow:hidden;box-shadow:var(--shm)}
+.cmdcard-hd{display:flex;align-items:center;gap:14px;padding:14px 20px;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.06)}
+.cmd-badge{font-family:var(--fm);font-size:15px;font-weight:800;padding:4px 14px;border-radius:6px;background:rgba(249,115,22,.15);color:var(--ch);border:1.5px solid rgba(249,115,22,.3);flex-shrink:0;letter-spacing:.04em}
+.cmd-desc{font-family:var(--ff);font-size:14px;font-weight:600;color:rgba(255,255,255,.75)}
+.cmdcard-body{padding:18px 20px}
+/* Tables */
+.tw{overflow-x:auto;margin:14px 0;border-radius:var(--rs);box-shadow:var(--shm);border:1px solid var(--br)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
+thead tr{background:var(--dark)}
+th{padding:10px 14px;text-align:left;font-family:var(--ff);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+td{padding:10px 14px;color:var(--t2);border-bottom:1px solid var(--br2)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#FAFAFA}
+td code{font-size:.82em}
+/* Diagram */
+.diag{background:#fff;border:1px solid var(--br);border-radius:var(--r);padding:24px;margin:16px 0;box-shadow:var(--shm);overflow-x:auto}
+.diag-cap{text-align:center;font-size:11px;color:var(--t4);margin-top:10px;font-style:italic}
+/* Feature cards */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:14px 0}
+.fcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:16px;box-shadow:var(--sh)}
+.ficon{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:15px}
+.fio{background:var(--chA)}.fig{background:var(--gA)}.fis{background:var(--skA)}.fip{background:var(--pA)}
+.fcard h4{font-family:var(--ff);font-size:12.5px;font-weight:700;margin-bottom:3px}
+.fcard p{font-size:12px;color:var(--t3);margin:0;line-height:1.45}
+/* Key points */
+ul.bl{list-style:none;padding:0;margin:10px 0}
+ul.bl li{font-size:14.5px;color:var(--t2);padding:3.5px 0 3.5px 18px;position:relative;line-height:1.6}
+ul.bl li::before{content:"–";position:absolute;left:0;color:var(--ch);font-weight:700}
+/* Summary box */
+.sbox{background:var(--dark);border-radius:var(--r);padding:22px 26px;margin:22px 0;position:relative}
+.sbox::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(90deg,var(--ch),var(--red))}
+.sbox-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--ch);margin-bottom:11px}
+.slist{list-style:none}
+.slist li{font-size:13.5px;color:rgba(255,255,255,.62);padding:5px 0 5px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.5}
+.slist li:last-child{border-bottom:none}
+.slist li::before{content:"→";position:absolute;left:0;color:var(--ch);font-weight:700;font-size:11px;top:8px}
+.foot{padding:28px 72px 46px;border-top:1px solid var(--br);text-align:center}
+.foot p{font-size:12.5px;color:var(--t4);margin:0}
+@media(max-width:1100px){.sb{transform:translateX(-100%)}.sb.open{transform:translateX(0)}.main{margin-left:0}.burger{display:block}.hero{padding:48px 36px 44px}.ca{padding:38px 36px 56px}.foot{padding:24px 36px 38px}}
+@media(max-width:680px){.hero{padding:38px 20px 36px}.ca{padding:28px 20px 46px}.tnav-page,.tnav-sbox{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head><body>
+<div id="pgbar"></div>
+<nav class="tnav">
+  <span class="tnav-brand">Embedded Systems Foundations</span>
+  <span class="tnav-sep">/</span>
+  <span class="tnav-page">Module 0.4 — Parts 4–6</span>
+  <div class="tnav-sp"></div>
+  <div class="tnav-sbox"><span class="tnav-si">&#128269;</span>
+    <input class="tnav-s" id="tocSearch" type="text" placeholder="Search&#8230;" oninput="filterTOC(this.value)">
+  </div>
+  <button class="burger" onclick="toggleSB()">&#9776;</button>
+</nav>
+<div class="ov" id="ov" onclick="toggleSB()"></div>
+<div class="wrap">
+<aside class="sb" id="sb"><div class="sbi" id="toc-list">
+  <div class="tg"><span class="tgl">Part 4 — Processes</span>
+    <a class="ta active" href="#s1"><span class="tn">1.</span><span class="tt">What is a Process?</span></a>
+    <a class="ta" href="#s2"><span class="tn">ps</span><span class="tt">View Processes</span></a>
+    <a class="ta" href="#s3"><span class="tn">top</span><span class="tt">Live Monitor</span></a>
+    <a class="ta" href="#s4"><span class="tn">kill</span><span class="tt">Stop Process</span></a>
+    <a class="ta" href="#s5"><span class="tn">bg</span><span class="tt">jobs / fg / bg</span></a>
+    <a class="ta" href="#s6"><span class="tn">^C</span><span class="tt">Ctrl+C vs Ctrl+Z</span></a>
+    <a class="ta" href="#s7"><span class="tn">7.</span><span class="tt">Linux Signals</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Part 4 — Permissions</span>
+    <a class="ta" href="#s8"><span class="tn">8.</span><span class="tt">File Permissions</span></a>
+    <a class="ta" href="#s9"><span class="tn">chmod</span><span class="tt">Change Permissions</span></a>
+    <a class="ta" href="#s10"><span class="tn">chown</span><span class="tt">Change Owner</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Part 5 — I/O & Redirection</span>
+    <a class="ta" href="#s11"><span class="tn">1.1</span><span class="tt">stdin / stdout / stderr</span></a>
+    <a class="ta" href="#s12"><span class="tn">&gt; &gt;&gt;</span><span class="tt">Output Redirection</span></a>
+    <a class="ta" href="#s13"><span class="tn">|</span><span class="tt">Pipes</span></a>
+    <a class="ta" href="#s14"><span class="tn">2&gt;</span><span class="tt">Error Redirection</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Part 5 — Bash Scripting</span>
+    <a class="ta" href="#s15"><span class="tn">1.5</span><span class="tt">Bash Shell</span></a>
+    <a class="ta" href="#s16"><span class="tn">1.6</span><span class="tt">Shell Scripts</span></a>
+    <a class="ta" href="#s17"><span class="tn">1.7</span><span class="tt">Variables &amp; echo</span></a>
+    <a class="ta" href="#s18"><span class="tn">$?</span><span class="tt">Exit Status</span></a>
+    <a class="ta" href="#s19"><span class="tn">set</span><span class="tt">set -euo pipefail</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Part 6 — tmux &amp; Serial</span>
+    <a class="ta" href="#s20"><span class="tn">tmux</span><span class="tt">Terminal Multiplexer</span></a>
+    <a class="ta" href="#s21"><span class="tn">21.</span><span class="tt">UART &amp; Serial Devices</span></a>
+    <a class="ta" href="#s22"><span class="tn">pico</span><span class="tt">picocom</span></a>
+    <a class="ta" href="#s23"><span class="tn">23.</span><span class="tt">dmesg &amp; lsusb</span></a>
+    <a class="ta" href="#s24"><span class="tn">24.</span><span class="tt">ss &amp; tree</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Reference</span>
+    <a class="ta" href="#s25"><span class="tn">&#9654;</span><span class="tt">Embedded Workflow</span></a>
+    <a class="ta" href="#s26"><span class="tn">&#9733;</span><span class="tt">Complete Reference</span></a>
+  </div>
+</div></aside>
+<main class="main">
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-c">
+    <div class="htags">
+      <span class="htag ht-o">&#128039; Module 0.4</span>
+      <span class="htag ht-g">Parts 4&#8211;6</span>
+      <span class="htag ht-s">26 Topics</span>
+    </div>
+    <h1 class="hero-h1">Linux <em>Processes, Bash</em><br>&amp; Serial Communication</h1>
+    <p class="hero-sub">Process management and permissions, I/O redirection and piping, Bash scripting, tmux, picocom, and the hardware utilities used daily in embedded development.</p>
+    <div class="hero-pills">
+      <div class="hpill"><span>&#9881;</span>Part 4 &#8212; Processes &amp; Permissions</div>
+      <div class="hpill"><span>&#128257;</span>Part 5 &#8212; Redirection, Pipes &amp; Bash</div>
+      <div class="hpill"><span>&#128268;</span>Part 6 &#8212; tmux, Serial &amp; Hardware</div>
+    </div>
+  </div>
+</section>
+<div class="ca">
+<div class="pdiv"><div class="pl"></div><div class="pt">&#9881;&nbsp; Part 4 &#8212; Processes &amp; Permissions</div><div class="pl r"></div></div>
+<!-- 1. WHAT IS A PROCESS -->
+<section id="s1" class="ds">
+<div class="dsey"><span class="eyn">1</span>Processes</div>
+<h2 class="dsh2">What is a Process?</h2>
+<p>A <strong>process</strong> is a program that is currently running. Every application you open becomes a process, and Linux manages all running processes using the kernel.</p>
+<p>Every process gets a unique <strong>Process ID (PID)</strong>:</p>
+<div class="tblk">PID    COMMAND
+2105   bash
+3250   code
+4187   python</div>
+<p>Many Linux commands use the PID to identify and control a specific process.</p>
+<div class="tw"><table>
+<thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>ps</code></td><td>View running processes</td></tr>
+<tr><td><code>top</code></td><td>Live system monitor</td></tr>
+<tr><td><code>htop</code></td><td>Interactive process monitor</td></tr>
+<tr><td><code>kill</code></td><td>Stop a process</td></tr>
+<tr><td><code>jobs</code></td><td>Show background jobs</td></tr>
+<tr><td><code>fg</code></td><td>Bring a job to foreground</td></tr>
+<tr><td><code>bg</code></td><td>Resume a job in background</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §2 PS -->
+<div class="cmdcard" id="s2">
+  <div class="cmdcard-hd"><span class="cmd-badge">ps</span><span class="cmd-desc">Display running processes</span></div>
+  <div class="cmdcard-body">
+    <p>Shows a snapshot of currently running processes.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">ps                    # processes in this terminal
+ps aux                # all processes on the system
+ps aux | grep picocom # check if picocom is running</code></pre></div>
+    <div class="cl ci"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t"><code>ps aux | grep openocd</code> — verify that OpenOCD is running before attempting to debug. Helps catch the common "already running" conflict.</div></div></div>
+  </div>
+</div>
+
+<!-- §3 TOP / HTOP -->
+<div class="cmdcard" id="s3">
+  <div class="cmdcard-hd"><span class="cmd-badge">top / htop</span><span class="cmd-desc">Live system monitor</span></div>
+  <div class="cmdcard-body">
+    <p><code>top</code> shows CPU, memory, and all running processes updated in real time. Press <code>q</code> to quit.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">top</code></pre></div>
+    <p><code>htop</code> is an improved, colour-coded version of <code>top</code> with a more user-friendly interface. Install it if it isn't already present:</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">sudo apt install htop
+htop</code></pre></div>
+    <div class="cl ct"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Embedded Tip</div><div class="cl-t">Run <code>top</code> or <code>htop</code> during a large firmware build to monitor CPU and memory usage in real time — useful for spotting runaway compilation jobs or memory pressure.</div></div></div>
+  </div>
+</div>
+
+<!-- §4 KILL -->
+<div class="cmdcard" id="s4">
+  <div class="cmdcard-hd"><span class="cmd-badge">kill</span><span class="cmd-desc">Stop a process by PID</span></div>
+  <div class="cmdcard-body">
+    <p>Sends a signal to a process. By default it sends SIGTERM (graceful stop). Use <code>-9</code> for an immediate forced termination.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">kill 4187       # ask process 4187 to stop gracefully
+kill -9 4187    # immediately force-terminate process 4187</code></pre></div>
+    <div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Remember</div><div class="cl-t"><code>kill</code> requests a clean stop. <code>kill -9</code> is the force option — the process has no chance to save state or clean up. Use <code>-9</code> only when the process is frozen.</div></div></div>
+  </div>
+</div>
+
+<!-- §5 JOBS / FG / BG -->
+<div class="cmdcard" id="s5">
+  <div class="cmdcard-hd"><span class="cmd-badge">jobs / fg / bg</span><span class="cmd-desc">Manage background jobs</span></div>
+  <div class="cmdcard-body">
+    <h3 class="sh">jobs — list background jobs</h3>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">jobs
+# Output: [1]+ Running   python script.py &</code></pre></div>
+    <h3 class="sh">fg — bring to foreground</h3>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">fg       # bring most recent job to foreground
+fg %1    # bring job number 1</code></pre></div>
+    <h3 class="sh">bg — continue in background</h3>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">bg       # resume the stopped job in background</code></pre></div>
+  </div>
+</div>
+
+<!-- §6 CTRL+C vs CTRL+Z -->
+<section id="s6" class="ds">
+<div class="dsey"><span class="eyn">6</span>Processes</div>
+<h2 class="dsh2">Ctrl+C vs Ctrl+Z</h2>
+<div class="cg">
+  <div class="cgb">
+    <div class="cg-h" style="background:var(--rA);color:#DC2626">Ctrl+C — STOP</div>
+    <div class="cg-b" style="border-left:3px solid var(--red)">Terminates the foreground program.
+Sends the SIGINT signal.
+The program exits completely.</div>
+  </div>
+  <div class="cgb">
+    <div class="cg-h" style="background:var(--aA);color:#B45309">Ctrl+Z — PAUSE</div>
+    <div class="cg-b" style="border-left:3px solid var(--amber)">Suspends the foreground program.
+Sends the SIGTSTP signal.
+Resume later with fg or bg.</div>
+  </div>
+</div>
+<div class="cl ct"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Quick Rule</div><div class="cl-t"><strong>Ctrl+C</strong> = done, stop everything. <strong>Ctrl+Z</strong> = paused, I'll come back to this. Use <code>fg</code> to resume after Ctrl+Z.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 7. SIGNALS -->
+<section id="s7" class="ds">
+<div class="dsey"><span class="eyn">7</span>Processes</div>
+<h2 class="dsh2">Common Linux Signals</h2>
+<div class="tw"><table>
+<thead><tr><th>Signal</th><th>Value</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>SIGINT</code></td><td>2</td><td>Interrupt a process (Ctrl+C)</td></tr>
+<tr><td><code>SIGTERM</code></td><td>15</td><td>Request graceful termination</td></tr>
+<tr><td><code>SIGKILL</code></td><td>9</td><td>Force terminate — cannot be caught</td></tr>
+<tr><td><code>SIGTSTP</code></td><td>20</td><td>Suspend a process (Ctrl+Z)</td></tr>
+<tr><td><code>SIGCONT</code></td><td>18</td><td>Continue a stopped process</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- 8. FILE PERMISSIONS -->
+<section id="s8" class="ds">
+<div class="dsey"><span class="eyn">8</span>Permissions</div>
+<h2 class="dsh2">Linux File Permissions</h2>
+<p>Linux protects files using permissions that determine <strong>who</strong> can read, modify, or execute a file. Every file has three permission groups:</p>
+<div class="diag">
+<svg viewBox="0 0 540 190" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;display:block;margin:0 auto" role="img" aria-label="File permission breakdown: -rwxr-xr-- splits into type flag, owner rwx, group r-x, others r--">
+  <defs><filter id="dP1" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter></defs>
+  <rect width="540" height="190" rx="10" fill="#F8FAFC"/>
+  <!-- permission string -->
+  <text x="270" y="40" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="22" font-weight="800" fill="#374151">-rwxr-xr--</text>
+  <!-- brackets with labels below -->
+  <!-- type flag: - -->
+  <line x1="60" y1="52" x2="60" y2="68" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="60" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#94A3B8">type</text>
+  <!-- owner: rwx -->
+  <rect x="72" y="52" width="72" height="16" rx="4" fill="none" stroke="#F97316" stroke-width="1.4"/>
+  <text x="108" y="84" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#C2410C">Owner</text>
+  <text x="108" y="98" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#F97316">rwx</text>
+  <text x="108" y="112" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#94A3B8">read+write+exec</text>
+  <!-- group: r-x -->
+  <rect x="156" y="52" width="72" height="16" rx="4" fill="none" stroke="#0EA5E9" stroke-width="1.4"/>
+  <text x="192" y="84" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#0369A1">Group</text>
+  <text x="192" y="98" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#0EA5E9">r-x</text>
+  <text x="192" y="112" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#94A3B8">read+exec</text>
+  <!-- others: r-- -->
+  <rect x="240" y="52" width="72" height="16" rx="4" fill="none" stroke="#10B981" stroke-width="1.4"/>
+  <text x="276" y="84" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#059669">Others</text>
+  <text x="276" y="98" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#10B981">r--</text>
+  <text x="276" y="112" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#94A3B8">read only</text>
+  <!-- numeric legend -->
+  <g filter="url(#dP1)"><rect x="360" y="48" width="164" height="128" rx="8" fill="#fff" stroke="#E5E7EB" stroke-width="1.2"/></g>
+  <text x="442" y="68" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#374151">Numeric Values</text>
+  <text x="376" y="88" font-family="JetBrains Mono,monospace" font-size="10" fill="#F97316">r = 4</text>
+  <text x="376" y="106" font-family="JetBrains Mono,monospace" font-size="10" fill="#0EA5E9">w = 2</text>
+  <text x="376" y="124" font-family="JetBrains Mono,monospace" font-size="10" fill="#10B981">x = 1</text>
+  <text x="376" y="142" font-family="JetBrains Mono,monospace" font-size="10" fill="#374151">- = 0</text>
+  <text x="376" y="163" font-family="Inter,sans-serif" font-size="9" fill="#94A3B8">755 = rwxr-xr-x</text>
+</svg>
+<p class="diag-cap">Every file has three groups of permissions. Each group can have read (r=4), write (w=2), and execute (x=1) — or none (-).</p>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">ls -l
+# -rwxr-xr-- 1 satwik satwik 1234 Jun 1 script.sh</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- §9 CHMOD -->
+<div class="cmdcard" id="s9">
+  <div class="cmdcard-hd"><span class="cmd-badge">chmod</span><span class="cmd-desc">Change file permissions</span></div>
+  <div class="cmdcard-body">
+    <h3 class="sh">Symbolic Mode</h3>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">chmod +x script.sh   # add execute permission
+chmod -x script.sh   # remove execute permission</code></pre></div>
+    <h3 class="sh">Numeric Mode</h3>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">chmod 644 file       # rw-r--r-- (common for text files)
+chmod 755 script.sh  # rwxr-xr-x (common for scripts)
+chmod 777 file       # rwxrwxrwx (avoid — grants full access to everyone)</code></pre></div>
+    <div class="tw"><table>
+    <thead><tr><th>Permission</th><th>Mode</th><th>Result</th><th>Use Case</th></tr></thead>
+    <tbody>
+    <tr><td><code>chmod 644</code></td><td><code>rw-r--r--</code></td><td>Owner: read+write. Others: read</td><td>Config files, source code</td></tr>
+    <tr><td><code>chmod 755</code></td><td><code>rwxr-xr-x</code></td><td>Owner: all. Others: read+exec</td><td>Shell scripts, binaries</td></tr>
+    <tr><td><code>chmod 777</code></td><td><code>rwxrwxrwx</code></td><td>Everyone has full access</td><td>Avoid unless absolutely needed</td></tr>
+    </tbody>
+    </table></div>
+    <div class="cl ci"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t"><code>chmod +x flash.sh &amp;&amp; ./flash.sh</code> — make the flash script executable, then run it immediately.</div></div></div>
+  </div>
+</div>
+
+<!-- 1.0 CHOWN -->
+<div class="cmdcard" id="s10">
+  <div class="cmdcard-hd"><span class="cmd-badge">chown</span><span class="cmd-desc">Change file ownership</span></div>
+  <div class="cmdcard-body">
+    <p>Changes the <strong>owner</strong> (and optionally the group) of a file or directory.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">sudo chown satwik project.txt          # change owner
+sudo chown satwik:developers file.txt  # change owner and group</code></pre></div>
+    <div class="cl ct"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Remember</div><div class="cl-t"><code>ls -l</code> shows current permissions. <code>chmod</code> changes permissions. <code>chown</code> changes ownership. <strong>644</strong> is common for files, <strong>755</strong> for scripts and directories.</div></div></div>
+  </div>
+</div>
+<div class="pdiv"><div class="pl"></div><div class="pt">&#128257;&nbsp; Part 5 &#8212; Redirection, Pipes &amp; Bash Scripting</div><div class="pl r"></div></div>
+
+<!-- 1.1 STDIN / STDOUT / STDERR -->
+<section id="s11" class="ds">
+<div class="dsey"><span class="eyn">11</span>I/O Streams</div>
+<h2 class="dsh2">stdin / stdout / stderr</h2>
+<p>Every Linux program communicates using three <strong>standard streams</strong>. Understanding these is the foundation of redirection and pipes.</p>
+<div class="diag">
+<svg viewBox="0 0 540 170" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;display:block;margin:0 auto" role="img" aria-label="Standard streams: Keyboard feeds stdin into the Program box, stdout leaves to Terminal, stderr also leaves to Terminal">
+  <defs><filter id="dIO" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter>
+    <marker id="ahIO" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#F97316"/></marker>
+    <marker id="ahIO2" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#10B981"/></marker>
+    <marker id="ahIO3" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#EF4444"/></marker></defs>
+  <rect width="540" height="170" rx="10" fill="#F8FAFC"/>
+  <!-- Keyboard -->
+  <g filter="url(#dIO)"><rect x="14" y="64" width="96" height="42" rx="7" fill="#fff" stroke="#94A3B8" stroke-width="1.3"/></g>
+  <text x="62" y="82" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" font-weight="700" fill="#374151">Keyboard</text>
+  <text x="62" y="98" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#94A3B8">stdin (0)</text>
+  <!-- arrow stdin -->
+  <line x1="110" y1="85" x2="194" y2="85" stroke="#F97316" stroke-width="1.7" marker-end="url(#ahIO)"/>
+  <text x="152" y="78" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#F97316">stdin</text>
+  <!-- Program -->
+  <g filter="url(#dIO)"><rect x="196" y="52" width="148" height="66" rx="8" fill="#07101E" stroke="#F97316" stroke-width="1.7"/></g>
+  <text x="270" y="82" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="800" fill="#F97316">Program</text>
+  <text x="270" y="98" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="rgba(249,115,22,.55)">any Linux command</text>
+  <!-- stdout -->
+  <line x1="344" y1="74" x2="428" y2="56" stroke="#10B981" stroke-width="1.7" marker-end="url(#ahIO2)"/>
+  <text x="392" y="60" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#10B981">stdout (1)</text>
+  <!-- stderr -->
+  <line x1="344" y1="96" x2="428" y2="114" stroke="#EF4444" stroke-width="1.7" marker-end="url(#ahIO3)"/>
+  <text x="392" y="128" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#EF4444">stderr (2)</text>
+  <!-- Terminal -->
+  <g filter="url(#dIO)"><rect x="430" y="30" width="100" height="38" rx="7" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/></g>
+  <text x="480" y="54" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#065F46">Terminal</text>
+  <g filter="url(#dIO)"><rect x="430" y="100" width="100" height="38" rx="7" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.4"/></g>
+  <text x="480" y="124" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#DC2626">Terminal</text>
+</svg>
+<p class="diag-cap">By default all three streams connect to the terminal. Redirection changes where each stream goes.</p>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Stream</th><th>Number</th><th>Default source/dest</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>stdin</code></td><td>0</td><td>Keyboard</td><td>Input data for the program</td></tr>
+<tr><td><code>stdout</code></td><td>1</td><td>Terminal</td><td>Normal program output</td></tr>
+<tr><td><code>stderr</code></td><td>2</td><td>Terminal</td><td>Error messages only</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- 1.2 OUTPUT REDIRECTION -->
+<section id="s12" class="ds">
+<div class="dsey"><span class="eyn">12</span>Redirection</div>
+<h2 class="dsh2">Output Redirection</h2>
+<div class="cg">
+  <div class="cgb">
+    <div class="cg-h" style="background:var(--chA);color:#9A3412"><code>&gt;</code> — Overwrite</div>
+    <div class="cg-b" style="border-left:3px solid var(--ch)">ls > files.txt
+
+Redirects stdout to a file.
+⚠ Overwrites existing content.</div>
+  </div>
+  <div class="cgb">
+    <div class="cg-h" style="background:var(--gA);color:#059669"><code>&gt;&gt;</code> — Append</div>
+    <div class="cg-b" style="border-left:3px solid var(--green)">date >> log.txt
+
+Adds to end of file.
+✓ Preserves existing content.</div>
+  </div>
+</div>
+<h3 class="sh">Input Redirection</h3>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">sort &lt; numbers.txt   # sort reads from file instead of keyboard</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- 1.3 PIPES -->
+<section id="s13" class="ds">
+<div class="dsey"><span class="eyn">13</span>Redirection</div>
+<h2 class="dsh2">Pipes ( | )</h2>
+<p>A pipe sends the <strong>stdout of one command directly into the stdin of another</strong> — without creating any temporary files.</p>
+<div class="diag">
+<svg viewBox="0 0 500 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:480px;display:block;margin:0 auto" role="img" aria-label="Pipe: ps aux output flows through pipe symbol into grep python which outputs the filtered result">
+  <defs><filter id="dPP" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter>
+    <marker id="ahPP" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#F97316"/></marker></defs>
+  <rect width="500" height="100" rx="10" fill="#F8FAFC"/>
+  <g filter="url(#dPP)"><rect x="14" y="30" width="120" height="40" rx="7" fill="#fff" stroke="#94A3B8" stroke-width="1.3"/></g>
+  <text x="74" y="54" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#374151">ps aux</text>
+  <line x1="134" y1="50" x2="176" y2="50" stroke="#F97316" stroke-width="2" marker-end="url(#ahPP)"/>
+  <text x="155" y="43" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#F97316">|</text>
+  <g filter="url(#dPP)"><rect x="178" y="30" width="140" height="40" rx="7" fill="#07101E" stroke="#F97316" stroke-width="1.7"/></g>
+  <text x="248" y="54" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#F97316">grep python</text>
+  <line x1="318" y1="50" x2="362" y2="50" stroke="#10B981" stroke-width="2" marker-end="url(#ahPP)"/>
+  <g filter="url(#dPP)"><rect x="364" y="30" width="122" height="40" rx="7" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/></g>
+  <text x="425" y="50" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" fill="#065F46">filtered</text>
+  <text x="425" y="63" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10" fill="#065F46">result</text>
+</svg>
+<p class="diag-cap">Pipes chain commands together. The output of each command flows directly into the next.</p>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">ps aux | grep python        # find running Python processes
+find . -name "*.c" | wc -l  # count all C source files
+dmesg | tail                 # see the last kernel messages</code></pre></div>
+<div class="cl ct"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Remember</div><div class="cl-t">Pipes avoid creating temporary files by connecting commands directly. You can chain multiple pipes: <code>cmd1 | cmd2 | cmd3</code>.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 1.4 ERROR REDIRECTION -->
+<section id="s14" class="ds">
+<div class="dsey"><span class="eyn">14</span>Redirection</div>
+<h2 class="dsh2">Error Redirection</h2>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">cat missing.txt 2> errors.txt   # redirect only errors to file
+make > build.log 2>&1           # redirect both stdout AND stderr to same file</code></pre></div>
+<p>The <code>2&gt;&amp;1</code> syntax means: <em>"redirect file descriptor 2 (stderr) to wherever file descriptor 1 (stdout) is going."</em> This is used constantly to capture complete build logs.</p>
+<div class="cl ci"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t"><code>west build > build.log 2>&amp;1</code> — capture the entire build output (including errors) into a single log file. Then <code>grep "error" build.log</code> to find the failures.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 1.5 BASH -->
+<section id="s15" class="ds">
+<div class="dsey"><span class="eyn">15</span>Bash Scripting</div>
+<h2 class="dsh2">Bash Shell</h2>
+<p><strong>Bash</strong> (Bourne Again SHell) is the default command-line shell on most Linux systems. It reads commands from the user, executes them, and displays the results. It also runs shell scripts — files containing lists of commands to automate tasks.</p>
+</section>
+<div class="div"></div>
+
+<!-- 1.6 SHELL SCRIPTS -->
+<section id="s16" class="ds">
+<div class="dsey"><span class="eyn">16</span>Bash Scripting</div>
+<h2 class="dsh2">Shell Scripts</h2>
+<p>A shell script is a text file containing Linux commands. Instead of typing the same commands repeatedly, save them once and execute whenever needed.</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash — build.sh</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">#!/bin/bash
+
+echo "Building..."
+make
+echo "Done"</code></pre></div>
+<h3 class="sh">Shebang — the first line</h3>
+<p>The <code>#!/bin/bash</code> line tells Linux which interpreter should run the script. It must be the very first line.</p>
+<h3 class="sh">Make it executable and run it</h3>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">chmod +x build.sh   # make executable (only needed once)
+./build.sh          # run the script</code></pre></div>
+<h3 class="sh">Comments</h3>
+<p>Lines beginning with <code>#</code> are comments. They are ignored during execution but improve readability.</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash"># Build firmware for ESP32
+make</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- 1.7 VARIABLES & ECHO -->
+<section id="s17" class="ds">
+<div class="dsey"><span class="eyn">17</span>Bash Scripting</div>
+<h2 class="dsh2">Variables &amp; echo</h2>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">PROJECT=ESP32          # assign variable (no spaces around =)
+echo $PROJECT          # use with $ prefix → outputs: ESP32
+
+PORT=/dev/ttyUSB0
+echo "Connecting to $PORT"
+
+read NAME              # read user input
+echo "Hello $NAME"</code></pre></div>
+<div class="cl ct"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Variable Rule</div><div class="cl-t">No spaces around <code>=</code> when assigning. Always use <code>$</code> prefix when reading a variable. Variables can store paths, names, numbers, or command output.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 1.8 EXIT STATUS -->
+<section id="s18" class="ds">
+<div class="dsey"><span class="eyn">18</span>Bash Scripting</div>
+<h2 class="dsh2">Exit Status</h2>
+<p>Every command returns an <strong>exit status</strong> (also called a return code) when it finishes. This is the most important way scripts detect success or failure.</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">make
+echo $?       # 0 = success, non-zero = error</code></pre></div>
+<div class="cg">
+  <div class="cgb">
+    <div class="cg-h" style="background:var(--gA);color:#059669">0 = Success</div>
+    <div class="cg-b" style="border-left:3px solid var(--green)">Command completed correctly.
+Build succeeded.
+File was found.</div>
+  </div>
+  <div class="cgb">
+    <div class="cg-h" style="background:var(--rA);color:#DC2626">Non-zero = Error</div>
+    <div class="cg-b" style="border-left:3px solid var(--red)">Command failed.
+Build error occurred.
+File not found.</div>
+  </div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- 1.9 SET -EUO PIPEFAIL -->
+<section id="s19" class="ds">
+<div class="dsey"><span class="eyn">19</span>Bash Scripting</div>
+<h2 class="dsh2">set -euo pipefail</h2>
+<p>Professional shell scripts begin with this line to make them <strong>safe and reliable</strong>:</p>
+<div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">set -euo pipefail</code></pre></div>
+<div class="tw"><table>
+<thead><tr><th>Flag</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><code>-e</code></td><td>Stop the script immediately if any command fails</td></tr>
+<tr><td><code>-u</code></td><td>Treat any undefined variable as an error</td></tr>
+<tr><td><code>pipefail</code></td><td>If any command in a pipe fails, the entire pipeline fails</td></tr>
+</tbody>
+</table></div>
+<h3 class="sh">Complete Embedded Script Example</h3>
+<div class="cblk"><div class="cbar"><span class="clang">bash — build-flash-monitor.sh</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">#!/bin/bash
+
+set -euo pipefail
+
+west build
+west flash
+picocom -b 115200 /dev/ttyUSB0</code></pre></div>
+<p>This script builds firmware, flashes it to the board, and opens the serial monitor. If any step fails, the script stops immediately rather than continuing with a broken state.</p>
+<div class="sbox">
+  <div class="sbox-h">&#128202; Redirection &amp; Bash Quick Reference</div>
+  <ul class="slist">
+    <li><code>&gt;</code> overwrites a file with command output.</li>
+    <li><code>&gt;&gt;</code> appends output to a file (keeps existing content).</li>
+    <li><code>|</code> connects commands — output of one becomes input of next.</li>
+    <li><code>2&gt;&amp;1</code> captures both stdout and stderr to the same destination.</li>
+    <li><code>#!/bin/bash</code> must be the first line of every shell script.</li>
+    <li><code>set -euo pipefail</code> is best practice for reliable scripts.</li>
+  </ul>
+</div>
+</section>
+<div class="pdiv"><div class="pl"></div><div class="pt">&#128268;&nbsp; Part 6 &#8212; tmux, Serial Communication &amp; Hardware Utilities</div><div class="pl r"></div></div>
+
+<!-- §20 TMUX -->
+<div class="cmdcard" id="s20">
+  <div class="cmdcard-hd"><span class="cmd-badge">tmux</span><span class="cmd-desc">Terminal Multiplexer — persistent, split terminal sessions</span></div>
+  <div class="cmdcard-body">
+    <p><code>tmux</code> lets you run multiple terminal sessions inside one window. Unlike a normal terminal, a tmux session <strong>keeps running even if you disconnect from SSH or close the terminal</strong>.</p>
+    <div class="cg">
+      <div class="cgb">
+        <div class="cg-h" style="background:var(--rA);color:#DC2626">Without tmux</div>
+        <div class="cg-b" style="border-left:3px solid var(--red)">Close terminal → build stops.
+SSH disconnect → picocom dies.
+One task per terminal window.</div>
+      </div>
+      <div class="cgb">
+        <div class="cg-h" style="background:var(--gA);color:#059669">With tmux</div>
+        <div class="cg-b" style="border-left:3px solid var(--green)">Long builds continue.
+Serial monitors stay active.
+Multiple panes in one window.</div>
+      </div>
+    </div>
+    <h3 class="sh">Session Commands</h3>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">tmux new -s embedded       # create session named "embedded"
+tmux ls                    # list all running sessions
+tmux attach -t embedded    # re-attach to "embedded" session</code></pre></div>
+    <p>To <strong>detach</strong> (leave session running in background): press <code>Ctrl+B</code> then <code>D</code>.</p>
+    <h3 class="sh">Keyboard Shortcuts (prefix: Ctrl+B)</h3>
+    <div class="tw"><table>
+    <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+    <tbody>
+    <tr><td><code>Ctrl+B C</code></td><td>Create a new window</td></tr>
+    <tr><td><code>Ctrl+B %</code></td><td>Split pane vertically</td></tr>
+    <tr><td><code>Ctrl+B "</code></td><td>Split pane horizontally</td></tr>
+    <tr><td><code>Ctrl+B Arrow</code></td><td>Move between panes</td></tr>
+    <tr><td><code>Ctrl+B D</code></td><td>Detach (session stays running)</td></tr>
+    </tbody>
+    </table></div>
+    <div class="cl ci"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Embedded Workflow with tmux</div><div class="cl-t">Open three panes: Pane 1 → <code>west build</code>. Pane 2 → <code>west flash</code>. Pane 3 → <code>picocom -b 115200 /dev/ttyUSB0</code>. All three stay running simultaneously — even over SSH.</div></div></div>
+  </div>
+</div>
+
+<!-- 21. UART & SERIAL -->
+<section id="s21" class="ds">
+<div class="dsey"><span class="eyn">21</span>Serial Communication</div>
+<h2 class="dsh2">UART &amp; Serial Device Files</h2>
+<p><strong>UART</strong> (Universal Asynchronous Receiver/Transmitter) is the hardware interface used for serial communication — transferring data one bit at a time between two devices.</p>
+<div class="diag">
+<svg viewBox="0 0 540 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;display:block;margin:0 auto" role="img" aria-label="UART connection chain: Computer connects via USB to USB-UART Converter which connects via UART pins to the Microcontroller">
+  <defs><filter id="dUA" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter>
+    <marker id="ahUA" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#F97316"/></marker></defs>
+  <rect width="540" height="130" rx="10" fill="#F8FAFC"/>
+  <g filter="url(#dUA)"><rect x="10" y="36" width="96" height="58" rx="8" fill="#fff" stroke="#94A3B8" stroke-width="1.3"/></g>
+  <text x="58" y="61" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#374151">Computer</text>
+  <text x="58" y="77" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#94A3B8">Ubuntu Linux</text>
+  <line x1="106" y1="65" x2="130" y2="65" stroke="#F97316" stroke-width="1.7" marker-end="url(#ahUA)"/>
+  <text x="118" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#94A3B8">USB</text>
+  <g filter="url(#dUA)"><rect x="132" y="36" width="122" height="58" rx="8" fill="#fff" stroke="#F97316" stroke-width="1.5"/></g>
+  <text x="193" y="58" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="9.5" font-weight="700" fill="#C2410C">USB-UART</text>
+  <text x="193" y="73" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="9.5" font-weight="700" fill="#C2410C">Converter</text>
+  <text x="193" y="87" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#94A3B8">CP2102 / CH340 / FT232</text>
+  <line x1="254" y1="65" x2="278" y2="65" stroke="#F97316" stroke-width="1.7" marker-end="url(#ahUA)"/>
+  <text x="266" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#94A3B8">UART</text>
+  <g filter="url(#dUA)"><rect x="280" y="36" width="122" height="58" rx="8" fill="#07101E" stroke="#F97316" stroke-width="1.7"/></g>
+  <text x="341" y="61" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="800" fill="#F97316">Microcontroller</text>
+  <text x="341" y="77" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="rgba(249,115,22,.55)">ESP32 / STM32 / nRF52</text>
+  <!-- device file label -->
+  <rect x="420" y="42" width="110" height="46" rx="7" fill="#F0FDF4" stroke="#10B981" stroke-width="1.3"/>
+  <text x="475" y="60" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="9.5" font-weight="700" fill="#065F46">Linux creates</text>
+  <text x="475" y="76" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#059669">/dev/ttyUSB0</text>
+  <line x1="402" y1="65" x2="418" y2="65" stroke="#10B981" stroke-width="1.2" stroke-dasharray="4 2"/>
+</svg>
+<p class="diag-cap">When the board is connected, Linux automatically detects it and creates a device file — the address you use to open a serial connection.</p>
+</div>
+<h3 class="sh">Serial Device Files</h3>
+<div class="tw"><table>
+<thead><tr><th>Device</th><th>Created by</th><th>Example boards</th></tr></thead>
+<tbody>
+<tr><td><code>/dev/ttyUSB0</code></td><td>USB-to-UART chips (CP2102, CH340, FT232)</td><td>ESP32, ESP8266</td></tr>
+<tr><td><code>/dev/ttyACM0</code></td><td>Native USB CDC devices</td><td>STM32 USB CDC, Arduino Leonardo</td></tr>
+</tbody>
+</table></div>
+<h3 class="sh">Baud Rate</h3>
+<p>The baud rate is the communication speed. Both sides <strong>must use the same value</strong>. Common values: <code>9600</code>, <code>115200</code>, <code>230400</code>, <code>460800</code>. Most embedded projects use <strong>115200</strong>.</p>
+</section>
+<div class="div"></div>
+
+<!-- §22 PICOCOM -->
+<div class="cmdcard" id="s22">
+  <div class="cmdcard-hd"><span class="cmd-badge">picocom</span><span class="cmd-desc">Lightweight serial terminal</span></div>
+  <div class="cmdcard-body">
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">picocom -b 115200 /dev/ttyUSB0             # open serial monitor
+picocom -b 115200 --logfile serial.log /dev/ttyUSB0  # + save to log</code></pre></div>
+    <p>To exit: press <code>Ctrl+A</code> then <code>Ctrl+X</code>.</p>
+    <h3 class="sh">dialout Group — Required for Serial Access</h3>
+    <p>Serial devices are only accessible to members of the <strong>dialout</strong> group. If picocom gives a "Permission denied" error, add yourself to the group:</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">groups                              # check your current groups
+sudo usermod -aG dialout $USER      # add yourself to dialout</code></pre></div>
+    <div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Important</div><div class="cl-t">Log out and log back in after running <code>usermod</code>. The group membership only takes effect in new login sessions — the terminal you ran the command in won't be updated until you re-login.</div></div></div>
+  </div>
+</div>
+
+<!-- 23. DMESG & LSUSB -->
+<section id="s23" class="ds">
+<div class="dsey"><span class="eyn">23</span>Hardware Utilities</div>
+<h2 class="dsh2">dmesg &amp; lsusb</h2>
+<div class="cmdcard" style="margin-top:16px">
+  <div class="cmdcard-hd"><span class="cmd-badge">dmesg</span><span class="cmd-desc">Display Linux kernel messages</span></div>
+  <div class="cmdcard-body">
+    <p>Shows messages from the Linux kernel. Most useful immediately after plugging in a board — it shows whether Linux detected the device and what device file was created.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">dmesg | tail     # show last kernel messages (use after plugging in board)</code></pre></div>
+    <div class="tblk">[ 1234.567] usb 1-1: new full-speed USB device number 4
+[ 1234.892] ch341-uart converter now attached to ttyUSB0</div>
+  </div>
+</div>
+<div class="cmdcard" style="margin-top:10px">
+  <div class="cmdcard-hd"><span class="cmd-badge">lsusb</span><span class="cmd-desc">List connected USB devices</span></div>
+  <div class="cmdcard-body">
+    <p>Lists all USB devices currently connected to the system. Use it to verify Linux has detected your board.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">lsusb</code></pre></div>
+    <div class="tblk">Bus 001 Device 004: ID 10c4:ea60 Silicon Laboratories CP210x UART Bridge</div>
+  </div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- 24. SS & TREE -->
+<section id="s24" class="ds">
+<div class="dsey"><span class="eyn">24</span>Hardware Utilities</div>
+<h2 class="dsh2">ss &amp; tree</h2>
+<div class="cmdcard" style="margin-top:16px">
+  <div class="cmdcard-hd"><span class="cmd-badge">ss</span><span class="cmd-desc">Display network sockets</span></div>
+  <div class="cmdcard-body">
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">ss -tln    # show listening TCP ports
+ss -tlnp   # show ports with process names</code></pre></div>
+    <p>Useful for debugging networking services — verify which ports your embedded server, MQTT broker, or debug interface is listening on.</p>
+  </div>
+</div>
+<div class="cmdcard" style="margin-top:10px">
+  <div class="cmdcard-hd"><span class="cmd-badge">tree</span><span class="cmd-desc">Display directory as a visual tree</span></div>
+  <div class="cmdcard-body">
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">tree         # full tree from current directory
+tree -L 2    # limit depth to 2 levels</code></pre></div>
+    <div class="tblk">ESP32_Project/
+├── src/
+│   ├── main.c
+│   └── uart.c
+├── include/
+└── platformio.ini</div>
+    <p>Essential for understanding unfamiliar project structures.</p>
+  </div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §25 EMBEDDED WORKFLOW -->
+<section id="s25" class="ds">
+<div class="dsey"><span class="eyn">25</span>Reference</div>
+<h2 class="dsh2">Typical Embedded Workflow</h2>
+<p>This is the standard sequence every embedded developer follows when connecting a board for the first time:</p>
+<div class="tblk">1. Plug in the board
+
+2.  dmesg | tail
+      ↳ confirm Linux detected it, note device file
+
+3.  lsusb
+      ↳ confirm USB device is listed
+
+4.  ls /dev/ttyUSB* /dev/ttyACM*
+      ↳ identify the exact device path
+
+5.  picocom -b 115200 /dev/ttyUSB0
+      ↳ open serial monitor (Ctrl+A Ctrl+X to exit)
+
+6.  west build
+      ↳ compile firmware
+
+7.  west flash
+      ↳ flash firmware to board
+
+8.  tail -f firmware.log
+      ↳ monitor log output in real time</div>
+<div class="cl ci"><span class="cl-ic">&#128268;</span><div class="cl-b"><div class="cl-h">Permission Error Fix</div><div class="cl-t">If picocom gives "Permission denied": run <code>sudo usermod -aG dialout $USER</code> then log out and back in. You only need to do this once per machine.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §26 COMPLETE REFERENCE -->
+<section id="s26" class="ds">
+<div class="dsey"><span class="eyn">26</span>Reference</div>
+<h2 class="dsh2">Complete Command Reference</h2>
+<div class="tw"><table>
+<thead><tr><th>Command</th><th>Purpose</th><th>Part</th></tr></thead>
+<tbody>
+<tr><td><code>pwd</code></td><td>Print current directory</td><td>Part 1</td></tr>
+<tr><td><code>ls / ls -la</code></td><td>List files (including hidden)</td><td>Part 2</td></tr>
+<tr><td><code>cd</code></td><td>Change directory</td><td>Part 2</td></tr>
+<tr><td><code>mkdir / rmdir</code></td><td>Create / remove directory</td><td>Part 2</td></tr>
+<tr><td><code>touch</code></td><td>Create empty file</td><td>Part 2</td></tr>
+<tr><td><code>cp / mv / rm</code></td><td>Copy / Move / Delete</td><td>Part 2</td></tr>
+<tr><td><code>cat / less</code></td><td>View file / page-by-page</td><td>Part 3</td></tr>
+<tr><td><code>head / tail</code></td><td>First / last lines; <code>tail -f</code> for live</td><td>Part 3</td></tr>
+<tr><td><code>find</code></td><td>Find files by name or type</td><td>Part 3</td></tr>
+<tr><td><code>grep / rg</code></td><td>Search text inside files</td><td>Part 3</td></tr>
+<tr><td><code>du / df</code></td><td>Folder size / disk free space</td><td>Part 3</td></tr>
+<tr><td><code>ps / top / htop</code></td><td>View / monitor processes</td><td>Part 4</td></tr>
+<tr><td><code>kill</code></td><td>Stop a process by PID</td><td>Part 4</td></tr>
+<tr><td><code>chmod / chown</code></td><td>Change permissions / owner</td><td>Part 4</td></tr>
+<tr><td><code>&gt; / &gt;&gt; / |</code></td><td>Redirect output / pipe</td><td>Part 5</td></tr>
+<tr><td><code>2&gt;&amp;1</code></td><td>Merge stderr into stdout</td><td>Part 5</td></tr>
+<tr><td><code>tmux</code></td><td>Persistent terminal sessions</td><td>Part 6</td></tr>
+<tr><td><code>picocom</code></td><td>Serial terminal for boards</td><td>Part 6</td></tr>
+<tr><td><code>dmesg</code></td><td>Kernel messages (device detection)</td><td>Part 6</td></tr>
+<tr><td><code>lsusb</code></td><td>List connected USB devices</td><td>Part 6</td></tr>
+<tr><td><code>ss</code></td><td>Network sockets / open ports</td><td>Part 6</td></tr>
+<tr><td><code>tree</code></td><td>Directory tree visualisation</td><td>Part 6</td></tr>
+</tbody>
+</table></div>
+<div class="sbox">
+  <div class="sbox-h">&#128640; Final Notes</div>
+  <ul class="slist">
+    <li>These commands are used <strong>daily</strong> when working with Zephyr RTOS, ESP-IDF, STM32Cube, PlatformIO, Git, CMake, OpenOCD, West, SSH, and Raspberry Pi.</li>
+    <li>Reading alone is not enough — practice each command in a real terminal on your own projects.</li>
+    <li>The <code>man command</code> (manual) is available for every command: <code>man grep</code>, <code>man find</code>, etc.</li>
+    <li>Combine commands with pipes — real-world usage chains multiple tools together.</li>
+    <li>Use <code>tmux</code> from day one when working on embedded Linux projects over SSH.</li>
+    <li>Always run <code>dmesg | tail</code> first when a board isn't detected — it tells you exactly what happened.</li>
+  </ul>
+</div>
+</section>
+</div><!-- end .ca -->
+<div class="foot"><p>Module 0.4 (Parts 4&#8211;6) &#8212; Processes, Permissions, Bash &amp; Serial &#183; Embedded Systems Foundations</p></div>
+</main></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script>
+(function(){
+  const pb=document.getElementById('pgbar');
+  window.addEventListener('scroll',()=>{const e=document.documentElement;pb.style.width=Math.min(100,e.scrollTop/(e.scrollHeight-e.clientHeight)*100)+'%';},{passive:true});
+  window.toggleSB=function(){document.getElementById('sb').classList.toggle('open');document.getElementById('ov').classList.toggle('show');};
+  window.filterTOC=function(v){const q=v.toLowerCase();document.querySelectorAll('#toc-list a.ta').forEach(a=>{a.style.display=a.textContent.toLowerCase().includes(q)?'':'none';});};
+  document.getElementById('tocSearch').addEventListener('input',function(){filterTOC(this.value);});
+  
+const search=document.getElementById('tocSearch');
+search.addEventListener('keydown',e=>{
+ if(e.key==='Enter'){
+  const v=[...document.querySelectorAll('#toc-list a.ta')].filter(a=>a.style.display!=='none');
+  if(v.length)v[0].click();
+ }
+});
+const links=[...document.querySelectorAll('#toc-list a.ta')];
+const secs=[...document.querySelectorAll('section.ds[id],.cmdcard[id]')];
+let ticking=false;
+function syncActive(){
+ let cur=secs[0],y=scrollY+90;
+ for(const s of secs){if(s.offsetTop<=y)cur=s;else break;}
+ links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+cur.id));
+ ticking=false;
+}
+addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(syncActive);ticking=true;}},{passive:true});
+links.forEach(l=>l.addEventListener('click',()=>{links.forEach(x=>x.classList.remove('active'));l.classList.add('active');}));
+syncActive();
+
+  window.copyCode=function(btn){const pre=btn.closest('.cblk').querySelector('pre code');if(!pre)return;navigator.clipboard.writeText(pre.innerText).then(()=>{const o=btn.textContent;btn.textContent='Copied!';btn.style.cssText='background:rgba(249,115,22,.22);border-color:#F97316;color:#F97316';setTimeout(()=>{btn.textContent=o;btn.style.cssText='';},1800);});};
+  document.querySelectorAll('#toc-list a.ta').forEach(a=>a.addEventListener('click',()=>{document.getElementById('sb').classList.remove('open');document.getElementById('ov').classList.remove('show');}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+pageYOffset-70,behavior:'smooth'});}}));
+})();
+</script>
+</body>
+</html>

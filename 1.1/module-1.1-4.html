@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Chapter 4: Functions, Arrays & Strings — C Programming for Embedded Systems. Master reusable functions, 1D/2D arrays, strings, and the standard string library.">
+<title>Chapter 4 — Functions, Arrays &amp; Strings | C for Embedded Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+<style>
+:root{
+  --deep:#07101E;--dark:#0C1828;--mid:#192A3D;--page:#F1F5FA;--card:#FFFFFF;
+  --ch:#8B5CF6;--chA:rgba(139,92,246,.10);--chAb:rgba(139,92,246,.28);
+  --cyan:#00C6FF;--cA:rgba(0,198,255,.10);--cAb:rgba(0,198,255,.22);
+  --amber:#F59E0B;--aA:rgba(245,158,11,.10);--aAb:rgba(245,158,11,.25);
+  --green:#10B981;--gA:rgba(16,185,129,.10);--gAb:rgba(16,185,129,.25);
+  --red:#EF4444;--rA:rgba(239,68,68,.08);
+  --purple:#8B5CF6;--pA:rgba(139,92,246,.12);--pAb:rgba(139,92,246,.25);
+  --teal:#06B6D4;--teA:rgba(6,182,212,.10);
+  --t1:#111827;--t2:#374151;--t3:#6B7280;--t4:#9CA3AF;
+  --br:#E5E7EB;--br2:#F3F4F6;
+  --ff:'Space Grotesk',system-ui,sans-serif;
+  --fb:'Inter',system-ui,sans-serif;
+  --fm:'JetBrains Mono','Fira Code',monospace;
+  --sw:272px;--r:12px;--rs:8px;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shm:0 4px 16px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.04);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--fb);background:var(--page);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+#pgbar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--ch),var(--teal));z-index:2000;box-shadow:0 0 8px rgba(139,92,246,.55);transition:width .1s linear}
+.tnav{position:fixed;top:0;left:0;right:0;height:52px;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;padding:0 20px;z-index:1000;gap:10px}
+.tnav-brand{font-family:var(--ff);font-size:14px;font-weight:700;color:var(--ch);letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
+.tnav-sep{color:rgba(255,255,255,.18);font-size:12px;flex-shrink:0}
+.tnav-page{font-size:12px;color:rgba(255,255,255,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnav-sp{flex:1}
+.tnav-sbox{position:relative;flex-shrink:0}
+.tnav-si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.22);font-size:12px;pointer-events:none}
+.tnav-s{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:6px;color:rgba(255,255,255,.8);font-size:12.5px;font-family:var(--fb);padding:5px 10px 5px 30px;outline:none;width:180px;transition:border-color .2s}
+.tnav-s::placeholder{color:rgba(255,255,255,.22)}
+.tnav-s:focus{border-color:var(--ch);background:rgba(139,92,246,.05)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:rgba(255,255,255,.55);font-size:15px;padding:5px 8px;cursor:pointer;flex-shrink:0;line-height:1}
+.burger:hover{background:rgba(255,255,255,.07);color:#fff}
+.wrap{display:flex;padding-top:52px;min-height:100vh}
+.sb{position:fixed;top:52px;left:0;bottom:0;width:var(--sw);background:var(--dark);overflow-y:auto;overflow-x:hidden;z-index:900;border-right:1px solid rgba(255,255,255,.04);transition:transform .3s cubic-bezier(.25,.46,.45,.94);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.07) transparent}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.07)}
+.sbi{padding:14px 0 80px}
+.tg{margin-bottom:2px}
+.tgl{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.18);padding:14px 16px 4px;display:block}
+.ta{display:flex;align-items:center;gap:7px;padding:6px 16px;font-size:12px;color:rgba(255,255,255,.42);text-decoration:none;border-left:2px solid transparent;transition:color .15s,background .15s,border-color .15s;line-height:1.35}
+.ta:hover{color:rgba(255,255,255,.75);background:rgba(255,255,255,.04)}
+.ta.active{color:var(--ch);border-left-color:var(--ch);background:rgba(139,92,246,.06)}
+.tn{font-size:9px;font-weight:800;font-family:var(--fm);color:rgba(255,255,255,.15);min-width:20px;flex-shrink:0}
+.ta.active .tn{color:rgba(139,92,246,.55)}
+.tt{line-height:1.35}
+.ov{display:none;position:fixed;inset:52px 0 0 0;background:rgba(7,16,30,.75);z-index:850;backdrop-filter:blur(2px)}
+.ov.show{display:block}
+.main{margin-left:var(--sw);flex:1;min-width:0}
+.hero{background:var(--deep);position:relative;overflow:hidden;padding:72px 72px 66px}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-c{position:relative}
+.htags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.htag{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ht-ch{background:var(--chA);color:var(--ch);border:1px solid var(--chAb)}
+.ht-bg{background:var(--aA);color:#F59E0B;border:1px solid var(--aAb)}
+.ht-cl{background:var(--cA);color:var(--cyan);border:1px solid var(--cAb)}
+.hero-h1{font-family:var(--ff);font-size:clamp(1.9rem,4vw,3.1rem);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.03em;margin-bottom:13px}
+.hero-h1 em{color:var(--ch);font-style:normal}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.42);max-width:500px;margin-bottom:34px;line-height:1.65}
+.hero-obj{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:20px 24px;max-width:640px}
+.obj-lbl{font-family:var(--ff);font-size:10.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase;margin-bottom:12px}
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 22px}
+.obj-i{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.4}
+.obj-arr{color:var(--ch);flex-shrink:0;font-weight:700;margin-top:1px}
+.ca{padding:54px 72px 70px;max-width:960px}
+.ds{margin-bottom:60px;scroll-margin-top:70px}
+.dsh{margin-bottom:22px}
+.dsey{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase;margin-bottom:7px}
+.eyn{background:var(--ch);color:#fff;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:900}
+.dsh2{font-family:var(--ff);font-size:1.8rem;font-weight:800;color:var(--t1);line-height:1.15;letter-spacing:-.02em}
+h3.sh{font-family:var(--ff);font-size:1.1rem;font-weight:700;color:var(--t1);margin:24px 0 10px}
+p{font-size:15px;color:var(--t2);margin-bottom:13px;line-height:1.72}
+strong{color:var(--t1);font-weight:600}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);margin:32px 0}
+.cl{display:flex;gap:13px;padding:14px 17px;border-radius:var(--rs);margin:16px 0;border:1px solid;border-left-width:3px}
+.cl-ic{flex-shrink:0;font-size:16px;margin-top:1px}
+.cl-b{flex:1}
+.cl-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.cl-t{font-size:13.5px;line-height:1.6;color:var(--t2)}
+.ci{background:var(--chA);border-color:var(--chAb);border-left-color:var(--ch)}.ci .cl-h{color:#6D28D9}
+.ct{background:var(--gA);border-color:var(--gAb);border-left-color:var(--green)}.ct .cl-h{color:#059669}
+.cw{background:var(--aA);border-color:rgba(245,158,11,.20);border-left-color:var(--amber)}.cw .cl-h{color:#B45309}
+.cd{background:var(--rA);border-color:rgba(239,68,68,.15);border-left-color:var(--red)}.cd .cl-h{color:#DC2626}
+.cp{background:var(--cA);border-color:var(--cAb);border-left-color:var(--cyan)}.cp .cl-h{color:#0284C7}
+.cblk{position:relative;margin:16px 0;border-radius:var(--rs);overflow:hidden;box-shadow:var(--shm)}
+.cbar{background:#18273D;padding:8px 13px;display:flex;align-items:center;justify-content:space-between}
+.clang{font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:rgba(255,255,255,.28);font-family:var(--fm)}
+.cpbtn{font-size:11px;font-family:var(--fb);font-weight:600;padding:3px 9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:4px;color:rgba(255,255,255,.38);cursor:pointer;transition:all .2s}
+.cpbtn:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+pre[class*="language-"]{margin:0!important;border-radius:0!important;font-size:13px!important;line-height:1.7!important;background:#101C2D!important;padding:16px 18px!important}
+code[class*="language-"]{font-family:var(--fm)!important}
+code:not([class]){font-family:var(--fm);font-size:.83em;background:#F5F3FF;color:#5B21B6;padding:1.5px 6px;border-radius:4px;font-weight:500}
+.owrap{margin:10px 0 16px;border-radius:var(--rs);overflow:hidden;border:1px solid var(--br)}
+.olbl{background:var(--br2);padding:5px 13px;font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--br)}
+.obody{background:#fff;padding:12px 15px;font-family:var(--fm);font-size:13px;color:var(--t2);white-space:pre;overflow-x:auto;line-height:1.65}
+.tw{overflow-x:auto;margin:16px 0;border-radius:var(--rs);box-shadow:var(--shm);border:1px solid var(--br)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
+thead tr{background:var(--dark)}
+th{padding:10px 15px;text-align:left;font-family:var(--ff);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65);white-space:nowrap}
+td{padding:10px 15px;color:var(--t2);border-bottom:1px solid var(--br2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#FAFAFA}
+td code{font-size:.80em}
+.yes{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}
+.hi{background:rgba(139,92,246,.05)!important}
+.diag{background:#fff;border:1px solid var(--br);border-radius:var(--r);padding:26px 22px 18px;margin:20px 0;box-shadow:var(--shm);overflow-x:auto}
+.diag-cap{text-align:center;font-size:11.5px;color:var(--t4);margin-top:12px;font-style:italic}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:13px;margin:18px 0}
+.fcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:18px;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.fcard:hover{transform:translateY(-2px);box-shadow:var(--shm)}
+.ficon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:17px}
+.fic{background:var(--chA)}.fig{background:var(--gA)}.fia{background:var(--aA)}.fip{background:var(--pA)}.fir{background:var(--rA)}.fit{background:var(--teA)}
+.fcard h4{font-family:var(--ff);font-size:13.5px;font-weight:700;margin-bottom:4px}
+.fcard p{font-size:12.5px;color:var(--t3);margin:0;line-height:1.5}
+.gbg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:13px 0}
+.gbb{border-radius:var(--rs);overflow:hidden}
+.gb-lbl{padding:6px 13px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.bad-l{background:rgba(239,68,68,.08);color:#DC2626}.gd-l{background:rgba(16,185,129,.08);color:#059669}
+.gb-code{font-family:var(--fm);font-size:12.5px;padding:11px 13px;background:#fff;border:1px solid var(--br);border-top:none;color:var(--t1);white-space:pre-wrap;border-radius:0 0 var(--rs) var(--rs);line-height:1.55}
+.bad-c{border-left:3px solid var(--red)}.gd-c{border-left:3px solid var(--green)}
+.sbox{background:var(--dark);border-radius:var(--r);padding:26px 30px;margin:26px 0;position:relative}
+.sbox::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(90deg,var(--ch),var(--teal))}
+.sbox-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--ch);margin-bottom:14px}
+.slist{list-style:none}
+.slist li{font-size:13.5px;color:rgba(255,255,255,.62);padding:6.5px 0 6.5px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.5}
+.slist li:last-child{border-bottom:none}
+.slist li::before{content:"✓";position:absolute;left:0;color:var(--ch);font-weight:800;font-size:11px;top:9px}
+.faq{background:#fff;border:1px solid var(--br);border-radius:var(--rs);margin-bottom:8px;overflow:hidden}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:13px 17px;cursor:pointer;user-select:none;font-family:var(--ff);font-size:14px;font-weight:600;color:var(--t1);transition:background .15s}
+.faq-q:hover{background:var(--br2)}
+.faq-v{color:var(--t4);transition:transform .3s;flex-shrink:0;font-size:11px}
+.faq.open .faq-v{transform:rotate(180deg);color:var(--ch)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq.open .faq-a{max-height:700px}
+.faq-ai{padding:12px 17px 15px;border-top:1px solid var(--br2);font-size:14px;color:var(--t2);line-height:1.65}
+.iqc{background:#fff;border:1px solid var(--br);border-radius:var(--rs);margin-bottom:9px}
+.iq-qr{display:flex;align-items:flex-start;gap:9px;padding:13px 17px 0}
+.iq-b{background:var(--ch);color:#fff;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:4px;flex-shrink:0;margin-top:2px;font-family:var(--fm)}
+.iq-q{font-size:14px;font-weight:600;color:var(--t1);line-height:1.45;padding-bottom:9px}
+.iq-a{padding:9px 17px 13px;border-top:1px solid var(--br2);font-size:13.5px;color:var(--t2);line-height:1.62}
+.iq-a ul{margin-top:5px;list-style:none;padding:0}
+.iq-a ul li{padding:3px 0 3px 16px;position:relative}
+.iq-a ul li::before{content:"→";position:absolute;left:0;color:var(--ch);font-weight:700}
+.pbox{background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;margin-bottom:13px;box-shadow:var(--sh)}
+.px-h{padding:10px 17px;background:var(--br2);font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--br)}
+.pxl{list-style:none;padding:8px 0;counter-reset:pq}
+.pxl li{counter-increment:pq;padding:6.5px 17px 6.5px 42px;position:relative;font-size:13.5px;color:var(--t2);border-bottom:1px solid var(--br2);line-height:1.5}
+.pxl li:last-child{border-bottom:none}
+.pxl li::before{content:counter(pq)".";position:absolute;left:17px;font-weight:700;color:var(--ch);font-family:var(--ff)}
+.mbox{background:linear-gradient(135deg,#1E1B4B 0%,#2E1065 50%,#0D1928 100%);border:1px solid rgba(139,92,246,.3);border-radius:var(--r);padding:26px;margin:18px 0;text-align:center}
+.mltrs{font-family:var(--ff);font-size:2.2rem;font-weight:800;color:var(--ch);letter-spacing:.18em;margin-bottom:16px;text-shadow:0 0 30px rgba(139,92,246,.45)}
+.mgrid{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-bottom:15px}
+.mitm{text-align:center}
+.ml{font-size:1.2rem;font-weight:800;color:#fff;display:block}
+.mw{font-size:9.5px;color:rgba(255,255,255,.32);font-family:var(--fm);display:block;margin-top:1px}
+.mph{font-style:italic;color:rgba(255,255,255,.38);font-size:13.5px}
+.nxbox{background:linear-gradient(135deg,#0B1929 0%,#1A2A40 100%);border:1px solid rgba(139,92,246,.14);border-radius:var(--r);padding:30px;margin:22px 0}
+.nx-h{font-family:var(--ff);font-size:16px;font-weight:800;color:#fff;margin-bottom:5px;display:flex;align-items:center;gap:9px}
+.nx-s{font-size:12.5px;color:rgba(255,255,255,.38);margin-bottom:18px}
+.nxtps{display:flex;flex-wrap:wrap;gap:7px}
+.nxpill{background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.17);border-radius:20px;padding:4.5px 12px;font-size:12px;color:rgba(255,255,255,.58)}
+.chnav{display:flex;gap:13px;padding:30px 72px 44px;border-top:1px solid var(--br)}
+.chn{display:flex;align-items:center;gap:11px;padding:14px 20px;border:1px solid var(--br);border-radius:var(--rs);text-decoration:none;background:#fff;transition:border-color .2s,box-shadow .2s;box-shadow:var(--sh)}
+.chn-nxt{margin-left:auto;text-align:right}
+.chn:hover{border-color:var(--ch);box-shadow:0 0 0 3px rgba(139,92,246,.08)}
+.chn-dir{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t4);margin-bottom:2px}
+.chn-t{font-family:var(--ff);font-size:13.5px;font-weight:700;color:var(--t1)}
+.chn-ar{font-size:18px;color:var(--t4);transition:color .2s;flex-shrink:0}
+.chn:hover .chn-ar{color:var(--ch)}
+/* Array / memory viz */
+.arr-viz{display:flex;gap:0;margin:16px 0;overflow-x:auto}
+.arr-cell{min-width:52px;border:1.5px solid var(--br);border-right:none;text-align:center;background:#fff}
+.arr-cell:last-child{border-right:1.5px solid var(--br)}
+.arr-v{font-family:var(--fm);font-size:14px;font-weight:700;padding:10px 8px;color:var(--t1);border-bottom:1px solid var(--br)}
+.arr-i{font-size:9.5px;font-weight:700;padding:4px 8px;color:var(--ch);font-family:var(--fm);background:var(--chA)}
+.arr-a{font-size:9px;padding:3px 8px;color:var(--t4);font-family:var(--fm);border-top:1px solid var(--br2)}
+/* String viz */
+.str-viz{display:flex;gap:0;margin:16px 0;overflow-x:auto}
+.str-cell{min-width:44px;border:1.5px solid var(--br);border-right:none;text-align:center;background:#fff}
+.str-cell:last-child{border-right:1.5px solid var(--br);background:rgba(139,92,246,.04)}
+.str-v{font-family:var(--fm);font-size:14px;font-weight:700;padding:10px 6px;color:var(--t1);border-bottom:1px solid var(--br)}
+.str-null{color:var(--ch)!important}
+.str-i{font-size:9px;padding:4px 6px;color:var(--t3);font-family:var(--fm);background:var(--br2)}
+/* Stack viz */
+.stack-viz{font-family:var(--fm);font-size:12.5px;margin:14px 0;display:flex;flex-direction:column;gap:0;border-radius:var(--rs);overflow:hidden;border:1px solid var(--br);max-width:320px}
+.sf{padding:10px 16px;border-bottom:1px solid var(--br2);display:flex;justify-content:space-between;align-items:center}
+.sf:last-child{border-bottom:none}
+.sf-n{font-weight:700;color:var(--t1)}
+.sf-v{color:var(--ch);font-size:11px}
+.sf-top{background:var(--chA)}.sf-mid{background:rgba(6,182,212,.06)}.sf-bot{background:var(--br2)}
+/* Inline compare */
+.ic-wrap{display:flex;gap:12px;flex-wrap:wrap;margin:13px 0}
+.ic-box{flex:1;min-width:180px;background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;box-shadow:var(--sh)}
+.ic-hd{padding:8px 14px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ic-hd-p{background:var(--chA);color:#6D28D9}
+.ic-hd-g{background:var(--gA);color:#059669}
+.ic-hd-a{background:var(--aA);color:#B45309}
+.ic-hd-r{background:var(--rA);color:#DC2626}
+.ic-body{padding:11px 14px;font-family:var(--fm);font-size:12.5px;color:var(--t1);line-height:1.55}
+/* Rgrid */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}
+.rcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:13px 15px;display:flex;gap:11px;box-shadow:var(--sh)}
+.rnb{width:24px;height:24px;border-radius:50%;background:var(--dark);color:var(--ch);display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:11.5px;font-weight:800;flex-shrink:0}
+.rb h5{font-size:12.5px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.rb p{font-size:11.5px;color:var(--t3);margin:0;line-height:1.4}
+/* String functions table */
+.stbl{border-radius:var(--rs);overflow:hidden;margin:14px 0;box-shadow:var(--shm);border:1px solid var(--br)}
+.stbl table{width:100%}
+.stbl td:first-child{font-family:var(--fm);color:var(--ch);font-weight:700;font-size:12.5px;white-space:nowrap}
+@media(max-width:1100px){.sb{transform:translateX(-100%)}.sb.open{transform:translateX(0)}.main{margin-left:0}.burger{display:block}.hero{padding:58px 36px 54px}.ca{padding:46px 36px 62px}.chnav{padding:26px 36px 40px}}
+@media(max-width:680px){.hero{padding:44px 20px 40px}.ca{padding:34px 20px 50px}.chnav{padding:22px 20px 34px;flex-direction:column}.chn-nxt{margin-left:0;text-align:left}.gbg,.rgrid{grid-template-columns:1fr}.obj-grid{grid-template-columns:1fr}.tnav-page,.tnav-sbox{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head><body>
+<div id="pgbar"></div>
+<nav class="tnav">
+  <span class="tnav-brand">C for Embedded Systems</span>
+  <span class="tnav-sep">/</span>
+  <span class="tnav-page">Chapter 4 &#8212; Functions, Arrays &amp; Strings</span>
+  <div class="tnav-sp"></div>
+  <div class="tnav-sbox">
+    <span class="tnav-si">&#128269;</span>
+    <input class="tnav-s" id="tocSearch" type="text" placeholder="Search sections&#8230;" oninput="filterTOC(this.value)">
+  </div>
+  <button class="burger" onclick="toggleSB()" aria-label="Toggle menu">&#9776;</button>
+</nav>
+<div class="ov" id="ov" onclick="toggleSB()"></div>
+<div class="wrap">
+<aside class="sb" id="sb">
+<div class="sbi" id="toc-list">
+  <div class="tg"><span class="tgl">Functions &#8212; Foundations</span>
+    <a class="ta active" href="#s1"><span class="tn">1</span><span class="tt">Introduction &amp; Why Functions</span></a>
+    <a class="ta" href="#s2"><span class="tn">2</span><span class="tt">What is a Function?</span></a>
+    <a class="ta" href="#s3"><span class="tn">3</span><span class="tt">Advantages of Functions</span></a>
+    <a class="ta" href="#s4"><span class="tn">4</span><span class="tt">Function Anatomy</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Functions &#8212; Mechanics</span>
+    <a class="ta" href="#s5"><span class="tn">5</span><span class="tt">Declaration &amp; Definition</span></a>
+    <a class="ta" href="#s6"><span class="tn">6</span><span class="tt">Function Call &amp; Return</span></a>
+    <a class="ta" href="#s7"><span class="tn">7</span><span class="tt">Types of Functions</span></a>
+    <a class="ta" href="#s8"><span class="tn">8</span><span class="tt">Parameters &amp; Arguments</span></a>
+    <a class="ta" href="#s9"><span class="tn">9</span><span class="tt">Call by Value</span></a>
+    <a class="ta" href="#s10"><span class="tn">10</span><span class="tt">Passing Address (Pointers)</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Scope &amp; Memory</span>
+    <a class="ta" href="#s11"><span class="tn">11</span><span class="tt">Scope of Variables</span></a>
+    <a class="ta" href="#s12"><span class="tn">12</span><span class="tt">Lifetime &amp; Stack Memory</span></a>
+    <a class="ta" href="#s13"><span class="tn">13</span><span class="tt">Recursion (Introduction)</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Arrays</span>
+    <a class="ta" href="#s14"><span class="tn">14</span><span class="tt">What is an Array?</span></a>
+    <a class="ta" href="#s15"><span class="tn">15</span><span class="tt">Declaring &amp; Initializing</span></a>
+    <a class="ta" href="#s16"><span class="tn">16</span><span class="tt">Array Operations</span></a>
+    <a class="ta" href="#s17"><span class="tn">17</span><span class="tt">2D Arrays (Matrices)</span></a>
+    <a class="ta" href="#s18"><span class="tn">18</span><span class="tt">Arrays &amp; Functions</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Strings</span>
+    <a class="ta" href="#s19"><span class="tn">19</span><span class="tt">What is a String?</span></a>
+    <a class="ta" href="#s20"><span class="tn">20</span><span class="tt">String Input &amp; Output</span></a>
+    <a class="ta" href="#s21"><span class="tn">21</span><span class="tt">String Library Functions</span></a>
+    <a class="ta" href="#s22"><span class="tn">22</span><span class="tt">Char Array vs String</span></a>
+    <a class="ta" href="#s23"><span class="tn">23</span><span class="tt">Strings &amp; Functions</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Review</span>
+    <a class="ta" href="#s24"><span class="tn">24</span><span class="tt">Common Mistakes</span></a>
+    <a class="ta" href="#s25"><span class="tn">25</span><span class="tt">Best Practices</span></a>
+    <a class="ta" href="#s26"><span class="tn">26</span><span class="tt">Memory Tricks</span></a>
+    <a class="ta" href="#s27"><span class="tn">27</span><span class="tt">Interview Questions</span></a>
+    <a class="ta" href="#s28"><span class="tn">28</span><span class="tt">Practice &amp; Summary</span></a>
+  </div>
+</div>
+</aside>
+<main class="main">
+
+<section class="hero">
+  <div class="hero-bg" style="position:absolute;inset:0;background:radial-gradient(circle at top right, rgba(139,92,246,.08), transparent 40%),#07101E;"></div><div class="hero-c">
+    <div class="htags">
+      <span class="htag ht-ch">&#128218; Chapter 4</span>
+      <span class="htag ht-bg">&#128993; Beginner &#8594; Advanced</span>
+      <span class="htag ht-cl">&#9201; 60&#8211;90 min</span>
+    </div>
+    <h1 class="hero-h1">Functions, <em>Arrays</em><br>&amp; Strings</h1>
+    <p class="hero-sub">Organize code into reusable building blocks, store collections of data efficiently, and work with text&#8202;&#8212;&#8202;the three pillars that make real programs possible.</p>
+    <div class="hero-obj">
+      <div class="obj-lbl">&#127919; Learning Objectives</div>
+      <div class="obj-grid">
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Write and call reusable functions</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Understand call by value vs address</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Explain local vs global scope and lifetime</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Declare, initialize, and traverse 1D arrays</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Work with 2D arrays and pass them to functions</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Use string library functions safely</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ca">
+<!-- §1 INTRODUCTION -->
+<section id="s1" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">1</span>Functions &#8212; Foundations</div><h2 class="dsh2">Introduction &amp; Why Functions Exist</h2></div>
+<p>As programs grow, writing the same logic repeatedly becomes unmanageable. A calculator needs addition, subtraction, multiplication, and division&#8202;&#8212;&#8202;each potentially called dozens of times. Should we copy and paste the same 10-line block each time? No. We write it once, give it a name, and <strong>reuse it</strong>. That named, reusable block of code is called a <strong>function</strong>.</p>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Without functions (repetition)</div><div class="gb-code bad-c">area = length * breadth; /* site 1 */
+...
+area = length * breadth; /* site 2 */
+...
+area = length * breadth; /* site 50 */
+/* Bug? Fix in 50 places. */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; With a function (DRY principle)</div><div class="gb-code gd-c">int rectArea(int l, int b) {
+    return l * b;
+}
+area = rectArea(l, b); /* call anywhere */
+/* Bug? Fix in one place. */</div></div>
+</div>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#9855;</div><h4>Code Reuse</h4><p>Write once, call anywhere. The logic lives in one place and is shared across the entire program.</p></div>
+  <div class="fcard"><div class="ficon fig">&#128030;</div><h4>Easier Debugging</h4><p>A bug in <code>rectArea()</code> is fixed once. Without functions you&#8217;d hunt the same bug in 50 places.</p></div>
+  <div class="fcard"><div class="ficon fia">&#9989;</div><h4>Testable Units</h4><p>Each function can be tested in isolation before being integrated into the larger program.</p></div>
+  <div class="fcard"><div class="ficon fip">&#129520;</div><h4>Modular Design</h4><p>Large software (an RTOS, a sensor driver library) is built from hundreds of focused functions.</p></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §2 WHAT IS A FUNCTION -->
+<section id="s2" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">2</span>Functions &#8212; Foundations</div><h2 class="dsh2">What is a Function?</h2></div>
+<p>A <strong>function</strong> is a named block of code that performs a specific task. You call it by name, it executes its body, and optionally returns a result.</p>
+<div class="cl ci"><span class="cl-ic">&#129380;</span><div class="cl-b"><div class="cl-h">Washing Machine Analogy</div><div class="cl-t">Press START. The machine washes internally&#8202;&#8212;&#8202;fill water, agitate, spin, drain. You don&#8217;t know or care about the steps. You call <code>wash()</code>, you get clean clothes. Functions work exactly the same way.</div></div></div>
+<div class="diag">
+<svg viewBox="0 0 680 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:0 auto" role="img" aria-label="Function anatomy: return type, name, parameters, body, return value">
+  <defs><filter id="ds4a" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter></defs>
+  <rect width="680" height="140" rx="10" fill="#F8FAFC"/>
+  <!-- Code line -->
+  <text x="28" y="38" font-family="JetBrains Mono,monospace" font-size="15" fill="#07101E" font-weight="700">int  add( int a,  int b )  {  return a+b;  }</text>
+  <!-- Return type bracket -->
+  <line x1="28" y1="48" x2="28" y2="58" stroke="#8B5CF6" stroke-width="1.5"/>
+  <line x1="28" y1="58" x2="48" y2="58" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="30" y="78" font-family="Inter,sans-serif" font-size="9.5" fill="#6D28D9" font-weight="700">Return</text>
+  <text x="30" y="90" font-family="Inter,sans-serif" font-size="9.5" fill="#6D28D9">type</text>
+  <!-- Name bracket -->
+  <line x1="60" y1="48" x2="60" y2="58" stroke="#0284C7" stroke-width="1.5"/>
+  <line x1="60" y1="58" x2="86" y2="58" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="56" y="78" font-family="Inter,sans-serif" font-size="9.5" fill="#0284C7" font-weight="700">Name</text>
+  <!-- Params bracket -->
+  <line x1="97" y1="48" x2="97" y2="58" stroke="#059669" stroke-width="1.5"/>
+  <line x1="97" y1="58" x2="168" y2="58" stroke="#059669" stroke-width="1.5"/>
+  <text x="110" y="78" font-family="Inter,sans-serif" font-size="9.5" fill="#059669" font-weight="700">Parameters</text>
+  <!-- Body bracket -->
+  <line x1="180" y1="48" x2="180" y2="58" stroke="#B45309" stroke-width="1.5"/>
+  <line x1="180" y1="58" x2="310" y2="58" stroke="#B45309" stroke-width="1.5"/>
+  <text x="200" y="78" font-family="Inter,sans-serif" font-size="9.5" fill="#B45309" font-weight="700">Body (braces)</text>
+  <!-- Return stmt bracket -->
+  <line x1="192" y1="22" x2="192" y2="12" stroke="#DC2626" stroke-width="1.5"/>
+  <line x1="192" y1="12" x2="298" y2="12" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="218" y="9" font-family="Inter,sans-serif" font-size="9.5" fill="#DC2626" font-weight="700">return statement</text>
+  <!-- Key insight -->
+  <rect x="28" y="105" width="624" height="26" rx="6" fill="#07101E"/>
+  <text x="44" y="123" font-family="Inter,sans-serif" font-size="11" fill="rgba(255,255,255,.6)">A function is a contract: you provide the inputs (parameters), it promises an output (return type).</text>
+</svg>
+<p class="diag-cap">Every function has five parts: return type, name, parameter list, body, and a return statement.</p>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §3 ADVANTAGES -->
+<section id="s3" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">3</span>Functions &#8212; Foundations</div><h2 class="dsh2">Advantages of Functions</h2></div>
+<div class="tw"><table>
+<thead><tr><th>Advantage</th><th>What it means</th><th>Without functions</th></tr></thead>
+<tbody>
+<tr class="hi"><td><strong>Reusability</strong></td><td>Write once, call many times anywhere in the program</td><td>Copy-paste the same block everywhere</td></tr>
+<tr><td><strong>Readability</strong></td><td><code>printMenu()</code> is self-explanatory; 30 raw lines are not</td><td>Dense, hard-to-skim code</td></tr>
+<tr><td><strong>Maintainability</strong></td><td>Fix a bug once in the function body</td><td>Hunt the same bug in dozens of copies</td></tr>
+<tr><td><strong>Testability</strong></td><td>Test each function with known inputs and expected outputs</td><td>Must test the entire program at once</td></tr>
+<tr><td><strong>Abstraction</strong></td><td>Hide complexity behind a clean name like <code>sqrt()</code></td><td>Expose all implementation details everywhere</td></tr>
+<tr class="hi"><td><strong>Modularity</strong></td><td>Build large programs from small, focused pieces</td><td>One giant <code>main()</code> that does everything</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §4 FUNCTION ANATOMY -->
+<section id="s4" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">4</span>Functions &#8212; Foundations</div><h2 class="dsh2">Function Anatomy</h2></div>
+<p>Every function has three stages in its lifecycle: <strong>declaration</strong> (prototype), <strong>definition</strong> (implementation), and <strong>call</strong> (invocation). Think of them as DDC &#8212; <em>Declare, Define, Call</em>.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Complete function lifecycle</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+/* 1. DECLARATION (prototype) — tells compiler the signature */
+int add(int, int);
+
+/* 3. DEFINITION — actual implementation */
+int add(int a, int b)
+{
+    return a + b;   /* returns sum to caller */
+}
+
+int main()
+{
+    /* 2. CALL — invoke the function */
+    int sum = add(10, 20);
+
+    printf("Sum = %d\n", sum);  /* Sum = 30 */
+
+    return 0;
+}</code></pre></div>
+<div class="mbox">
+  <div class="mltrs">DDC</div>
+  <div class="mgrid">
+    <div class="mitm"><span class="ml">D</span><span class="mw">Declare</span></div>
+    <div class="mitm"><span class="ml">D</span><span class="mw">Define</span></div>
+    <div class="mitm"><span class="ml">C</span><span class="mw">Call</span></div>
+  </div>
+  <p class="mph">&#8220;DDC &#8212; Declare, Define, Call&#8221; &#8212; the three stages of every function</p>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §5 DECLARATION & DEFINITION -->
+<section id="s5" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">5</span>Functions &#8212; Mechanics</div><h2 class="dsh2">Declaration &amp; Definition</h2></div>
+<h3 class="sh">Function Declaration (Prototype)</h3>
+<p>A declaration tells the compiler everything it needs to know about a function <em>before</em> it sees the definition. It declares the function&#8217;s name, return type, and the types of its parameters&#8202;&#8212;&#8202;but contains no body.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Prototype syntax</span></div><pre><code class="language-c">return_type functionName(param_types);
+
+/* Examples */
+int    add(int, int);          /* two int params, returns int   */
+float  average(float, float);  /* two float params, returns float */
+void   greet(void);            /* no params, returns nothing    */
+int    square(int n);          /* parameter name optional       */</code></pre></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Why Prototypes Are Needed</div><div class="cl-t">C compilers read files top-to-bottom. If <code>main()</code> calls <code>add()</code> before its definition appears in the file, the compiler won&#8217;t know the return type or parameter types. A prototype placed before <code>main()</code> solves this. Alternatively, define all functions before <code>main()</code>.</div></div></div>
+
+<h3 class="sh">Function Definition</h3>
+<p>The definition contains the actual code. It specifies the parameter names and the body that runs when the function is called.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Several function definitions</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/* Returns an integer — caller must store or use the return value */
+int square(int n)
+{
+    return n * n;
+}
+
+/* Returns a float */
+float average(float a, float b)
+{
+    return (a + b) / 2.0f;
+}
+
+/* void — performs work but returns nothing */
+void printLine()
+{
+    printf("--------------------\n");
+}
+
+/* void with parameters */
+void displayMarks(char name[], int marks)
+{
+    printf("%s: %d\n", name, marks);
+}</code></pre></div>
+
+<div class="tw"><table>
+<thead><tr><th>Aspect</th><th>Declaration</th><th>Definition</th></tr></thead>
+<tbody>
+<tr><td>Also called</td><td>Prototype, forward declaration</td><td>Implementation</td></tr>
+<tr><td>Has a body?</td><td class="no">No</td><td class="yes">Yes</td></tr>
+<tr><td>Ends with?</td><td>Semicolon <code>;</code></td><td>Closing brace <code>}</code></td></tr>
+<tr><td>Required?</td><td>Only if call precedes definition</td><td class="yes">Always required</td></tr>
+<tr><td>Parameter names?</td><td>Optional (types suffice)</td><td>Required</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §6 FUNCTION CALL & RETURN -->
+<section id="s6" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">6</span>Functions &#8212; Mechanics</div><h2 class="dsh2">Function Call &amp; Return</h2></div>
+<p>A function call transfers execution to the function body. When the function finishes (reaching <code>return</code> or the closing <code>}</code>), control returns to the caller and execution resumes from where the call was made.</p>
+<div class="diag">
+<svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:0 auto" role="img" aria-label="Function call flow: main calls add, add returns, main continues">
+  <defs>
+    <filter id="ds6a" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter>
+    <marker id="ah6p" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#8B5CF6"/></marker>
+    <marker id="ah6g" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#10B981"/></marker>
+  </defs>
+  <rect width="680" height="200" rx="10" fill="#F8FAFC"/>
+  <!-- main() box -->
+  <g filter="url(#ds6a)"><rect x="30" y="20" width="200" height="160" rx="9" fill="#07101E" stroke="#8B5CF6" stroke-width="1.5"/></g>
+  <text x="130" y="42" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="800" fill="#8B5CF6">main()</text>
+  <rect x="46" y="52" width="168" height="24" rx="5" fill="rgba(139,92,246,.12)" stroke="rgba(139,92,246,.25)" stroke-width="1"/>
+  <text x="130" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="rgba(255,255,255,.6)">int sum;</text>
+  <rect x="46" y="82" width="168" height="24" rx="5" fill="rgba(139,92,246,.25)" stroke="#8B5CF6" stroke-width="1.3"/>
+  <text x="130" y="98" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#C4B5FD">sum = add(10,20);</text>
+  <rect x="46" y="138" width="168" height="24" rx="5" fill="rgba(139,92,246,.12)" stroke="rgba(139,92,246,.25)" stroke-width="1"/>
+  <text x="130" y="154" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="rgba(255,255,255,.6)">printf("%d", sum);</text>
+  <!-- add() box -->
+  <g filter="url(#ds6a)"><rect x="450" y="50" width="200" height="100" rx="9" fill="#022C22" stroke="#10B981" stroke-width="1.5"/></g>
+  <text x="550" y="72" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="800" fill="#10B981">add(int a, int b)</text>
+  <rect x="466" y="82" width="168" height="24" rx="5" fill="rgba(16,185,129,.15)" stroke="#10B981" stroke-width="1"/>
+  <text x="550" y="98" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#6EE7B7">return a + b;</text>
+  <!-- Call arrow -->
+  <line x1="230" y1="94" x2="446" y2="94" stroke="#8B5CF6" stroke-width="1.8" marker-end="url(#ah6p)"/>
+  <text x="338" y="86" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#8B5CF6" font-weight="700">call (10, 20)</text>
+  <!-- Return arrow -->
+  <line x1="446" y1="115" x2="230" y2="128" stroke="#10B981" stroke-width="1.8" marker-end="url(#ah6g)"/>
+  <text x="338" y="132" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#10B981" font-weight="700">return 30</text>
+  <!-- Continue label -->
+  <text x="130" y="175" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="rgba(255,255,255,.3)">&#8595; continues here</text>
+</svg>
+<p class="diag-cap">Call transfers control to the function; return sends control (and a value) back to the caller.</p>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Return types and void</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int    square(int x)      { return x * x;      }  /* returns int   */
+float  half(float x)      { return x / 2.0f;   }  /* returns float */
+void   printBanner()      { printf("===\n");   }  /* returns nothing */
+
+/* Multiple return points */
+int absolute(int x)
+{
+    if(x &lt; 0) return -x;  /* early return */
+    return x;              /* normal return */
+}</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- §7 TYPES OF FUNCTIONS -->
+<section id="s7" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">7</span>Functions &#8212; Mechanics</div><h2 class="dsh2">Types of Functions</h2></div>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-p">Library Functions</div>
+    <div class="ic-body">Provided by C standard.
+Already compiled. Just call them.
+
+printf()  scanf()
+strlen()  sqrt()  pow()
+malloc()  fgets()
+
+Include the right header:
+  stdio.h, math.h, string.h...</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-g">User-Defined Functions</div>
+    <div class="ic-body">Written by you.
+Specific to your program.
+
+int add(int a, int b) { ... }
+float average(float[], int) { ... }
+void readSensor() { ... }
+void controlMotor(int speed) { ... }</div>
+  </div>
+</div>
+<h3 class="sh">Four Categories by Return Type and Parameters</h3>
+<div class="tw"><table>
+<thead><tr><th>Category</th><th>Return Type</th><th>Parameters</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>No return, no params</td><td><code>void</code></td><td>None</td><td><code>void printMenu(void)</code></td></tr>
+<tr><td>No return, with params</td><td><code>void</code></td><td>Yes</td><td><code>void display(int n)</code></td></tr>
+<tr><td>Returns value, no params</td><td>non-void</td><td>None</td><td><code>int getInput(void)</code></td></tr>
+<tr class="hi"><td>Returns value, with params</td><td>non-void</td><td>Yes</td><td><code>int add(int a, int b)</code></td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §8 PARAMETERS & ARGUMENTS -->
+<section id="s8" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">8</span>Functions &#8212; Mechanics</div><h2 class="dsh2">Parameters &amp; Arguments</h2></div>
+<p>These two terms are often confused but mean different things. <strong>Parameters</strong> are the variables listed in the function definition. <strong>Arguments</strong> are the actual values supplied at the function call.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Parameters vs arguments</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/*     ↓ parameters (variables in definition) */
+int multiply(int x, int y)
+{
+    return x * y;
+}
+
+int main()
+{
+    int ans = multiply(5, 6);
+    /*                ↑  ↑ arguments (values at call site) */
+    printf("%d\n", ans);   /* 30 */
+    return 0;
+}</code></pre></div>
+<div class="tw"><table>
+<thead><tr><th>Term</th><th>Where it appears</th><th>What it is</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Parameter</strong></td><td>Function definition</td><td>A named variable (placeholder)</td><td><code>int x, int y</code></td></tr>
+<tr><td><strong>Argument</strong></td><td>Function call</td><td>The actual value passed in</td><td><code>5, 6</code></td></tr>
+</tbody>
+</table></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Count Must Match</div><div class="cl-t">The number of arguments in the call must match the number of parameters in the definition. Calling <code>add(10)</code> when <code>add</code> expects two integers is a compile error.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §9 CALL BY VALUE -->
+<section id="s9" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">9</span>Functions &#8212; Mechanics</div><h2 class="dsh2">Call by Value</h2></div>
+<p>C passes arguments <strong>by value</strong> by default. The function receives a <em>copy</em> of each argument&#8202;&#8212;&#8202;not the original variable. Any changes made inside the function affect only the copy; the caller&#8217;s variable is untouched.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Call by value: original is unchanged</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+void increment(int x)   /* x is a COPY of the argument */
+{
+    x++;                /* modifies the copy, not the original */
+    printf("inside: %d\n", x);   /* 11 */
+}
+
+int main()
+{
+    int num = 10;
+
+    increment(num);              /* passes a copy of num */
+
+    printf("outside: %d\n", num); /* still 10 — unchanged! */
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output &#8212; the original num is never modified</div><div class="obody">inside: 11
+outside: 10</div></div>
+<div class="diag">
+<svg viewBox="0 0 660 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:660px;display:block;margin:0 auto" role="img" aria-label="Call by value memory diagram">
+  <defs><filter id="ds9a" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/></filter>
+    <marker id="ah9" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#94A3B8"/></marker>
+  </defs>
+  <rect width="660" height="160" rx="10" fill="#F8FAFC"/>
+  <!-- main stack frame -->
+  <g filter="url(#ds9a)"><rect x="20" y="20" width="180" height="120" rx="8" fill="#07101E" stroke="#8B5CF6" stroke-width="1.5"/></g>
+  <text x="110" y="42" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="800" fill="#8B5CF6">main() stack</text>
+  <rect x="36" y="52" width="148" height="36" rx="6" fill="rgba(139,92,246,.15)" stroke="rgba(139,92,246,.3)" stroke-width="1"/>
+  <text x="70" y="66" font-family="JetBrains Mono,monospace" font-size="10.5" fill="rgba(255,255,255,.65)">num</text>
+  <text x="155" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#C4B5FD">10</text>
+  <text x="70" y="80" font-family="Inter,sans-serif" font-size="9" fill="rgba(255,255,255,.3)">addr: 0x1000</text>
+  <text x="110" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="rgba(255,255,255,.3)">unchanged after call</text>
+  <!-- Arrow (copy) -->
+  <line x1="200" y1="70" x2="300" y2="70" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ah9)"/>
+  <text x="250" y="62" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#94A3B8">copy</text>
+  <!-- increment() stack frame -->
+  <g filter="url(#ds9a)"><rect x="302" y="20" width="200" height="120" rx="8" fill="#022C22" stroke="#10B981" stroke-width="1.5"/></g>
+  <text x="402" y="42" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="800" fill="#10B981">increment() stack</text>
+  <rect x="318" y="52" width="168" height="36" rx="6" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.3)" stroke-width="1"/>
+  <text x="355" y="66" font-family="JetBrains Mono,monospace" font-size="10.5" fill="rgba(255,255,255,.65)">x</text>
+  <text x="447" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#6EE7B7">10→11</text>
+  <text x="355" y="80" font-family="Inter,sans-serif" font-size="9" fill="rgba(255,255,255,.3)">addr: 0x2000 (different!)</text>
+  <text x="402" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="rgba(255,255,255,.3)">destroyed when function returns</text>
+  <!-- Rule box -->
+  <g filter="url(#ds9a)"><rect x="524" y="30" width="118" height="100" rx="7" fill="#07101E" stroke="#F59E0B" stroke-width="1.2"/></g>
+  <text x="583" y="52" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="9.5" font-weight="700" fill="#F59E0B">Key Rule</text>
+  <text x="583" y="70" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="rgba(255,255,255,.55)">Function gets</text>
+  <text x="583" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="rgba(255,255,255,.55)">a COPY of</text>
+  <text x="583" y="98" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="rgba(255,255,255,.55)">the argument.</text>
+  <text x="583" y="116" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="rgba(255,255,255,.3)">Original safe.</text>
+</svg>
+<p class="diag-cap">Different memory addresses — the function&#8217;s <code>x</code> is a completely separate copy of <code>num</code>.</p>
+</div>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">Call by Value Protects Your Data</div><div class="cl-t">Because the function works on a copy, your original variables are safe from accidental modification. This is a deliberate C design choice that prevents functions from having unexpected side effects.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §10 PASSING ADDRESS -->
+<section id="s10" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">10</span>Functions &#8212; Mechanics</div><h2 class="dsh2">Passing Address (Pointer Parameters)</h2></div>
+<p>C has no true &#8220;call by reference&#8221;, but you can achieve the same effect by <strong>passing the address</strong> of a variable. The function receives a pointer; dereferencing it modifies the original.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Passing address to modify original</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+void increment(int *ptr)   /* receives address of variable */
+{
+    (*ptr)++;              /* dereference to modify original */
+}
+
+void swap(int *a, int *b)  /* classic pointer swap */
+{
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main()
+{
+    int num = 10;
+    increment(&amp;num);       /* pass address of num */
+    printf("num = %d\n", num);    /* 11 */
+
+    int x = 5, y = 9;
+    swap(&amp;x, &amp;y);
+    printf("x=%d y=%d\n", x, y); /* x=9 y=5 */
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">num = 11
+x=9 y=5</div></div>
+<div class="tw"><table>
+<thead><tr><th>Aspect</th><th>Call by Value</th><th>Passing Address</th></tr></thead>
+<tbody>
+<tr><td>What is sent</td><td>A copy of the value</td><td>The memory address (<code>&amp;var</code>)</td></tr>
+<tr><td>Original variable</td><td class="yes">Unchanged</td><td>Can be modified via <code>*ptr</code></td></tr>
+<tr><td>Syntax at call site</td><td><code>func(x)</code></td><td><code>func(&amp;x)</code></td></tr>
+<tr><td>Syntax in definition</td><td><code>int x</code></td><td><code>int *ptr</code></td></tr>
+<tr><td>Use when</td><td>Function should not modify caller&#8217;s data</td><td>Function needs to modify caller&#8217;s data</td></tr>
+</tbody>
+</table></div>
+<div class="cl cp"><span class="cl-ic">&#128196;</span><div class="cl-b"><div class="cl-h">Pointers Covered in Depth in Chapter 5</div><div class="cl-t">This section gives you the concept. Pointers, pointer arithmetic, and dynamic memory are the focus of Chapter 5&#8202;&#8212;&#8202;the most important chapter in C.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §11 SCOPE -->
+<section id="s11" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">11</span>Scope &amp; Memory</div><h2 class="dsh2">Scope of Variables</h2></div>
+<p><strong>Scope</strong> defines where a variable can be accessed. Variables declared inside a function only exist within that function; variables declared outside all functions exist everywhere in the file.</p>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-p">Local Variable</div>
+    <div class="ic-body">void show() {
+    int x = 10;  /* local */
+    printf("%d", x);
+}
+/* x does NOT exist here */
+int main() {
+    show();
+    /* printf("%d", x); ERROR */
+}</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-g">Global Variable</div>
+    <div class="ic-body">int count = 100; /* global */
+
+void display() {
+    printf("%d", count); /* ok */
+}
+int main() {
+    display();
+    printf("%d", count); /* ok */
+}</div>
+  </div>
+</div>
+<h3 class="sh">Local vs Global Comparison</h3>
+<div class="tw"><table>
+<thead><tr><th>Property</th><th>Local Variable</th><th>Global Variable</th></tr></thead>
+<tbody>
+<tr><td>Where declared</td><td>Inside a function or block</td><td>Outside all functions</td></tr>
+<tr><td>Accessible from</td><td>Only that function/block</td><td>Any function in the file</td></tr>
+<tr><td>Lifetime</td><td>Created when function starts, destroyed when it returns</td><td>Entire program lifetime</td></tr>
+<tr><td>Default value</td><td>Undefined (garbage)</td><td>Zero</td></tr>
+<tr class="hi"><td>Preferred?</td><td class="yes">Yes &#8212; prefer local</td><td>Use sparingly</td></tr>
+</tbody>
+</table></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Minimize Global Variables</div><div class="cl-t">Globals are accessible from everywhere, which makes programs harder to reason about and test. Any function can change a global at any time&#8202;&#8212;&#8202;this creates hidden dependencies. Prefer passing values as parameters.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §12 LIFETIME & STACK -->
+<section id="s12" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">12</span>Scope &amp; Memory</div><h2 class="dsh2">Lifetime &amp; Stack Memory</h2></div>
+<p>Every function call creates a <strong>stack frame</strong>&#8202;&#8212;&#8202;a private region of memory on the call stack that holds the function&#8217;s local variables and return address. When the function returns, its frame is popped and that memory is reclaimed.</p>
+<div class="diag">
+<svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:0 auto" role="img" aria-label="Call stack: main calls add which calls multiply">
+  <defs><filter id="ds12b" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity=".08"/></filter></defs>
+  <rect width="680" height="230" rx="10" fill="#F8FAFC"/>
+  <text x="24" y="28" font-family="Space Grotesk,sans-serif" font-size="11.5" font-weight="700" fill="#374151">Call stack (grows downward) &#8212; each function call pushes a new frame</text>
+  <!-- main frame (bottom) -->
+  <g filter="url(#ds12b)"><rect x="60" y="42" width="360" height="42" rx="7" fill="#07101E" stroke="#8B5CF6" stroke-width="1.5"/></g>
+  <text x="80" y="58" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#8B5CF6">main()</text>
+  <text x="80" y="74" font-family="JetBrains Mono,monospace" font-size="9.5" fill="rgba(255,255,255,.45)">local vars | return addr | result</text>
+  <text x="432" y="66" font-family="Inter,sans-serif" font-size="9.5" fill="rgba(139,92,246,.55)">bottom of stack</text>
+  <!-- add() frame -->
+  <g filter="url(#ds12b)"><rect x="90" y="96" width="300" height="42" rx="7" fill="#022C22" stroke="#10B981" stroke-width="1.5"/></g>
+  <text x="110" y="112" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#10B981">add(a=10, b=20)</text>
+  <text x="110" y="128" font-family="JetBrains Mono,monospace" font-size="9.5" fill="rgba(255,255,255,.45)">a=10  b=20 | return addr</text>
+  <!-- multiply() frame (top) -->
+  <g filter="url(#ds12b)"><rect x="120" y="150" width="240" height="42" rx="7" fill="#1E1B4B" stroke="#6366F1" stroke-width="1.5"/></g>
+  <text x="140" y="166" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#A5B4FC">multiply(x=3, y=5)</text>
+  <text x="140" y="182" font-family="JetBrains Mono,monospace" font-size="9.5" fill="rgba(255,255,255,.45)">x=3  y=5 | return addr</text>
+  <text x="372" y="172" font-family="Inter,sans-serif" font-size="9.5" fill="rgba(99,102,241,.55)">top of stack</text>
+  <!-- Arrows -->
+  <path d="M500,65 L540,65 L540,190 L390,190" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="555" y="128" font-family="Inter,sans-serif" font-size="9" fill="#94A3B8" text-anchor="middle">frames</text>
+  <text x="555" y="141" font-family="Inter,sans-serif" font-size="9" fill="#94A3B8" text-anchor="middle">pop on</text>
+  <text x="555" y="154" font-family="Inter,sans-serif" font-size="9" fill="#94A3B8" text-anchor="middle">return</text>
+  <!-- Insight -->
+  <rect x="24" y="204" width="632" height="18" rx="5" fill="#07101E"/>
+  <text x="340" y="217" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="rgba(255,255,255,.5)">Local variables live only as long as their function&#8217;s frame is on the stack. They disappear when the function returns.</text>
+</svg>
+<p class="diag-cap">Each function call pushes a new frame; return pops it. This is why local variables don&#8217;t persist between calls.</p>
+</div>
+<h3 class="sh">Variable Lifetime Summary</h3>
+<div class="tw"><table>
+<thead><tr><th>Variable</th><th>Born</th><th>Dies</th><th>Where stored</th></tr></thead>
+<tbody>
+<tr><td>Local (automatic)</td><td>When its containing function is called</td><td>When the function returns</td><td>Stack</td></tr>
+<tr class="hi"><td>Global / static</td><td>When the program starts</td><td>When the program exits</td><td>Data segment</td></tr>
+<tr><td>Heap (dynamic)</td><td>When <code>malloc()</code>/<code>calloc()</code> is called</td><td>When <code>free()</code> is called</td><td>Heap (Ch5)</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §13 RECURSION -->
+<section id="s13" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">13</span>Scope &amp; Memory</div><h2 class="dsh2">Recursion (Introduction)</h2></div>
+<p>A function that <strong>calls itself</strong> is recursive. Each call pushes a new frame on the stack. A <strong>base case</strong> stops the chain&#8202;&#8212;&#8202;without one, the stack overflows and the program crashes.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Factorial using recursion</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int factorial(int n)
+{
+    /* Base case: recursion stops here */
+    if(n == 0 || n == 1)
+        return 1;
+
+    /* Recursive case: call with smaller input */
+    return n * factorial(n - 1);
+}
+
+int main()
+{
+    printf("5! = %d\n", factorial(5));   /* 120 */
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Call chain for factorial(5)</div><div class="obody">factorial(5) = 5 × factorial(4)
+factorial(4) = 4 × factorial(3)
+factorial(3) = 3 × factorial(2)
+factorial(2) = 2 × factorial(1)
+factorial(1) → returns 1  (base case)
+            ↑ result: 1×2×3×4×5 = 120</div></div>
+<div class="cl cd"><span class="cl-ic">&#10060;</span><div class="cl-b"><div class="cl-h">Always Have a Base Case</div><div class="cl-t">Without a base case, a recursive function calls itself forever until the call stack overflows&#8202;&#8212;&#8202;a <em>stack overflow</em> crash. The base case must be reachable by every possible input.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §14 WHAT IS AN ARRAY -->
+<section id="s14" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">14</span>Arrays</div><h2 class="dsh2">What is an Array?</h2></div>
+<p>Suppose you need to store the marks of 100 students. You could declare 100 separate variables (<code>marks1</code>, <code>marks2</code>, &#8230;). That&#8217;s impractical. An <strong>array</strong> stores multiple values of the same type under a single name, in <strong>contiguous memory</strong> (side by side in RAM).</p>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Apartment Building Analogy</div><div class="cl-t">An apartment building has one address (the building name) but many units (room numbers). Similarly, an array has one name (<code>marks</code>) but many elements (<code>marks[0]</code>, <code>marks[1]</code>, &#8230;). All units are in the same building; all elements are in contiguous memory.</div></div></div>
+<div class="diag">
+<svg viewBox="0 0 680 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:0 auto" role="img" aria-label="1D array memory layout with indices and addresses">
+  <defs><filter id="ds14a" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter></defs>
+  <rect width="680" height="130" rx="10" fill="#F8FAFC"/>
+  <text x="24" y="24" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#374151">int marks[5] = {90, 85, 70, 88, 95};</text>
+  <!-- Array cells -->
+  <g filter="url(#ds14a)">
+    <rect x="60"  y="36" width="96" height="40" rx="0" fill="#fff" stroke="#8B5CF6" stroke-width="1.8"/>
+    <rect x="156" y="36" width="96" height="40" fill="#fff" stroke="#8B5CF6" stroke-width="1.8"/>
+    <rect x="252" y="36" width="96" height="40" fill="#fff" stroke="#8B5CF6" stroke-width="1.8"/>
+    <rect x="348" y="36" width="96" height="40" fill="#fff" stroke="#8B5CF6" stroke-width="1.8"/>
+    <rect x="444" y="36" width="96" height="40" rx="0" fill="#fff" stroke="#8B5CF6" stroke-width="1.8"/>
+  </g>
+  <text x="108" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="17" font-weight="700" fill="#6D28D9">90</text>
+  <text x="204" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="17" font-weight="700" fill="#6D28D9">85</text>
+  <text x="300" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="17" font-weight="700" fill="#6D28D9">70</text>
+  <text x="396" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="17" font-weight="700" fill="#6D28D9">88</text>
+  <text x="492" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="17" font-weight="700" fill="#6D28D9">95</text>
+  <!-- Index labels -->
+  <rect x="60" y="76" width="96" height="18" fill="#F5F3FF"/>
+  <rect x="156" y="76" width="96" height="18" fill="#F5F3FF"/>
+  <rect x="252" y="76" width="96" height="18" fill="#F5F3FF"/>
+  <rect x="348" y="76" width="96" height="18" fill="#F5F3FF"/>
+  <rect x="444" y="76" width="96" height="18" fill="#F5F3FF"/>
+  <text x="108" y="88" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#8B5CF6">marks[0]</text>
+  <text x="204" y="88" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#8B5CF6">marks[1]</text>
+  <text x="300" y="88" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#8B5CF6">marks[2]</text>
+  <text x="396" y="88" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#8B5CF6">marks[3]</text>
+  <text x="492" y="88" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#8B5CF6">marks[4]</text>
+  <!-- Address labels -->
+  <text x="108" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#94A3B8">0x1000</text>
+  <text x="204" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#94A3B8">0x1004</text>
+  <text x="300" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#94A3B8">0x1008</text>
+  <text x="396" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#94A3B8">0x100C</text>
+  <text x="492" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#94A3B8">0x1010</text>
+  <!-- 4-byte gap label -->
+  <line x1="60" y1="118" x2="252" y2="118" stroke="#E9D5FF" stroke-width="1"/>
+  <text x="156" y="126" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#94A3B8">4 bytes apart (sizeof int)</text>
+</svg>
+<p class="diag-cap">Five contiguous <code>int</code> slots. Index starts at 0; each slot is 4 bytes on a 32-bit system.</p>
+</div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Index Starts at Zero — Always</div><div class="cl-t">The first element is <code>arr[0]</code>, not <code>arr[1]</code>. For an array of size N, valid indices are 0 through N&#8211;1. Accessing <code>arr[N]</code> is out-of-bounds&#8202;&#8212;&#8202;undefined behaviour that can corrupt memory silently.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §15 DECLARING & INITIALIZING -->
+<section id="s15" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">15</span>Arrays</div><h2 class="dsh2">Declaring &amp; Initializing Arrays</h2></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; All initialization forms</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/* 1. Declare only — elements contain garbage */
+int marks[5];
+
+/* 2. Declare and initialize all elements */
+int marks[5] = {90, 85, 70, 88, 95};
+
+/* 3. Partial initialization — rest become 0 */
+int nums[5] = {10, 20};          /* {10, 20, 0, 0, 0} */
+
+/* 4. Size inference — compiler counts elements */
+int scores[] = {100, 90, 80};    /* size is 3 automatically */
+
+/* 5. Initialize all to zero (common in embedded) */
+int buf[256] = {0};               /* all 256 elements = 0 */
+
+/* 6. Access individual elements */
+marks[2] = 100;                   /* change index 2 */
+printf("%d\n", marks[0]);         /* print index 0 */</code></pre></div>
+<h3 class="sh">Reading &amp; Printing with Loops</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Read from user and print</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+#define SIZE 5
+
+int main()
+{
+    int marks[SIZE];
+
+    /* Read */
+    printf("Enter %d marks:\n", SIZE);
+    for(int i = 0; i &lt; SIZE; i++)
+        scanf("%d", &amp;marks[i]);
+
+    /* Print */
+    printf("You entered: ");
+    for(int i = 0; i &lt; SIZE; i++)
+        printf("%d ", marks[i]);
+    printf("\n");
+
+    /* Array length via sizeof (works in the same scope) */
+    int n = sizeof(marks) / sizeof(marks[0]);
+    printf("Elements: %d\n", n);    /* 5 */
+
+    return 0;
+}</code></pre></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">sizeof Trick for Array Length</div><div class="cl-t"><code>sizeof(marks) / sizeof(marks[0])</code> automatically calculates the number of elements. This is robust: if you change the array size constant, the division still gives the correct answer. Warning: this only works where the variable is declared as an array (not after it decays to a pointer when passed to a function).</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §16 ARRAY OPERATIONS -->
+<section id="s16" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">16</span>Arrays</div><h2 class="dsh2">Array Operations</h2></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Sum, average, max, min</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int marks[] = {90, 80, 70, 60, 50};
+    int n = sizeof(marks) / sizeof(marks[0]);   /* 5 */
+
+    /* Sum */
+    int sum = 0;
+    for(int i = 0; i &lt; n; i++)
+        sum += marks[i];
+    printf("Sum:     %d\n", sum);     /* 350 */
+
+    /* Average */
+    float avg = (float)sum / n;
+    printf("Average: %.1f\n", avg);   /* 70.0 */
+
+    /* Maximum */
+    int max = marks[0];
+    for(int i = 1; i &lt; n; i++)
+        if(marks[i] &gt; max) max = marks[i];
+    printf("Max:     %d\n", max);     /* 90 */
+
+    /* Minimum */
+    int min = marks[0];
+    for(int i = 1; i &lt; n; i++)
+        if(marks[i] &lt; min) min = marks[i];
+    printf("Min:     %d\n", min);     /* 50 */
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">Sum:     350
+Average: 70.0
+Max:     90
+Min:     50</div></div>
+<h3 class="sh">Reverse an Array</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Reverse in-place using two pointers</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int arr[] = {1, 2, 3, 4, 5};
+int n = 5;
+int left = 0, right = n - 1;
+
+while(left &lt; right)
+{
+    int temp  = arr[left];
+    arr[left] = arr[right];
+    arr[right] = temp;
+    left++;
+    right--;
+}
+/* arr is now {5, 4, 3, 2, 1} */</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- §17 2D ARRAYS -->
+<section id="s17" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">17</span>Arrays</div><h2 class="dsh2">2D Arrays (Matrices)</h2></div>
+<p>A <strong>2D array</strong> stores data in rows and columns&#8202;&#8212;&#8202;like a spreadsheet. The elements are laid out in memory row by row (row-major order), so they are still contiguous in RAM even though we think of them as a grid.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; 2D array declaration and access</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/* 3 rows, 4 columns */
+int marks[3][4] = {
+    {90, 85, 88, 95},   /* row 0: student 1 */
+    {80, 75, 82, 91},   /* row 1: student 2 */
+    {70, 65, 76, 89}    /* row 2: student 3 */
+};
+
+/* Access element at row 1, col 2 */
+printf("%d\n", marks[1][2]);   /* 82 */
+
+/* Print entire matrix */
+for(int i = 0; i &lt; 3; i++)
+{
+    for(int j = 0; j &lt; 4; j++)
+        printf("%3d ", marks[i][j]);
+    printf("\n");
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody"> 90  85  88  95 
+ 80  75  82  91 
+ 70  65  76  89 </div></div>
+<h3 class="sh">Matrix Addition</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Add two 2&#215;2 matrices</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int A[2][2] = {{1,2},{3,4}};
+int B[2][2] = {{5,6},{7,8}};
+int C[2][2];
+
+for(int i = 0; i &lt; 2; i++)
+    for(int j = 0; j &lt; 2; j++)
+        C[i][j] = A[i][j] + B[i][j];
+/* C = {{6,8},{10,12}} */</code></pre></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Use #define for Matrix Dimensions</div><div class="cl-t">Define <code>#define ROWS 3</code> and <code>#define COLS 4</code> at the top of your file. This lets you change the matrix size in one place rather than hunting through all the loop bounds.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §18 ARRAYS & FUNCTIONS -->
+<section id="s18" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">18</span>Arrays</div><h2 class="dsh2">Arrays &amp; Functions</h2></div>
+<p>When you pass an array to a function, C passes the <strong>address of the first element</strong>&#8202;&#8212;&#8202;not a copy of all the data. This makes array passing efficient (no copying), but means the function <em>can</em> modify the original array.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Array functions: print, sum, max</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+/* Size must be passed separately — sizeof doesn't work inside the function */
+void printArray(int arr[], int size)
+{
+    for(int i = 0; i &lt; size; i++)
+        printf("%d ", arr[i]);
+    printf("\n");
+}
+
+int findSum(int arr[], int size)
+{
+    int sum = 0;
+    for(int i = 0; i &lt; size; i++)
+        sum += arr[i];
+    return sum;
+}
+
+int findMax(int arr[], int size)
+{
+    int max = arr[0];
+    for(int i = 1; i &lt; size; i++)
+        if(arr[i] &gt; max) max = arr[i];
+    return max;
+}
+
+int main()
+{
+    int numbers[] = {10, 40, 20, 50, 30};
+    int n = sizeof(numbers) / sizeof(numbers[0]);
+
+    printArray(numbers, n);               /* 10 40 20 50 30 */
+    printf("Sum: %d\n", findSum(numbers, n));  /* Sum: 150  */
+    printf("Max: %d\n", findMax(numbers, n));  /* Max: 50   */
+
+    return 0;
+}</code></pre></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Always Pass the Size</div><div class="cl-t">Inside a function, <code>sizeof(arr)</code> returns the size of the pointer (4 or 8 bytes), not the array size. Always pass the number of elements as a separate <code>int size</code> parameter.</div></div></div>
+<h3 class="sh">Passing 2D Arrays</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; 2D array function: column count required</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/* Number of columns must be specified so compiler can calculate addresses */
+void printMatrix(int m[][3], int rows)
+{
+    for(int i = 0; i &lt; rows; i++)
+    {
+        for(int j = 0; j &lt; 3; j++)
+            printf("%d ", m[i][j]);
+        printf("\n");
+    }
+}
+
+int main()
+{
+    int mat[2][3] = {{1,2,3},{4,5,6}};
+    printMatrix(mat, 2);    /* 1 2 3 / 4 5 6 */
+    return 0;
+}</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- §19 STRINGS -->
+<section id="s19" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">19</span>Strings</div><h2 class="dsh2">What is a String?</h2></div>
+<p>C has no built-in string type. A <strong>string</strong> is simply a <code>char</code> array that ends with the <strong>null character <code>&#39;\0&#39;</code></strong> (ASCII 0). The null terminator is what makes functions like <code>printf</code> and <code>strlen</code> know where the string ends.</p>
+<div class="diag">
+<svg viewBox="0 0 660 110" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:660px;display:block;margin:0 auto" role="img" aria-label="String memory layout: H-e-l-l-o-null">
+  <defs><filter id="ds19a" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/></filter></defs>
+  <rect width="660" height="110" rx="10" fill="#F8FAFC"/>
+  <text x="24" y="24" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#374151">char name[] = "Hello";   (6 bytes, not 5 &#8212; the null counts)</text>
+  <!-- Cells -->
+  <g filter="url(#ds19a)">
+    <rect x="60"  y="34" width="72" height="36" rx="0" fill="#fff" stroke="#8B5CF6" stroke-width="1.8"/>
+    <rect x="132" y="34" width="72" height="36" fill="#fff" stroke="#8B5CF6" stroke-width="1.8"/>
+    <rect x="204" y="34" width="72" height="36" fill="#fff" stroke="#8B5CF6" stroke-width="1.8"/>
+    <rect x="276" y="34" width="72" height="36" fill="#fff" stroke="#8B5CF6" stroke-width="1.8"/>
+    <rect x="348" y="34" width="72" height="36" fill="#fff" stroke="#8B5CF6" stroke-width="1.8"/>
+    <rect x="420" y="34" width="72" height="36" rx="0" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2.2"/>
+  </g>
+  <text x="96"  y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#374151">H</text>
+  <text x="168" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#374151">e</text>
+  <text x="240" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#374151">l</text>
+  <text x="312" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#374151">l</text>
+  <text x="384" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#374151">o</text>
+  <text x="456" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" font-weight="800" fill="#8B5CF6">\0</text>
+  <!-- Index row -->
+  <text x="96"  y="82" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#8B5CF6">[0]</text>
+  <text x="168" y="82" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#8B5CF6">[1]</text>
+  <text x="240" y="82" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#8B5CF6">[2]</text>
+  <text x="312" y="82" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#8B5CF6">[3]</text>
+  <text x="384" y="82" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#8B5CF6">[4]</text>
+  <text x="456" y="82" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#8B5CF6">[5]</text>
+  <!-- ASCII values -->
+  <text x="96"  y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#94A3B8">72</text>
+  <text x="168" y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#94A3B8">101</text>
+  <text x="240" y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#94A3B8">108</text>
+  <text x="312" y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#94A3B8">108</text>
+  <text x="384" y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#94A3B8">111</text>
+  <text x="456" y="100" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" font-weight="700" fill="#8B5CF6">0</text>
+</svg>
+<p class="diag-cap">&#8220;Hello&#8221; requires 6 bytes, not 5. The <code>&#39;\0&#39;</code> at index 5 tells every string function where the string ends.</p>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; String declaration methods</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/* Method 1: String literal (preferred) — compiler adds \0 */
+char name[] = "Hello";            /* 6 bytes: H e l l o \0 */
+
+/* Method 2: Character array with explicit \0 */
+char name[6] = {'H','e','l','l','o','\0'};
+
+/* Method 3: Fixed size (must leave room for \0!) */
+char city[20] = "Hyderabad";     /* 9 chars + \0, rest are \0 */
+
+/* String pointer (read-only, stored in ROM on embedded) */
+const char *msg = "Embedded";    /* pointer to string literal */</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- §20 STRING INPUT & OUTPUT -->
+<section id="s20" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">20</span>Strings</div><h2 class="dsh2">String Input &amp; Output</h2></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Reading and printing strings</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    char name[30];
+
+    /* %s with scanf stops at whitespace */
+    printf("Enter single word: ");
+    scanf("%29s", name);              /* no & needed — array decays to pointer */
+    printf("Hello, %s!\n", name);
+
+    /* To read a full line including spaces, use fgets */
+    char fullname[50];
+    printf("Enter full name: ");
+    fgets(fullname, sizeof(fullname), stdin);
+    printf("Full name: %s", fullname);
+
+    return 0;
+}</code></pre></div>
+<div class="tw"><table>
+<thead><tr><th>Function</th><th>Reads spaces?</th><th>Buffer overflow safe?</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><code>scanf("%s", s)</code></td><td class="no">No</td><td>Only with width: <code>%29s</code></td><td>Fast for single words</td></tr>
+<tr class="hi"><td><code>fgets(s, n, stdin)</code></td><td class="yes">Yes</td><td class="yes">Yes &#8212; preferred</td><td>Includes trailing <code>\n</code></td></tr>
+<tr><td><code>gets(s)</code></td><td class="yes">Yes</td><td class="no">NEVER &#8212; removed in C11</td><td>Buffer overflow danger</td></tr>
+</tbody>
+</table></div>
+<div class="cl cd"><span class="cl-ic">&#9940;</span><div class="cl-b"><div class="cl-h">Never Use gets()</div><div class="cl-t"><code>gets()</code> was removed from the C standard in C11 because it has no way to prevent buffer overflow. Any user can crash your program by typing more characters than the buffer holds. Always use <code>fgets(name, sizeof(name), stdin)</code> instead.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §21 STRING LIBRARY FUNCTIONS -->
+<section id="s21" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">21</span>Strings</div><h2 class="dsh2">String Library Functions</h2></div>
+<p>Include <code>&lt;string.h&gt;</code> to use these. They all rely on the null terminator to know where strings end.</p>
+<div class="tw stbl"><table>
+<thead><tr><th>Function</th><th>Purpose</th><th>Example</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>strlen(s)</code></td><td>Length (excluding <code>\0</code>)</td><td><code>strlen("Hello")</code></td><td><code>5</code></td></tr>
+<tr><td><code>strcpy(dst,src)</code></td><td>Copy src into dst</td><td><code>strcpy(d,"Hi")</code></td><td><code>d = "Hi"</code></td></tr>
+<tr class="hi"><td><code>strncpy(d,s,n)</code></td><td>Safe copy, max n chars</td><td><code>strncpy(d,s,9)</code></td><td>Up to 9 chars copied</td></tr>
+<tr><td><code>strcat(dst,src)</code></td><td>Append src to end of dst</td><td><code>strcat("Hi ","Bob")</code></td><td><code>"Hi Bob"</code></td></tr>
+<tr class="hi"><td><code>strncat(d,s,n)</code></td><td>Safe append, max n chars</td><td></td><td>Buffer-safe version</td></tr>
+<tr><td><code>strcmp(a,b)</code></td><td>Compare: 0 if equal, &lt;0 or &gt;0 otherwise</td><td><code>strcmp("A","A")</code></td><td><code>0</code></td></tr>
+<tr><td><code>strchr(s,c)</code></td><td>Pointer to first occurrence of <code>c</code></td><td><code>strchr("Hello",'l')</code></td><td>Pointer to 3rd char</td></tr>
+<tr><td><code>strstr(s,t)</code></td><td>Pointer to first occurrence of substring</td><td><code>strstr("Hello","ll")</code></td><td>Pointer to "llo"</td></tr>
+</tbody>
+</table></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; String functions in action</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main()
+{
+    char s1[] = "Hello ";
+    char s2[] = "World";
+    char dest[20];
+
+    /* strlen */
+    printf("Length: %zu\n", strlen(s2));         /* 5 */
+
+    /* strcpy */
+    strcpy(dest, s1);
+    printf("Copied: %s\n", dest);                /* Hello  */
+
+    /* strcat */
+    strcat(dest, s2);
+    printf("Joined: %s\n", dest);                /* Hello World */
+
+    /* strcmp */
+    if(strcmp(s2, "World") == 0)
+        printf("Strings are equal\n");           /* prints */
+
+    /* Wrong way to compare — never do this */
+    /* if(s2 == "World")  ← compares addresses, not content */
+
+    return 0;
+}</code></pre></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">strcmp Returns 0 for Equal &#8212; Not True/False</div><div class="cl-t"><code>strcmp</code> returns <code>0</code> when strings are equal, which is <em>false</em> in C&#8217;s boolean system. Always write <code>if(strcmp(a, b) == 0)</code>, never <code>if(strcmp(a, b))</code> when testing equality.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §22 CHAR ARRAY VS STRING -->
+<section id="s22" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">22</span>Strings</div><h2 class="dsh2">Character Array vs String</h2></div>
+<p>A character array and a C string are similar but not identical. A C string is a character array that <strong>ends with <code>&#39;\0&#39;</code></strong>. Without the null terminator, it is just an array of characters&#8202;&#8212;&#8202;string functions will not work correctly on it.</p>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-a">Char array &#8212; NOT a string</div>
+    <div class="ic-body">char data[5] = {'A','B','C','D','E'};
+/* No \0! */
+/* printf("%s", data); — undefined! */
+/* strlen(data);       — undefined! */
+/* These functions keep reading past
+   the end until they hit a 0 byte. */</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-g">String &#8212; char array + \0</div>
+    <div class="ic-body">char name[] = "ABCDE";
+/* Compiler adds \0 at [5] */
+/* Safe to use with printf, strlen, etc. */
+printf("%s\n", name);      /* ABCDE */
+printf("%zu\n",strlen(name)); /* 5  */</div>
+  </div>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Property</th><th>Character Array</th><th>C String</th></tr></thead>
+<tbody>
+<tr><td>Contains <code>&#39;\0&#39;</code>?</td><td>Not necessarily</td><td class="yes">Always</td></tr>
+<tr><td>Printable with <code>%s</code>?</td><td class="no">Only if \0 present</td><td class="yes">Yes</td></tr>
+<tr><td>Works with <code>strlen</code>, <code>strcmp</code>?</td><td class="no">Only if \0 present</td><td class="yes">Yes</td></tr>
+<tr><td>Memory size</td><td>Exactly as declared</td><td>Content + 1 for <code>\0</code></td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §23 STRINGS & FUNCTIONS -->
+<section id="s23" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">23</span>Strings</div><h2 class="dsh2">Strings &amp; Functions</h2></div>
+<p>Strings are passed to functions just like arrays&#8202;&#8212;&#8202;by passing the address of the first character. Functions don&#8217;t need a separate size parameter because they can detect the end using <code>&#39;\0&#39;</code>.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Custom string length and reverse</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+/* Count characters until \0 */
+int myStrlen(char s[])
+{
+    int count = 0;
+    while(s[count] != '\0')
+        count++;
+    return count;
+}
+
+/* Print string in reverse */
+void reversePrint(char s[])
+{
+    int len = myStrlen(s);
+    for(int i = len - 1; i &gt;= 0; i--)
+        printf("%c", s[i]);
+    printf("\n");
+}
+
+int main()
+{
+    char word[] = "Embedded";
+
+    printf("Length:  %d\n", myStrlen(word));  /* 8      */
+    printf("Reverse: ");
+    reversePrint(word);                        /* deddebmE */
+
+    return 0;
+}</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- §24 COMMON MISTAKES -->
+<section id="s24" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">24</span>Review</div><h2 class="dsh2">Common Mistakes</h2></div>
+
+<h3 class="sh">Functions</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Expecting call-by-value to modify original</div><div class="gb-code bad-c">void inc(int x) { x++; }
+int n = 10;
+inc(n);
+/* n is still 10 — the copy changed */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Pass address to modify original</div><div class="gb-code gd-c">void inc(int *x) { (*x)++; }
+int n = 10;
+inc(&n);
+/* n is now 11 */</div></div>
+</div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Missing return type</div><div class="gb-code bad-c">add(int a, int b) {   /* C89 default int */
+    return a + b;
+}</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Explicit return type</div><div class="gb-code gd-c">int add(int a, int b) {
+    return a + b;
+}</div></div>
+</div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Returning address of local variable</div><div class="gb-code bad-c">int* getVal() {
+    int x = 5;
+    return &x;  /* x destroyed on return! */
+}</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Return value, not address</div><div class="gb-code gd-c">int getVal() {
+    int x = 5;
+    return x;   /* safe: value is copied */
+}</div></div>
+</div>
+
+<h3 class="sh">Arrays</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Out-of-bounds access (undefined behaviour)</div><div class="gb-code bad-c">int arr[5];
+arr[5] = 10;   /* valid: [0] to [4] only */
+arr[-1] = 0;   /* negative index: UB */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Stay within bounds</div><div class="gb-code gd-c">int arr[5];
+for(int i = 0; i < 5; i++)
+    arr[i] = 0;  /* indices 0-4 only */</div></div>
+</div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; sizeof in function (pointer size, not array)</div><div class="gb-code bad-c">void process(int arr[]) {
+    int n = sizeof(arr)/sizeof(arr[0]);
+    /* sizeof(arr) = 8 (pointer size)! */
+}</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Pass size as a separate parameter</div><div class="gb-code gd-c">void process(int arr[], int n) {
+    for(int i = 0; i < n; i++)
+        /* use arr[i] */;
+}</div></div>
+</div>
+
+<h3 class="sh">Strings</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Compare strings with ==</div><div class="gb-code bad-c">if(name == "Hello")  /* compares addresses! */
+    printf("equal");  /* almost never works */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Use strcmp()</div><div class="gb-code gd-c">if(strcmp(name, "Hello") == 0)
+    printf("equal");  /* correct */</div></div>
+</div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; No room for &#39;\0&#39; (buffer too small)</div><div class="gb-code bad-c">char name[5] = "Hello"; /* needs 6 bytes! */
+/* Overflow: \0 has no space */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Account for null terminator</div><div class="gb-code gd-c">char name[6] = "Hello"; /* 5 + \0 = 6 */
+char auto[] = "Hello";  /* compiler counts */</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §25 BEST PRACTICES -->
+<section id="s25" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">25</span>Review</div><h2 class="dsh2">Best Practices</h2></div>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#9989;</div><h4>One function, one task</h4><p>A function named <code>calculateAndPrintAndSave()</code> is doing too much. Split into <code>calculate()</code>, <code>print()</code>, and <code>save()</code>.</p></div>
+  <div class="fcard"><div class="ficon fig">&#9989;</div><h4>Use meaningful names</h4><p><code>calculateRectArea()</code> is instantly understood. <code>f1()</code> requires reading the implementation.</p></div>
+  <div class="fcard"><div class="ficon fia">&#9989;</div><h4>Always declare prototypes</h4><p>Prototypes at the top of the file allow you to define functions in any order without forward-declaration errors.</p></div>
+  <div class="fcard"><div class="ficon fip">&#9989;</div><h4>Prefer local variables</h4><p>Use parameters and return values instead of globals. Functions that rely on globals are harder to test and reuse.</p></div>
+  <div class="fcard"><div class="ficon fic">&#9989;</div><h4>Use strn* functions</h4><p>Prefer <code>strncpy</code>, <code>strncat</code>, and <code>fgets</code> over their unbounded counterparts to prevent buffer overflows.</p></div>
+  <div class="fcard"><div class="ficon fig">&#9989;</div><h4>Use #define for array sizes</h4><p><code>#define MAX 100</code> lets you change the array size in one place. Never scatter the literal <code>100</code> throughout your code.</p></div>
+  <div class="fcard"><div class="ficon fia">&#9989;</div><h4>Base case in recursion</h4><p>Every recursive function must have a reachable base case that stops the recursion. Missing it causes a stack overflow crash.</p></div>
+  <div class="fcard"><div class="ficon fip">&#9989;</div><h4>Pass array size explicitly</h4><p>Always pass <code>int size</code> alongside an array parameter. <code>sizeof</code> on an array parameter gives you pointer size, not array size.</p></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §26 MEMORY TRICKS -->
+<section id="s26" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">26</span>Review</div><h2 class="dsh2">Memory Tricks</h2></div>
+<div class="mbox">
+  <div class="mltrs">DDC</div>
+  <div class="mgrid">
+    <div class="mitm"><span class="ml">D</span><span class="mw">Declare</span></div>
+    <div class="mitm"><span class="ml">D</span><span class="mw">Define</span></div>
+    <div class="mitm"><span class="ml">C</span><span class="mw">Call</span></div>
+  </div>
+  <p class="mph">&#8220;DDC &#8212; the three stages of every function&#8221;</p>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Concept</th><th>Think of it as&#8230;</th></tr></thead>
+<tbody>
+<tr><td>Call by value</td><td>Fax a document &#8212; the recipient gets a copy, your original is unchanged</td></tr>
+<tr><td>Passing address</td><td>Give someone your house key &#8212; they can actually change things inside</td></tr>
+<tr><td>Array index</td><td>Elevator floors starting at 0, not 1</td></tr>
+<tr><td>String null terminator</td><td>Period at the end of a sentence &#8212; it signals the sentence is over</td></tr>
+<tr><td>Stack frame</td><td>A whiteboard for a function &#8212; erased when the function returns</td></tr>
+<tr><td>Global variable</td><td>A shared whiteboard in the hallway &#8212; everyone can read and write it</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §27 INTERVIEW QUESTIONS -->
+<section id="s27" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">27</span>Review</div><h2 class="dsh2">Interview Questions</h2></div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q1</span><div class="iq-q">What is a function? What are its advantages?</div></div>
+  <div class="iq-a">A function is a named block of code that performs a specific task. Advantages: code reuse (write once, call many times), easier debugging (fix bug in one place), modularity (build large programs from small focused pieces), testability (test each function independently), and readability (descriptive function names document intent).</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q2</span><div class="iq-q">What is the difference between a function declaration and definition?</div></div>
+  <div class="iq-a"><ul><li><strong>Declaration (prototype):</strong> tells the compiler the function&#8217;s name, return type, and parameter types. Has no body; ends with <code>;</code>. Needed when the call appears before the definition.</li><li><strong>Definition:</strong> the actual implementation with parameter names and a body in braces. This is where the work happens.</li></ul></div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q3</span><div class="iq-q">What is call by value? Does C support call by reference?</div></div>
+  <div class="iq-a">Call by value passes a <em>copy</em> of the argument. The function cannot modify the caller&#8217;s original variable. C does not have true call by reference &#8212; instead, you pass the <em>address</em> of a variable using a pointer, and the function dereferences it to modify the original.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q4</span><div class="iq-q">What is variable scope? Difference between local and global?</div></div>
+  <div class="iq-a">Scope defines where a variable can be accessed. Local variables are declared inside a function and only exist within that function; they are created when the function is called and destroyed when it returns. Global variables are declared outside all functions and are accessible from any function in the file for the entire program lifetime.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q5</span><div class="iq-q">What is an array? Why do indices start at 0?</div></div>
+  <div class="iq-a">An array is a collection of elements of the same data type stored in contiguous memory under one name. Indices start at 0 because element addresses are computed as: <em>Base Address + Index × Element Size</em>. Starting at 0 makes the address of element 0 exactly the base address &#8212; no offset calculation needed.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q6</span><div class="iq-q">What happens when you access arr[5] in a 5-element array?</div></div>
+  <div class="iq-a">Valid indices are 0 through 4. Accessing <code>arr[5]</code> is out-of-bounds &#8212; it reads or writes memory that belongs to some other variable or to unmapped memory. The result is <em>undefined behaviour</em>: the program may crash, silently corrupt other data, or appear to work. There is no automatic bounds check in C.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q7</span><div class="iq-q">What is a string in C? Why is &#39;\0&#39; required?</div></div>
+  <div class="iq-a">A string is a character array terminated by the null character <code>&#39;\0&#39;</code> (ASCII 0). The null terminator is required because string library functions (<code>printf</code>, <code>strlen</code>, <code>strcpy</code>, etc.) iterate through characters until they encounter <code>&#39;\0&#39;</code> to know where the string ends. Without it, functions would continue reading beyond the intended data.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q8</span><div class="iq-q">Why can&#39;t you compare strings with ==? How do you compare them?</div></div>
+  <div class="iq-a">When an array name is used in an expression it usually decays to a pointer to its first element. <code>name == "Hello"</code> compares the memory addresses of the two char arrays &#8212; which are always different locations even if the contents are identical. Use <code>strcmp(name, "Hello") == 0</code> to compare the actual characters.</div>
+</div>
+
+<h3 class="sh">Frequently Asked Questions</h3>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Can a function return multiple values? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">Not directly &#8212; a C function has a single return type. Workarounds: (1) pass pointer parameters and write results through them; (2) return a <code>struct</code> containing multiple fields; (3) use global variables (not recommended). Pointer parameters are the most common approach for returning two values like a quotient and remainder.</div></div>
+</div>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">How is an array different from a pointer? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">An array is a fixed-size block of contiguous memory. A pointer is a variable that stores an address. When an array is used in an expression (other than as the operand of <code>sizeof</code> or the address-of operator <code>&amp;</code>), it <em>decays</em> to a pointer to its first element. This is why passing an array to a function works, but <code>sizeof</code> inside the function gives you the pointer size, not the array size.</div></div>
+</div>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">What is a stack overflow in the context of recursion? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">Each recursive call pushes a new stack frame. The call stack has a finite size (typically a few MB). If a recursive function calls itself too many times without a base case &#8212; or with an input that reaches the base case only after millions of calls &#8212; the stack runs out of space and the program crashes with a stack overflow. In embedded systems the stack is often much smaller (a few KB), making deep recursion especially dangerous.</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §28 PRACTICE & SUMMARY -->
+<section id="s28" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">28</span>Review</div><h2 class="dsh2">Practice Programs &amp; Chapter Summary</h2></div>
+<div class="pbox"><div class="px-h">&#128994; Easy</div><ul class="pxl">
+  <li>Write a function to add two numbers and return the sum.</li>
+  <li>Write a function to find the square of a number.</li>
+  <li>Demonstrate call by value: write <code>increment(n)</code> and show <code>n</code> is unchanged after the call.</li>
+  <li>Read 5 integers into an array and print them in reverse using a loop.</li>
+  <li>Read a string and print its length using <code>strlen()</code>.</li>
+</ul></div>
+<div class="pbox"><div class="px-h">&#128309; Medium</div><ul class="pxl">
+  <li>Write a function <code>maxOfTwo(int a, int b)</code> that returns the larger value.</li>
+  <li>Write a function to calculate the average of an integer array.</li>
+  <li>Write a function to reverse an array in-place.</li>
+  <li>Write a program that reads a 3&#215;3 matrix and computes the sum of each row.</li>
+  <li>Write a function to count vowels in a string without using any library functions.</li>
+</ul></div>
+<div class="pbox"><div class="px-h">&#128308; Challenge</div><ul class="pxl">
+  <li>Write a function that swaps two integers using pointers. Verify both variables are swapped in <code>main()</code>.</li>
+  <li>Write a recursive function to compute the factorial of N. Handle negative input gracefully.</li>
+  <li>Write a function to sort an integer array in ascending order using bubble sort.</li>
+  <li>Write a program to check whether a string is a palindrome without using <code>strlen</code> or <code>strrev</code>.</li>
+  <li>Write a function that checks whether two strings are equal without using <code>strcmp()</code>. Return 1 if equal, 0 otherwise.</li>
+</ul></div>
+
+<div class="sbox">
+  <div class="sbox-h">&#9989; What you mastered in Chapter 4</div>
+  <ul class="slist">
+    <li>A function is a named block of code; it is declared (prototype), defined (implementation), and called (invoked)&#8202;&#8212;&#8202;DDC.</li>
+    <li>C passes arguments by value (copy). Pass an address (<code>&amp;var</code>) to allow the function to modify the caller&#8217;s variable.</li>
+    <li>Parameters are variables in the definition; arguments are values at the call site.</li>
+    <li>Local variables exist only during their function&#8217;s execution; global variables exist for the entire program.</li>
+    <li>Every function call pushes a stack frame; when the function returns, the frame (and all its locals) is destroyed.</li>
+    <li>Recursive functions must have a base case; without one, the stack overflows.</li>
+    <li>An array is a collection of same-type elements in contiguous memory. Index starts at 0; last valid index is size&#8211;1.</li>
+    <li>Arrays are passed to functions as a pointer to the first element. Always pass the size separately.</li>
+    <li>A 2D array is a matrix stored in row-major order. Access: <code>arr[row][col]</code>.</li>
+    <li>A string is a <code>char</code> array terminated by <code>&#39;\0&#39;</code>. Always allocate one extra byte for the terminator.</li>
+    <li>Use <code>fgets</code> for safe string input; never use <code>gets()</code>.</li>
+    <li>Use <code>strcmp(a,b)==0</code> to compare strings; never use <code>==</code>.</li>
+    <li>Key string functions: <code>strlen</code>, <code>strcpy</code>/<code>strncpy</code>, <code>strcat</code>/<code>strncat</code>, <code>strcmp</code>, <code>strchr</code>.</li>
+  </ul>
+</div>
+
+<div class="nxbox">
+  <div class="nx-h">&#128218; Chapter 5 &#8212; Pointers &amp; Dynamic Memory</div>
+  <div class="nx-s">The most powerful &#8212; and most important &#8212; chapter in C</div>
+  <div class="nxtps">
+    <div class="nxpill">What is a Pointer?</div>
+    <div class="nxpill">Memory Addresses</div>
+    <div class="nxpill">Pointer Arithmetic</div>
+    <div class="nxpill">Pointers &amp; Arrays</div>
+    <div class="nxpill">Pointers &amp; Functions</div>
+    <div class="nxpill">Double Pointers</div>
+    <div class="nxpill">void &amp; NULL Pointers</div>
+    <div class="nxpill">malloc / calloc</div>
+    <div class="nxpill">realloc / free</div>
+    <div class="nxpill">Memory Leaks</div>
+    <div class="nxpill">Dangling Pointers</div>
+  </div>
+</div>
+</section>
+
+</div><!-- end .ca -->
+
+<nav class="chnav">
+  <a class="chn" href="ch3.html">
+    <span class="chn-ar">&#8592;</span>
+    <div><div class="chn-dir">Previous Chapter</div><div class="chn-t">Chapter 3 &#8212; Control Statements</div></div>
+  </a>
+  <a class="chn chn-nxt" href="#">
+    <div><div class="chn-dir">Next Chapter</div><div class="chn-t">Chapter 5 &#8212; Pointers &amp; Dynamic Memory</div></div>
+    <span class="chn-ar">&#8594;</span>
+  </a>
+</nav>
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+<script>
+(function(){
+  const pb = document.getElementById('pgbar');
+  function updPB(){const el=document.documentElement;pb.style.width=Math.min(100,el.scrollTop/(el.scrollHeight-el.clientHeight)*100)+'%';}
+  window.addEventListener('scroll',updPB,{passive:true});
+
+  window.toggleSB=function(){document.getElementById('sb').classList.toggle('open');document.getElementById('ov').classList.toggle('show');};
+
+  window.filterTOC=function(val){const q=val.toLowerCase();document.querySelectorAll('#toc-list a.ta').forEach(el=>{el.style.display=el.textContent.toLowerCase().includes(q)?'':'none';});};
+  document.getElementById('tocSearch').addEventListener('input',function(){filterTOC(this.value);});
+
+  const tocLinks={};
+  document.querySelectorAll('#toc-list a.ta').forEach(a=>{const id=a.getAttribute('href').replace('#','');if(id)tocLinks[id]=a;});
+  const io=new IntersectionObserver(entries=>{entries.forEach(e=>{const a=tocLinks[e.target.id];if(a&&e.isIntersecting){document.querySelectorAll('#toc-list a.active').forEach(x=>x.classList.remove('active'));a.classList.add('active');}});},{rootMargin:'-8% 0px -82% 0px',threshold:0});
+  document.querySelectorAll('section.ds[id]').forEach(s=>io.observe(s));
+
+  window.copyCode=function(btn){const pre=btn.closest('.cblk').querySelector('pre code');if(!pre)return;navigator.clipboard.writeText(pre.innerText).then(()=>{const o=btn.textContent;btn.textContent='Copied!';btn.style.cssText='background:rgba(139,92,246,.22);border-color:#8B5CF6;color:#8B5CF6';setTimeout(()=>{btn.textContent=o;btn.style.cssText='';},1800);}).catch(()=>{const s=window.getSelection(),r=document.createRange();r.selectNodeContents(pre);s.removeAllRanges();s.addRange(r);});};
+
+  window.toggleFAQ=function(el){const isOpen=el.classList.contains('open');el.parentElement&&el.parentElement.querySelectorAll('.faq.open').forEach(o=>{if(o!==el)o.classList.remove('open');});el.classList.toggle('open',!isOpen);};
+
+  document.querySelectorAll('#toc-list a.ta').forEach(a=>{a.addEventListener('click',()=>{document.getElementById('sb').classList.remove('open');document.getElementById('ov').classList.remove('show');});});
+  document.querySelectorAll('a[href^="#"]').forEach(anchor=>{anchor.addEventListener('click',function(e){const id=this.getAttribute('href');if(id==='#')return;const t=document.querySelector(id);if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-72,behavior:'smooth'});}});});
+})();
+</script>
+<script>
+function filterTOC(q){q=q.toLowerCase().trim();let f=null;document.querySelectorAll('#toc-list .ta').forEach(a=>{let ok=a.textContent.toLowerCase().includes(q);a.style.display=(q==''||ok)?'flex':'none';if(ok&&!f)f=a;});window._f=f;}
+document.getElementById('tocSearch').addEventListener('keydown',e=>{if(e.key==='Enter'&&window._f)location.href=window._f.href;});
+const secs=[...document.querySelectorAll('.ds')],lnks=[...document.querySelectorAll('#toc-list .ta')];
+function u(){let i=0;secs.forEach((s,n)=>{if(scrollY>=s.offsetTop-100)i=n});lnks.forEach(x=>x.classList.remove('active'));if(lnks[i])lnks[i].classList.add('active');}
+addEventListener('scroll',u);lnks.forEach(l=>l.onclick=()=>{lnks.forEach(x=>x.classList.remove('active'));l.classList.add('active');});u();
+</script></body>
+</html>

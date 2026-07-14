@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Chapter 7: File Handling & Preprocessor Directives — C Programming for Embedded Systems. Master fopen/fclose, binary files, macros, conditional compilation, and include guards.">
+<title>Chapter 7 — File Handling &amp; Preprocessor Directives | C for Embedded Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+<style>
+:root{
+  --deep:#07101E;--dark:#0C1828;--mid:#192A3D;--page:#F1F5FA;--card:#FFFFFF;
+  --ch:#F97316;--chA:rgba(249,115,22,.10);--chAb:rgba(249,115,22,.28);
+  --cyan:#00C6FF;--cA:rgba(0,198,255,.10);--cAb:rgba(0,198,255,.22);
+  --amber:#F59E0B;--aA:rgba(245,158,11,.10);--aAb:rgba(245,158,11,.25);
+  --green:#10B981;--gA:rgba(16,185,129,.10);--gAb:rgba(16,185,129,.25);
+  --red:#EF4444;--rA:rgba(239,68,68,.08);
+  --purple:#8B5CF6;--pA:rgba(139,92,246,.12);--pAb:rgba(139,92,246,.25);
+  --teal:#06B6D4;--teA:rgba(6,182,212,.10);
+  --t1:#111827;--t2:#374151;--t3:#6B7280;--t4:#9CA3AF;
+  --br:#E5E7EB;--br2:#F3F4F6;
+  --ff:'Space Grotesk',system-ui,sans-serif;
+  --fb:'Inter',system-ui,sans-serif;
+  --fm:'JetBrains Mono','Fira Code',monospace;
+  --sw:276px;--r:12px;--rs:8px;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shm:0 4px 16px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.04);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--fb);background:var(--page);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+#pgbar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--ch),var(--teal));z-index:2000;box-shadow:0 0 8px rgba(249,115,22,.55);transition:width .1s linear}
+.tnav{position:fixed;top:0;left:0;right:0;height:52px;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;padding:0 20px;z-index:1000;gap:10px}
+.tnav-brand{font-family:var(--ff);font-size:14px;font-weight:700;color:var(--ch);letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
+.tnav-sep{color:rgba(255,255,255,.18);font-size:12px;flex-shrink:0}
+.tnav-page{font-size:12px;color:rgba(255,255,255,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnav-sp{flex:1}
+.tnav-sbox{position:relative;flex-shrink:0}
+.tnav-si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.22);font-size:12px;pointer-events:none}
+.tnav-s{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:6px;color:rgba(255,255,255,.8);font-size:12.5px;font-family:var(--fb);padding:5px 10px 5px 30px;outline:none;width:180px;transition:border-color .2s}
+.tnav-s::placeholder{color:rgba(255,255,255,.22)}
+.tnav-s:focus{border-color:var(--ch);background:rgba(249,115,22,.05)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:rgba(255,255,255,.55);font-size:15px;padding:5px 8px;cursor:pointer;flex-shrink:0;line-height:1}
+.burger:hover{background:rgba(255,255,255,.07);color:#fff}
+.wrap{display:flex;padding-top:52px;min-height:100vh}
+.sb{position:fixed;top:52px;left:0;bottom:0;width:var(--sw);background:var(--dark);overflow-y:auto;overflow-x:hidden;z-index:900;border-right:1px solid rgba(255,255,255,.04);transition:transform .3s cubic-bezier(.25,.46,.45,.94);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.07) transparent}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.07)}
+.sbi{padding:14px 0 80px}
+.tg{margin-bottom:2px}
+.tgl{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.18);padding:14px 16px 4px;display:block}
+.ta{display:flex;align-items:center;gap:7px;padding:6px 16px;font-size:12px;color:rgba(255,255,255,.42);text-decoration:none;border-left:2px solid transparent;transition:color .15s,background .15s,border-color .15s;line-height:1.35}
+.ta:hover{color:rgba(255,255,255,.75);background:rgba(255,255,255,.04)}
+.ta.active{color:var(--ch);border-left-color:var(--ch);background:rgba(249,115,22,.06)}
+.tn{font-size:9px;font-weight:800;font-family:var(--fm);color:rgba(255,255,255,.15);min-width:20px;flex-shrink:0}
+.ta.active .tn{color:rgba(249,115,22,.55)}
+.tt{line-height:1.35}
+.ov{display:none;position:fixed;inset:52px 0 0 0;background:rgba(7,16,30,.75);z-index:850;backdrop-filter:blur(2px)}
+.ov.show{display:block}
+.main{margin-left:var(--sw);flex:1;min-width:0}
+.hero{background:var(--deep);position:relative;overflow:hidden;padding:72px 72px 66px}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-c{position:relative}
+.htags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.htag{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ht-ch{background:var(--chA);color:var(--ch);border:1px solid var(--chAb)}
+.ht-bg{background:var(--aA);color:#F59E0B;border:1px solid var(--aAb)}
+.ht-cl{background:var(--cA);color:var(--cyan);border:1px solid var(--cAb)}
+.hero-h1{font-family:var(--ff);font-size:clamp(1.9rem,4vw,3.1rem);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.03em;margin-bottom:13px}
+.hero-h1 em{color:var(--ch);font-style:normal}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.42);max-width:520px;margin-bottom:34px;line-height:1.65}
+.hero-obj{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:20px 24px;max-width:660px}
+.obj-lbl{font-family:var(--ff);font-size:10.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase;margin-bottom:12px}
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 22px}
+.obj-i{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.4}
+.obj-arr{color:var(--ch);flex-shrink:0;font-weight:700;margin-top:1px}
+.ca{padding:54px 72px 70px;max-width:980px}
+.ds{margin-bottom:60px;scroll-margin-top:70px}
+.dsh{margin-bottom:22px}
+.dsey{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase;margin-bottom:7px}
+.eyn{background:var(--ch);color:#fff;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:900}
+.dsh2{font-family:var(--ff);font-size:1.8rem;font-weight:800;color:var(--t1);line-height:1.15;letter-spacing:-.02em}
+h3.sh{font-family:var(--ff);font-size:1.1rem;font-weight:700;color:var(--t1);margin:24px 0 10px}
+p{font-size:15px;color:var(--t2);margin-bottom:13px;line-height:1.72}
+strong{color:var(--t1);font-weight:600}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);margin:32px 0}
+.cl{display:flex;gap:13px;padding:14px 17px;border-radius:var(--rs);margin:16px 0;border:1px solid;border-left-width:3px}
+.cl-ic{flex-shrink:0;font-size:16px;margin-top:1px}
+.cl-b{flex:1}
+.cl-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.cl-t{font-size:13.5px;line-height:1.6;color:var(--t2)}
+.ci{background:var(--chA);border-color:var(--chAb);border-left-color:var(--ch)}.ci .cl-h{color:#C2410C}
+.ct{background:var(--gA);border-color:var(--gAb);border-left-color:var(--green)}.ct .cl-h{color:#059669}
+.cw{background:var(--aA);border-color:rgba(245,158,11,.20);border-left-color:var(--amber)}.cw .cl-h{color:#B45309}
+.cd{background:var(--rA);border-color:rgba(239,68,68,.15);border-left-color:var(--red)}.cd .cl-h{color:#DC2626}
+.cp{background:var(--teA);border-color:rgba(6,182,212,.22);border-left-color:var(--teal)}.cp .cl-h{color:#0E7490}
+.cblk{position:relative;margin:16px 0;border-radius:var(--rs);overflow:hidden;box-shadow:var(--shm)}
+.cbar{background:#18273D;padding:8px 13px;display:flex;align-items:center;justify-content:space-between}
+.clang{font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:rgba(255,255,255,.28);font-family:var(--fm)}
+.cpbtn{font-size:11px;font-family:var(--fb);font-weight:600;padding:3px 9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:4px;color:rgba(255,255,255,.38);cursor:pointer;transition:all .2s}
+.cpbtn:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+pre[class*="language-"]{margin:0!important;border-radius:0!important;font-size:13px!important;line-height:1.7!important;background:#101C2D!important;padding:16px 18px!important}
+code[class*="language-"]{font-family:var(--fm)!important}
+code:not([class]){font-family:var(--fm);font-size:.83em;background:#FFF7ED;color:#9A3412;padding:1.5px 6px;border-radius:4px;font-weight:500}
+.owrap{margin:10px 0 16px;border-radius:var(--rs);overflow:hidden;border:1px solid var(--br)}
+.olbl{background:var(--br2);padding:5px 13px;font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--br)}
+.obody{background:#fff;padding:12px 15px;font-family:var(--fm);font-size:13px;color:var(--t2);white-space:pre;overflow-x:auto;line-height:1.65}
+.tw{overflow-x:auto;margin:16px 0;border-radius:var(--rs);box-shadow:var(--shm);border:1px solid var(--br)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
+thead tr{background:var(--dark)}
+th{padding:10px 15px;text-align:left;font-family:var(--ff);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65);white-space:nowrap}
+td{padding:10px 15px;color:var(--t2);border-bottom:1px solid var(--br2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#FAFAFA}
+td code{font-size:.80em}
+.yes{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}
+.hi{background:rgba(249,115,22,.05)!important}
+.diag{background:#fff;border:1px solid var(--br);border-radius:var(--r);padding:26px 22px 18px;margin:20px 0;box-shadow:var(--shm);overflow-x:auto}
+.diag-cap{text-align:center;font-size:11.5px;color:var(--t4);margin-top:12px;font-style:italic}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:13px;margin:18px 0}
+.fcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:18px;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.fcard:hover{transform:translateY(-2px);box-shadow:var(--shm)}
+.ficon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:17px}
+.fic{background:var(--chA)}.fig{background:var(--gA)}.fia{background:var(--aA)}.fip{background:var(--pA)}.fir{background:var(--rA)}.fit{background:var(--teA)}
+.fcard h4{font-family:var(--ff);font-size:13.5px;font-weight:700;margin-bottom:4px}
+.fcard p{font-size:12.5px;color:var(--t3);margin:0;line-height:1.5}
+.gbg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:13px 0}
+.gbb{border-radius:var(--rs);overflow:hidden}
+.gb-lbl{padding:6px 13px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.bad-l{background:rgba(239,68,68,.08);color:#DC2626}.gd-l{background:rgba(16,185,129,.08);color:#059669}
+.gb-code{font-family:var(--fm);font-size:12.5px;padding:11px 13px;background:#fff;border:1px solid var(--br);border-top:none;color:var(--t1);white-space:pre-wrap;border-radius:0 0 var(--rs) var(--rs);line-height:1.55}
+.bad-c{border-left:3px solid var(--red)}.gd-c{border-left:3px solid var(--green)}
+.sbox{background:var(--dark);border-radius:var(--r);padding:26px 30px;margin:26px 0;position:relative}
+.sbox::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(90deg,var(--ch),var(--teal))}
+.sbox-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--ch);margin-bottom:14px}
+.slist{list-style:none}
+.slist li{font-size:13.5px;color:rgba(255,255,255,.62);padding:6.5px 0 6.5px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.5}
+.slist li:last-child{border-bottom:none}
+.slist li::before{content:"✓";position:absolute;left:0;color:var(--ch);font-weight:800;font-size:11px;top:9px}
+.faq{background:#fff;border:1px solid var(--br);border-radius:var(--rs);margin-bottom:8px;overflow:hidden}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:13px 17px;cursor:pointer;user-select:none;font-family:var(--ff);font-size:14px;font-weight:600;color:var(--t1);transition:background .15s}
+.faq-q:hover{background:var(--br2)}
+.faq-v{color:var(--t4);transition:transform .3s;flex-shrink:0;font-size:11px}
+.faq.open .faq-v{transform:rotate(180deg);color:var(--ch)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq.open .faq-a{max-height:700px}
+.faq-ai{padding:12px 17px 15px;border-top:1px solid var(--br2);font-size:14px;color:var(--t2);line-height:1.65}
+.iqc{background:#fff;border:1px solid var(--br);border-radius:var(--rs);margin-bottom:9px}
+.iq-qr{display:flex;align-items:flex-start;gap:9px;padding:13px 17px 0}
+.iq-b{background:var(--ch);color:#fff;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:4px;flex-shrink:0;margin-top:2px;font-family:var(--fm)}
+.iq-q{font-size:14px;font-weight:600;color:var(--t1);line-height:1.45;padding-bottom:9px}
+.iq-a{padding:9px 17px 13px;border-top:1px solid var(--br2);font-size:13.5px;color:var(--t2);line-height:1.62}
+.iq-a ul{margin-top:5px;list-style:none;padding:0}
+.iq-a ul li{padding:3px 0 3px 16px;position:relative}
+.iq-a ul li::before{content:"→";position:absolute;left:0;color:var(--ch);font-weight:700}
+.pbox{background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;margin-bottom:13px;box-shadow:var(--sh)}
+.px-h{padding:10px 17px;background:var(--br2);font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--br)}
+.pxl{list-style:none;padding:8px 0;counter-reset:pq}
+.pxl li{counter-increment:pq;padding:6.5px 17px 6.5px 42px;position:relative;font-size:13.5px;color:var(--t2);border-bottom:1px solid var(--br2);line-height:1.5}
+.pxl li:last-child{border-bottom:none}
+.pxl li::before{content:counter(pq)".";position:absolute;left:17px;font-weight:700;color:var(--ch);font-family:var(--ff)}
+.mbox{background:linear-gradient(135deg,#431407 0%,#1E1B4B 60%,#0D1928 100%);border:1px solid rgba(249,115,22,.3);border-radius:var(--r);padding:26px;margin:18px 0;text-align:center}
+.mltrs{font-family:var(--ff);font-size:1.8rem;font-weight:800;color:var(--ch);letter-spacing:.10em;margin-bottom:16px;text-shadow:0 0 30px rgba(249,115,22,.45)}
+.mgrid{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:15px}
+.mitm{text-align:center}
+.ml{font-size:1rem;font-weight:800;color:#fff;display:block}
+.mw{font-size:9px;color:rgba(255,255,255,.32);font-family:var(--fm);display:block;margin-top:1px}
+.mph{font-style:italic;color:rgba(255,255,255,.38);font-size:13.5px}
+.nxbox{background:linear-gradient(135deg,#0B1929 0%,#1A2A40 100%);border:1px solid rgba(249,115,22,.14);border-radius:var(--r);padding:30px;margin:22px 0}
+.nx-h{font-family:var(--ff);font-size:16px;font-weight:800;color:#fff;margin-bottom:5px;display:flex;align-items:center;gap:9px}
+.nx-s{font-size:12.5px;color:rgba(255,255,255,.38);margin-bottom:18px}
+.nxtps{display:flex;flex-wrap:wrap;gap:7px}
+.nxpill{background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.17);border-radius:20px;padding:4.5px 12px;font-size:12px;color:rgba(255,255,255,.58)}
+.chnav{display:flex;gap:13px;padding:30px 72px 44px;border-top:1px solid var(--br)}
+.chn{display:flex;align-items:center;gap:11px;padding:14px 20px;border:1px solid var(--br);border-radius:var(--rs);text-decoration:none;background:#fff;transition:border-color .2s,box-shadow .2s;box-shadow:var(--sh)}
+.chn-nxt{margin-left:auto;text-align:right}
+.chn:hover{border-color:var(--ch);box-shadow:0 0 0 3px rgba(249,115,22,.08)}
+.chn-dir{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t4);margin-bottom:2px}
+.chn-t{font-family:var(--ff);font-size:13.5px;font-weight:700;color:var(--t1)}
+.chn-ar{font-size:18px;color:var(--t4);transition:color .2s;flex-shrink:0}
+.chn:hover .chn-ar{color:var(--ch)}
+/* File position tape viz */
+.tape{display:flex;gap:0;margin:14px 0;overflow-x:auto}
+.tape-c{min-width:46px;border:1.5px solid var(--br);border-right:none;text-align:center;background:#fff;position:relative}
+.tape-c:last-child{border-right:1.5px solid var(--br)}
+.tape-v{font-family:var(--fm);font-size:14px;font-weight:700;padding:12px 6px;color:var(--t1)}
+.tape-c.cur{background:var(--chA);border-color:var(--ch);border-width:2px}
+.tape-ptr{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:14px;color:var(--ch)}
+/* Inline compare */
+.ic-wrap{display:flex;gap:12px;flex-wrap:wrap;margin:13px 0}
+.ic-box{flex:1;min-width:180px;background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;box-shadow:var(--sh)}
+.ic-hd{padding:8px 14px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ic-hd-o{background:var(--chA);color:#C2410C}
+.ic-hd-g{background:var(--gA);color:#059669}
+.ic-hd-a{background:var(--aA);color:#B45309}
+.ic-hd-t{background:var(--teA);color:#0E7490}
+.ic-body{padding:11px 14px;font-family:var(--fm);font-size:12.5px;color:var(--t1);line-height:1.55}
+/* Rgrid */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}
+.rcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:13px 15px;display:flex;gap:11px;box-shadow:var(--sh)}
+.rnb{width:24px;height:24px;border-radius:50%;background:var(--dark);color:var(--ch);display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:11.5px;font-weight:800;flex-shrink:0}
+.rb h5{font-size:12.5px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.rb p{font-size:11.5px;color:var(--t3);margin:0;line-height:1.4}
+/* Pipeline steps */
+.pipe{display:flex;align-items:center;gap:0;margin:18px 0;overflow-x:auto;flex-wrap:wrap}
+.pipe-s{background:#fff;border:1.5px solid var(--br);border-radius:8px;padding:11px 16px;text-align:center;min-width:110px}
+.pipe-s.acc{border-color:var(--ch);background:var(--chA)}
+.pipe-n{font-family:var(--ff);font-size:11.5px;font-weight:700;color:var(--t1)}
+.pipe-d{font-size:9.5px;color:var(--t4);margin-top:2px}
+.pipe-ar{font-size:16px;color:var(--t4);padding:0 8px;flex-shrink:0}
+ul.bl{list-style:none;padding:0;margin:10px 0}
+ul.bl li{font-size:14.5px;color:var(--t2);padding:4.5px 0 4.5px 18px;position:relative;line-height:1.6}
+ul.bl li::before{content:"–";position:absolute;left:0;color:var(--ch);font-weight:700}
+@media(max-width:1100px){.sb{transform:translateX(-100%)}.sb.open{transform:translateX(0)}.main{margin-left:0}.burger{display:block}.hero{padding:58px 36px 54px}.ca{padding:46px 36px 62px}.chnav{padding:26px 36px 40px}}
+@media(max-width:680px){.hero{padding:44px 20px 40px}.ca{padding:34px 20px 50px}.chnav{padding:22px 20px 34px;flex-direction:column}.chn-nxt{margin-left:0;text-align:left}.gbg,.rgrid{grid-template-columns:1fr}.obj-grid{grid-template-columns:1fr}.tnav-page,.tnav-sbox{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head><body>
+<div id="pgbar"></div>
+<nav class="tnav">
+  <span class="tnav-brand">C for Embedded Systems</span>
+  <span class="tnav-sep">/</span>
+  <span class="tnav-page">Chapter 7 &#8212; File Handling &amp; Preprocessor Directives</span>
+  <div class="tnav-sp"></div>
+  <div class="tnav-sbox">
+    <span class="tnav-si">&#128269;</span>
+    <input class="tnav-s" id="tocSearch" type="text" placeholder="Search sections&#8230;" oninput="filterTOC(this.value)">
+  </div>
+  <button class="burger" onclick="toggleSB()" aria-label="Toggle menu">&#9776;</button>
+</nav>
+<div class="ov" id="ov" onclick="toggleSB()"></div>
+<div class="wrap">
+<aside class="sb" id="sb">
+<div class="sbi" id="toc-list">
+  <div class="tg"><span class="tgl">File Handling Basics</span>
+    <a class="ta active" href="#s1"><span class="tn">1</span><span class="tt">Why File Handling Exists</span></a>
+    <a class="ta" href="#s2"><span class="tn">2</span><span class="tt">What is a File? Streams</span></a>
+    <a class="ta" href="#s3"><span class="tn">3</span><span class="tt">FILE* &amp; Opening Files</span></a>
+    <a class="ta" href="#s4"><span class="tn">4</span><span class="tt">Closing Files &amp; File Modes</span></a>
+    <a class="ta" href="#s5"><span class="tn">5</span><span class="tt">fprintf() &amp; fscanf()</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Advanced File I/O</span>
+    <a class="ta" href="#s6"><span class="tn">6</span><span class="tt">Character I/O (fgetc/fputc)</span></a>
+    <a class="ta" href="#s7"><span class="tn">7</span><span class="tt">String I/O (fgets/fputs)</span></a>
+    <a class="ta" href="#s8"><span class="tn">8</span><span class="tt">Binary Files</span></a>
+    <a class="ta" href="#s9"><span class="tn">9</span><span class="tt">fwrite() &amp; fread()</span></a>
+    <a class="ta" href="#s10"><span class="tn">10</span><span class="tt">File Position &amp; fseek()</span></a>
+    <a class="ta" href="#s11"><span class="tn">11</span><span class="tt">EOF Handling</span></a>
+  </div>
+  <div class="tg"><span class="tgl">File Handling Review</span>
+    <a class="ta" href="#s12"><span class="tn">12</span><span class="tt">Common Mistakes</span></a>
+    <a class="ta" href="#s13"><span class="tn">13</span><span class="tt">Best Practices &amp; Memory Tricks</span></a>
+    <a class="ta" href="#s14"><span class="tn">14</span><span class="tt">Interview Questions</span></a>
+  </div>
+  <div class="tg"><span class="tgl">The Preprocessor</span>
+    <a class="ta" href="#s15"><span class="tn">15</span><span class="tt">What is the Preprocessor?</span></a>
+    <a class="ta" href="#s16"><span class="tn">16</span><span class="tt">#include &amp; Header Files</span></a>
+    <a class="ta" href="#s17"><span class="tn">17</span><span class="tt">#define &amp; Object Macros</span></a>
+    <a class="ta" href="#s18"><span class="tn">18</span><span class="tt">Function-like Macros</span></a>
+    <a class="ta" href="#s19"><span class="tn">19</span><span class="tt">Macro vs Function</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Conditional Compilation</span>
+    <a class="ta" href="#s20"><span class="tn">20</span><span class="tt">#if / #ifdef / #ifndef</span></a>
+    <a class="ta" href="#s21"><span class="tn">21</span><span class="tt">Include Guards</span></a>
+    <a class="ta" href="#s22"><span class="tn">22</span><span class="tt">Project Organization</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Review</span>
+    <a class="ta" href="#s23"><span class="tn">23</span><span class="tt">Common Mistakes</span></a>
+    <a class="ta" href="#s24"><span class="tn">24</span><span class="tt">Best Practices &amp; Memory Tricks</span></a>
+    <a class="ta" href="#s25"><span class="tn">25</span><span class="tt">Interview Questions</span></a>
+    <a class="ta" href="#s26"><span class="tn">26</span><span class="tt">Practice &amp; Chapter Summary</span></a>
+  </div>
+</div>
+</aside>
+<main class="main">
+
+<section class="hero">
+  <div class="hero-bg" style="background:radial-gradient(circle at 20% 20%, rgba(249,115,22,.08), transparent 35%),radial-gradient(circle at 80% 30%, rgba(6,182,212,.08), transparent 30%),linear-gradient(180deg,#07101E,#0C1828);"></div>
+  <div class="hero-c">
+    <div class="htags">
+      <span class="htag ht-ch">&#128218; Chapter 7</span>
+      <span class="htag ht-bg">&#128993; Intermediate</span>
+      <span class="htag ht-cl">&#9201; 60&#8211;90 min</span>
+    </div>
+    <h1 class="hero-h1">File Handling &amp;<br><em>Preprocessor</em> Directives</h1>
+    <p class="hero-sub">Make data survive past program exit, and control exactly what the compiler sees before it ever runs&#8202;&#8212;&#8202;from <code>fopen()</code> to include guards.</p>
+    <div class="hero-obj">
+      <div class="obj-lbl">&#127919; Learning Objectives</div>
+      <div class="obj-grid">
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Open, read, write, and close files safely</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Choose the correct file mode and I/O function</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Work with binary files and file position</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Understand the C preprocessor and macros</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Use conditional compilation correctly</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Protect headers with include guards</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ca">
+<!-- §1 WHY FILE HANDLING EXISTS -->
+<section id="s1" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">1</span>File Handling Basics</div><h2 class="dsh2">Why File Handling Exists</h2></div>
+<p>Every variable you&#8217;ve used so far lives only in RAM. When your program exits, that memory is reclaimed and the data is gone&#8202;&#8212;&#8202;<code>int age = 20;</code> simply disappears the moment <code>main()</code> returns.</p>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Without files &#8212; data dies with the program</div><div class="gb-code bad-c">int age = 20;
+/* program ends → age is gone forever */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; With files &#8212; data survives</div><div class="gb-code gd-c">fprintf(fp, "age=%d\n", 20);
+/* program ends → still in age.txt next time */</div></div>
+</div>
+<p>Some data <em>must</em> survive program exit: a student database, bank records, a sensor log accumulated over days, configuration settings that should persist after a reboot. The solution is the <strong>file</strong>&#8202;&#8212;&#8202;data stored permanently on a storage device (SSD, HDD, SD card, flash memory).</p>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#128202;</div><h4>Student Database</h4><p>Records that need to exist across every run of the program, not just the current session.</p></div>
+  <div class="fcard"><div class="ficon fig">&#128202;</div><h4>Sensor Logs</h4><p>Temperature readings accumulated over days or weeks for later analysis.</p></div>
+  <div class="fcard"><div class="ficon fia">&#9881;&#65039;</div><h4>Configuration</h4><p>Settings that should persist even after the device is powered off and on again.</p></div>
+  <div class="fcard"><div class="ficon fip">&#128190;</div><h4>Firmware Images</h4><p>The actual binary that gets flashed onto a microcontroller&#8202;&#8212;&#8202;itself a file.</p></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §2 WHAT IS A FILE? STREAMS -->
+<section id="s2" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">2</span>File Handling Basics</div><h2 class="dsh2">What is a File? Streams</h2></div>
+<div class="tw"><table>
+<thead><tr><th>Property</th><th>Memory (RAM)</th><th>File</th></tr></thead>
+<tbody>
+<tr><td>Lifetime</td><td>Temporary &#8212; lost when program ends</td><td>Permanent &#8212; survives program exit</td></tr>
+<tr><td>Speed</td><td class="yes">Very fast</td><td>Slower</td></tr>
+<tr><td>Examples</td><td><code>int age;</code></td><td><code>students.txt</code>, <code>firmware.bin</code></td></tr>
+</tbody>
+</table></div>
+<p>C accesses files through <strong>streams</strong>&#8202;&#8212;&#8202;think of a stream as a flow of data between your program and a source or destination, whether that&#8217;s a keyboard, monitor, or file on disk.</p>
+<div class="tw"><table>
+<thead><tr><th>Stream</th><th>Purpose</th><th>Example function</th></tr></thead>
+<tbody>
+<tr><td><code>stdin</code></td><td>Standard input</td><td><code>scanf()</code> reads from it</td></tr>
+<tr><td><code>stdout</code></td><td>Standard output</td><td><code>printf()</code> writes to it</td></tr>
+<tr><td><code>stderr</code></td><td>Standard error output</td><td>Used for error messages, kept separate from <code>stdout</code></td></tr>
+</tbody>
+</table></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">You&#8217;ve Already Used Streams</div><div class="cl-t">Every <code>printf()</code> and <code>scanf()</code> call you&#8217;ve written since Chapter 1 has been using streams&#8202;&#8212;<code>stdout</code> and <code>stdin</code> respectively. File handling simply extends this same stream-based model to disk files.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §3 FILE POINTER & OPENING FILES -->
+<section id="s3" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">3</span>File Handling Basics</div><h2 class="dsh2">FILE* &amp; Opening Files</h2></div>
+<p>Every file operation goes through a <code>FILE</code> pointer&#8202;&#8212;&#8202;a handle that represents an open file and tracks its current position, mode, and error state internally.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Declaring a FILE pointer</span></div><pre><code class="language-c">FILE *fp;     /* fp is a "handle" to an open file */</code></pre></div>
+<p>To actually open a file, use <code>fopen()</code>&#8202;&#8212;&#8202;it returns a valid <code>FILE*</code> on success, or <code>NULL</code> on failure.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Opening a file and ALWAYS checking the result</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">FILE *fp = fopen("data.txt", "r");   /* filename, mode */
+
+if(fp == NULL)
+{
+    printf("Unable to open file\n");
+    return 1;          /* never assume the file opened successfully */
+}</code></pre></div>
+<div class="cl cd"><span class="cl-ic">&#10060;</span><div class="cl-b"><div class="cl-h">Never Skip the NULL Check</div><div class="cl-t">A file might not exist, you might lack permission, the disk might be full, or the path might be wrong. Dereferencing a <code>NULL</code> <code>FILE*</code> (e.g. calling <code>fprintf(fp, ...)</code> on it) is undefined behaviour and a guaranteed crash.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §4 CLOSING FILES & FILE MODES -->
+<section id="s4" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">4</span>File Handling Basics</div><h2 class="dsh2">Closing Files &amp; File Modes</h2></div>
+<p>Always close a file when you&#8217;re done with it&#8202;&#8212;<code>fclose()</code> flushes any buffered data to disk, releases the operating system resources tied to that handle, and prevents resource leaks.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; fclose syntax</span></div><pre><code class="language-c">FILE *fp = fopen("data.txt", "r");
+/* ... use fp ... */
+fclose(fp);</code></pre></div>
+<h3 class="sh">The Six File Modes</h3>
+<div class="tw"><table>
+<thead><tr><th>Mode</th><th>Read</th><th>Write</th><th>Creates file?</th><th>Erases existing?</th></tr></thead>
+<tbody>
+<tr><td><code>"r"</code></td><td class="yes">&#10003;</td><td class="no">&#10007;</td><td class="no">&#10007; (must exist)</td><td class="no">&#10007;</td></tr>
+<tr class="hi"><td><code>"w"</code></td><td class="no">&#10007;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+<tr><td><code>"a"</code></td><td class="no">&#10007;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="no">&#10007;</td></tr>
+<tr><td><code>"r+"</code></td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="no">&#10007; (must exist)</td><td class="no">&#10007;</td></tr>
+<tr><td><code>"w+"</code></td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+<tr><td><code>"a+"</code></td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td><td class="no">&#10007;</td></tr>
+</tbody>
+</table></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">"w" Mode Destroys Existing Data</div><div class="cl-t">Opening a file in <code>"w"</code> mode truncates it to zero length immediately&#8202;&#8212;even before you write anything. If you meant to preserve existing content and only add new data, you wanted <code>"a"</code> (append), not <code>"w"</code>.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §5 FPRINTF & FSCANF -->
+<section id="s5" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">5</span>File Handling Basics</div><h2 class="dsh2">fprintf() &amp; fscanf()</h2></div>
+<p>These are the file-aware counterparts of <code>printf()</code> and <code>scanf()</code> you already know&#8202;&#8212;they take an extra <code>FILE*</code> argument telling them <em>where</em> to write or read.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Complete write-then-read example</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    /* Writing */
+    FILE *fp = fopen("marks.txt", "w");
+    if(fp == NULL) return 1;
+
+    fprintf(fp, "Alice %d\n", 95);
+    fclose(fp);
+
+    /* Reading it back */
+    fp = fopen("marks.txt", "r");
+    if(fp == NULL) return 1;
+
+    char name[30];
+    int  marks;
+    fscanf(fp, "%s %d", name, &amp;marks);
+    printf("%s scored %d\n", name, marks);   /* Alice scored 95 */
+
+    fclose(fp);
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">Alice scored 95</div></div>
+<h3 class="sh">The File Operation Lifecycle</h3>
+<div class="pipe">
+  <div class="pipe-s acc"><div class="pipe-n">fopen()</div><div class="pipe-d">get a FILE*</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">Check NULL</div><div class="pipe-d">verify success</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">Read / Write</div><div class="pipe-d">fprintf, fscanf...</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s acc"><div class="pipe-n">fclose()</div><div class="pipe-d">always last</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §6 CHARACTER I/O -->
+<section id="s6" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">6</span>Advanced File I/O</div><h2 class="dsh2">Character I/O: fgetc() &amp; fputc()</h2></div>
+<p>Sometimes you need to process a file <strong>one character at a time</strong>. <code>fgetc()</code> reads a single character; <code>fputc()</code> writes one.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Reading an entire file character by character</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int fgetc(FILE *fp);     /* returns the character read, or EOF */
+
+FILE *fp = fopen("data.txt", "r");
+int ch;
+
+while((ch = fgetc(fp)) != EOF)
+{
+    printf("%c", ch);     /* prints every character until EOF */
+}
+fclose(fp);</code></pre></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65049;</span><div class="cl-b"><div class="cl-h">Use int, Not char, to Store fgetc&#8217;s Return Value</div><div class="cl-t"><code>EOF</code> is typically <code>-1</code>, which doesn&#8217;t fit reliably in an unsigned/signed-ambiguous <code>char</code> on every platform. Always store the return value of <code>fgetc()</code> in an <code>int</code> to compare it against <code>EOF</code> correctly.</div></div></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; fputc writing characters one by one</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int fputc(int ch, FILE *fp);
+
+FILE *fp = fopen("letters.txt", "w");
+fputc('A', fp);
+fputc('B', fp);
+fputc('C', fp);
+fclose(fp);
+/* letters.txt now contains: ABC */</code></pre></div>
+</section>
+<div class="div"></div>
+
+<!-- §7 STRING I/O -->
+<section id="s7" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">7</span>Advanced File I/O</div><h2 class="dsh2">String I/O: fgets() &amp; fputs()</h2></div>
+<p>Reading character-by-character is slow for long text. <code>fgets()</code> reads an entire <strong>line</strong> at once; <code>fputs()</code> writes a whole string.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; fgets and fputs</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">char *fgets(char *str, int size, FILE *fp);
+int   fputs(const char *str, FILE *fp);
+
+/* Reading one line, safely bounded by sizeof(line) */
+char line[100];
+FILE *fp = fopen("data.txt", "r");
+fgets(line, sizeof(line), fp);
+printf("%s", line);
+fclose(fp);
+
+/* Writing a string */
+fp = fopen("output.txt", "w");
+fputs("Embedded Systems", fp);
+fclose(fp);</code></pre></div>
+<div class="tw"><table>
+<thead><tr><th>Character I/O</th><th>String I/O</th></tr></thead>
+<tbody>
+<tr><td><code>fgetc()</code> &#8212; one character</td><td><code>fgets()</code> &#8212; one line</td></tr>
+<tr><td><code>fputc()</code> &#8212; write one character</td><td><code>fputs()</code> &#8212; write one string</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §8 BINARY FILES -->
+<section id="s8" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">8</span>Advanced File I/O</div><h2 class="dsh2">Binary Files</h2></div>
+<p>Everything so far has stored <strong>text</strong>. Sometimes you need to store <strong>raw memory</strong> exactly as it exists&#8202;&#8212;images, audio, firmware images, sensor logs, or entire structures.</p>
+<div class="tw"><table>
+<thead><tr><th>Property</th><th>Text File</th><th>Binary File</th></tr></thead>
+<tbody>
+<tr><td>Human readable?</td><td class="yes">Yes</td><td class="no">No</td></tr>
+<tr><td>Stores</td><td>Characters (text representation)</td><td>Raw bytes (memory as-is)</td></tr>
+<tr><td>Typical size</td><td>Larger</td><td>Usually smaller</td></tr>
+<tr><td>Best for</td><td>Logs, configuration, easy editing</td><td>Structures, speed, exact memory layout</td></tr>
+</tbody>
+</table></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">The "b" in Mode Strings</div><div class="cl-t">Add <code>b</code> to a mode string (<code>"wb"</code>, <code>"rb"</code>) to open a file in binary mode. This matters most on Windows, where text mode performs newline translation that would corrupt raw binary data.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §9 FWRITE & FREAD -->
+<section id="s9" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">9</span>Advanced File I/O</div><h2 class="dsh2">fwrite() &amp; fread()</h2></div>
+<p><code>fwrite()</code> writes raw binary data; <code>fread()</code> reads it back. Both work in terms of element size and count, making them perfect for writing entire structures or arrays in one call.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Writing and reading a structure in binary</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">size_t fwrite(const void *ptr, size_t size, size_t count, FILE *fp);
+size_t fread (      void *ptr, size_t size, size_t count, FILE *fp);
+
+struct Student { int roll; char name[30]; float marks; };
+
+/* Writing */
+struct Student s = {101, "Alice", 92.5};
+FILE *fp = fopen("student.dat", "wb");
+fwrite(&amp;s, sizeof(struct Student), 1, fp);   /* 1 record */
+fclose(fp);
+
+/* Reading it back */
+struct Student loaded;
+fp = fopen("student.dat", "rb");
+fread(&amp;loaded, sizeof(struct Student), 1, fp);
+fclose(fp);
+/* loaded now contains exactly what was saved */</code></pre></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Always Check fwrite/fread&#8217;s Return Value</div><div class="cl-t">Both functions return the number of elements <em>actually</em> read or written&#8202;&#8212;which can be less than requested if the disk is full or the file ended early. <code>if(fread(&amp;s, sizeof(s), 1, fp) != 1) { /* handle short read */ }</code></div></div></div>
+<div class="cl cd"><span class="cl-ic">&#10060;</span><div class="cl-b"><div class="cl-h">Never Mix Text and Binary Functions</div><div class="cl-t">Writing a structure with <code>fprintf()</code> produces a text representation, not the raw memory layout&#8202;&#8212;and reading binary data back with <code>fscanf()</code> will misinterpret the bytes. Text functions for text files, binary functions (<code>fwrite</code>/<code>fread</code>) for binary files&#8202;&#8212;never cross the streams.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §10 FILE POSITION & FSEEK -->
+<section id="s10" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">10</span>Advanced File I/O</div><h2 class="dsh2">File Position &amp; fseek()</h2></div>
+<p>Every open file maintains a <strong>current position</strong>&#8202;&#8212;an internal cursor that advances automatically as you read or write. Three functions let you inspect and control this cursor: <code>ftell()</code>, <code>rewind()</code>, and <code>fseek()</code>.</p>
+<div class="tape">
+  <div class="tape-c"><div class="tape-v">A</div></div>
+  <div class="tape-c"><div class="tape-v">B</div></div>
+  <div class="tape-c"><div class="tape-v">C</div></div>
+  <div class="tape-c cur"><div class="tape-ptr">&#9650;</div><div class="tape-v">D</div></div>
+  <div class="tape-c"><div class="tape-v">E</div></div>
+</div>
+<p style="font-size:13px;color:var(--t3);margin-top:-6px">After reading &#8220;ABC&#8221;, the position cursor sits at index 3 (pointing at &#8216;D&#8217;)&#8202;&#8212;exactly what <code>ftell()</code> would report.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; ftell, rewind, and fseek</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">long ftell(FILE *fp);                     /* current position    */
+void rewind(FILE *fp);                    /* jump to position 0  */
+int  fseek(FILE *fp, long offset, int origin);
+
+/* Example: file contains "ABCDE" */
+fgetc(fp); fgetc(fp); fgetc(fp);   /* read "ABC" */
+printf("%ld\n", ftell(fp));         /* 3 — position after 3 reads */
+
+rewind(fp);                          /* back to the very start */
+
+fseek(fp, 5, SEEK_SET);             /* jump to byte 5 from start */
+fseek(fp, -2, SEEK_END);            /* 2 bytes before the end    */
+fseek(fp, 3, SEEK_CUR);             /* 3 bytes forward from here */</code></pre></div>
+<div class="tw"><table>
+<thead><tr><th>Origin constant</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>SEEK_SET</code></td><td>Offset measured from the beginning of the file</td></tr>
+<tr><td><code>SEEK_CUR</code></td><td>Offset measured from the current position</td></tr>
+<tr><td><code>SEEK_END</code></td><td>Offset measured from the end of the file (usually negative)</td></tr>
+</tbody>
+</table></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">A Common Trick: Finding File Size</div><div class="cl-t"><code>fseek(fp, 0, SEEK_END); long size = ftell(fp); rewind(fp);</code> &#8212; jump to the end, read the position (which equals the total size), then rewind back to the start before reading.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §11 EOF HANDLING -->
+<section id="s11" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">11</span>Advanced File I/O</div><h2 class="dsh2">EOF Handling</h2></div>
+<p>Every file has an end, and your program must detect it correctly. <code>EOF</code> (End Of File) is a special value most input functions return once there&#8217;s nothing left to read.</p>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-o">&#10007; Common but WRONG pattern</div>
+    <div class="ic-body">while(!feof(fp))
+{
+    fgets(line, 100, fp);
+    printf("%s", line);
+}
+/* feof() is set only AFTER a
+   failed read — this can print
+   one extra garbage iteration */</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-g">&#10003; Correct pattern</div>
+    <div class="ic-body">while(fgets(line, 100, fp))
+{
+    printf("%s", line);
+}
+/* loop based on the input
+   function's OWN return value —
+   no extra iteration */</div>
+  </div>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; The correct fgetc EOF loop</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int ch;
+while((ch = fgetc(fp)) != EOF)
+{
+    putchar(ch);
+}</code></pre></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Why while(!feof(fp)) Is a Trap</div><div class="cl-t"><code>feof()</code> only becomes true <em>after</em> a read operation has already attempted to go past the end of the file&#8202;&#8212;not before. Checking it as your loop condition <em>before</em> attempting the read can cause one extra (invalid) iteration. Always loop on the return value of the read function itself.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §12 COMMON MISTAKES (FILE) -->
+<section id="s12" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">12</span>File Handling Review</div><h2 class="dsh2">Common Mistakes</h2></div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Forgetting fclose()</div><div class="gb-code bad-c">FILE *fp = fopen("data.txt", "w");
+fprintf(fp, "Hello");
+/* fclose missing — resources leak,
+   data may not even be flushed! */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Always close what you open</div><div class="gb-code gd-c">FILE *fp = fopen("data.txt", "w");
+fprintf(fp, "Hello");
+fclose(fp);</div></div>
+</div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Using fp before checking NULL</div><div class="gb-code bad-c">FILE *fp = fopen("x.txt", "r");
+fprintf(fp, "Hello");
+/* crash if fp is NULL */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Check first, use second</div><div class="gb-code gd-c">FILE *fp = fopen("x.txt", "r");
+if(fp == NULL) return 1;
+fprintf(fp, "Hello");</div></div>
+</div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Wrong mode destroys existing data</div><div class="gb-code bad-c">FILE *fp = fopen("log.txt", "w");
+/* meant to ADD to the log —
+   "w" truncates it to empty first! */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Use append mode to preserve data</div><div class="gb-code gd-c">FILE *fp = fopen("log.txt", "a");
+/* existing log entries preserved */</div></div>
+</div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Reading from a write-only file</div><div class="gb-code bad-c">FILE *fp = fopen("x.txt", "w");
+fscanf(fp, "%d", &amp;n);
+/* "w" mode is write-only — fails */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Open with the mode you intend to use</div><div class="gb-code gd-c">FILE *fp = fopen("x.txt", "r+");
+fscanf(fp, "%d", &amp;n);  /* read+write mode */</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §13 BEST PRACTICES & MEMORY TRICKS (FILE) -->
+<section id="s13" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">13</span>File Handling Review</div><h2 class="dsh2">Best Practices &amp; Memory Tricks</h2></div>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#9989;</div><h4>Always check fopen&#8217;s return</h4><p>Never assume a file opened successfully&#8202;&#8212;test against <code>NULL</code> every single time before using the handle.</p></div>
+  <div class="fcard"><div class="ficon fig">&#9989;</div><h4>Close every file you open</h4><p>Pair every <code>fopen()</code> with exactly one <code>fclose()</code>, even on early-return error paths.</p></div>
+  <div class="fcard"><div class="ficon fia">&#9989;</div><h4>Choose the right mode</h4><p>Use <code>"a"</code> to preserve existing content; use <code>"w"</code> only when you intend to start fresh.</p></div>
+  <div class="fcard"><div class="ficon fip">&#9989;</div><h4>Match function type to file type</h4><p>Text functions (<code>fprintf</code>/<code>fscanf</code>) for text files; binary functions (<code>fwrite</code>/<code>fread</code>) for binary files.</p></div>
+</div>
+<div class="mbox">
+  <div class="mltrs">open &#8594; use &#8594; close</div>
+  <div class="mgrid">
+    <div class="mitm"><span class="ml">fopen</span><span class="mw">handle</span></div>
+    <div class="mitm"><span class="ml">fprintf/fscanf</span><span class="mw">text I/O</span></div>
+    <div class="mitm"><span class="ml">fclose</span><span class="mw">release</span></div>
+  </div>
+  <p class="mph">&#8220;Every fopen needs exactly one fclose&#8221;</p>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Function</th><th>Memory hook</th></tr></thead>
+<tbody>
+<tr><td><code>FILE*</code></td><td>A handle &#8212; not the file itself, just a reference to it</td></tr>
+<tr><td><code>fopen()</code></td><td>Open &#8212; returns the handle, or NULL on failure</td></tr>
+<tr><td><code>fprintf()</code> / <code>fscanf()</code></td><td>Text write / text read</td></tr>
+<tr><td><code>fgetc()</code> / <code>fputc()</code></td><td>One character at a time</td></tr>
+<tr><td><code>fgets()</code> / <code>fputs()</code></td><td>One line / one string at a time</td></tr>
+<tr><td><code>fwrite()</code> / <code>fread()</code></td><td>Binary write / binary read</td></tr>
+<tr><td><code>fseek()</code> / <code>ftell()</code> / <code>rewind()</code></td><td>Move position / report position / jump to start</td></tr>
+<tr><td><code>fclose()</code></td><td>Close &#8212; flush and release</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §14 INTERVIEW QUESTIONS (FILE) -->
+<section id="s14" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">14</span>File Handling Review</div><h2 class="dsh2">Interview Questions</h2></div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q1</span><div class="iq-q">What is the difference between fgetc()/fgets() and fread()?</div></div>
+  <div class="iq-a"><code>fgetc()</code> and <code>fgets()</code> are text-oriented&#8202;&#8212;they read characters or lines and are typically used with text files. <code>fread()</code> is binary-oriented&#8202;&#8212;it reads a specified number of raw bytes (often a whole structure or array) exactly as they're stored in memory, regardless of what those bytes represent.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q2</span><div class="iq-q">What happens if fopen() fails, and how should you handle it?</div></div>
+  <div class="iq-a"><code>fopen()</code> returns <code>NULL</code> on failure (file not found, no permission, disk error, invalid path). You must always check <code>if(fp == NULL)</code> immediately after calling <code>fopen()</code> and handle the error (print a message, return an error code) before attempting any read/write operation on that handle.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q3</span><div class="iq-q">Why is while(!feof(fp)) considered a bug pattern?</div></div>
+  <div class="iq-a"><code>feof()</code> only becomes true <em>after</em> a read operation has already tried and failed to read past the end of the file&#8202;&#8212;not proactively before each iteration. Using it as a loop condition can cause one extra, invalid iteration with stale or garbage data. The correct pattern loops directly on the return value of the read function itself, e.g. <code>while(fgets(line, size, fp))</code>.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q4</span><div class="iq-q">What's the difference between "w" and "a" mode?</div></div>
+  <div class="iq-a"><code>"w"</code> truncates the file to zero length immediately on open (destroying any existing content) before allowing writes. <code>"a"</code> preserves all existing content and positions every write at the end of the file. Both create the file if it doesn't already exist.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q5</span><div class="iq-q">How would you find the size of a file in C?</div></div>
+  <div class="iq-a">Use <code>fseek(fp, 0, SEEK_END)</code> to move the position to the end of the file, then call <code>ftell(fp)</code>&#8202;&#8212;which now returns the total byte count (since the position equals the size when at the end). Follow with <code>rewind(fp)</code> to reset the position back to the beginning before reading.</div>
+</div>
+
+<h3 class="sh">Frequently Asked Questions</h3>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Why must I check the return value of fread() and fwrite()? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">Both functions return the number of complete elements actually transferred, which can legitimately be less than the count you requested&#8202;&#8212;the disk might be full, the file might end early, or an I/O error might occur partway through. Silently assuming the full count succeeded can lead to your program processing incomplete or corrupted data without ever knowing something went wrong.</div></div>
+</div>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Should I use text files or binary files for storing structures? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">Binary files (via <code>fwrite</code>/<code>fread</code>) are generally faster and more compact for storing structures, since the raw memory is written and read back directly with no text conversion overhead. Text files (via <code>fprintf</code>/<code>fscanf</code>) are human-readable and easier to inspect, debug, or edit by hand, but are slower and less compact. For configuration files and logs that humans need to read, prefer text. For large datasets or speed-critical applications, prefer binary.</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §15 WHAT IS THE PREPROCESSOR -->
+<section id="s15" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">15</span>The Preprocessor</div><h2 class="dsh2">What is the Preprocessor?</h2></div>
+<p>Before your C source code is actually compiled, it passes through a separate program called the <strong>preprocessor</strong>. The preprocessor does <em>not</em> compile anything&#8202;&#8212;it transforms your source text, preparing it for the compiler that runs afterward.</p>
+<div class="pipe">
+  <div class="pipe-s"><div class="pipe-n">Source (.c)</div><div class="pipe-d">your code</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s acc"><div class="pipe-n">Preprocessor</div><div class="pipe-d">expands directives</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">Compiler</div><div class="pipe-d">C &#8594; assembly</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">Assembler</div><div class="pipe-d">assembly &#8594; object</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">Linker</div><div class="pipe-d">&#8594; executable</div></div>
+</div>
+<p>The preprocessor handles tasks like inserting header file contents, replacing macros with their definitions, conditionally including or excluding code, and stripping out comments. It recognizes any line beginning with <code>#</code> as a <strong>preprocessor directive</strong>.</p>
+<div class="tw"><table>
+<thead><tr><th>Directive</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>#include</code></td><td>Insert the contents of a header file</td></tr>
+<tr><td><code>#define</code></td><td>Define a macro</td></tr>
+<tr><td><code>#undef</code></td><td>Remove a macro definition</td></tr>
+<tr><td><code>#if</code></td><td>Conditional compilation based on an expression</td></tr>
+<tr><td><code>#ifdef</code></td><td>Conditional compilation: only if a macro exists</td></tr>
+<tr><td><code>#ifndef</code></td><td>Conditional compilation: only if a macro doesn&#8217;t exist</td></tr>
+<tr><td><code>#else</code> / <code>#elif</code></td><td>Alternative branches for conditional compilation</td></tr>
+<tr><td><code>#endif</code></td><td>Ends a conditional compilation block</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §16 #INCLUDE & HEADER FILES -->
+<section id="s16" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">16</span>The Preprocessor</div><h2 class="dsh2">#include &amp; Header Files</h2></div>
+<p><code>printf()</code> is declared in <code>stdio.h</code>. To use it, you tell the preprocessor to insert that header&#8217;s contents directly into your source file before compilation begins.</p>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-o">System Header (angle brackets)</div>
+    <div class="ic-body">#include &lt;stdio.h&gt;
+/* searches the compiler's
+   system include directories */</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-t">User Header (quotes)</div>
+    <div class="ic-body">#include "myheader.h"
+/* searches the project
+   directory first, then system
+   directories */</div>
+  </div>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; A complete header/source/main split</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/* math_utils.h — declarations only */
+int add(int a, int b);
+int subtract(int a, int b);
+
+/* math_utils.c — implementation */
+#include "math_utils.h"
+int add(int a, int b)      { return a + b; }
+int subtract(int a, int b) { return a - b; }
+
+/* main.c — usage */
+#include &lt;stdio.h&gt;
+#include "math_utils.h"
+
+int main()
+{
+    printf("%d\n", add(5, 3));   /* 8 */
+    return 0;
+}</code></pre></div>
+<h3 class="sh">A Header File Typically Contains</h3>
+<ul class="bl">
+  <li>Function declarations (prototypes)</li>
+  <li>Macros and constants</li>
+  <li>Type definitions (<code>typedef</code>)</li>
+  <li>Structure and enumeration declarations</li>
+</ul>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Why Header Files Matter</div><div class="cl-t">Without headers, every source file that wants to use <code>add()</code> would need to duplicate its declaration manually&#8202;&#8212;a maintenance nightmare across a multi-file project. Headers centralize the &#8220;public interface&#8221; of each module, improving organization, reusability, and maintainability.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §17 #DEFINE & OBJECT MACROS -->
+<section id="s17" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">17</span>The Preprocessor</div><h2 class="dsh2">#define &amp; Object-like Macros</h2></div>
+<p><code>#define</code> creates a <strong>macro</strong>&#8202;&#8212;a pure text substitution performed by the preprocessor before the compiler ever sees your code.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Object-like macros: literal text replacement</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#define PI 3.14159
+#define MAX 100
+
+float area = PI * r * r;
+int   arr[MAX];
+
+/* The compiler never sees PI or MAX — after preprocessing it sees: */
+float area = 3.14159 * r * r;
+int   arr[100];</code></pre></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Macros Replace Magic Numbers</div><div class="cl-t">Instead of scattering the literal <code>120</code> through your code, write <code>#define MAX_SPEED 120</code> once and use <code>if(speed &gt; MAX_SPEED)</code> everywhere. If the limit ever changes, you update one line instead of hunting through the entire codebase.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §18 FUNCTION-LIKE MACROS -->
+<section id="s18" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">18</span>The Preprocessor</div><h2 class="dsh2">Function-like Macros</h2></div>
+<p>Macros can accept parameters too, making them look like function calls&#8202;&#8212;but remember, they&#8217;re still pure text substitution, not real function calls.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; SQUARE and MAX macros</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#define SQUARE(x) ((x) * (x))
+#define MAX(a,b)  ((a) > (b) ? (a) : (b))
+
+int a = SQUARE(5);          /* expands to: ((5) * (5))  → 25 */
+int m = MAX(10, 20);        /* expands to: ((10)>(20)?(10):(20)) → 20 */</code></pre></div>
+<h3 class="sh">Why Parentheses Are Non-Negotiable</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Missing parentheses — wrong answer</div><div class="gb-code bad-c">#define SQUARE(x) x*x
+
+SQUARE(2+3)
+/* expands to: 2+3*2+3  → 11 (!!) */
+/* operator precedence breaks everything */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Fully parenthesized — correct answer</div><div class="gb-code gd-c">#define SQUARE(x) ((x)*(x))
+
+SQUARE(2+3)
+/* expands to: ((2+3)*(2+3))  → 25 */
+/* correct, regardless of caller's expression */</div></div>
+</div>
+<div class="cl cd"><span class="cl-ic">&#10060;</span><div class="cl-b"><div class="cl-h">Always Parenthesize Every Parameter AND the Whole Expression</div><div class="cl-t">Macros are textual substitution&#8202;&#8212;the preprocessor has no understanding of operator precedence beyond what your parentheses enforce. Without them, a caller passing a multi-term expression (like <code>2+3</code>) silently corrupts the result.</div></div></div>
+<h3 class="sh">A Subtler Trap: Side Effects</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; A macro argument can be evaluated more than once</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#define MAX(a,b) ((a) > (b) ? (a) : (b))
+
+int x = 5;
+int y = MAX(x++, 10);
+/* x++ may be expanded (and evaluated) TWICE in the comparison —
+   the macro's textual nature means side-effecting arguments
+   behave unpredictably depending on which branch is taken */</code></pre></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Prefer Functions When Arguments Have Side Effects</div><div class="cl-t">A real function call evaluates each argument exactly once before the call happens, no matter what the function does internally. A macro expands its arguments wherever they appear in the definition&#8202;&#8212;potentially multiple times. Never pass an expression with side effects (like <code>x++</code> or a function call with state) into a macro whose definition might reference that parameter more than once.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §19 MACRO VS FUNCTION -->
+<section id="s19" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">19</span>The Preprocessor</div><h2 class="dsh2">Macro vs Function</h2></div>
+<div class="tw"><table>
+<thead><tr><th>Aspect</th><th>Macro</th><th>Function</th></tr></thead>
+<tbody>
+<tr><td>Processed by</td><td>Preprocessor (text substitution)</td><td>Compiler, then executed at runtime</td></tr>
+<tr><td>Call overhead</td><td class="yes">None</td><td>Function call overhead</td></tr>
+<tr><td>Type checking</td><td class="no">None</td><td class="yes">Yes</td></tr>
+<tr><td>Argument evaluation</td><td>May happen multiple times (or zero)</td><td>Always exactly once, before the call</td></tr>
+<tr><td>Debugger visibility</td><td>Sees only the expanded code</td><td>Sees the actual function and its name</td></tr>
+</tbody>
+</table></div>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">Modern C Often Prefers Alternatives</div><div class="cl-t">For simple constants, <code>const</code> or <code>enum</code> give the compiler type information that <code>#define</code> never does. For small reusable expressions, an <code>inline</code> function (where supported) gets the safety of a real function with comparable performance. Macros remain valuable for things only the preprocessor can do&#8202;&#8212;conditional compilation, stringification, and code that must work across multiple types without true generics.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §20 CONDITIONAL COMPILATION -->
+<section id="s20" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">20</span>Conditional Compilation</div><h2 class="dsh2">#if / #ifdef / #ifndef</h2></div>
+<p>Sometimes different parts of a program should be compiled under different conditions&#8202;&#8212;different operating systems, debug vs release builds, or different hardware targets. This is <strong>conditional compilation</strong>: code is included or excluded entirely <em>before compilation even happens</em>, unlike a runtime <code>if</code> statement which always gets compiled.</p>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-o">Runtime if (always compiled)</div>
+    <div class="ic-body">if(debug) {
+    printf("Debug");
+}
+/* This code exists in the binary
+   either way — just may not run */</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-t">Conditional compilation (removed entirely)</div>
+    <div class="ic-body">#ifdef DEBUG
+    printf("Debug");
+#endif
+/* If DEBUG isn't defined, this
+   code never even reaches the
+   compiler — zero binary cost */</div>
+  </div>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; #if, #ifdef, #ifndef, #else, #elif, #undef</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/* #if — evaluate a constant expression */
+#define VERSION 2
+#if VERSION == 2
+    printf("Version 2");
+#endif
+
+/* #ifdef — compile only if macro IS defined */
+#define DEBUG
+#ifdef DEBUG
+    printf("Debug Enabled");
+#endif
+
+/* #ifndef — compile only if macro is NOT defined */
+#ifndef DEBUG
+    printf("Release Mode");
+#endif
+
+/* #else and #elif — like else / else-if, but for the preprocessor */
+#if VERSION == 1
+    printf("V1");
+#elif VERSION == 2
+    printf("V2");           /* this branch compiles */
+#else
+    printf("Unknown");
+#endif
+
+/* #undef — remove a macro definition */
+#define SIZE 100
+#undef SIZE
+/* SIZE is now undefined again */</code></pre></div>
+<div class="tw"><table>
+<thead><tr><th>Directive</th><th>Checks</th></tr></thead>
+<tbody>
+<tr><td><code>#ifdef MACRO</code></td><td>Is <code>MACRO</code> currently defined?</td></tr>
+<tr><td><code>#ifndef MACRO</code></td><td>Is <code>MACRO</code> currently <em>not</em> defined?</td></tr>
+<tr><td><code>#if expression</code></td><td>Does a constant expression evaluate to non-zero?</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §21 INCLUDE GUARDS -->
+<section id="s21" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">21</span>Conditional Compilation</div><h2 class="dsh2">Include Guards</h2></div>
+<p>One of the most important patterns in all of C. Imagine <code>main.c</code> includes <code>student.h</code>, which itself includes <code>config.h</code>&#8202;&#8212;and some other file <em>also</em> includes <code>config.h</code> directly. Without protection, the compiler processes <code>config.h</code>&#8217;s declarations multiple times, causing redefinition errors.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; The include guard pattern</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#ifndef STUDENT_H      /* has STUDENT_H been defined yet? */
+#define STUDENT_H       /* if not, define it now           */
+
+struct Student
+{
+    int roll;
+};
+
+#endif                  /* end of the guarded block         */</code></pre></div>
+<h3 class="sh">How It Plays Out Across Multiple Includes</h3>
+<div class="pipe">
+  <div class="pipe-s acc"><div class="pipe-n">1st #include</div><div class="pipe-d">STUDENT_H undefined &#8594; define it, compile contents</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">2nd #include</div><div class="pipe-d">STUDENT_H already defined &#8594; skip entirely</div></div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Modern Alternative: #pragma once</div><div class="cl-t">Many compilers support <code>#pragma once</code> as a one-line shortcut for the same effect. It&#8217;s widely supported but <strong>not</strong> part of the ISO C standard&#8202;&#8212;traditional include guards (<code>#ifndef</code>/<code>#define</code>/<code>#endif</code>) remain fully portable across every standard-conforming compiler.</div></div></div>
+<div class="cl cd"><span class="cl-ic">&#10060;</span><div class="cl-b"><div class="cl-h">Every Header File Needs a Guard</div><div class="cl-t">Skipping the guard in even one header can cause &#8220;multiple definition&#8221; compile errors the moment your project grows past a single source file that includes it more than once (directly or indirectly).</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §22 PROJECT ORGANIZATION -->
+<section id="s22" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">22</span>Conditional Compilation</div><h2 class="dsh2">Project Organization &amp; Compiler Workflow</h2></div>
+<p>Large C programs split across multiple files&#8202;&#8212;each module gets its own <code>.c</code> (implementation) and <code>.h</code> (declarations) pair.</p>
+<div class="cblk"><div class="cbar"><span class="clang">A typical embedded project layout</span></div><pre><code class="language-c">Project/
+├── main.c
+├── uart.c
+├── uart.h
+├── gpio.c
+├── gpio.h
+├── adc.c
+├── adc.h
+└── Makefile</code></pre></div>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#128221;</div><h4>Easier Maintenance</h4><p>Each module is small and focused; bugs are easier to isolate and fix.</p></div>
+  <div class="fcard"><div class="ficon fig">&#9989;</div><h4>Code Reuse</h4><p>A well-organized <code>uart.c</code>/<code>uart.h</code> pair can be dropped into a new project as-is.</p></div>
+  <div class="fcard"><div class="ficon fia">&#9889;</div><h4>Faster Compilation</h4><p>Only the files that changed need to be recompiled, not the entire project.</p></div>
+  <div class="fcard"><div class="ficon fip">&#129309;</div><h4>Team Development</h4><p>Different engineers can work on <code>gpio.c</code> and <code>adc.c</code> simultaneously without conflicts.</p></div>
+</div>
+<h3 class="sh">Complete Compiler Workflow</h3>
+<div class="pipe">
+  <div class="pipe-s"><div class="pipe-n">main.c, math.c</div><div class="pipe-d">source files</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s acc"><div class="pipe-n">Preprocessor</div><div class="pipe-d">expand each separately</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">Compiler</div><div class="pipe-d">&#8594; assembly each</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s"><div class="pipe-n">main.o, math.o</div><div class="pipe-d">object files</div></div>
+  <div class="pipe-ar">&#8594;</div>
+  <div class="pipe-s acc"><div class="pipe-n">Linker</div><div class="pipe-d">combine &#8594; executable</div></div>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Stage</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>Preprocessor</td><td>Expands <code>#include</code>, <code>#define</code>, and conditional directives</td></tr>
+<tr><td>Compiler</td><td>Translates expanded C source into assembly code</td></tr>
+<tr><td>Assembler</td><td>Converts assembly into machine-readable object code</td></tr>
+<tr><td>Linker</td><td>Combines all object files and libraries into one executable</td></tr>
+<tr><td>Loader</td><td>Loads the finished executable into memory to run it</td></tr>
+</tbody>
+</table></div>
+<div class="cl cp"><span class="cl-ic">&#128268;</span><div class="cl-b"><div class="cl-h">Embedded Firmware Example</div><div class="cl-t">A firmware project might have <code>main.c</code>, <code>gpio.c</code>, <code>uart.c</code>, <code>timer.c</code>, and <code>adc.c</code> &#8212; each peripheral driver compiled separately, then linked together into the final firmware image. Only the modules the application actually uses get linked in, keeping the binary lean.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- §23 COMMON MISTAKES (PREPROCESSOR) -->
+<section id="s23" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">23</span>Review</div><h2 class="dsh2">Common Mistakes</h2></div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Forgetting include guards</div><div class="gb-code bad-c">/* config.h, no guard */
+struct Config { int x; };
+/* included twice → "multiple
+   definition" compile error */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Guard every header</div><div class="gb-code gd-c">#ifndef CONFIG_H
+#define CONFIG_H
+struct Config { int x; };
+#endif</div></div>
+</div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Including a .c file</div><div class="gb-code bad-c">#include "math.c"
+/* pulls in implementation —
+   duplicate symbols if math.c
+   is also compiled separately */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Always include the .h</div><div class="gb-code gd-c">#include "math.h"
+/* declarations only — implementation
+   compiled and linked separately */</div></div>
+</div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Forgetting macro parentheses</div><div class="gb-code bad-c">#define SQUARE(x) x*x
+SQUARE(2+3)   /* → 2+3*2+3 = 11 */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Parenthesize everything</div><div class="gb-code gd-c">#define SQUARE(x) ((x)*(x))
+SQUARE(2+3)   /* → ((2+3)*(2+3)) = 25 */</div></div>
+</div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Confusing #if with runtime if</div><div class="gb-code bad-c">#if debug    /* WRONG — debug is a runtime
+                variable, not a preprocessor
+                constant; this is a compile error */
+    printf("Debug");
+#endif</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; #ifdef checks a macro, not a variable</div><div class="gb-code gd-c">#ifdef DEBUG  /* DEBUG must be #defined,
+                 not a runtime variable */
+    printf("Debug");
+#endif</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §24 BEST PRACTICES & MEMORY TRICKS (PREPROCESSOR) -->
+<section id="s24" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">24</span>Review</div><h2 class="dsh2">Best Practices &amp; Memory Tricks</h2></div>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#9989;</div><h4>Uppercase macro names</h4><p><code>#define BUFFER_SIZE 256</code>&#8202;&#8212;visually distinguishes macros from regular variables and function names at a glance.</p></div>
+  <div class="fcard"><div class="ficon fig">&#9989;</div><h4>Parenthesize macro parameters</h4><p>Wrap every parameter <em>and</em> the entire replacement expression in parentheses to protect against operator precedence surprises.</p></div>
+  <div class="fcard"><div class="ficon fia">&#9989;</div><h4>Keep macros simple</h4><p>If a macro is getting complex or has side-effect risks, it&#8217;s usually a sign you want a real (possibly <code>inline</code>) function instead.</p></div>
+  <div class="fcard"><div class="ficon fip">&#9989;</div><h4>Guard every header file</h4><p>No exceptions&#8202;&#8212;every <code>.h</code> file needs an <code>#ifndef</code>/<code>#define</code>/<code>#endif</code> guard or <code>#pragma once</code>.</p></div>
+  <div class="fcard"><div class="ficon fic">&#9989;</div><h4>Declarations in .h, code in .c</h4><p>Headers expose the public interface; source files contain the actual implementation that gets compiled once.</p></div>
+  <div class="fcard"><div class="ficon fig">&#9989;</div><h4>Use conditional compilation deliberately</h4><p>Reach for <code>#ifdef</code> for platform-specific code and debug builds&#8202;&#8212;not as a substitute for ordinary runtime logic.</p></div>
+</div>
+<div class="mbox">
+  <div class="mltrs">#ifdef vs #ifndef</div>
+  <div class="mgrid">
+    <div class="mitm"><span class="ml">#ifdef</span><span class="mw">if defined</span></div>
+    <div class="mitm"><span class="ml">#ifndef</span><span class="mw">if NOT defined</span></div>
+  </div>
+  <p class="mph">&#8220;The extra n means NOT&#8221;</p>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Concept</th><th>Memory hook</th></tr></thead>
+<tbody>
+<tr><td><code>#include</code></td><td>Insert file &#8212; literally pastes the header&#8217;s text in</td></tr>
+<tr><td><code>#define</code></td><td>Text replacement &#8212; before compilation, not at runtime</td></tr>
+<tr><td>Macro</td><td>Expanded before the compiler ever sees it</td></tr>
+<tr><td>Compiler</td><td>Only sees code <em>after</em> the preprocessor has run</td></tr>
+<tr><td>Header (.h)</td><td>Declarations &#8212; the &#8220;menu&#8221;</td></tr>
+<tr><td>Source (.c)</td><td>Implementation &#8212; the &#8220;kitchen&#8221;</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- §25 INTERVIEW QUESTIONS (PREPROCESSOR) -->
+<section id="s25" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">25</span>Review</div><h2 class="dsh2">Interview Questions</h2></div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q1</span><div class="iq-q">What is the C preprocessor, and when does it run?</div></div>
+  <div class="iq-a">The preprocessor is a program that processes all lines beginning with <code>#</code> (preprocessor directives) before actual compilation begins. It expands <code>#include</code> files, substitutes <code>#define</code> macros, evaluates conditional compilation blocks, and strips comments&#8202;&#8212;producing an "expanded" source file that the compiler then translates into assembly.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q2</span><div class="iq-q">What is the difference between a macro and a function?</div></div>
+  <div class="iq-a">A macro is expanded by the preprocessor as pure text substitution before compilation&#8202;&#8212;it has no function-call overhead and no type checking, and its arguments may be evaluated multiple times (or zero times) depending on how they're used in the definition. A function is compiled once and executed at runtime, with each argument evaluated exactly once before the call, and full compiler type checking on its parameters and return value.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q3</span><div class="iq-q">Why must function-like macro parameters be fully parenthesized?</div></div>
+  <div class="iq-a">Because macro expansion is purely textual, the preprocessor doesn't understand operator precedence the way the compiler does for real expressions. <code>#define SQUARE(x) x*x</code> expands <code>SQUARE(2+3)</code> into <code>2+3*2+3</code> (= 11, due to multiplication's precedence), not the intended 25. Wrapping every parameter <em>and</em> the whole expression in parentheses&#8202;&#8212;<code>((x)*(x))</code>&#8202;&#8212;forces the correct grouping regardless of what expression the caller passes in.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q4</span><div class="iq-q">Why are include guards necessary? How do they work?</div></div>
+  <div class="iq-a">Without an include guard, a header file included (directly or transitively) more than once in the same translation unit causes the compiler to see its declarations multiple times, producing "redefinition" errors. The guard pattern (<code>#ifndef NAME</code> / <code>#define NAME</code> / ... / <code>#endif</code>) checks whether a unique macro has already been defined; on the first inclusion it defines the macro and compiles the contents, and on every subsequent inclusion the <code>#ifndef</code> check fails and the entire body is skipped.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q5</span><div class="iq-q">What is the difference between conditional compilation and a runtime if statement?</div></div>
+  <div class="iq-a">Conditional compilation (<code>#if</code>/<code>#ifdef</code>/<code>#ifndef</code>) is resolved entirely by the preprocessor <em>before</em> compilation&#8202;&#8212;code in a "false" branch is removed from the source entirely and never reaches the compiler, contributing zero size or overhead to the final binary. A runtime <code>if</code> statement is always compiled into the executable; the condition is evaluated while the program is actually running, and the unused branch still exists in the binary even if it never executes.</div>
+</div>
+
+<h3 class="sh">Frequently Asked Questions</h3>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Why do header files contain declarations but not implementations? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">If a function's full implementation lived in a header and that header were included by multiple <code>.c</code> files, each translation unit would get its own copy of the function body, typically causing "multiple definition" linker errors. Keeping only declarations (prototypes) in headers lets many files share the interface, while the single implementation in one <code>.c</code> file gets compiled exactly once and linked in wherever needed.</div></div>
+</div>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Is #pragma once a safe replacement for traditional include guards? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">It's supported by virtually every major compiler (GCC, Clang, MSVC) and is simpler to write, but it is not part of the ISO C standard&#8202;&#8212;so it is technically a non-portable compiler extension. For maximum portability across any standard-conforming compiler, traditional <code>#ifndef</code>/<code>#define</code>/<code>#endif</code> guards remain the safer choice, though <code>#pragma once</code> is extremely common and reliable in practice.</div></div>
+</div>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Why does modern C code sometimes avoid macros in favor of const, enum, or inline functions? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">Macros have no type information (the compiler doesn't know <code>PI</code> is meant to be a <code>float</code>), no scoping (a macro defined anywhere applies everywhere after that point, regardless of braces), and can silently misbehave with side-effecting arguments. <code>const</code> variables and <code>enum</code> constants give the compiler real type checking and proper scope; <code>inline</code> functions (where supported) get the performance benefits of a macro with the safety guarantees of a real function call. Macros remain essential for things only the preprocessor can do, like conditional compilation.</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- §26 PRACTICE & SUMMARY -->
+<section id="s26" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">26</span>Review</div><h2 class="dsh2">Practice Programs &amp; Chapter Summary</h2></div>
+<div class="pbox"><div class="px-h">&#128994; Easy</div><ul class="pxl">
+  <li>Create a file and write your name to it using <code>fprintf()</code>, then read it back and print it.</li>
+  <li>Read a text file character by character with <code>fgetc()</code> and count how many characters it contains.</li>
+  <li>Copy one line from a file to the screen using <code>fgets()</code>.</li>
+  <li>Define a macro for PI and a macro for the maximum array size; use both in a small program.</li>
+  <li>Create a header file with proper include guards, containing one struct declaration.</li>
+</ul></div>
+<div class="pbox"><div class="px-h">&#128309; Medium</div><ul class="pxl">
+  <li>Store five student records (roll, name, marks) in a text file using <code>fprintf()</code>, then read and display them in a formatted table.</li>
+  <li>Count the number of words in a text file by reading it line by line.</li>
+  <li>Store an array of structures in a binary file with <code>fwrite()</code>, then read them back with <code>fread()</code> and verify the values match.</li>
+  <li>Use <code>fseek()</code> and <code>ftell()</code> to determine and print the size of a file in bytes.</li>
+  <li>Split a simple calculator program into <code>calc.h</code> and <code>calc.c</code> files, called from <code>main.c</code>.</li>
+</ul></div>
+<div class="pbox"><div class="px-h">&#128308; Challenge</div><ul class="pxl">
+  <li>Build a student database program: add records, save them to a binary file, read all records back, search by roll number, and update an existing record.</li>
+  <li>Write a program using function-like macros for MAX, MIN, CUBE, and ABS of a number; compare the macro versions against equivalent functions and explain any differences in behavior with side-effecting arguments.</li>
+  <li>Organize a small embedded project with <code>main.c</code>, <code>uart.c</code>/<code>uart.h</code>, <code>gpio.c</code>/<code>gpio.h</code>, and <code>timer.c</code>/<code>timer.h</code>, with proper include guards in every header.</li>
+  <li>Write a program that uses conditional compilation (<code>#ifdef DEBUG</code>) to print extra diagnostic messages only when a <code>DEBUG</code> macro is defined, and verify the binary differs in size with and without it defined.</li>
+</ul></div>
+
+<div class="sbox">
+  <div class="sbox-h">&#9989; What you mastered in Chapter 7</div>
+  <ul class="slist">
+    <li>Files provide permanent storage that survives program exit; <code>FILE*</code> is a handle representing an open file.</li>
+    <li><code>fopen()</code> returns <code>NULL</code> on failure&#8202;&#8212;always check before using the handle. Always pair every <code>fopen()</code> with exactly one <code>fclose()</code>.</li>
+    <li>Six file modes (<code>r</code>, <code>w</code>, <code>a</code>, <code>r+</code>, <code>w+</code>, <code>a+</code>) control whether a file is read, written, created, or truncated.</li>
+    <li><code>fprintf()</code>/<code>fscanf()</code> handle text I/O; <code>fgetc()</code>/<code>fputc()</code> work character-by-character; <code>fgets()</code>/<code>fputs()</code> work line-by-line.</li>
+    <li><code>fwrite()</code>/<code>fread()</code> handle raw binary data&#8202;&#8212;never mix text and binary I/O functions on the same data.</li>
+    <li><code>ftell()</code>, <code>rewind()</code>, and <code>fseek()</code> inspect and control a file's current position; <code>SEEK_SET</code>/<code>SEEK_CUR</code>/<code>SEEK_END</code> anchor the offset.</li>
+    <li>Loop on the return value of the read function itself&#8202;&#8212;never on <code>while(!feof(fp))</code>, which can cause an extra invalid iteration.</li>
+    <li>The preprocessor runs before compilation, expanding <code>#include</code> files and <code>#define</code> macros, and resolving conditional compilation blocks.</li>
+    <li>Macros are pure text substitution&#8202;&#8212;always parenthesize every parameter and the entire replacement expression to avoid precedence bugs.</li>
+    <li>Macros differ from functions: no call overhead or type checking, but arguments can be evaluated multiple times&#8202;&#8212;avoid passing expressions with side effects.</li>
+    <li><code>#ifdef</code>/<code>#ifndef</code>/<code>#if</code>/<code>#elif</code>/<code>#else</code>/<code>#endif</code> remove code entirely before compilation, unlike a runtime <code>if</code> which always compiles both branches.</li>
+    <li>Every header file needs an include guard (<code>#ifndef</code>/<code>#define</code>/<code>#endif</code>, or <code>#pragma once</code>) to prevent multiple-definition errors.</li>
+    <li>Large projects split into <code>.h</code> (declarations) and <code>.c</code> (implementation) file pairs, compiled separately and combined by the linker.</li>
+    <li>The full build pipeline: Preprocessor &#8594; Compiler &#8594; Assembler &#8594; Linker &#8594; Executable.</li>
+  </ul>
+</div>
+
+<div class="nxbox">
+  <div class="nx-h">&#128218; Chapter 8 &#8212; Embedded C Programming</div>
+  <div class="nx-s">Connecting everything you've learned to real embedded systems</div>
+  <div class="nxtps">
+    <div class="nxpill">Embedded C vs Standard C</div>
+    <div class="nxpill">Memory-Mapped I/O</div>
+    <div class="nxpill">volatile Keyword</div>
+    <div class="nxpill">const in Embedded</div>
+    <div class="nxpill">Register Access</div>
+    <div class="nxpill">GPIO Programming</div>
+    <div class="nxpill">Interrupt Basics</div>
+    <div class="nxpill">Coding Standards</div>
+    <div class="nxpill">Real Embedded Examples</div>
+  </div>
+</div>
+</section>
+
+</div><!-- end .ca -->
+
+<nav class="chnav">
+  <a class="chn" href="ch6.html">
+    <span class="chn-ar">&#8592;</span>
+    <div><div class="chn-dir">Previous Chapter</div><div class="chn-t">Chapter 6 &#8212; Structures, Unions &amp; Enums</div></div>
+  </a>
+  <a class="chn chn-nxt" href="#">
+    <div><div class="chn-dir">Next Chapter</div><div class="chn-t">Chapter 8 &#8212; Embedded C Programming</div></div>
+    <span class="chn-ar">&#8594;</span>
+  </a>
+</nav>
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+<script>
+(function(){
+  const pb = document.getElementById('pgbar');
+  function updPB(){const el=document.documentElement;pb.style.width=Math.min(100,el.scrollTop/(el.scrollHeight-el.clientHeight)*100)+'%';}
+  window.addEventListener('scroll',updPB,{passive:true});
+
+  window.toggleSB=function(){document.getElementById('sb').classList.toggle('open');document.getElementById('ov').classList.toggle('show');};
+
+  window.filterTOC=function(val){const q=val.toLowerCase();document.querySelectorAll('#toc-list a.ta').forEach(el=>{el.style.display=el.textContent.toLowerCase().includes(q)?'':'none';});};
+  document.getElementById('tocSearch').addEventListener('input',function(){filterTOC(this.value);});
+
+  const tocLinks={};
+  document.querySelectorAll('#toc-list a.ta').forEach(a=>{const id=a.getAttribute('href').replace('#','');if(id)tocLinks[id]=a;});
+  const io=new IntersectionObserver(entries=>{entries.forEach(e=>{const a=tocLinks[e.target.id];if(a&&e.isIntersecting){document.querySelectorAll('#toc-list a.active').forEach(x=>x.classList.remove('active'));a.classList.add('active');}});},{rootMargin:'-8% 0px -82% 0px',threshold:0});
+  document.querySelectorAll('section.ds[id]').forEach(s=>io.observe(s));
+
+  window.copyCode=function(btn){const pre=btn.closest('.cblk').querySelector('pre code');if(!pre)return;navigator.clipboard.writeText(pre.innerText).then(()=>{const o=btn.textContent;btn.textContent='Copied!';btn.style.cssText='background:rgba(249,115,22,.22);border-color:#F97316;color:#F97316';setTimeout(()=>{btn.textContent=o;btn.style.cssText='';},1800);}).catch(()=>{const s=window.getSelection(),r=document.createRange();r.selectNodeContents(pre);s.removeAllRanges();s.addRange(r);});};
+
+  window.toggleFAQ=function(el){const isOpen=el.classList.contains('open');el.parentElement&&el.parentElement.querySelectorAll('.faq.open').forEach(o=>{if(o!==el)o.classList.remove('open');});el.classList.toggle('open',!isOpen);};
+
+  document.querySelectorAll('#toc-list a.ta').forEach(a=>{a.addEventListener('click',()=>{document.getElementById('sb').classList.remove('open');document.getElementById('ov').classList.remove('show');});});
+  document.querySelectorAll('a[href^="#"]').forEach(anchor=>{anchor.addEventListener('click',function(e){const id=this.getAttribute('href');if(id==='#')return;const t=document.querySelector(id);if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-72,behavior:'smooth'});}});});
+})();
+</script>
+
+<script>
+function filterTOC(q){
+ q=q.toLowerCase();
+ const links=[...document.querySelectorAll('#toc-list .ta')];
+ let first=null;
+ links.forEach(a=>{
+  const ok=a.textContent.toLowerCase().includes(q);
+  a.style.display=ok?'':'none';
+  if(ok&&!first) first=a;
+ });
+}
+document.getElementById('tocSearch').addEventListener('keydown',e=>{
+ if(e.key==='Enter'){
+  const first=[...document.querySelectorAll('#toc-list .ta')].find(a=>a.style.display!=='none');
+  if(first){location.hash=first.getAttribute('href');first.click();}
+ }
+});
+const secs=[...document.querySelectorAll('section.ds')];
+const links=[...document.querySelectorAll('#toc-list .ta')];
+const map={}; links.forEach(a=>map[a.getAttribute('href').slice(1)]=a);
+const obs=new IntersectionObserver(es=>{
+ es.forEach(en=>{
+  if(en.isIntersecting){
+    links.forEach(l=>l.classList.remove('active'));
+    const a=map[en.target.id]; if(a)a.classList.add('active');
+  }
+ });
+},{rootMargin:'-30% 0px -60% 0px',threshold:0});
+secs.forEach(s=>obs.observe(s));
+</script></body>
+</html>

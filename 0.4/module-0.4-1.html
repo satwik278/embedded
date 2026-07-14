@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 0.4 — Linux Command Line for Embedded Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+<style>
+:root{
+  --deep:#07101E;--dark:#0C1828;--page:#F1F5FA;
+  --ch:#F97316;--chA:rgba(249,115,22,.10);--chAb:rgba(249,115,22,.28);
+  --green:#10B981;--gA:rgba(16,185,129,.10);--gAb:rgba(16,185,129,.25);
+  --sky:#0EA5E9;--skA:rgba(14,165,233,.10);--skAb:rgba(14,165,233,.25);
+  --red:#EF4444;--rA:rgba(239,68,68,.08);
+  --purple:#8B5CF6;--pA:rgba(139,92,246,.12);
+  --amber:#F59E0B;--aA:rgba(245,158,11,.10);
+  --t1:#111827;--t2:#374151;--t3:#6B7280;--t4:#9CA3AF;
+  --br:#E5E7EB;--br2:#F3F4F6;
+  --ff:'Space Grotesk',system-ui,sans-serif;
+  --fb:'Inter',system-ui,sans-serif;
+  --fm:'JetBrains Mono',monospace;
+  --sw:276px;--r:12px;--rs:8px;
+  --sh:0 1px 3px rgba(0,0,0,.06);--shm:0 4px 16px rgba(0,0,0,.07)
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--page);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+#pgbar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--ch),#EF4444);z-index:2000;box-shadow:0 0 8px rgba(249,115,22,.6);transition:width .1s linear}
+.tnav{position:fixed;top:0;left:0;right:0;height:52px;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;padding:0 20px;z-index:1000;gap:10px}
+.tnav-brand{font-family:var(--ff);font-size:14px;font-weight:700;color:var(--ch);letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
+.tnav-sep{color:rgba(255,255,255,.18);font-size:12px;flex-shrink:0}
+.tnav-page{font-size:12px;color:rgba(255,255,255,.35);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tnav-sp{flex:1}
+.tnav-sbox{position:relative;flex-shrink:0}
+.tnav-si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.22);font-size:12px;pointer-events:none}
+.tnav-s{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:6px;color:rgba(255,255,255,.8);font-size:12.5px;padding:5px 10px 5px 30px;outline:none;width:170px;transition:border-color .2s}
+.tnav-s:focus{border-color:var(--ch)}.tnav-s::placeholder{color:rgba(255,255,255,.22)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:rgba(255,255,255,.55);font-size:15px;padding:5px 8px;cursor:pointer}
+.burger:hover{background:rgba(255,255,255,.07);color:#fff}
+.wrap{display:flex;padding-top:52px;min-height:100vh}
+.sb{position:fixed;top:52px;left:0;bottom:0;width:var(--sw);background:var(--dark);overflow-y:auto;overflow-x:hidden;z-index:900;border-right:1px solid rgba(255,255,255,.04);transition:transform .3s cubic-bezier(.25,.46,.45,.94);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.07) transparent}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.07)}
+.sbi{padding:14px 0 80px}.tg{margin-bottom:2px}
+.tgl{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.18);padding:14px 16px 4px;display:block}
+.ta{display:flex;align-items:center;gap:7px;padding:5px 16px;font-size:11.5px;color:rgba(255,255,255,.4);text-decoration:none;border-left:2px solid transparent;transition:color .15s,background .15s,border-color .15s;line-height:1.35}
+.ta:hover{color:rgba(255,255,255,.75);background:rgba(255,255,255,.04)}
+.ta.active{color:var(--ch);border-left-color:var(--ch);background:rgba(249,115,22,.06)}
+.tn{font-size:9px;font-weight:800;font-family:var(--fm);color:rgba(255,255,255,.15);min-width:22px;flex-shrink:0}.ta.active .tn{color:rgba(249,115,22,.55)}
+.ov{display:none;position:fixed;inset:52px 0 0 0;background:rgba(7,16,30,.75);z-index:850;backdrop-filter:blur(2px)}.ov.show{display:block}
+.main{margin-left:var(--sw);flex:1;min-width:0}
+/* Hero */
+.hero{background:var(--deep);position:relative;overflow:hidden;padding:60px 72px 52px}
+.hero-bg{position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#07101E 0%,#0C1828 60%,#10233b 100%)}
+.hero-c{position:relative}
+.htags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.htag{display:inline-flex;align-items:center;padding:3px 11px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ht-o{background:var(--chA);color:var(--ch);border:1px solid var(--chAb)}
+.ht-g{background:var(--gA);color:var(--green);border:1px solid var(--gAb)}
+.ht-s{background:var(--skA);color:var(--sky);border:1px solid var(--skAb)}
+.hero-h1{font-family:var(--ff);font-size:clamp(1.8rem,3.8vw,2.9rem);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.03em;margin-bottom:12px}
+.hero-h1 em{color:var(--ch);font-style:normal}
+.hero-sub{font-size:14.5px;color:rgba(255,255,255,.42);max-width:520px;margin-bottom:24px;line-height:1.65}
+.hero-pills{display:flex;flex-wrap:wrap;gap:9px}
+.hpill{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:6px;padding:6px 13px;font-family:var(--ff);font-size:11.5px;font-weight:600;color:rgba(255,255,255,.55)}
+.hpill span{color:var(--ch);margin-right:5px}
+/* Content */
+.ca{padding:48px 72px 70px;max-width:960px}
+/* Part dividers */
+.pdiv{display:flex;align-items:center;gap:16px;margin:54px 0 34px}
+.pdiv .pl{flex:1;height:1px;background:linear-gradient(90deg,var(--br),transparent)}
+.pdiv .pl.r{background:linear-gradient(90deg,transparent,var(--br))}
+.pdiv .pt{font-family:var(--ff);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ch);white-space:nowrap}
+/* Sections */
+.ds{margin-bottom:52px;scroll-margin-top:70px}
+.dsey{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase;margin-bottom:7px}
+.eyn{background:var(--ch);color:#fff;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:900}
+.dsh2{font-family:var(--ff);font-size:1.75rem;font-weight:800;color:var(--t1);line-height:1.15;letter-spacing:-.02em}
+h3.sh{font-family:var(--ff);font-size:1.05rem;font-weight:700;color:var(--t1);margin:20px 0 9px}
+h4.sh4{font-family:var(--ff);font-size:.95rem;font-weight:700;color:var(--t2);margin:14px 0 7px}
+p{font-size:15px;color:var(--t2);margin-bottom:12px;line-height:1.72}
+strong{color:var(--t1);font-weight:600}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);margin:28px 0}
+/* Code blocks */
+.cblk{position:relative;margin:14px 0;border-radius:var(--rs);overflow:hidden;box-shadow:var(--shm)}
+.cbar{background:#18273D;padding:7px 13px;display:flex;align-items:center;justify-content:space-between}
+.clang{font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:rgba(255,255,255,.28);font-family:var(--fm)}
+.cpbtn{font-size:11px;font-family:var(--fb);font-weight:600;padding:3px 9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:4px;color:rgba(255,255,255,.38);cursor:pointer;transition:all .2s}
+.cpbtn:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+pre[class*="language-"]{margin:0!important;border-radius:0!important;font-size:13px!important;line-height:1.7!important;background:#101C2D!important;padding:16px 18px!important}
+code[class*="language-"]{font-family:var(--fm)!important}
+code:not([class]){font-family:var(--fm);font-size:.83em;background:#FFF7ED;color:#9A3412;padding:1.5px 6px;border-radius:4px;font-weight:500}
+/* ASCII / text blocks */
+.tblk{background:#0C1828;border-radius:var(--rs);padding:16px 18px;margin:14px 0;font-family:var(--fm);font-size:13px;color:#A5F3FC;line-height:1.65;white-space:pre;overflow-x:auto;box-shadow:var(--shm)}
+/* Callouts */
+.cl{display:flex;gap:12px;padding:13px 16px;border-radius:var(--rs);margin:14px 0;border:1px solid;border-left-width:3px}
+.cl-ic{flex-shrink:0;font-size:15px;margin-top:1px}.cl-b{flex:1}
+.cl-h{font-family:var(--ff);font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px}
+.cl-t{font-size:13.5px;line-height:1.6;color:var(--t2)}
+.ci{background:var(--chA);border-color:var(--chAb);border-left-color:var(--ch)}.ci .cl-h{color:#9A3412}
+.ct{background:var(--gA);border-color:var(--gAb);border-left-color:var(--green)}.ct .cl-h{color:#059669}
+.cw{background:var(--rA);border-color:rgba(239,68,68,.15);border-left-color:var(--red)}.cw .cl-h{color:#DC2626}
+.cp{background:var(--pA);border-color:rgba(139,92,246,.22);border-left-color:var(--purple)}.cp .cl-h{color:#7C3AED}
+/* Command card */
+.cmdcard{background:#fff;border:1px solid var(--br);border-radius:var(--r);margin-bottom:20px;overflow:hidden;box-shadow:var(--shm)}
+.cmdcard-hd{display:flex;align-items:center;gap:14px;padding:14px 20px;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.06)}
+.cmd-badge{font-family:var(--fm);font-size:15px;font-weight:800;padding:4px 14px;border-radius:6px;background:rgba(249,115,22,.15);color:var(--ch);border:1.5px solid rgba(249,115,22,.3);flex-shrink:0;letter-spacing:.04em}
+.cmd-desc{font-family:var(--ff);font-size:14px;font-weight:600;color:rgba(255,255,255,.75)}
+.cmdcard-body{padding:18px 20px}
+/* Tables */
+.tw{overflow-x:auto;margin:14px 0;border-radius:var(--rs);box-shadow:var(--shm);border:1px solid var(--br)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
+thead tr{background:var(--dark)}
+th{padding:10px 14px;text-align:left;font-family:var(--ff);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+td{padding:10px 14px;color:var(--t2);border-bottom:1px solid var(--br2)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#FAFAFA}
+td code{font-size:.82em}
+/* Diagram */
+.diag{background:#fff;border:1px solid var(--br);border-radius:var(--r);padding:24px;margin:16px 0;box-shadow:var(--shm);overflow-x:auto}
+.diag-cap{text-align:center;font-size:11px;color:var(--t4);margin-top:10px;font-style:italic}
+/* Feature cards */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:14px 0}
+.fcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:16px;box-shadow:var(--sh)}
+.ficon{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:15px}
+.fio{background:var(--chA)}.fig{background:var(--gA)}.fis{background:var(--skA)}.fip{background:var(--pA)}
+.fcard h4{font-family:var(--ff);font-size:12.5px;font-weight:700;margin-bottom:3px}
+.fcard p{font-size:12px;color:var(--t3);margin:0;line-height:1.45}
+/* Key points */
+ul.bl{list-style:none;padding:0;margin:10px 0}
+ul.bl li{font-size:14.5px;color:var(--t2);padding:3.5px 0 3.5px 18px;position:relative;line-height:1.6}
+ul.bl li::before{content:"–";position:absolute;left:0;color:var(--ch);font-weight:700}
+/* Summary box */
+.sbox{background:var(--dark);border-radius:var(--r);padding:22px 26px;margin:22px 0;position:relative}
+.sbox::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(90deg,var(--ch),var(--red))}
+.sbox-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--ch);margin-bottom:11px}
+.slist{list-style:none}
+.slist li{font-size:13.5px;color:rgba(255,255,255,.62);padding:5px 0 5px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.5}
+.slist li:last-child{border-bottom:none}
+.slist li::before{content:"→";position:absolute;left:0;color:var(--ch);font-weight:700;font-size:11px;top:8px}
+.foot{padding:28px 72px 46px;border-top:1px solid var(--br);text-align:center}
+.foot p{font-size:12.5px;color:var(--t4);margin:0}
+@media(max-width:1100px){.sb{transform:translateX(-100%)}.sb.open{transform:translateX(0)}.main{margin-left:0}.burger{display:block}.hero{padding:48px 36px 44px}.ca{padding:38px 36px 56px}.foot{padding:24px 36px 38px}}
+@media(max-width:680px){.hero{padding:38px 20px 36px}.ca{padding:28px 20px 46px}.tnav-page,.tnav-sbox{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head><body>
+<div id="pgbar"></div>
+<nav class="tnav">
+  <span class="tnav-brand">Embedded Systems Foundations</span>
+  <span class="tnav-sep">/</span>
+  <span class="tnav-page">Module 0.4 — Linux Command Line</span>
+  <div class="tnav-sp"></div>
+  <div class="tnav-sbox"><span class="tnav-si">&#128269;</span>
+    <input class="tnav-s" id="tocSearch" type="text" placeholder="Search&#8230;" oninput="filterTOC(this.value)">
+  </div>
+  <button class="burger" onclick="toggleSB()">&#9776;</button>
+</nav>
+<div class="ov" id="ov" onclick="toggleSB()"></div>
+<div class="wrap">
+<aside class="sb" id="sb"><div class="sbi" id="toc-list">
+  <div class="tg"><span class="tgl">Part 1 — Fundamentals</span>
+    <a class="ta active" href="#s1"><span class="tn">1.</span><span class="tt">Operating System</span></a>
+    <a class="ta" href="#s2"><span class="tn">2.</span><span class="tt">Unix</span></a>
+    <a class="ta" href="#s3"><span class="tn">3.</span><span class="tt">Linux</span></a>
+    <a class="ta" href="#s4"><span class="tn">4.</span><span class="tt">Kernel vs Distribution</span></a>
+    <a class="ta" href="#s5"><span class="tn">5.</span><span class="tt">Linux File System</span></a>
+    <a class="ta" href="#s6"><span class="tn">6.</span><span class="tt">Linux Paths</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Part 2 — Navigation</span>
+    <a class="ta" href="#s7"><span class="tn">pwd</span><span class="tt">Print Working Dir</span></a>
+    <a class="ta" href="#s8"><span class="tn">ls</span><span class="tt">List Files</span></a>
+    <a class="ta" href="#s9"><span class="tn">cd</span><span class="tt">Change Directory</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Part 2 — File Management</span>
+    <a class="ta" href="#s10"><span class="tn">mkdir</span><span class="tt">Create Directory</span></a>
+    <a class="ta" href="#s11"><span class="tn">touch</span><span class="tt">Create File</span></a>
+    <a class="ta" href="#s12"><span class="tn">cp</span><span class="tt">Copy</span></a>
+    <a class="ta" href="#s13"><span class="tn">mv</span><span class="tt">Move / Rename</span></a>
+    <a class="ta" href="#s14"><span class="tn">rm</span><span class="tt">Delete</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Part 3 — Viewing Files</span>
+    <a class="ta" href="#s15"><span class="tn">cat</span><span class="tt">Display File</span></a>
+    <a class="ta" href="#s16"><span class="tn">less</span><span class="tt">Page-by-Page</span></a>
+    <a class="ta" href="#s17"><span class="tn">head</span><span class="tt">Start of File</span></a>
+    <a class="ta" href="#s18"><span class="tn">tail</span><span class="tt">End of File</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Part 3 — Search &amp; Disk</span>
+    <a class="ta" href="#s19"><span class="tn">find</span><span class="tt">Find Files</span></a>
+    <a class="ta" href="#s20"><span class="tn">grep</span><span class="tt">Search Text</span></a>
+    <a class="ta" href="#s21"><span class="tn">rg</span><span class="tt">Ripgrep</span></a>
+    <a class="ta" href="#s22"><span class="tn">locate</span><span class="tt">Locate Files</span></a>
+    <a class="ta" href="#s23"><span class="tn">du</span><span class="tt">Disk Usage (Folder)</span></a>
+    <a class="ta" href="#s24"><span class="tn">df</span><span class="tt">Disk Free</span></a>
+  </div>
+</div></aside>
+<main class="main">
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-c">
+    <div class="htags">
+      <span class="htag ht-o">&#128039; Module 0.4</span>
+      <span class="htag ht-g">Linux Command Line</span>
+      <span class="htag ht-s">3 Parts &#183; 24 Topics</span>
+    </div>
+    <h1 class="hero-h1">Linux <em>Command Line</em><br>for Embedded Systems</h1>
+    <p class="hero-sub">From OS fundamentals to filesystem navigation, file management, viewing, searching, and disk usage — the complete Linux CLI toolkit for embedded developers.</p>
+    <div class="hero-pills">
+      <div class="hpill"><span>&#128221;</span>Part 1 &#8212; Fundamentals</div>
+      <div class="hpill"><span>&#128193;</span>Part 2 &#8212; Navigation &amp; Files</div>
+      <div class="hpill"><span>&#128270;</span>Part 3 &#8212; View, Search &amp; Disk</div>
+    </div>
+  </div>
+</section>
+
+<div class="ca">
+<div class="pdiv"><div class="pl"></div><div class="pt">&#128196;&nbsp; Part 1 &#8212; Linux Fundamentals</div><div class="pl r"></div></div>
+<!-- 1. OPERATING SYSTEM -->
+<section id="s1" class="ds">
+<div class="dsey"><span class="eyn">1</span>Fundamentals</div>
+<h2 class="dsh2">Operating System (OS)</h2>
+<p>An <strong>Operating System (OS)</strong> is the most important software on a computer. It acts as a bridge between the <strong>hardware</strong> and the <strong>applications</strong>.</p>
+<p>When you use VS Code, Chrome, or Git, they do not communicate directly with the CPU, RAM, or SSD. Instead, they send requests to the operating system, which manages hardware and returns the required results.</p>
+<div class="diag">
+<svg viewBox="0 0 380 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:360px;display:block;margin:0 auto" role="img" aria-label="OS architecture: Applications on top, Operating System in middle, Hardware at bottom, with arrows showing requests flowing down and results flowing up">
+  <defs><filter id="dL1" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter>
+    <marker id="ahL" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#F97316"/></marker>
+    <marker id="ahLb" markerWidth="7" markerHeight="7" refX="1.5" refY="3" orient="auto"><path d="M6,0 L0,3 L6,6Z" fill="#94A3B8"/></marker></defs>
+  <rect width="380" height="180" rx="10" fill="#F8FAFC"/>
+  <g filter="url(#dL1)"><rect x="30" y="16" width="320" height="40" rx="8" fill="#fff" stroke="#94A3B8" stroke-width="1.3"/></g>
+  <text x="190" y="41" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700" fill="#374151">Applications</text>
+  <text x="190" y="54" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#94A3B8">VS Code &#183; Chrome &#183; Git</text>
+  <line x1="190" y1="56" x2="190" y2="76" stroke="#F97316" stroke-width="1.5" marker-end="url(#ahL)"/>
+  <text x="212" y="68" font-family="JetBrains Mono,monospace" font-size="8" fill="#F97316">requests</text>
+  <g filter="url(#dL1)"><rect x="30" y="78" width="320" height="44" rx="8" fill="#07101E" stroke="#F97316" stroke-width="1.8"/></g>
+  <text x="190" y="100" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="800" fill="#F97316">Operating System</text>
+  <text x="190" y="114" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="rgba(249,115,22,.6)">manages resources &#183; controls access</text>
+  <line x1="190" y1="122" x2="190" y2="142" stroke="#F97316" stroke-width="1.5" marker-end="url(#ahL)"/>
+  <g filter="url(#dL1)"><rect x="30" y="144" width="320" height="28" rx="8" fill="#F0F9FF" stroke="#0EA5E9" stroke-width="1.4"/></g>
+  <text x="190" y="163" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="700" fill="#075985">Hardware (CPU &#183; RAM &#183; Storage)</text>
+</svg>
+<p class="diag-cap">Applications request services from the OS. The OS controls hardware access, never allowing apps to communicate directly with hardware.</p>
+</div>
+<h3 class="sh">Why Do We Need an Operating System?</h3>
+<p>Without an OS, every application would need to know how every hardware device works. The operating system provides a <strong>common interface</strong> between applications and hardware — so developers write to a standard API, not to raw hardware registers.</p>
+<h3 class="sh">Main Responsibilities</h3>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fio">&#129520;</div><h4>CPU Management</h4><p>Schedules processes and distributes CPU time.</p></div>
+  <div class="fcard"><div class="ficon fis">&#128190;</div><h4>Memory Management</h4><p>Allocates and protects RAM per process.</p></div>
+  <div class="fcard"><div class="ficon fig">&#128193;</div><h4>File Management</h4><p>Organizes and controls access to storage.</p></div>
+  <div class="fcard"><div class="ficon fip">&#128268;</div><h4>Device Management</h4><p>Loads drivers and controls hardware devices.</p></div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128268;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t">Connecting an ESP32 causes Linux to detect the board, load the driver, and create the device file <code>/dev/ttyUSB0</code>. Tools like <code>picocom</code> communicate with the board through this virtual file.</div></div></div>
+<ul class="bl">
+  <li>The operating system connects software and hardware.</li>
+  <li>It manages all system resources centrally.</li>
+  <li>Linux, Windows, and macOS are all operating systems.</li>
+</ul>
+</section>
+<div class="div"></div>
+
+<!-- 2. UNIX -->
+<section id="s2" class="ds">
+<div class="dsey"><span class="eyn">2</span>Fundamentals</div>
+<h2 class="dsh2">Unix</h2>
+<p>Unix is one of the earliest modern operating systems. Most ideas introduced by Unix are still used in Linux today.</p>
+<h3 class="sh">Unix Philosophy</h3>
+<blockquote style="border-left:3px solid var(--ch);padding:10px 18px;margin:14px 0;background:var(--chA);border-radius:0 var(--rs) var(--rs) 0"><p style="font-size:14.5px;font-style:italic;color:var(--t1);margin:0">Do one thing, and do it well.</p></blockquote>
+<p>Small commands are designed to do exactly one task correctly, and they can be <strong>combined together</strong> using pipes to solve complex problems.</p>
+<div class="tw"><table>
+<thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>cat</code></td><td>Display file contents</td></tr>
+<tr><td><code>grep</code></td><td>Search for text patterns</td></tr>
+<tr><td><code>sort</code></td><td>Sort data lines</td></tr>
+<tr><td><code>wc</code></td><td>Count lines and words</td></tr>
+</tbody>
+</table></div>
+<h3 class="sh">Everything is a File</h3>
+<p>Linux inherited this core Unix idea. In Linux, <strong>everything is represented as a file</strong> — regular files, directories, hard disks, serial ports, and USB devices all appear in the filesystem.</p>
+<div class="tblk">/dev/ttyUSB0    ← represents the ESP32 hardware</div>
+<ul class="bl">
+  <li>Linux follows Unix principles closely.</li>
+  <li>Small commands can be combined using pipes (<code>|</code>).</li>
+  <li>Hardware devices are represented as files in <code>/dev/</code>.</li>
+</ul>
+</section>
+<div class="div"></div>
+
+<!-- 3. LINUX -->
+<section id="s3" class="ds">
+<div class="dsey"><span class="eyn">3</span>Fundamentals</div>
+<h2 class="dsh2">Linux</h2>
+<p>Linux is a free and open-source <strong>kernel</strong>. The kernel manages hardware resources — CPU, memory, storage, and devices. A complete operating system is built by combining the Linux kernel with other software.</p>
+<div class="diag">
+<svg viewBox="0 0 380 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:360px;display:block;margin:0 auto" role="img" aria-label="Linux stack: Applications at top, Linux Kernel in middle, Hardware at bottom">
+  <defs><filter id="dL2" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter></defs>
+  <rect width="380" height="160" rx="10" fill="#F8FAFC"/>
+  <g filter="url(#dL2)"><rect x="30" y="14" width="320" height="34" rx="7" fill="#fff" stroke="#94A3B8" stroke-width="1.3"/></g>
+  <text x="190" y="36" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#374151">Applications (GCC, Git, PlatformIO, picocom)</text>
+  <line x1="190" y1="48" x2="190" y2="62" stroke="#F97316" stroke-width="1.4"/>
+  <g filter="url(#dL2)"><rect x="30" y="64" width="320" height="34" rx="7" fill="#07101E" stroke="#F97316" stroke-width="1.7"/></g>
+  <text x="190" y="85" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="800" fill="#F97316">Linux Kernel</text>
+  <line x1="190" y1="98" x2="190" y2="112" stroke="#F97316" stroke-width="1.4"/>
+  <g filter="url(#dL2)"><rect x="30" y="114" width="320" height="34" rx="7" fill="#F0F9FF" stroke="#0EA5E9" stroke-width="1.4"/></g>
+  <text x="190" y="135" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#075985">Hardware</text>
+</svg>
+<p class="diag-cap">The kernel sits between applications and hardware, handling all resource management.</p>
+</div>
+<h3 class="sh">Why Embedded Engineers Use Linux</h3>
+<p>Linux is the primary development environment for embedded systems because it natively runs the tools the industry depends on:</p>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fio">&#9881;</div><h4>GCC / CMake</h4><p>Cross-compilation toolchains for ARM, RISC-V, and more.</p></div>
+  <div class="fcard"><div class="ficon fig">&#128202;</div><h4>Git &amp; GitHub</h4><p>Version control for firmware source code.</p></div>
+  <div class="fcard"><div class="ficon fis">&#128268;</div><h4>PlatformIO</h4><p>Multi-board embedded IDE and build system.</p></div>
+  <div class="fcard"><div class="ficon fip">&#128225;</div><h4>picocom / OpenOCD</h4><p>Serial monitor and hardware debugger tools.</p></div>
+</div>
+<ul class="bl">
+  <li>Linux is a kernel — the core of the operating system.</li>
+  <li>It manages all hardware resources.</li>
+  <li>It is the standard environment for embedded development worldwide.</li>
+</ul>
+</section>
+<div class="div"></div>
+
+<!-- 4. KERNEL vs DISTRIBUTION -->
+<section id="s4" class="ds">
+<div class="dsey"><span class="eyn">4</span>Fundamentals</div>
+<h2 class="dsh2">Linux Kernel vs Linux Distribution</h2>
+<h3 class="sh">Linux Kernel — The Core</h3>
+<p>The kernel manages: CPU scheduling, memory allocation, device drivers, processes, and file systems. It is the lowest level of software directly above hardware.</p>
+<h3 class="sh">Linux Distribution — The Complete System</h3>
+<p>A distribution bundles the kernel with everything a user needs: GNU tools, Bash shell, libraries, a package manager, and applications.</p>
+<div class="diag">
+<svg viewBox="0 0 380 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:360px;display:block;margin:0 auto" role="img" aria-label="Linux Distribution stack from top to bottom: Applications, Desktop Environment, Shell (Bash), GNU Utilities, Libraries, Linux Kernel, Hardware">
+  <defs><filter id="dL3" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/></filter></defs>
+  <rect width="380" height="240" rx="10" fill="#F8FAFC"/>
+  <g filter="url(#dL3)"><rect x="30" y="14" width="320" height="26" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1.2"/></g>
+  <text x="190" y="31" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#374151">Applications</text>
+  <g filter="url(#dL3)"><rect x="30" y="46" width="320" height="26" rx="6" fill="#fff" stroke="#94A3B8" stroke-width="1.2"/></g>
+  <text x="190" y="63" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#374151">Desktop Environment</text>
+  <g filter="url(#dL3)"><rect x="30" y="78" width="320" height="26" rx="6" fill="#fff" stroke="#F97316" stroke-width="1.3"/></g>
+  <text x="190" y="95" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#C2410C">Shell (Bash)</text>
+  <g filter="url(#dL3)"><rect x="30" y="110" width="320" height="26" rx="6" fill="#fff" stroke="#F97316" stroke-width="1.3"/></g>
+  <text x="190" y="127" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#C2410C">GNU Utilities</text>
+  <g filter="url(#dL3)"><rect x="30" y="142" width="320" height="26" rx="6" fill="#FFF7ED" stroke="#F97316" stroke-width="1.3"/></g>
+  <text x="190" y="159" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#C2410C">Libraries</text>
+  <g filter="url(#dL3)"><rect x="30" y="174" width="320" height="28" rx="6" fill="#07101E" stroke="#F97316" stroke-width="1.8"/></g>
+  <text x="190" y="193" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="800" fill="#F97316">Linux Kernel</text>
+  <g filter="url(#dL3)"><rect x="30" y="208" width="320" height="24" rx="6" fill="#F0F9FF" stroke="#0EA5E9" stroke-width="1.4"/></g>
+  <text x="190" y="224" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#075985">Hardware</text>
+</svg>
+<p class="diag-cap">A Linux distribution = Kernel + everything above it. Ubuntu, Debian, and Fedora are distributions.</p>
+</div>
+<div class="tw"><table>
+<thead><tr><th></th><th>Kernel</th><th>Distribution</th></tr></thead>
+<tbody>
+<tr><td>What it is</td><td>Core OS component</td><td>Complete OS</td></tr>
+<tr><td>Includes</td><td>CPU, memory, device management</td><td>Kernel + shell + tools + apps</td></tr>
+<tr><td>Examples</td><td>Linux 6.x</td><td>Ubuntu, Debian, Fedora</td></tr>
+</tbody>
+</table></div>
+<ul class="bl">
+  <li><strong>Kernel</strong> = the core engine.</li>
+  <li><strong>Distribution</strong> = the complete, ready-to-use operating system.</li>
+  <li>Ubuntu is the most common distribution for embedded development.</li>
+</ul>
+</section>
+<div class="div"></div>
+
+<!-- 5. LINUX FILE SYSTEM -->
+<section id="s5" class="ds">
+<div class="dsey"><span class="eyn">5</span>Fundamentals</div>
+<h2 class="dsh2">Linux File System</h2>
+<p>The Linux file system organizes all files and directories in a single <strong>tree structure</strong> starting from the root directory <code>/</code>.</p>
+<div class="tblk">/
+├── home      ← User files
+├── etc       ← Configuration files
+├── dev       ← Device files
+├── usr       ← Applications
+├── var       ← Logs
+├── boot      ← Boot files
+├── proc      ← Process info
+├── sys       ← Kernel info
+└── tmp       ← Temporary files</div>
+<div class="tw"><table>
+<thead><tr><th>Directory</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>/</code></td><td>Root — the top of the entire tree</td></tr>
+<tr><td><code>/home</code></td><td>User personal files (e.g., <code>/home/satwik/</code>)</td></tr>
+<tr><td><code>/etc</code></td><td>System-wide configuration files</td></tr>
+<tr><td><code>/dev</code></td><td>Device files (serial ports, USB, disks)</td></tr>
+<tr><td><code>/usr</code></td><td>Installed applications and libraries</td></tr>
+<tr><td><code>/var</code></td><td>Variable data — logs, caches, databases</td></tr>
+<tr><td><code>/boot</code></td><td>Bootloader and kernel images</td></tr>
+<tr><td><code>/tmp</code></td><td>Temporary files (cleared on reboot)</td></tr>
+</tbody>
+</table></div>
+<div class="cl ci"><span class="cl-ic">&#128268;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t">Serial devices appear in the file system:<br><code>/dev/ttyUSB0</code> → ESP32 connected via USB<br><code>/dev/ttyACM0</code> → STM32 connected via USB</div></div></div>
+<ul class="bl">
+  <li>Linux uses a single unified tree structure starting at <code>/</code>.</li>
+  <li>Every device is accessible as a file under <code>/dev/</code>.</li>
+  <li>There are no drive letters (C:, D:) — only directory paths.</li>
+</ul>
+</section>
+<div class="div"></div>
+
+<!-- 6. LINUX PATHS -->
+<section id="s6" class="ds">
+<div class="dsey"><span class="eyn">6</span>Fundamentals</div>
+<h2 class="dsh2">Linux Paths</h2>
+<p>A <strong>path</strong> is the address of a file or directory in the filesystem.</p>
+<h3 class="sh">Absolute Path</h3>
+<p>Starts from the root directory <code>/</code> — the full address from the very top of the tree.</p>
+<div class="tblk">/home/satwik/Documents/report.pdf</div>
+<h3 class="sh">Relative Path</h3>
+<p>Starts from the current directory — a shorter address that only works from your current location.</p>
+<div class="tblk">Projects/Linux</div>
+<h3 class="sh">Special Symbols</h3>
+<div class="tw"><table>
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>/</code></td><td>Root directory</td><td><code>/home/satwik</code></td></tr>
+<tr><td><code>~</code></td><td>Your home directory</td><td><code>~/Projects</code></td></tr>
+<tr><td><code>.</code></td><td>Current directory</td><td><code>./main.c</code></td></tr>
+<tr><td><code>..</code></td><td>Parent directory</td><td><code>cd ..</code> → go up one level</td></tr>
+</tbody>
+</table></div>
+<ul class="bl">
+  <li>Absolute paths start with <code>/</code> and always work from anywhere.</li>
+  <li>Relative paths start from your current directory.</li>
+  <li><code>~</code>, <code>.</code>, and <code>..</code> are critical shortcuts used constantly.</li>
+</ul>
+</section>
+<div class="pdiv"><div class="pl"></div><div class="pt">&#128193;&nbsp; Part 2 &#8212; Navigation &amp; File Management</div><div class="pl r"></div></div>
+
+<!-- NAVIGATION OVERVIEW -->
+<div class="tw" style="margin-bottom:24px"><table>
+<thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>pwd</code></td><td>Show current directory</td></tr>
+<tr><td><code>ls</code></td><td>List files and folders</td></tr>
+<tr><td><code>cd</code></td><td>Change directory</td></tr>
+</tbody>
+</table></div>
+
+<!-- §7 PWD -->
+<div class="cmdcard" id="s7">
+  <div class="cmdcard-hd"><span class="cmd-badge">pwd</span><span class="cmd-desc">Print Working Directory — show where you are</span></div>
+  <div class="cmdcard-body">
+    <p>Displays the <strong>Current Working Directory (CWD)</strong>. Linux always tracks your current location. Most commands work relative to this location.</p>
+    <h3 class="sh">Syntax</h3>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">pwd</code></pre></div>
+    <h3 class="sh">Example</h3>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">pwd
+# Output: /home/satwik/Projects</code></pre></div>
+    <div class="cl ci"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t"><code>cd ~/zephyrproject &amp;&amp; pwd</code> — navigate to the Zephyr workspace and confirm you're inside it before running any build commands.</div></div></div>
+    <div class="cl ct"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Remember</div><div class="cl-t"><code>pwd</code> only <em>shows</em> your location. It never changes it. Use it to verify you're in the correct directory before deleting or overwriting files.</div></div></div>
+  </div>
+</div>
+
+<!-- §8 LS -->
+<div class="cmdcard" id="s8">
+  <div class="cmdcard-hd"><span class="cmd-badge">ls</span><span class="cmd-desc">List files and directories</span></div>
+  <div class="cmdcard-body">
+    <p>Lists the files and directories inside a directory.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">ls</code></pre></div>
+    <h3 class="sh">Useful Options</h3>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">ls -l      # detailed view: permissions, owner, size, date
+ls -a      # show hidden files (starting with .)
+ls -la     # detailed view + hidden files — most commonly used</code></pre></div>
+    <h3 class="sh">Understanding ls -l Output</h3>
+    <div class="tblk">-rw-r--r-- 1 satwik satwik 1234 Jun 1 main.c
+drwxr-xr-x 2 satwik satwik 4096 Jun 1 Projects/
+│ permissions │ owner │ size │ date │ name</div>
+    <div class="cl ci"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t"><code>cd ~/Projects/ESP32 &amp;&amp; ls</code> — verify which source files exist before starting to edit.</div></div></div>
+    <div class="cl ct"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Remember</div><div class="cl-t"><code>ls</code> shows directory contents but <em>never changes</em> your location. Hidden files (like <code>.git/</code>, <code>.bashrc</code>) only appear with <code>-a</code>.</div></div></div>
+  </div>
+</div>
+
+<!-- §9 CD -->
+<div class="cmdcard" id="s9">
+  <div class="cmdcard-hd"><span class="cmd-badge">cd</span><span class="cmd-desc">Change Directory</span></div>
+  <div class="cmdcard-body">
+    <p>Changes the current working directory. After using <code>cd</code>, all relative commands operate from the new location.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">cd Projects              # move into a directory (relative)
+cd /home/satwik/Documents  # absolute path
+cd                       # go to home directory
+cd ~                     # go to home directory (same as above)
+cd ..                    # go up one level (parent directory)
+cd -                     # return to the previous directory</code></pre></div>
+    <div class="cl ci"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t"><code>cd ~/Projects/STM32</code> — navigate directly to your STM32 project using the <code>~</code> shortcut for your home directory.</div></div></div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<!-- FILE MANAGEMENT OVERVIEW -->
+<div class="tw" style="margin-bottom:24px"><table>
+<thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>mkdir</code></td><td>Create directories</td></tr>
+<tr><td><code>rmdir</code></td><td>Remove empty directories</td></tr>
+<tr><td><code>touch</code></td><td>Create empty files</td></tr>
+<tr><td><code>cp</code></td><td>Copy files or directories</td></tr>
+<tr><td><code>mv</code></td><td>Move or rename</td></tr>
+<tr><td><code>rm</code></td><td>Delete files or directories</td></tr>
+</tbody>
+</table></div>
+
+<!-- 1.0 MKDIR -->
+<div class="cmdcard" id="s10">
+  <div class="cmdcard-hd"><span class="cmd-badge">mkdir</span><span class="cmd-desc">Make Directory</span></div>
+  <div class="cmdcard-body">
+    <p>Creates a new directory.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">mkdir STM32_Project          # create one directory
+mkdir -p Projects/ESP32/Blink  # create nested dirs (-p = parents)</code></pre></div>
+    <p>The <code>-p</code> flag creates all missing parent directories automatically — no error if they already exist.</p>
+    <div class="cl ci"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t"><code>mkdir Zephyr_Project</code> — create a new project folder before initializing it with West.</div></div></div>
+  </div>
+</div>
+
+<!-- 1.1 TOUCH + RMDIR -->
+<div class="cmdcard" id="s11">
+  <div class="cmdcard-hd"><span class="cmd-badge">touch</span><span class="cmd-desc">Create Empty File / Update Timestamp</span></div>
+  <div class="cmdcard-body">
+    <p>Creates an empty file. If the file already exists, it updates the file's last-modified timestamp.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">touch main.c                  # create one file
+touch main.c uart.c gpio.c    # create multiple files at once</code></pre></div>
+    <h3 class="sh">rmdir — Remove Empty Directory</h3>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">rmdir Test    # removes empty directory only</code></pre></div>
+    <div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Remember</div><div class="cl-t"><code>rmdir</code> fails if the directory contains any files. Use <code>rm -r</code> to remove a directory and all its contents.</div></div></div>
+  </div>
+</div>
+
+<!-- 1.2 CP -->
+<div class="cmdcard" id="s12">
+  <div class="cmdcard-hd"><span class="cmd-badge">cp</span><span class="cmd-desc">Copy files or directories</span></div>
+  <div class="cmdcard-body">
+    <p>Creates a duplicate of a file or directory. The original remains unchanged.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">cp main.c backup.c        # copy file with new name
+cp main.c Backup/         # copy file into directory
+cp -r Project Backup      # copy entire directory (-r = recursive)</code></pre></div>
+    <div class="cl ci"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t"><code>cp -r Firmware Firmware_Backup</code> — make a safety copy of working firmware before making experimental changes.</div></div></div>
+  </div>
+</div>
+
+<!-- 1.3 MV -->
+<div class="cmdcard" id="s13">
+  <div class="cmdcard-hd"><span class="cmd-badge">mv</span><span class="cmd-desc">Move or Rename files and directories</span></div>
+  <div class="cmdcard-body">
+    <p>Moves a file to a different location OR renames it. Unlike <code>cp</code>, <code>mv</code> removes the original from its starting location.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">mv main.c blink.c         # rename a file
+mv blink.c Source/        # move into a directory
+mv OldProject NewProject  # rename a directory</code></pre></div>
+    <div class="cl ct"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Remember</div><div class="cl-t"><code>mv</code> does not copy — it changes the file's name or location. The original no longer exists at the source path.</div></div></div>
+  </div>
+</div>
+
+<!-- 1.4 RM -->
+<div class="cmdcard" id="s14">
+  <div class="cmdcard-hd"><span class="cmd-badge">rm</span><span class="cmd-desc">Remove files and directories permanently</span></div>
+  <div class="cmdcard-body">
+    <p>Deletes files and directories. There is no recycle bin — deleted files are <strong>gone permanently</strong>.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">rm notes.txt       # delete a file
+rm -r Project      # delete directory and all contents (-r recursive)
+rm -rf Project     # force delete without confirmation prompts</code></pre></div>
+    <div class="cl ci"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t"><code>rm -r build</code> — removes the build directory to force a clean compilation from scratch. Useful when build artifacts are stale or corrupt.</div></div></div>
+    <div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Remember</div><div class="cl-t"><code>rm</code> permanently deletes files. They are <em>not</em> moved to a Trash folder. Double-check your path before pressing Enter.</div></div></div>
+  </div>
+</div>
+<div class="pdiv"><div class="pl"></div><div class="pt">&#128270;&nbsp; Part 3 &#8212; Viewing, Searching &amp; Disk Usage</div><div class="pl r"></div></div>
+
+<!-- VIEWING OVERVIEW -->
+<div class="tw" style="margin-bottom:24px"><table>
+<thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>cat</code></td><td>Display entire file contents</td></tr>
+<tr><td><code>less</code></td><td>Read large files page by page</td></tr>
+<tr><td><code>head</code></td><td>Show the beginning of a file</td></tr>
+<tr><td><code>tail</code></td><td>Show the end of a file</td></tr>
+</tbody>
+</table></div>
+
+<!-- 1.5 CAT -->
+<div class="cmdcard" id="s15">
+  <div class="cmdcard-hd"><span class="cmd-badge">cat</span><span class="cmd-desc">Display complete file contents</span></div>
+  <div class="cmdcard-body">
+    <p><code>cat</code> prints the entire contents of a file directly to the terminal. Best for small files.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">cat README.md               # show one file
+cat file1.txt file2.txt     # show multiple files in sequence</code></pre></div>
+    <div class="cl ci"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t"><code>cat prj.conf</code> — quickly view the Zephyr project configuration without opening an editor.</div></div></div>
+    <div class="cl ct"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Remember</div><div class="cl-t">Avoid using <code>cat</code> for very large files — everything prints at once and scrolls off the screen. Use <code>less</code> instead.</div></div></div>
+  </div>
+</div>
+
+<!-- 1.6 LESS -->
+<div class="cmdcard" id="s16">
+  <div class="cmdcard-hd"><span class="cmd-badge">less</span><span class="cmd-desc">Read files page by page</span></div>
+  <div class="cmdcard-body">
+    <p>Opens a file in a scrollable viewer. Essential for reading long log files and build outputs.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">less build.log</code></pre></div>
+    <h3 class="sh">Navigation Keys Inside less</h3>
+    <div class="tw"><table>
+    <thead><tr><th>Key</th><th>Action</th></tr></thead>
+    <tbody>
+    <tr><td><code>↑ / ↓</code></td><td>Scroll up / down one line</td></tr>
+    <tr><td><code>Space</code></td><td>Scroll down one page</td></tr>
+    <tr><td><code>b</code></td><td>Scroll up one page</td></tr>
+    <tr><td><code>/text</code></td><td>Search for text forward</td></tr>
+    <tr><td><code>q</code></td><td>Quit</td></tr>
+    </tbody>
+    </table></div>
+    <div class="cl ci"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t"><code>less firmware.log</code> — comfortably navigate long firmware build logs without everything scrolling by at once.</div></div></div>
+  </div>
+</div>
+
+<!-- 1.7 HEAD -->
+<div class="cmdcard" id="s17">
+  <div class="cmdcard-hd"><span class="cmd-badge">head</span><span class="cmd-desc">Show the beginning of a file</span></div>
+  <div class="cmdcard-body">
+    <p>Displays the first 10 lines of a file by default. Use <code>-n</code> to specify a different count.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">head main.c           # show first 10 lines
+head -n 20 main.c     # show first 20 lines</code></pre></div>
+    <div class="cl ci"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t"><code>head main.c</code> — quickly inspect the license header or includes at the top of a source file.</div></div></div>
+  </div>
+</div>
+
+<!-- 1.8 TAIL -->
+<div class="cmdcard" id="s18">
+  <div class="cmdcard-hd"><span class="cmd-badge">tail</span><span class="cmd-desc">Show the end of a file</span></div>
+  <div class="cmdcard-body">
+    <p>Displays the last 10 lines of a file. The <code>-f</code> flag <strong>follows</strong> the file in real time as new lines are added — perfect for live log monitoring.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">tail build.log           # last 10 lines
+tail -n 50 build.log     # last 50 lines
+tail -f firmware.log     # follow live — stop with Ctrl+C</code></pre></div>
+    <div class="cl ci"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t"><code>tail -f firmware.log</code> — watch firmware UART output in real time as your embedded device runs.</div></div></div>
+    <div class="cl ct"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Remember</div><div class="cl-t"><code>tail -f</code> is one of the most commonly used embedded debugging tools — it streams log output continuously. Press <strong>Ctrl+C</strong> to stop.</div></div></div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<!-- SEARCH OVERVIEW -->
+<div class="tw" style="margin-bottom:24px"><table>
+<thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>find</code></td><td>Find files and directories</td></tr>
+<tr><td><code>grep</code></td><td>Search text inside files</td></tr>
+<tr><td><code>rg</code></td><td>Fast recursive text search (Ripgrep)</td></tr>
+<tr><td><code>locate</code></td><td>Find files using index database</td></tr>
+</tbody>
+</table></div>
+
+<!-- 1.9 FIND -->
+<div class="cmdcard" id="s19">
+  <div class="cmdcard-hd"><span class="cmd-badge">find</span><span class="cmd-desc">Search for files and directories</span></div>
+  <div class="cmdcard-body">
+    <p><code>find</code> searches for files and directories based on name, type, or other attributes.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">find . -name "main.c"      # find file named main.c
+find . -name "*.c"         # find all C source files
+find . -type d             # find directories only
+find . -name "*.conf"      # find all config files</code></pre></div>
+    <p>The <code>.</code> means start searching from the current directory. You can replace it with any path.</p>
+    <div class="cl ci"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t"><code>find . -name "*.conf"</code> — locate all Zephyr <code>prj.conf</code> and KConfig files across a large project.</div></div></div>
+  </div>
+</div>
+
+<!-- 2.0 GREP -->
+<div class="cmdcard" id="s20">
+  <div class="cmdcard-hd"><span class="cmd-badge">grep</span><span class="cmd-desc">Search for text inside files</span></div>
+  <div class="cmdcard-body">
+    <p><code>grep</code> searches for a pattern inside file contents. Unlike <code>find</code>, which finds files, <code>grep</code> finds text inside files.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">grep "main" main.c          # search one file
+grep -rn "TODO" .           # search all files recursively with line numbers
+grep -rn "ERROR" logs/      # find error messages in log directory</code></pre></div>
+    <h3 class="sh">Key Flags</h3>
+    <div class="tw"><table>
+    <thead><tr><th>Flag</th><th>Effect</th></tr></thead>
+    <tbody>
+    <tr><td><code>-r</code></td><td>Search recursively through all subdirectories</td></tr>
+    <tr><td><code>-n</code></td><td>Show line numbers in results</td></tr>
+    <tr><td><code>-i</code></td><td>Case-insensitive search</td></tr>
+    <tr><td><code>-l</code></td><td>Show only filenames, not matching lines</td></tr>
+    </tbody>
+    </table></div>
+    <div class="cl ci"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t"><code>grep -rn "ERROR" logs/</code> — find all error messages across all log files, with exact line numbers for fast debugging.</div></div></div>
+  </div>
+</div>
+
+<!-- 2.1 RG -->
+<div class="cmdcard" id="s21">
+  <div class="cmdcard-hd"><span class="cmd-badge">rg</span><span class="cmd-desc">Ripgrep — faster alternative to grep</span></div>
+  <div class="cmdcard-body">
+    <p>Ripgrep (<code>rg</code>) is a modern, extremely fast search tool designed for source code. It searches recursively <em>by default</em> and respects <code>.gitignore</code>.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">rg "UART_Init"             # search all files for UART_Init
+rg -n TODO                 # search with line numbers
+rg "SystemClock_Config"    # find a function across a large project</code></pre></div>
+    <div class="cl ci"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t"><code>rg "SystemClock_Config"</code> — instantly find where the STM32 system clock is configured across an entire CubeIDE project.</div></div></div>
+    <div class="cl ct"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Remember</div><div class="cl-t"><code>rg</code> searches recursively by default — no need for <code>-r</code>. It also automatically skips <code>build/</code> and <code>.git/</code> directories (via <code>.gitignore</code>), so results are always relevant.</div></div></div>
+  </div>
+</div>
+
+<!-- 2.2 LOCATE -->
+<div class="cmdcard" id="s22">
+  <div class="cmdcard-hd"><span class="cmd-badge">locate</span><span class="cmd-desc">Find files using a pre-built database</span></div>
+  <div class="cmdcard-body">
+    <p><code>locate</code> is extremely fast because it searches a pre-built database rather than scanning the filesystem in real time.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">locate main.c        # find main.c anywhere on the system
+sudo updatedb        # update the database (needed for recent files)</code></pre></div>
+    <div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Remember</div><div class="cl-t"><code>locate</code> may not find recently created files until you run <code>sudo updatedb</code>. For newly created files, use <code>find</code> instead.</div></div></div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<!-- DISK USAGE OVERVIEW -->
+<div class="tw" style="margin-bottom:24px"><table>
+<thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>du</code></td><td>Size of files and directories</td></tr>
+<tr><td><code>df</code></td><td>Free space on the entire disk</td></tr>
+</tbody>
+</table></div>
+
+<!-- 2.3 DU -->
+<div class="cmdcard" id="s23">
+  <div class="cmdcard-hd"><span class="cmd-badge">du</span><span class="cmd-desc">Disk Usage — size of files and folders</span></div>
+  <div class="cmdcard-body">
+    <p>Shows how much disk space files and directories consume.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">du -sh .                    # size of current directory
+du -sh *                    # size of every item here
+du -sh ~/zephyrproject      # size of Zephyr workspace</code></pre></div>
+    <p>The <code>-s</code> flag gives a summary total (not every subfolder). The <code>-h</code> flag shows human-readable sizes (MB, GB).</p>
+    <div class="cl ci"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t"><code>du -sh ~/zephyrproject</code> — check how much disk space your Zephyr SDK and workspace consume before installing another SDK.</div></div></div>
+  </div>
+</div>
+
+<!-- 2.4 DF -->
+<div class="cmdcard" id="s24">
+  <div class="cmdcard-hd"><span class="cmd-badge">df</span><span class="cmd-desc">Disk Free — available space on the entire disk</span></div>
+  <div class="cmdcard-body">
+    <p>Shows total, used, and available space for each mounted filesystem.</p>
+    <div class="cblk"><div class="cbar"><span class="clang">bash</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">df -h    # human-readable disk space for all filesystems</code></pre></div>
+    <h3 class="sh">Example Output</h3>
+    <div class="tblk">Filesystem    Size   Used  Avail  Use%  Mounted on
+/dev/sda1     512G   280G   232G   55%   /</div>
+    <div class="tw"><table>
+    <thead><tr><th>Column</th><th>Meaning</th></tr></thead>
+    <tbody>
+    <tr><td>Size</td><td>Total storage on the partition</td></tr>
+    <tr><td>Used</td><td>Space currently in use</td></tr>
+    <tr><td>Avail</td><td>Free space remaining</td></tr>
+    <tr><td>Use%</td><td>Percentage of total space used</td></tr>
+    </tbody>
+    </table></div>
+    <div class="cl ci"><span class="cl-ic">&#127981;</span><div class="cl-b"><div class="cl-h">Embedded Example</div><div class="cl-t">Run <code>df -h</code> before installing a new SDK (Zephyr, ESP-IDF, nRF Connect). SDKs can consume 10–30 GB. Verify you have enough free space first.</div></div></div>
+    <div class="cl ct"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">du vs df</div><div class="cl-t"><code>du</code> measures how much space a specific <em>folder or file</em> uses. <code>df</code> shows how much free space is left on the entire <em>disk</em>. Use both together.</div></div></div>
+  </div>
+</div>
+
+<!-- FINAL SUMMARY -->
+<div class="sbox">
+  <div class="sbox-h">&#128640; Complete Command Reference</div>
+  <ul class="slist">
+    <li><strong>pwd</strong> — print current directory path.</li>
+    <li><strong>ls / ls -la</strong> — list files including hidden.</li>
+    <li><strong>cd</strong> — change directory; <code>cd ~</code>, <code>cd ..</code>, <code>cd -</code> are key shortcuts.</li>
+    <li><strong>mkdir -p</strong> — create nested directories in one command.</li>
+    <li><strong>touch</strong> — create empty files; <strong>rmdir</strong> — remove empty directories.</li>
+    <li><strong>cp -r</strong> — copy directory recursively; <strong>mv</strong> — move or rename.</li>
+    <li><strong>rm -rf</strong> — force-delete a directory permanently (no undo).</li>
+    <li><strong>cat</strong> — display small files; <strong>less</strong> — scroll through large files.</li>
+    <li><strong>head / tail</strong> — first or last N lines; <code>tail -f</code> for live log streaming.</li>
+    <li><strong>find</strong> — search for files; <strong>grep / rg</strong> — search inside files.</li>
+    <li><strong>du -sh</strong> — folder size; <strong>df -h</strong> — total disk space remaining.</li>
+  </ul>
+</div>
+</div><!-- end .ca -->
+<div class="foot"><p>Module 0.4 &#8212; Linux Command Line for Embedded Systems &#183; Embedded Systems Foundations</p></div>
+</main></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script>
+(function(){
+  const pb=document.getElementById('pgbar');
+  window.addEventListener('scroll',()=>{const e=document.documentElement;pb.style.width=Math.min(100,e.scrollTop/(e.scrollHeight-e.clientHeight)*100)+'%';},{passive:true});
+  window.toggleSB=function(){document.getElementById('sb').classList.toggle('open');document.getElementById('ov').classList.toggle('show');};
+  window.filterTOC=function(v){const q=v.toLowerCase();document.querySelectorAll('#toc-list a.ta').forEach(a=>{a.style.display=a.textContent.toLowerCase().includes(q)?'':'none';});};
+  document.getElementById('tocSearch').addEventListener('input',function(){filterTOC(this.value);});
+  // IntersectionObserver for both section.ds and .cmdcard
+  const allSections=[...document.querySelectorAll('section.ds[id], .cmdcard[id]')];
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      const id=e.target.id;
+      const a=document.querySelector('#toc-list a[href="#'+id+'"]');
+      if(a&&e.isIntersecting){document.querySelectorAll('#toc-list a.active').forEach(x=>x.classList.remove('active'));a.classList.add('active');}
+    });
+  },{rootMargin:'-8% 0px -82% 0px'});
+  allSections.forEach(s=>io.observe(s));
+  window.copyCode=function(btn){
+    const pre=btn.closest('.cblk').querySelector('pre code');
+    if(!pre)return;
+    navigator.clipboard.writeText(pre.innerText).then(()=>{
+      const o=btn.textContent;btn.textContent='Copied!';
+      btn.style.cssText='background:rgba(249,115,22,.22);border-color:#F97316;color:#F97316';
+      setTimeout(()=>{btn.textContent=o;btn.style.cssText='';},1800);
+    });
+  };
+  document.querySelectorAll('#toc-list a.ta').forEach(a=>a.addEventListener('click',()=>{document.getElementById('sb').classList.remove('open');document.getElementById('ov').classList.remove('show');}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+pageYOffset-70,behavior:'smooth'});}}));
+})();
+</script>
+</body>
+</html>

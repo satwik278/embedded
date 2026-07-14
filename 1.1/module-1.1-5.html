@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Chapter 5: Pointers & Dynamic Memory — C Programming for Embedded Systems. The most important chapter in C: addresses, pointer arithmetic, function pointers, malloc/free, and memory-mapped I/O.">
+<title>Chapter 5 — Pointers &amp; Dynamic Memory | C for Embedded Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+<style>
+:root{
+  --deep:#07101E;--dark:#0C1828;--mid:#192A3D;--page:#F1F5FA;--card:#FFFFFF;
+  --ch:#F43F5E;--chA:rgba(244,63,94,.10);--chAb:rgba(244,63,94,.28);
+  --cyan:#00C6FF;--cA:rgba(0,198,255,.10);--cAb:rgba(0,198,255,.22);
+  --amber:#F59E0B;--aA:rgba(245,158,11,.10);--aAb:rgba(245,158,11,.25);
+  --green:#10B981;--gA:rgba(16,185,129,.10);--gAb:rgba(16,185,129,.25);
+  --red:#EF4444;--rA:rgba(239,68,68,.08);
+  --purple:#8B5CF6;--pA:rgba(139,92,246,.12);--pAb:rgba(139,92,246,.25);
+  --teal:#06B6D4;--teA:rgba(6,182,212,.10);
+  --t1:#111827;--t2:#374151;--t3:#6B7280;--t4:#9CA3AF;
+  --br:#E5E7EB;--br2:#F3F4F6;
+  --ff:'Space Grotesk',system-ui,sans-serif;
+  --fb:'Inter',system-ui,sans-serif;
+  --fm:'JetBrains Mono','Fira Code',monospace;
+  --sw:280px;--r:12px;--rs:8px;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shm:0 4px 16px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.04);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--fb);background:var(--page);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+#pgbar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--ch),var(--purple));z-index:2000;box-shadow:0 0 8px rgba(244,63,94,.55);transition:width .1s linear}
+.tnav{position:fixed;top:0;left:0;right:0;height:52px;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;padding:0 20px;z-index:1000;gap:10px}
+.tnav-brand{font-family:var(--ff);font-size:14px;font-weight:700;color:var(--ch);letter-spacing:.03em;white-space:nowrap;flex-shrink:0}
+.tnav-sep{color:rgba(255,255,255,.18);font-size:12px;flex-shrink:0}
+.tnav-page{font-size:12px;color:rgba(255,255,255,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnav-sp{flex:1}
+.tnav-sbox{position:relative;flex-shrink:0}
+.tnav-si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.22);font-size:12px;pointer-events:none}
+.tnav-s{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:6px;color:rgba(255,255,255,.8);font-size:12.5px;font-family:var(--fb);padding:5px 10px 5px 30px;outline:none;width:180px;transition:border-color .2s}
+.tnav-s::placeholder{color:rgba(255,255,255,.22)}
+.tnav-s:focus{border-color:var(--ch);background:rgba(244,63,94,.05)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:rgba(255,255,255,.55);font-size:15px;padding:5px 8px;cursor:pointer;flex-shrink:0;line-height:1}
+.burger:hover{background:rgba(255,255,255,.07);color:#fff}
+.wrap{display:flex;padding-top:52px;min-height:100vh}
+.sb{position:fixed;top:52px;left:0;bottom:0;width:var(--sw);background:var(--dark);overflow-y:auto;overflow-x:hidden;z-index:900;border-right:1px solid rgba(255,255,255,.04);transition:transform .3s cubic-bezier(.25,.46,.45,.94);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.07) transparent}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.07)}
+.sbi{padding:14px 0 80px}
+.tg{margin-bottom:2px}
+.tgl{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.18);padding:14px 16px 4px;display:block}
+.ta{display:flex;align-items:center;gap:7px;padding:6px 16px;font-size:12px;color:rgba(255,255,255,.42);text-decoration:none;border-left:2px solid transparent;transition:color .15s,background .15s,border-color .15s;line-height:1.35}
+.ta:hover{color:rgba(255,255,255,.75);background:rgba(255,255,255,.04)}
+.ta.active{color:var(--ch);border-left-color:var(--ch);background:rgba(244,63,94,.06)}
+.tn{font-size:9px;font-weight:800;font-family:var(--fm);color:rgba(255,255,255,.15);min-width:22px;flex-shrink:0}
+.ta.active .tn{color:rgba(244,63,94,.55)}
+.tt{line-height:1.35}
+.ov{display:none;position:fixed;inset:52px 0 0 0;background:rgba(7,16,30,.75);z-index:850;backdrop-filter:blur(2px)}
+.ov.show{display:block}
+.main{margin-left:var(--sw);flex:1;min-width:0}
+.hero{background:var(--deep);position:relative;overflow:hidden;padding:72px 72px 66px}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-c{position:relative}
+.htags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.htag{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ht-ch{background:var(--chA);color:var(--ch);border:1px solid var(--chAb)}
+.ht-bg{background:var(--aA);color:#F59E0B;border:1px solid var(--aAb)}
+.ht-cl{background:var(--cA);color:var(--cyan);border:1px solid var(--cAb)}
+.ht-star{background:var(--pA);color:var(--purple);border:1px solid var(--pAb)}
+.hero-h1{font-family:var(--ff);font-size:clamp(1.9rem,4vw,3.1rem);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.03em;margin-bottom:13px}
+.hero-h1 em{color:var(--ch);font-style:normal}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.42);max-width:520px;margin-bottom:34px;line-height:1.65}
+.hero-obj{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:20px 24px;max-width:660px}
+.obj-lbl{font-family:var(--ff);font-size:10.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase;margin-bottom:12px}
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 22px}
+.obj-i{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.4}
+.obj-arr{color:var(--ch);flex-shrink:0;font-weight:700;margin-top:1px}
+.ca{padding:54px 72px 70px;max-width:980px}
+.ds{margin-bottom:60px;scroll-margin-top:70px}
+.dsh{margin-bottom:22px}
+.dsey{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--ch);letter-spacing:.10em;text-transform:uppercase;margin-bottom:7px}
+.eyn{background:var(--ch);color:#fff;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:900}
+.dsh2{font-family:var(--ff);font-size:1.8rem;font-weight:800;color:var(--t1);line-height:1.15;letter-spacing:-.02em}
+h3.sh{font-family:var(--ff);font-size:1.1rem;font-weight:700;color:var(--t1);margin:24px 0 10px}
+p{font-size:15px;color:var(--t2);margin-bottom:13px;line-height:1.72}
+strong{color:var(--t1);font-weight:600}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);margin:32px 0}
+.cl{display:flex;gap:13px;padding:14px 17px;border-radius:var(--rs);margin:16px 0;border:1px solid;border-left-width:3px}
+.cl-ic{flex-shrink:0;font-size:16px;margin-top:1px}
+.cl-b{flex:1}
+.cl-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.cl-t{font-size:13.5px;line-height:1.6;color:var(--t2)}
+.ci{background:var(--chA);border-color:var(--chAb);border-left-color:var(--ch)}.ci .cl-h{color:#BE123C}
+.ct{background:var(--gA);border-color:var(--gAb);border-left-color:var(--green)}.ct .cl-h{color:#059669}
+.cw{background:var(--aA);border-color:rgba(245,158,11,.20);border-left-color:var(--amber)}.cw .cl-h{color:#B45309}
+.cd{background:var(--rA);border-color:rgba(239,68,68,.15);border-left-color:var(--red)}.cd .cl-h{color:#DC2626}
+.cp{background:var(--pA);border-color:var(--pAb);border-left-color:var(--purple)}.cp .cl-h{color:#7C3AED}
+.cblk{position:relative;margin:16px 0;border-radius:var(--rs);overflow:hidden;box-shadow:var(--shm)}
+.cbar{background:#18273D;padding:8px 13px;display:flex;align-items:center;justify-content:space-between}
+.clang{font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:rgba(255,255,255,.28);font-family:var(--fm)}
+.cpbtn{font-size:11px;font-family:var(--fb);font-weight:600;padding:3px 9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:4px;color:rgba(255,255,255,.38);cursor:pointer;transition:all .2s}
+.cpbtn:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+pre[class*="language-"]{margin:0!important;border-radius:0!important;font-size:13px!important;line-height:1.7!important;background:#101C2D!important;padding:16px 18px!important}
+code[class*="language-"]{font-family:var(--fm)!important}
+code:not([class]){font-family:var(--fm);font-size:.83em;background:#FFF1F2;color:#9F1239;padding:1.5px 6px;border-radius:4px;font-weight:500}
+.owrap{margin:10px 0 16px;border-radius:var(--rs);overflow:hidden;border:1px solid var(--br)}
+.olbl{background:var(--br2);padding:5px 13px;font-size:9.5px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--br)}
+.obody{background:#fff;padding:12px 15px;font-family:var(--fm);font-size:13px;color:var(--t2);white-space:pre;overflow-x:auto;line-height:1.65}
+.tw{overflow-x:auto;margin:16px 0;border-radius:var(--rs);box-shadow:var(--shm);border:1px solid var(--br)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
+thead tr{background:var(--dark)}
+th{padding:10px 15px;text-align:left;font-family:var(--ff);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65);white-space:nowrap}
+td{padding:10px 15px;color:var(--t2);border-bottom:1px solid var(--br2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#FAFAFA}
+td code{font-size:.80em}
+.yes{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}
+.hi{background:rgba(244,63,94,.05)!important}
+.diag{background:#fff;border:1px solid var(--br);border-radius:var(--r);padding:26px 22px 18px;margin:20px 0;box-shadow:var(--shm);overflow-x:auto}
+.diag-cap{text-align:center;font-size:11.5px;color:var(--t4);margin-top:12px;font-style:italic}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:13px;margin:18px 0}
+.fcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:18px;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.fcard:hover{transform:translateY(-2px);box-shadow:var(--shm)}
+.ficon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:17px}
+.fic{background:var(--chA)}.fig{background:var(--gA)}.fia{background:var(--aA)}.fip{background:var(--pA)}.fir{background:var(--rA)}.fit{background:var(--teA)}
+.fcard h4{font-family:var(--ff);font-size:13.5px;font-weight:700;margin-bottom:4px}
+.fcard p{font-size:12.5px;color:var(--t3);margin:0;line-height:1.5}
+.gbg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:13px 0}
+.gbb{border-radius:var(--rs);overflow:hidden}
+.gb-lbl{padding:6px 13px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.bad-l{background:rgba(239,68,68,.08);color:#DC2626}.gd-l{background:rgba(16,185,129,.08);color:#059669}
+.gb-code{font-family:var(--fm);font-size:12.5px;padding:11px 13px;background:#fff;border:1px solid var(--br);border-top:none;color:var(--t1);white-space:pre-wrap;border-radius:0 0 var(--rs) var(--rs);line-height:1.55}
+.bad-c{border-left:3px solid var(--red)}.gd-c{border-left:3px solid var(--green)}
+.sbox{background:var(--dark);border-radius:var(--r);padding:26px 30px;margin:26px 0;position:relative}
+.sbox::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(90deg,var(--ch),var(--purple))}
+.sbox-h{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--ch);margin-bottom:14px}
+.slist{list-style:none}
+.slist li{font-size:13.5px;color:rgba(255,255,255,.62);padding:6.5px 0 6.5px 20px;position:relative;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.5}
+.slist li:last-child{border-bottom:none}
+.slist li::before{content:"✓";position:absolute;left:0;color:var(--ch);font-weight:800;font-size:11px;top:9px}
+.faq{background:#fff;border:1px solid var(--br);border-radius:var(--rs);margin-bottom:8px;overflow:hidden}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:13px 17px;cursor:pointer;user-select:none;font-family:var(--ff);font-size:14px;font-weight:600;color:var(--t1);transition:background .15s}
+.faq-q:hover{background:var(--br2)}
+.faq-v{color:var(--t4);transition:transform .3s;flex-shrink:0;font-size:11px}
+.faq.open .faq-v{transform:rotate(180deg);color:var(--ch)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq.open .faq-a{max-height:700px}
+.faq-ai{padding:12px 17px 15px;border-top:1px solid var(--br2);font-size:14px;color:var(--t2);line-height:1.65}
+.iqc{background:#fff;border:1px solid var(--br);border-radius:var(--rs);margin-bottom:9px}
+.iq-qr{display:flex;align-items:flex-start;gap:9px;padding:13px 17px 0}
+.iq-b{background:var(--ch);color:#fff;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:4px;flex-shrink:0;margin-top:2px;font-family:var(--fm)}
+.iq-q{font-size:14px;font-weight:600;color:var(--t1);line-height:1.45;padding-bottom:9px}
+.iq-a{padding:9px 17px 13px;border-top:1px solid var(--br2);font-size:13.5px;color:var(--t2);line-height:1.62}
+.iq-a ul{margin-top:5px;list-style:none;padding:0}
+.iq-a ul li{padding:3px 0 3px 16px;position:relative}
+.iq-a ul li::before{content:"→";position:absolute;left:0;color:var(--ch);font-weight:700}
+.pbox{background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;margin-bottom:13px;box-shadow:var(--sh)}
+.px-h{padding:10px 17px;background:var(--br2);font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--br)}
+.pxl{list-style:none;padding:8px 0;counter-reset:pq}
+.pxl li{counter-increment:pq;padding:6.5px 17px 6.5px 42px;position:relative;font-size:13.5px;color:var(--t2);border-bottom:1px solid var(--br2);line-height:1.5}
+.pxl li:last-child{border-bottom:none}
+.pxl li::before{content:counter(pq)".";position:absolute;left:17px;font-weight:700;color:var(--ch);font-family:var(--ff)}
+.mbox{background:linear-gradient(135deg,#4C0519 0%,#1E1B4B 60%,#0D1928 100%);border:1px solid rgba(244,63,94,.3);border-radius:var(--r);padding:26px;margin:18px 0;text-align:center}
+.mltrs{font-family:var(--ff);font-size:2rem;font-weight:800;color:var(--ch);letter-spacing:.14em;margin-bottom:16px;text-shadow:0 0 30px rgba(244,63,94,.45)}
+.mgrid{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:15px}
+.mitm{text-align:center}
+.ml{font-size:1.1rem;font-weight:800;color:#fff;display:block}
+.mw{font-size:9px;color:rgba(255,255,255,.32);font-family:var(--fm);display:block;margin-top:1px}
+.mph{font-style:italic;color:rgba(255,255,255,.38);font-size:13.5px}
+.nxbox{background:linear-gradient(135deg,#0B1929 0%,#1A2A40 100%);border:1px solid rgba(244,63,94,.14);border-radius:var(--r);padding:30px;margin:22px 0}
+.nx-h{font-family:var(--ff);font-size:16px;font-weight:800;color:#fff;margin-bottom:5px;display:flex;align-items:center;gap:9px}
+.nx-s{font-size:12.5px;color:rgba(255,255,255,.38);margin-bottom:18px}
+.nxtps{display:flex;flex-wrap:wrap;gap:7px}
+.nxpill{background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.17);border-radius:20px;padding:4.5px 12px;font-size:12px;color:rgba(255,255,255,.58)}
+.chnav{display:flex;gap:13px;padding:30px 72px 44px;border-top:1px solid var(--br)}
+.chn{display:flex;align-items:center;gap:11px;padding:14px 20px;border:1px solid var(--br);border-radius:var(--rs);text-decoration:none;background:#fff;transition:border-color .2s,box-shadow .2s;box-shadow:var(--sh)}
+.chn-nxt{margin-left:auto;text-align:right}
+.chn:hover{border-color:var(--ch);box-shadow:0 0 0 3px rgba(244,63,94,.08)}
+.chn-dir{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t4);margin-bottom:2px}
+.chn-t{font-family:var(--ff);font-size:13.5px;font-weight:700;color:var(--t1)}
+.chn-ar{font-size:18px;color:var(--t4);transition:color .2s;flex-shrink:0}
+.chn:hover .chn-ar{color:var(--ch)}
+/* Pointer memory diagram boxes */
+.pmem{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0}
+.pmbox{flex:1;min-width:200px;background:#fff;border:1.5px solid var(--br);border-radius:var(--rs);overflow:hidden;box-shadow:var(--sh)}
+.pmbox.acc{border-color:var(--chAb)}
+.pmh{padding:9px 14px;font-family:var(--ff);font-size:11.5px;font-weight:700;background:var(--br2);border-bottom:1px solid var(--br)}
+.pmh.acc{background:var(--chA);color:#BE123C}
+.pmrow{display:flex;justify-content:space-between;padding:9px 14px;font-family:var(--fm);font-size:12.5px;border-bottom:1px solid var(--br2)}
+.pmrow:last-child{border-bottom:none}
+.pmrow .k{color:var(--t3)}
+.pmrow .v{color:var(--t1);font-weight:700}
+.pmrow .v.acc{color:var(--ch)}
+/* bit / pointer arith viz reused style */
+.bitviz{background:#0C1828;border-radius:var(--rs);padding:16px 18px;margin:14px 0;font-family:var(--fm)}
+.bv-row{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.bv-row:last-child{margin-bottom:0}
+.bv-lbl{font-size:11px;color:rgba(255,255,255,.35);min-width:62px;text-align:right}
+.br-lbl{font-size:11.5px;color:rgba(255,255,255,.45);padding-left:6px}
+.bv-divider{height:1px;background:rgba(255,255,255,.07);margin:8px 0}
+/* Inline compare */
+.ic-wrap{display:flex;gap:12px;flex-wrap:wrap;margin:13px 0}
+.ic-box{flex:1;min-width:180px;background:#fff;border:1px solid var(--br);border-radius:var(--rs);overflow:hidden;box-shadow:var(--sh)}
+.ic-hd{padding:8px 14px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.ic-hd-r{background:var(--chA);color:#BE123C}
+.ic-hd-g{background:var(--gA);color:#059669}
+.ic-hd-a{background:var(--aA);color:#B45309}
+.ic-hd-p{background:var(--pA);color:#7C3AED}
+.ic-body{padding:11px 14px;font-family:var(--fm);font-size:12.5px;color:var(--t1);line-height:1.55}
+/* Rgrid */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}
+.rcard{background:#fff;border:1px solid var(--br);border-radius:var(--rs);padding:13px 15px;display:flex;gap:11px;box-shadow:var(--sh)}
+.rnb{width:24px;height:24px;border-radius:50%;background:var(--dark);color:var(--ch);display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:11.5px;font-weight:800;flex-shrink:0}
+.rb h5{font-size:12.5px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.rb p{font-size:11.5px;color:var(--t3);margin:0;line-height:1.4}
+/* Cheat sheet */
+.cheat{border-radius:var(--rs);overflow:hidden;margin:14px 0;box-shadow:var(--shm);border:1px solid var(--br)}
+.cheat table{width:100%}
+.cheat td:first-child{font-family:var(--fm);color:var(--ch);font-weight:700;font-size:13px;white-space:nowrap}
+ul.bl{list-style:none;padding:0;margin:10px 0}
+ul.bl li{font-size:14.5px;color:var(--t2);padding:4.5px 0 4.5px 18px;position:relative;line-height:1.6}
+ul.bl li::before{content:"–";position:absolute;left:0;color:var(--ch);font-weight:700}
+@media(max-width:1100px){.sb{transform:translateX(-100%)}.sb.open{transform:translateX(0)}.main{margin-left:0}.burger{display:block}.hero{padding:58px 36px 54px}.ca{padding:46px 36px 62px}.chnav{padding:26px 36px 40px}}
+@media(max-width:680px){.hero{padding:44px 20px 40px}.ca{padding:34px 20px 50px}.chnav{padding:22px 20px 34px;flex-direction:column}.chn-nxt{margin-left:0;text-align:left}.gbg,.rgrid,.pmem{grid-template-columns:1fr;flex-direction:column}.obj-grid{grid-template-columns:1fr}.tnav-page,.tnav-sbox{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head><body>
+<div id="pgbar"></div>
+<nav class="tnav">
+  <span class="tnav-brand">C for Embedded Systems</span>
+  <span class="tnav-sep">/</span>
+  <span class="tnav-page">Chapter 5 &#8212; Pointers &amp; Dynamic Memory</span>
+  <div class="tnav-sp"></div>
+  <div class="tnav-sbox">
+    <span class="tnav-si">&#128269;</span>
+    <input class="tnav-s" id="tocSearch" type="text" placeholder="Search sections&#8230;" oninput="filterTOC(this.value)">
+  </div>
+  <button class="burger" onclick="toggleSB()" aria-label="Toggle menu">&#9776;</button>
+</nav>
+<div class="ov" id="ov" onclick="toggleSB()"></div>
+<div class="wrap">
+<aside class="sb" id="sb">
+<div class="sbi" id="toc-list">
+  <div class="tg"><span class="tgl">Foundations</span>
+    <a class="ta active" href="#s1"><span class="tn">1</span><span class="tt">Why Pointers Exist</span></a>
+    <a class="ta" href="#s2"><span class="tn">2</span><span class="tt">Memory &amp; Addresses</span></a>
+    <a class="ta" href="#s3"><span class="tn">3</span><span class="tt">What is a Pointer?</span></a>
+    <a class="ta" href="#s4"><span class="tn">4</span><span class="tt">Declaration &amp; Initialization</span></a>
+  </div>
+  <div class="tg"><span class="tgl">& and * Operators</span>
+    <a class="ta" href="#s5"><span class="tn">5</span><span class="tt">Address-of Operator (&amp;)</span></a>
+    <a class="ta" href="#s6"><span class="tn">6</span><span class="tt">Dereference Operator (*)</span></a>
+    <a class="ta" href="#s7"><span class="tn">7</span><span class="tt">Memory Diagrams &amp; Walkthrough</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Arithmetic &amp; Arrays</span>
+    <a class="ta" href="#s8"><span class="tn">8</span><span class="tt">Pointer Arithmetic</span></a>
+    <a class="ta" href="#s9"><span class="tn">9</span><span class="tt">Pointers &amp; Arrays</span></a>
+    <a class="ta" href="#s10"><span class="tn">10</span><span class="tt">Array Name &amp; Traversal</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Pointers &amp; Functions</span>
+    <a class="ta" href="#s11"><span class="tn">11</span><span class="tt">Pointers as Parameters</span></a>
+    <a class="ta" href="#s12"><span class="tn">12</span><span class="tt">Returning Pointers</span></a>
+    <a class="ta" href="#s13"><span class="tn">13</span><span class="tt">Pointer to Pointer</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Types &amp; Safety</span>
+    <a class="ta" href="#s14"><span class="tn">14</span><span class="tt">const with Pointers</span></a>
+    <a class="ta" href="#s15"><span class="tn">15</span><span class="tt">Void Pointer</span></a>
+    <a class="ta" href="#s16"><span class="tn">16</span><span class="tt">NULL, Wild &amp; Dangling</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Dynamic Memory</span>
+    <a class="ta" href="#s17"><span class="tn">17</span><span class="tt">Heap vs Stack</span></a>
+    <a class="ta" href="#s18"><span class="tn">18</span><span class="tt">malloc()</span></a>
+    <a class="ta" href="#s19"><span class="tn">19</span><span class="tt">calloc()</span></a>
+    <a class="ta" href="#s20"><span class="tn">20</span><span class="tt">realloc()</span></a>
+    <a class="ta" href="#s21"><span class="tn">21</span><span class="tt">free() &amp; Memory Leaks</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Advanced Pointers</span>
+    <a class="ta" href="#s22"><span class="tn">22</span><span class="tt">Array of Pointers vs Pointer to Array</span></a>
+    <a class="ta" href="#s23"><span class="tn">23</span><span class="tt">Function Pointers &amp; Callbacks</span></a>
+    <a class="ta" href="#s24"><span class="tn">24</span><span class="tt">Command-Line Arguments</span></a>
+    <a class="ta" href="#s25"><span class="tn">25</span><span class="tt">Advanced Pointer Expressions</span></a>
+  </div>
+  <div class="tg"><span class="tgl">Review</span>
+    <a class="ta" href="#s26"><span class="tn">26</span><span class="tt">Common Mistakes</span></a>
+    <a class="ta" href="#s27"><span class="tn">27</span><span class="tt">Best Practices &amp; Embedded Use</span></a>
+    <a class="ta" href="#s28"><span class="tn">28</span><span class="tt">Pointer Cheat Sheet</span></a>
+    <a class="ta" href="#s29"><span class="tn">29</span><span class="tt">Interview Questions</span></a>
+    <a class="ta" href="#s30"><span class="tn">30</span><span class="tt">Practice &amp; Chapter Summary</span></a>
+  </div>
+</div>
+</aside>
+<main class="main">
+
+<section class="hero">
+  
+  <div class="hero-c">
+    <div class="htags">
+      <span class="htag ht-ch">&#128218; Chapter 5</span>
+      <span class="htag ht-bg">&#128992; Intermediate &#8594; Advanced</span>
+      <span class="htag ht-cl">&#9201; 3&#8211;5 hours</span>
+      <span class="htag ht-star">&#11088; Most important chapter</span>
+    </div>
+    <h1 class="hero-h1"><em>Pointers</em> &amp;<br>Dynamic Memory</h1>
+    <p class="hero-sub">Memory addresses, the &amp; and * operators, pointer arithmetic, function pointers, and malloc/free&#8202;&#8212;&#8202;the foundation of every embedded register access and dynamic data structure in C.</p>
+    <div class="hero-obj">
+      <div class="obj-lbl">&#127919; Learning Objectives</div>
+      <div class="obj-grid">
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Explain why pointers exist and how memory works</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Use &amp; and * with full confidence</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Perform pointer arithmetic and array traversal</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Pass and return pointers safely from functions</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Allocate and free memory with malloc/calloc/free</div>
+        <div class="obj-i"><span class="obj-arr">&#8594;</span>Avoid wild, dangling, and NULL pointer bugs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ca">
+<!-- 1 WHY POINTERS EXIST -->
+<section id="s1" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">1</span>Foundations</div><h2 class="dsh2">Why Pointers Exist</h2></div>
+<p>Most textbooks open with &#8220;a pointer stores an address&#8221; and move on. That&#8217;s true, but it skips the <em>why</em>. Let&#8217;s answer that question properly before writing a single line of pointer code.</p>
+<h3 class="sh">The CPU Only Knows Addresses</h3>
+<p>When you write <code>int x = 10;</code>, the compiler allocates a memory location and labels it <code>x</code> for your convenience. But the CPU itself never thinks in terms of variable names&#8202;&#8212;&#8202;it only deals with <strong>addresses</strong>. <code>x</code> is a programmer-facing label; <code>0x1000</code> is what the machine actually sees.</p>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#128203;</div><h4>Efficient Function Calls</h4><p>Passing 100 large variables to a function by value means copying all of them. Passing their addresses instead is instant&#8202;&#8212;&#8202;just a handful of bytes regardless of the data size.</p></div>
+  <div class="fcard"><div class="ficon fig">&#128268;</div><h4>Hardware Register Access</h4><p>A GPIO register lives at a fixed address like <code>0x40021014</code>. The only way to read or write it in C is through a pointer to that exact address.</p></div>
+  <div class="fcard"><div class="ficon fia">&#129516;</div><h4>Dynamic Memory</h4><p>When you don&#8217;t know how much memory you&#8217;ll need until runtime, <code>malloc()</code> returns a pointer to newly reserved heap memory.</p></div>
+  <div class="fcard"><div class="ficon fip">&#128279;</div><h4>Data Structures</h4><p>Linked lists, trees, and graphs are built from nodes that point to other nodes. Without pointers, these structures couldn&#8217;t exist in C.</p></div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#9889;</span><div class="cl-b"><div class="cl-h">The Embedded Reality</div><div class="cl-t">Without pointers, embedded programming would be impossible. Every LED, sensor, and peripheral on a microcontroller is controlled by reading and writing specific memory addresses&#8202;&#8212;&#8202;and pointers are the only way C gives you direct access to those addresses.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 2 MEMORY & ADDRESSES -->
+<section id="s2" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">2</span>Foundations</div><h2 class="dsh2">Understanding Computer Memory</h2></div>
+<p>Think of RAM as a long street of houses. Every house has a unique <strong>address</strong> and <strong>contents</strong> inside it. Memory works exactly the same way: every byte has a unique address, and that address holds a value.</p>
+<div class="diag">
+<svg viewBox="0 0 600 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;display:block;margin:0 auto" role="img" aria-label="RAM as a street of addressable houses">
+  <defs><filter id="ds2a" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter></defs>
+  <rect width="600" height="130" rx="10" fill="#F8FAFC"/>
+  <text x="20" y="22" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#374151">RAM &#8212; every "house" has an address and contents</text>
+  <g filter="url(#ds2a)">
+    <rect x="20"  y="36" width="130" height="62" rx="7" fill="#fff" stroke="#F43F5E" stroke-width="1.6"/>
+    <rect x="160" y="36" width="130" height="62" rx="7" fill="#fff" stroke="#F43F5E" stroke-width="1.6"/>
+    <rect x="300" y="36" width="130" height="62" rx="7" fill="#fff" stroke="#F43F5E" stroke-width="1.6"/>
+    <rect x="440" y="36" width="130" height="62" rx="7" fill="#fff" stroke="#F43F5E" stroke-width="1.6"/>
+  </g>
+  <text x="85"  y="55" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#BE123C">1000</text>
+  <text x="225" y="55" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#BE123C">1004</text>
+  <text x="365" y="55" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#BE123C">1008</text>
+  <text x="505" y="55" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#BE123C">1012</text>
+  <line x1="20" y1="64" x2="570" y2="64" stroke="#FECDD3" stroke-width="1"/>
+  <text x="85"  y="85" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" fill="#374151">10</text>
+  <text x="225" y="85" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" fill="#374151">20</text>
+  <text x="365" y="85" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" fill="#374151">35</text>
+  <text x="505" y="85" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" fill="#374151">90</text>
+  <text x="300" y="116" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#94A3B8">addresses (top, in red) &#183; values (bottom, in gray)</text>
+</svg>
+<p class="diag-cap">Every memory location has a fixed address and a value stored at that address. Variables are simply named addresses.</p>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- 3 WHAT IS A POINTER -->
+<section id="s3" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">3</span>Foundations</div><h2 class="dsh2">What is a Pointer?</h2></div>
+<p>A <strong>pointer</strong> is a variable that stores the memory address of another variable. Crucially: a pointer stores an <em>address</em>, not the value itself.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; A pointer in action</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int age = 25;        /* normal variable, holds a value      */
+int *ptr = &amp;age;     /* pointer, holds age's ADDRESS         */</code></pre></div>
+<div class="pmem">
+  <div class="pmbox">
+    <div class="pmh">Variable: age</div>
+    <div class="pmrow"><span class="k">Address</span><span class="v">0x1000</span></div>
+    <div class="pmrow"><span class="k">Value</span><span class="v">25</span></div>
+  </div>
+  <div class="pmbox acc">
+    <div class="pmh acc">Pointer: ptr</div>
+    <div class="pmrow"><span class="k">Address</span><span class="v">0x2000</span></div>
+    <div class="pmrow"><span class="k">Value</span><span class="v acc">0x1000  (age&#8217;s address)</span></div>
+  </div>
+</div>
+<div class="cl ci"><span class="cl-ic">&#128277;</span><div class="cl-b"><div class="cl-h">House Number Analogy</div><div class="cl-t">If your friend lives at house number 42, you don&#8217;t carry your friend around&#8202;&#8212;&#8202;you just remember &#8220;42&#8221;. A pointer remembers the <em>location</em> of data, not the data itself. To get to the data, you follow the address.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 4 DECLARATION & INITIALIZATION -->
+<section id="s4" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">4</span>Foundations</div><h2 class="dsh2">Pointer Declaration &amp; Initialization</h2></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Declaring pointers of every type</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int    *ptr;     /* pointer to int    */
+char   *ch;      /* pointer to char   */
+float  *fp;      /* pointer to float  */
+double *dp;      /* pointer to double */
+
+/* Correct initialization */
+int x = 10;
+int *p = &amp;x;     /* p stores the address of x */
+
+/* WRONG: dereferencing before initialization */
+int *bad;
+/* *bad = 10;  ← undefined behaviour! bad is uninitialized */</code></pre></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Why the Data Type Matters</div><div class="cl-t">The compiler needs to know how many bytes to read at the address a pointer holds. <code>int *ptr</code> tells it to read 4 bytes; <code>char *ptr</code> tells it to read 1 byte. The pointer type determines how the pointed-to memory is interpreted&#8202;&#8212;&#8202;it does not change the size of the pointer itself (which is typically 4 or 8 bytes regardless of what it points to).</div></div></div>
+<div class="cl cd"><span class="cl-ic">&#10060;</span><div class="cl-b"><div class="cl-h">Always Initialize Before Use</div><div class="cl-t">An uninitialized pointer contains an indeterminate (garbage) address. Dereferencing it is undefined behaviour&#8202;&#8212;&#8202;it might crash immediately, corrupt unrelated memory, or appear to work by pure chance. Always initialize with a valid address or <code>NULL</code>.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 5 ADDRESS-OF OPERATOR -->
+<section id="s5" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">5</span>&amp; and * Operators</div><h2 class="dsh2">Address-of Operator (&amp;)</h2></div>
+<p>The <code>&amp;</code> operator returns the memory address of a variable. It is the operator that "looks up" where a variable lives in RAM.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Printing an address</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int x = 50;
+
+    printf("%p\n", (void *)&x);   /* always cast to (void*) for %p */
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Possible output (varies every run)</div><div class="obody">0x7ffd83c1a8fc</div></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Always Cast to (void*) for %p</div><div class="cl-t">The <code>%p</code> format specifier expects a <code>void*</code> argument. Casting explicitly with <code>(void *)&x</code> avoids undefined behaviour and silences compiler warnings. Never use <code>%d</code> to print an address&#8202;&#8212;&#8202;addresses can exceed the range of <code>int</code> on 64-bit systems.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 6 DEREFERENCE OPERATOR -->
+<section id="s6" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">6</span>&amp; and * Operators</div><h2 class="dsh2">Dereference Operator (*)</h2></div>
+<p>The <code>*</code> operator accesses the value stored at the address a pointer holds. It is the operator that "follows" the address back to the actual data.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Dereferencing a pointer</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main()
+{
+    int x = 25;
+    int *ptr = &amp;x;
+
+    printf("%d\n", *ptr);    /* 25 — value AT the address ptr holds */
+
+    *ptr = 50;                /* modifies x through the pointer      */
+    printf("%d\n", x);        /* 50 — original variable changed!     */
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">25
+50</div></div>
+<h3 class="sh">Five Expressions, Five Meanings</h3>
+<div class="tw"><table>
+<thead><tr><th>Expression</th><th>Meaning</th><th>Example value</th></tr></thead>
+<tbody>
+<tr><td><code>x</code></td><td>Value of x</td><td><code>30</code></td></tr>
+<tr><td><code>&amp;x</code></td><td>Address of x</td><td><code>0x1000</code></td></tr>
+<tr class="hi"><td><code>ptr</code></td><td>Address stored in ptr (same as <code>&amp;x</code>)</td><td><code>0x1000</code></td></tr>
+<tr class="hi"><td><code>*ptr</code></td><td>Value pointed to by ptr (same as <code>x</code>)</td><td><code>30</code></td></tr>
+<tr><td><code>&amp;ptr</code></td><td>Address of the pointer variable itself</td><td><code>0x2000</code></td></tr>
+</tbody>
+</table></div>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">Modifying Through a Pointer Changes the Original</div><div class="cl-t">Because <code>ptr</code> and <code>x</code> refer to the same memory address, assigning through <code>*ptr</code> changes the actual value stored at that address&#8202;&#8212;&#8202;which is exactly the same memory that <code>x</code> refers to. This is the entire power (and danger) of pointers.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 7 MEMORY DIAGRAMS & WALKTHROUGH -->
+<section id="s7" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">7</span>&amp; and * Operators</div><h2 class="dsh2">Pointer Memory Diagrams &amp; Walkthrough</h2></div>
+<p>Let&#8217;s trace through a complete example step by step, watching exactly what happens in memory at each line.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Step-by-step pointer walkthrough</span></div><pre><code class="language-c">int num = 100;
+int *ptr = &amp;num;</code></pre></div>
+<div class="diag">
+<svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:0 auto" role="img" aria-label="Step by step pointer walkthrough">
+  <defs>
+    <filter id="ds7a" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/></filter>
+    <marker id="ah7" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#94A3B8"/></marker>
+  </defs>
+  <rect width="680" height="200" rx="10" fill="#F8FAFC"/>
+  <!-- Step 1 -->
+  <g filter="url(#ds7a)"><rect x="20" y="20" width="150" height="56" rx="8" fill="#fff" stroke="#00C6FF" stroke-width="1.6"/></g>
+  <text x="95" y="38" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#0284C7">Step 1</text>
+  <text x="95" y="56" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#374151">num = 100</text>
+  <text x="95" y="70" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#94A3B8">addr 0x1000</text>
+  <line x1="170" y1="48" x2="206" y2="48" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#ah7)"/>
+  <!-- Step 2 -->
+  <g filter="url(#ds7a)"><rect x="208" y="20" width="150" height="56" rx="8" fill="#fff" stroke="#F59E0B" stroke-width="1.6"/></g>
+  <text x="283" y="38" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#B45309">Step 2</text>
+  <text x="283" y="56" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#374151">&amp;num</text>
+  <text x="283" y="70" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#94A3B8">→ 0x1000</text>
+  <line x1="358" y1="48" x2="394" y2="48" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#ah7)"/>
+  <!-- Step 3 -->
+  <g filter="url(#ds7a)"><rect x="396" y="20" width="150" height="56" rx="8" fill="#fff" stroke="#F43F5E" stroke-width="1.8"/></g>
+  <text x="471" y="38" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#BE123C">Step 3</text>
+  <text x="471" y="56" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#374151">ptr = &amp;num</text>
+  <text x="471" y="70" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#94A3B8">ptr stores 0x1000</text>
+  <line x1="546" y1="48" x2="582" y2="48" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#ah7)"/>
+  <!-- Step 4 -->
+  <g filter="url(#ds7a)"><rect x="584" y="20" width="80" height="56" rx="8" fill="#07101E" stroke="#10B981" stroke-width="1.6"/></g>
+  <text x="624" y="38" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#10B981">Step 4</text>
+  <text x="624" y="56" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#fff">*ptr</text>
+  <text x="624" y="70" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="rgba(16,185,129,.7)">→ 100</text>
+  <!-- Memory table below -->
+  <line x1="20" y1="98" x2="660" y2="98" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="20" y="120" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#374151">Final memory state:</text>
+  <g filter="url(#ds7a)"><rect x="20" y="130" width="280" height="50" rx="7" fill="#fff" stroke="#E2E8F0" stroke-width="1.3"/></g>
+  <text x="40" y="150" font-family="JetBrains Mono,monospace" font-size="11" fill="#0284C7" font-weight="700">0x1000</text>
+  <text x="150" y="150" font-family="JetBrains Mono,monospace" font-size="11" fill="#374151">num</text>
+  <text x="260" y="150" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="13" fill="#374151" font-weight="700">100</text>
+  <text x="40" y="170" font-family="JetBrains Mono,monospace" font-size="9" fill="#94A3B8">address</text>
+  <text x="150" y="170" font-family="JetBrains Mono,monospace" font-size="9" fill="#94A3B8">name</text>
+  <text x="260" y="170" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9" fill="#94A3B8">value</text>
+  <g filter="url(#ds7a)"><rect x="320" y="130" width="280" height="50" rx="7" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.4"/></g>
+  <text x="340" y="150" font-family="JetBrains Mono,monospace" font-size="11" fill="#BE123C" font-weight="700">0x2000</text>
+  <text x="450" y="150" font-family="JetBrains Mono,monospace" font-size="11" fill="#374151">ptr</text>
+  <text x="560" y="150" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="13" fill="#BE123C" font-weight="700">0x1000</text>
+  <text x="340" y="170" font-family="JetBrains Mono,monospace" font-size="9" fill="#94A3B8">address</text>
+  <text x="450" y="170" font-family="JetBrains Mono,monospace" font-size="9" fill="#94A3B8">name</text>
+  <text x="560" y="170" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9" fill="#94A3B8">value (points to num)</text>
+</svg>
+<p class="diag-cap">Four steps from declaring a variable to reading its value back through a pointer. <code>ptr</code> lives at its own address and stores num&#8217;s address as its value.</p>
+</div>
+<h3 class="sh">Common Mistakes with &amp; and *</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Confusing ptr with *ptr</div><div class="gb-code bad-c">int *ptr = &x;
+printf("%d", ptr);   /* prints address, not value! */
+/* probably meant *ptr */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Use *ptr for the value</div><div class="gb-code gd-c">int *ptr = &x;
+printf("%d", *ptr);  /* prints the value of x */</div></div>
+</div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Forgetting & when assigning</div><div class="gb-code bad-c">int x = 10;
+int *ptr;
+ptr = x;     /* compiler error/warning: */
+             /* int assigned to int* */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Use & to get the address</div><div class="gb-code gd-c">int x = 10;
+int *ptr;
+ptr = &x;    /* correct: address assigned */</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- 8 POINTER ARITHMETIC -->
+<section id="s8" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">8</span>Arithmetic &amp; Arrays</div><h2 class="dsh2">Pointer Arithmetic</h2></div>
+<p>Pointers support a limited form of arithmetic&#8202;&#8212;&#8202;but the most misunderstood rule in all of C is this: <strong>pointer arithmetic is not performed in bytes</strong>. It is performed in <strong>units of the pointed-to data type</strong>.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; ptr++ does NOT add 1 byte</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int arr[3] = {10, 20, 30};
+int *ptr = arr;            /* ptr points to arr[0], say at 0x1000 */
+
+printf("%p\n", (void*)ptr);   /* 0x1000 */
+ptr++;                          /* moves by sizeof(int) = 4 bytes! */
+printf("%p\n", (void*)ptr);   /* 0x1004, NOT 0x1001 */</code></pre></div>
+<div class="bitviz">
+  <div style="font-family:var(--fb);font-size:11px;color:rgba(255,255,255,.5);margin-bottom:10px">int array, sizeof(int)=4 — ptr+N jumps N×4 bytes</div>
+  <div class="bv-row"><div class="bv-lbl">ptr</div><div style="font-family:var(--fm);font-size:13px;color:#F43F5E;font-weight:700">0x1000</div><div class="br-lbl">→ arr[0] = 10</div></div>
+  <div class="bv-row"><div class="bv-lbl">ptr+1</div><div style="font-family:var(--fm);font-size:13px;color:#fbbf24;font-weight:700">0x1004</div><div class="br-lbl">→ arr[1] = 20  (+4 bytes)</div></div>
+  <div class="bv-row"><div class="bv-lbl">ptr+2</div><div style="font-family:var(--fm);font-size:13px;color:#34d399;font-weight:700">0x1008</div><div class="br-lbl">→ arr[2] = 30  (+8 bytes)</div></div>
+</div>
+<h3 class="sh">Operations Pointers Support</h3>
+<div class="tw"><table>
+<thead><tr><th>Operation</th><th>Example</th><th>Valid?</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Increment</td><td><code>ptr++</code></td><td class="yes">Yes</td><td>Moves to next element</td></tr>
+<tr><td>Decrement</td><td><code>ptr--</code></td><td class="yes">Yes</td><td>Moves to previous element</td></tr>
+<tr><td>Add integer</td><td><code>ptr + 2</code></td><td class="yes">Yes</td><td>Moves forward 2 elements</td></tr>
+<tr><td>Subtract integer</td><td><code>ptr - 3</code></td><td class="yes">Yes</td><td>Moves back 3 elements</td></tr>
+<tr><td>Pointer difference</td><td><code>p2 - p1</code></td><td class="yes">Yes, if same array</td><td>Returns number of elements between them</td></tr>
+<tr><td>Multiply</td><td><code>ptr * 2</code></td><td class="no">No</td><td>Compile error &#8212; meaningless</td></tr>
+<tr><td>Divide</td><td><code>ptr / 3</code></td><td class="no">No</td><td>Compile error &#8212; meaningless</td></tr>
+</tbody>
+</table></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Pointer difference between array elements</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int arr[10];
+int *p1 = &amp;arr[2];
+int *p2 = &amp;arr[7];
+
+printf("%td", p2 - p1);   /* 5 — number of ELEMENTS, not bytes */</code></pre></div>
+<div class="cl cd"><span class="cl-ic">&#10060;</span><div class="cl-b"><div class="cl-h">Pointer Subtraction Across Different Arrays is UB</div><div class="cl-t">Subtracting pointers that belong to two unrelated arrays (<code>&amp;a[2] - &amp;b[1]</code>) is undefined behaviour. Pointer arithmetic and subtraction are only well-defined within the same array (or one past its end).</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 9 POINTERS AND ARRAYS -->
+<section id="s9" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">9</span>Arithmetic &amp; Arrays</div><h2 class="dsh2">Pointers &amp; Arrays</h2></div>
+<p>Pointers and arrays are deeply related in C. In most expressions, an array name represents the address of its first element.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Array name decays to a pointer</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int numbers[5] = {10, 20, 30, 40, 50};
+
+int *ptr = numbers;        /* equivalent to &amp;numbers[0] */
+
+printf("%p\n", (void*)numbers);       /* same address */
+printf("%p\n", (void*)&amp;numbers[0]);   /* same address */
+/* numbers and &numbers print the same VALUE, but have different TYPES */</code></pre></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Same Address Value, Different Types</div><div class="cl-t"><code>numbers</code> has type <code>int*</code> (after decay); <code>&amp;numbers</code> has type <code>int(*)[5]</code> (pointer to the whole array). They print the same address, but <code>numbers+1</code> moves by 4 bytes while <code>&amp;numbers+1</code> moves by 20 bytes (the entire array).</div></div></div>
+<h3 class="sh">Array Indexing IS Pointer Arithmetic</h3>
+<p>The compiler internally treats <code>numbers[i]</code> as <code>*(numbers+i)</code>. These two expressions are <strong>exactly equivalent</strong>&#8202;&#8212;&#8202;you can use them interchangeably.</p>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-r">Index notation</div>
+    <div class="ic-body">printf("%d", numbers[3]);
+/* Output: 40 */</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-g">Pointer notation (identical)</div>
+    <div class="ic-body">printf("%d", *(numbers+3));
+/* Output: 40 */</div>
+  </div>
+</div>
+<div class="cl cd"><span class="cl-ic">&#10060;</span><div class="cl-b"><div class="cl-h">Arrays Cannot Be Assigned</div><div class="cl-t">Unlike pointers, an array name is not a modifiable variable&#8202;&#8212;&#8202;you cannot write <code>a = b;</code> for two arrays. To copy array contents, copy element by element in a loop, or use <code>memcpy()</code>.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 10 ARRAY NAME & TRAVERSAL -->
+<section id="s10" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">10</span>Arithmetic &amp; Arrays</div><h2 class="dsh2">Array Name as Pointer &amp; Traversal</h2></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Two ways to traverse an array</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int numbers[5] = {10, 20, 30, 40, 50};
+
+/* Method 1: index notation */
+for(int i = 0; i &lt; 5; i++)
+    printf("%d ", numbers[i]);
+
+/* Method 2: pointer notation — moves the pointer itself */
+int *ptr = numbers;
+for(int i = 0; i &lt; 5; i++)
+{
+    printf("%d ", *ptr);
+    ptr++;
+}
+/* Both print: 10 20 30 40 50 */</code></pre></div>
+<h3 class="sh">Array vs Pointer &#8212; What&#8217;s Really Different</h3>
+<div class="tw"><table>
+<thead><tr><th>Property</th><th>Array</th><th>Pointer</th></tr></thead>
+<tbody>
+<tr><td>What it is</td><td>Fixed-size object that owns storage</td><td>Variable that stores an address</td></tr>
+<tr><td>Size decided</td><td>At declaration (compile time)</td><td>Can be reassigned anytime</td></tr>
+<tr><td>Assignable?</td><td class="no">No (<code>a = b</code> is illegal)</td><td class="yes">Yes</td></tr>
+<tr><td><code>sizeof</code></td><td>Total array size in bytes</td><td>Size of the pointer itself (4 or 8 bytes)</td></tr>
+<tr><td>Owns memory?</td><td class="yes">Yes</td><td class="no">No &#8212; just references it</td></tr>
+</tbody>
+</table></div>
+<h3 class="sh">Embedded Example: Memory-Mapped I/O</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Reading and writing a hardware register through a pointer</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/* GPIO register at a fixed hardware address */
+volatile unsigned int *GPIO = (volatile unsigned int *)0x40021014;
+
+unsigned int value = *GPIO;   /* read the register  */
+*GPIO = 0x01;                  /* write to the register */</code></pre></div>
+<div class="cl cp"><span class="cl-ic">&#128268;</span><div class="cl-b"><div class="cl-h">This Is the Foundation of Embedded Programming</div><div class="cl-t">Memory-mapped I/O means hardware peripherals appear as ordinary memory addresses. A pointer to that fixed address lets your C code read sensor values and control actuators directly&#8202;&#8212;&#8202;no special syntax needed beyond the pointer you already know.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 11 POINTERS AS PARAMETERS -->
+<section id="s11" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">11</span>Pointers &amp; Functions</div><h2 class="dsh2">Pointers as Function Parameters</h2></div>
+<p>Pointers become extremely powerful when combined with functions. Instead of copying data, we pass its <strong>address</strong>&#8202;&#8212;&#8202;letting the function modify the original variable.</p>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Without pointers — swap fails</div><div class="gb-code bad-c">void swap(int a, int b) {
+    int t = a; a = b; b = t;
+}
+swap(x, y);
+/* x and y unchanged — copies were swapped */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; With pointers — swap works</div><div class="gb-code gd-c">void swap(int *a, int *b) {
+    int t = *a; *a = *b; *b = t;
+}
+swap(&x, &y);
+/* x and y ARE swapped */</div></div>
+</div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Complete swap program</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+void swap(int *a, int *b)
+{
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main()
+{
+    int x = 10, y = 20;
+
+    swap(&amp;x, &amp;y);
+
+    printf("%d %d\n", x, y);   /* 20 10 */
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">20 10</div></div>
+</section>
+<div class="div"></div>
+
+<!-- 12 RETURNING POINTERS -->
+<section id="s12" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">12</span>Pointers &amp; Functions</div><h2 class="dsh2">Returning Pointers</h2></div>
+<p>Functions can return pointers, but there&#8217;s a critical safety rule: <strong>never return the address of a local variable</strong>.</p>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-g">&#10003; Safe — address came from outside</div>
+    <div class="ic-body">int *getAddress(int *p) {
+    return p;       /* p points to caller's data */
+}
+int value = 100;
+int *ptr = getAddress(&value);
+/* valid — value still exists */</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-r">&#10007; Dangerous — returns local address</div>
+    <div class="ic-body">int *wrong() {
+    int x = 10;
+    return &x;      /* x destroyed when fn returns! */
+}
+int *p = wrong();
+/* *p is now undefined behaviour */</div>
+  </div>
+</div>
+<div class="diag">
+<svg viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;display:block;margin:0 auto" role="img" aria-label="Dangling pointer from returning local variable address">
+  <defs><filter id="ds12a" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/></filter>
+    <marker id="ah12" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#94A3B8"/></marker></defs>
+  <rect width="600" height="120" rx="10" fill="#F8FAFC"/>
+  <g filter="url(#ds12a)"><rect x="20" y="20" width="150" height="50" rx="7" fill="#ECFDF5" stroke="#10B981" stroke-width="1.3"/></g>
+  <text x="95" y="40" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#065F46">Function starts</text>
+  <text x="95" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#059669">x created (stack)</text>
+  <line x1="170" y1="45" x2="206" y2="45" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#ah12)"/>
+  <g filter="url(#ds12a)"><rect x="208" y="20" width="150" height="50" rx="7" fill="#FFF7ED" stroke="#F59E0B" stroke-width="1.3"/></g>
+  <text x="283" y="40" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#92400E">return &amp;x</text>
+  <text x="283" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#B45309">address handed back</text>
+  <line x1="358" y1="45" x2="394" y2="45" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#ah12)"/>
+  <g filter="url(#ds12a)"><rect x="396" y="20" width="184" height="50" rx="7" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.6"/></g>
+  <text x="488" y="40" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#BE123C">Function ends</text>
+  <text x="488" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#9F1239">x destroyed → DANGLING</text>
+  <text x="300" y="100" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#64748B">The returned pointer now points to memory that no longer holds a valid object.</text>
+</svg>
+<p class="diag-cap">A dangling pointer: the address is technically still &#8220;valid&#8221; as a number, but the data behind it is gone.</p>
+</div>
+<h3 class="sh">Safe Things to Return</h3>
+<ul class="bl">
+  <li>Global variables &#8212; they live for the entire program</li>
+  <li>Static local variables &#8212; persist between calls (covered in Ch6)</li>
+  <li>Dynamically allocated memory (<code>malloc</code>) &#8212; lives until <code>free()</code></li>
+  <li>Addresses that were passed into the function from the caller</li>
+</ul>
+</section>
+<div class="div"></div>
+
+<!-- 13 POINTER TO POINTER -->
+<section id="s13" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">13</span>Pointers &amp; Functions</div><h2 class="dsh2">Pointer to Pointer (Double Pointer)</h2></div>
+<p>Pointers themselves live in memory and have addresses. A <strong>pointer to pointer</strong> stores the address of another pointer&#8202;&#8212;&#8202;adding one more level of indirection.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Double pointer chain</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int x = 10;
+int *p = &amp;x;        /* p points to x      */
+int **pp = &amp;p;       /* pp points to p     */
+
+printf("%d\n", x);     /* 10 */
+printf("%d\n", *p);    /* 10 — value at p's address (x) */
+printf("%d\n", **pp);  /* 10 — value at pp's address's address */</code></pre></div>
+<div class="diag">
+<svg viewBox="0 0 560 110" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;display:block;margin:0 auto" role="img" aria-label="Double pointer chain: pp points to p points to x">
+  <defs><filter id="ds13a" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/></filter>
+    <marker id="ah13" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#F43F5E"/></marker></defs>
+  <rect width="560" height="110" rx="10" fill="#F8FAFC"/>
+  <g filter="url(#ds13a)"><rect x="440" y="30" width="100" height="50" rx="7" fill="#fff" stroke="#94A3B8" stroke-width="1.3"/></g>
+  <text x="490" y="50" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#374151">x</text>
+  <text x="490" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#374151">10</text>
+  <g filter="url(#ds13a)"><rect x="270" y="30" width="100" height="50" rx="7" fill="#fff" stroke="#F59E0B" stroke-width="1.5"/></g>
+  <text x="320" y="50" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#B45309">p</text>
+  <text x="320" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#B45309">addr of x</text>
+  <line x1="370" y1="55" x2="436" y2="55" stroke="#F59E0B" stroke-width="1.5" marker-end="url(#ah13)"/>
+  <g filter="url(#ds13a)"><rect x="100" y="30" width="100" height="50" rx="7" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.7"/></g>
+  <text x="150" y="50" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#BE123C">pp</text>
+  <text x="150" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#BE123C">addr of p</text>
+  <line x1="200" y1="55" x2="266" y2="55" stroke="#F43F5E" stroke-width="1.6" marker-end="url(#ah13)"/>
+  <text x="490" y="98" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#94A3B8">pp → p → x → 10  (two levels of indirection)</text>
+</svg>
+<p class="diag-cap"><code>**pp</code> dereferences twice: once to get to <code>p</code>, once more to get to <code>x</code>.</p>
+</div>
+<h3 class="sh">Why Use Double Pointers?</h3>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#129516;</div><h4>Dynamic memory</h4><p>Functions that allocate memory for the caller need a <code>**</code> parameter so the caller&#8217;s pointer itself can be updated.</p></div>
+  <div class="fcard"><div class="ficon fig">&#128279;</div><h4>Arrays of pointers</h4><p>An array of strings (<code>char *names[]</code>) decays to <code>char **</code> when passed to a function.</p></div>
+  <div class="fcard"><div class="ficon fia">&#9881;&#65039;</div><h4>argv in main()</h4><p>Command-line arguments are received as <code>char **argv</code>&#8202;&#8212;&#8202;a pointer to an array of string pointers.</p></div>
+  <div class="fcard"><div class="ficon fip">&#129504;</div><h4>Linked structures</h4><p>Modifying the head pointer of a linked list from inside a function requires <code>**head</code>.</p></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- 14 CONST WITH POINTERS -->
+<section id="s14" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">14</span>Types &amp; Safety</div><h2 class="dsh2">const with Pointers</h2></div>
+<p><code>const</code> can apply to the pointed-to <strong>data</strong>, the <strong>pointer itself</strong>, or both. This is a classic interview topic because the syntax is genuinely tricky&#8202;&#8212;&#8202;read right-to-left from the variable name to understand it.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Four const combinations</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int a = 10, b = 20;
+
+/* 1. Pointer to constant — value can't change, pointer can */
+const int *ptr1 = &amp;a;
+ptr1 = &amp;b;       /* OK — pointer can be reassigned   */
+/* *ptr1 = 50;      ERROR — value is read-only via ptr1 */
+
+/* 2. Constant pointer — pointer can't change, value can */
+int *const ptr2 = &amp;a;
+*ptr2 = 99;       /* OK — value can be changed         */
+/* ptr2 = &b;       ERROR — pointer itself is fixed     */
+
+/* 3. Constant pointer to constant — neither can change */
+const int *const ptr3 = &amp;a;
+/* *ptr3 = 1;       ERROR */
+/* ptr3 = &b;       ERROR */
+
+/* 4. Plain pointer — both can change (default) */
+int *ptr4 = &amp;a;
+*ptr4 = 1;        /* OK */
+ptr4 = &amp;b;        /* OK */</code></pre></div>
+<div class="tw"><table>
+<thead><tr><th>Declaration</th><th>Pointer reassignable?</th><th>Value modifiable?</th></tr></thead>
+<tbody>
+<tr><td><code>int *ptr</code></td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+<tr class="hi"><td><code>const int *ptr</code></td><td class="yes">Yes</td><td class="no">No (read-only)</td></tr>
+<tr class="hi"><td><code>int *const ptr</code></td><td class="no">No (fixed)</td><td class="yes">Yes</td></tr>
+<tr><td><code>const int *const ptr</code></td><td class="no">No</td><td class="no">No</td></tr>
+</tbody>
+</table></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Reading Trick</div><div class="cl-t">Read the declaration right to left starting from the pointer name. <code>const int *ptr</code> reads: &#8220;<code>ptr</code> is a pointer to an <code>int</code> that is <code>const</code>&#8221;&#8202;&#8212;&#8202;the int is read-only. <code>int *const ptr</code> reads: &#8220;<code>ptr</code> is a <code>const</code> pointer to <code>int</code>&#8221;&#8202;&#8212;&#8202;the pointer is fixed.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 15 VOID POINTER -->
+<section id="s15" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">15</span>Types &amp; Safety</div><h2 class="dsh2">Void Pointer</h2></div>
+<p>A <code>void *</code> is a <strong>generic pointer</strong> that can store the address of any object type. It is the basis of many generic C library functions, including <code>malloc()</code> itself.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; void* must be cast before dereferencing</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int x = 50;
+void *ptr = &amp;x;    /* void* can hold ANY pointer type */
+
+/* WRONG — compiler has no idea how many bytes to read */
+/* printf("%d", *ptr);   ← compile error               */
+
+/* CORRECT — cast to the real type first, then dereference */
+printf("%d\n", *(int *)ptr);   /* 50 */</code></pre></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">void* Cannot Be Dereferenced Directly</div><div class="cl-t">A <code>void*</code> has no associated data type, so the compiler doesn&#8217;t know how many bytes to read or how to interpret them. You must cast it to a concrete pointer type&#8202;&#8212;&#8202;<code>(int *)ptr</code>, <code>(char *)ptr</code>, etc.&#8202;&#8212;&#8202;before dereferencing.</div></div></div>
+<div class="cl cp"><span class="cl-ic">&#128296;</span><div class="cl-b"><div class="cl-h">Where void* Is Used</div><div class="cl-t"><code>malloc()</code> returns <code>void*</code> so it can allocate memory for any type. <code>memcpy()</code>, <code>memset()</code>, and <code>qsort()</code> all use <code>void*</code> parameters to work generically across data types.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 16 NULL, WILD & DANGLING -->
+<section id="s16" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">16</span>Types &amp; Safety</div><h2 class="dsh2">NULL, Wild &amp; Dangling Pointers</h2></div>
+<p>Three pointer states cause the majority of C crashes. Understanding the difference between them is essential for writing safe code.</p>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-g">NULL Pointer</div>
+    <div class="ic-body">int *ptr = NULL;
+/* Intentionally points
+   to nothing.
+   Safe — checkable. */
+if(ptr != NULL)
+    printf("%d", *ptr);</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-a">Wild Pointer</div>
+    <div class="ic-body">int *ptr;
+/* Never initialized.
+   Contains garbage
+   address. */
+*ptr = 10;  /* UB! */</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-r">Dangling Pointer</div>
+    <div class="ic-body">int *ptr = malloc(4);
+free(ptr);
+/* ptr still holds the
+   OLD address — but
+   memory is released. */
+*ptr = 20;  /* UB! */</div>
+  </div>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Property</th><th>Wild Pointer</th><th>Dangling Pointer</th></tr></thead>
+<tbody>
+<tr><td>Origin</td><td>Never initialized</td><td>Was valid; memory then freed/destroyed</td></tr>
+<tr><td>Address contains</td><td>Indeterminate garbage</td><td>An address that <em>was</em> valid</td></tr>
+<tr><td>Fix</td><td>Always initialize: <code>int *ptr = NULL;</code></td><td>Set to <code>NULL</code> right after <code>free()</code></td></tr>
+</tbody>
+</table></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Block-scope dangling pointer</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int *ptr;
+
+{
+    int x = 10;
+    ptr = &amp;x;     /* ptr points to x, valid here */
+}
+/* x no longer exists — ptr is now dangling! */
+/* *ptr = 5;  ← undefined behaviour */</code></pre></div>
+<div class="cl ct"><span class="cl-ic">&#9989;</span><div class="cl-b"><div class="cl-h">The NULL-After-Free Habit</div><div class="cl-t">Always pair <code>free(ptr);</code> with <code>ptr = NULL;</code> immediately after. If you accidentally dereference it later, the program crashes predictably at that exact line (a NULL dereference) instead of silently corrupting memory somewhere else.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 17 HEAP VS STACK -->
+<section id="s17" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">17</span>Dynamic Memory</div><h2 class="dsh2">Why Dynamic Memory? Heap vs Stack</h2></div>
+<p>Every variable we&#8217;ve used so far has had a fixed size decided <strong>at compile time</strong>. But what if you don&#8217;t know how much memory you need until the program is running&#8202;&#8212;&#8202;say, the user enters how many students to store? That&#8217;s exactly what <strong>dynamic memory allocation</strong> solves.</p>
+<div class="diag">
+<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:480px;display:block;margin:0 auto" role="img" aria-label="C program memory layout: code, data, heap, stack">
+  <defs><filter id="ds17a" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/></filter></defs>
+  <rect width="600" height="220" rx="10" fill="#F8FAFC"/>
+  <g filter="url(#ds17a)"><rect x="180" y="14" width="240" height="34" rx="6" fill="#07101E" stroke="#94A3B8" stroke-width="1.3"/></g>
+  <text x="300" y="36" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="rgba(255,255,255,.7)">Code Segment</text>
+  <g filter="url(#ds17a)"><rect x="180" y="52" width="240" height="34" rx="6" fill="#1E1B4B" stroke="#8B5CF6" stroke-width="1.3"/></g>
+  <text x="300" y="74" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#C4B5FD">Global / Static Data</text>
+  <g filter="url(#ds17a)"><rect x="180" y="90" width="240" height="56" rx="6" fill="#022C22" stroke="#10B981" stroke-width="1.5"/></g>
+  <text x="300" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#6EE7B7">Heap</text>
+  <text x="300" y="126" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="rgba(16,185,129,.6)">malloc / calloc / free</text>
+  <text x="300" y="139" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="rgba(16,185,129,.45)">grows upward &#8593;</text>
+  <rect x="180" y="148" width="240" height="20" fill="#0C1828" opacity=".4"/>
+  <text x="300" y="161" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="rgba(255,255,255,.25)">free space</text>
+  <g filter="url(#ds17a)"><rect x="180" y="170" width="240" height="40" rx="6" fill="#4C0519" stroke="#F43F5E" stroke-width="1.5"/></g>
+  <text x="300" y="190" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#FDA4AF">Stack</text>
+  <text x="300" y="203" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="rgba(244,63,94,.55)">local vars &#183; grows downward &#8595;</text>
+</svg>
+<p class="diag-cap">Heap grows up from low addresses; stack grows down from high addresses. The free space between them is where both can expand.</p>
+</div>
+<h3 class="sh">Stack vs Heap</h3>
+<div class="tw"><table>
+<thead><tr><th>Property</th><th>Stack</th><th>Heap</th></tr></thead>
+<tbody>
+<tr><td>Allocation</td><td>Automatic (compiler-managed)</td><td>Manual (programmer-managed)</td></tr>
+<tr><td>Speed</td><td class="yes">Very fast</td><td>Slower</td></tr>
+<tr><td>Size</td><td>Limited (often a few MB; KB on MCUs)</td><td>Usually much larger</td></tr>
+<tr><td>Lifetime</td><td>Function execution only</td><td>Until explicitly <code>free()</code>d</td></tr>
+<tr><td>Who releases it?</td><td>Automatic on function return</td><td>You must call <code>free()</code></td></tr>
+</tbody>
+</table></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Why Not Just Use a Giant Array?</div><div class="cl-t">If you statically reserve room for 1000 students but only 50 show up, you waste memory. If you reserve room for 1000 but 5000 arrive, the program fails. Static allocation can&#8217;t adapt at runtime&#8202;&#8212;&#8202;dynamic memory can.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 18 MALLOC -->
+<section id="s18" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">18</span>Dynamic Memory</div><h2 class="dsh2">malloc()</h2></div>
+<p><code>malloc()</code> (memory allocate) reserves a block of heap memory of the requested size and returns a <code>void*</code> pointing to it. The memory contents are <strong>not initialized</strong>&#8202;&#8212;&#8202;they contain garbage values.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; malloc syntax and basic use</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdlib.h&gt;
+
+void *malloc(size_t size);
+
+/* Allocate one integer */
+int *ptr = (int *)malloc(sizeof(int));
+
+if(ptr == NULL)
+{
+    printf("Memory allocation failed!\n");
+    return 1;
+}
+
+*ptr = 100;
+printf("%d\n", *ptr);    /* 100 */
+
+/* Allocate an array of 5 integers */
+int *arr = malloc(5 * sizeof(int));
+for(int i = 0; i &lt; 5; i++)
+    arr[i] = i * 10;       /* 0 10 20 30 40 */</code></pre></div>
+<div class="cl cd"><span class="cl-ic">&#10060;</span><div class="cl-b"><div class="cl-h">Always Check for NULL</div><div class="cl-t"><code>malloc()</code> can fail if the heap is exhausted&#8202;&#8212;&#8202;especially likely on memory-constrained embedded systems. It returns <code>NULL</code> on failure. Dereferencing a NULL pointer without checking is a guaranteed crash.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 19 CALLOC -->
+<section id="s19" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">19</span>Dynamic Memory</div><h2 class="dsh2">calloc()</h2></div>
+<p><code>calloc()</code> (clear allocate) allocates memory for multiple elements and <strong>initializes every byte to zero</strong>&#8202;&#8212;&#8202;the key difference from <code>malloc()</code>.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; calloc syntax and comparison</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdlib.h&gt;
+
+void *calloc(size_t count, size_t size);
+
+int *a = malloc(5 * sizeof(int));   /* indeterminate garbage values */
+int *b = calloc(5, sizeof(int));    /* all 5 elements = 0           */
+
+printf("%d\n", b[0]);   /* 0 — guaranteed by calloc */</code></pre></div>
+<div class="tw"><table>
+<thead><tr><th>Aspect</th><th>malloc()</th><th>calloc()</th></tr></thead>
+<tbody>
+<tr><td>Parameters</td><td><code>malloc(size)</code> — one block</td><td><code>calloc(count, size)</code> — N elements</td></tr>
+<tr><td>Initialization</td><td class="no">Not initialized (garbage)</td><td class="yes">Zero-initialized</td></tr>
+<tr><td>Speed</td><td>Slightly faster</td><td>Slightly slower (zeroing takes time)</td></tr>
+<tr><td>Use when</td><td>You will set every value yourself</td><td>You need a clean zero-initialized buffer</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- 20 REALLOC -->
+<section id="s20" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">20</span>Dynamic Memory</div><h2 class="dsh2">realloc()</h2></div>
+<p><code>realloc()</code> resizes an existing dynamic allocation. If possible, the same block is expanded in place; otherwise, a new block is allocated, the old data is copied over, and the old block is freed automatically.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Growing a dynamic array safely</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdlib.h&gt;
+
+int *arr = malloc(5 * sizeof(int));
+
+/* Unsafe — if realloc fails, you lose the original pointer (leak!) */
+/* arr = realloc(arr, 10 * sizeof(int)); */
+
+/* Safe pattern: use a temporary pointer */
+int *temp = realloc(arr, 10 * sizeof(int));
+
+if(temp != NULL)
+{
+    arr = temp;     /* success — update arr only now */
+}
+else
+{
+    /* arr is STILL VALID — realloc failure doesn't free the original */
+    printf("Resize failed, original data intact\n");
+}</code></pre></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Never Overwrite the Original Pointer Directly</div><div class="cl-t">If <code>realloc()</code> fails, it returns <code>NULL</code> but leaves the original block untouched. Writing <code>arr = realloc(arr, ...)</code> directly loses your only reference to the original memory if the call fails&#8202;&#8212;&#8202;a memory leak. Always assign to a temporary pointer first.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 21 FREE & MEMORY LEAKS -->
+<section id="s21" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">21</span>Dynamic Memory</div><h2 class="dsh2">free() &amp; Memory Leaks</h2></div>
+<p>Every block allocated with <code>malloc()</code>, <code>calloc()</code>, or <code>realloc()</code> must eventually be released with <code>free()</code>, or that memory remains reserved for the rest of the program&#8217;s life&#8202;&#8212;&#8202;a <strong>memory leak</strong>.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Complete dynamic array example with proper cleanup</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main()
+{
+    int n;
+    printf("Enter size: ");
+    scanf("%d", &amp;n);
+
+    int *arr = malloc(n * sizeof(int));
+    if(arr == NULL)
+        return 1;
+
+    for(int i = 0; i &lt; n; i++)
+        scanf("%d", &amp;arr[i]);
+
+    for(int i = 0; i &lt; n; i++)
+        printf("%d ", arr[i]);
+
+    free(arr);     /* release the memory */
+    arr = NULL;    /* avoid dangling reference */
+
+    return 0;
+}</code></pre></div>
+<div class="cl cd"><span class="cl-ic">&#9940;</span><div class="cl-b"><div class="cl-h">A Leak You Can&#8217;t See</div><div class="cl-t">A memory leak doesn&#8217;t crash immediately&#8202;&#8212;&#8202;it slowly consumes available memory until allocations start failing, often much later and far from the buggy line. In long-running embedded systems, a small leak triggered every loop iteration can exhaust RAM within hours.</div></div></div>
+<h3 class="sh">Heap Fragmentation</h3>
+<p>Even with enough <em>total</em> free memory, repeated allocation and freeing can split the heap into small, non-contiguous free blocks. A large allocation request can fail even though the sum of free memory exceeds the requested size&#8202;&#8212;&#8202;this is why many embedded systems avoid dynamic allocation entirely, preferring static buffers or fixed-size memory pools.</p>
+<div class="cl cp"><span class="cl-ic">&#128268;</span><div class="cl-b"><div class="cl-h">Dynamic Memory in Embedded Systems</div><div class="cl-t">Heap fragmentation, allocation failure, and non-deterministic execution time make <code>malloc()</code>/<code>free()</code> risky on resource-constrained microcontrollers. Many real-time embedded systems allocate everything statically at compile time, or use fixed-size memory pools instead of a general-purpose heap.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 22 ARRAY OF POINTERS VS POINTER TO ARRAY -->
+<section id="s22" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">22</span>Advanced Pointers</div><h2 class="dsh2">Array of Pointers vs Pointer to Array</h2></div>
+<p>Two of the most confused declarations in C&#8202;&#8212;&#8202;they look almost identical but mean completely different things. Parentheses are everything here.</p>
+<div class="ic-wrap">
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-p">int *p[5];  &#8212; Array of Pointers</div>
+    <div class="ic-body">/* p is an ARRAY of 5 pointers */
+int a=10, b=20, c=30;
+int *p[3];
+p[0] = &amp;a;
+p[1] = &amp;b;
+p[2] = &amp;c;
+printf("%d", *p[1]);  /* 20 */</div>
+  </div>
+  <div class="ic-box">
+    <div class="ic-hd ic-hd-r">int (*p)[5];  &#8212; Pointer to Array</div>
+    <div class="ic-body">/* p is ONE pointer to a whole array */
+int arr[5] = {10,20,30,40,50};
+int (*p)[5] = &amp;arr;
+printf("%d", (*p)[2]);  /* 30 */
+/* note the parentheses: (*p)[2] */</div>
+  </div>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Aspect</th><th><code>int *p[5]</code> (Array of Pointers)</th><th><code>int (*p)[5]</code> (Pointer to Array)</th></tr></thead>
+<tbody>
+<tr><td>What is <code>p</code>?</td><td>An array of 5 separate pointers</td><td>A single pointer to one 5-element array</td></tr>
+<tr><td>Storage</td><td>5 independent addresses</td><td>1 address (the whole array&#8217;s)</td></tr>
+<tr><td>Access syntax</td><td><code>*p[i]</code> or <code>p[i]</code></td><td><code>(*p)[i]</code> &#8212; parentheses required</td></tr>
+<tr><td>Common use</td><td>Array of strings, scattered data</td><td>Passing whole arrays/matrices to functions</td></tr>
+</tbody>
+</table></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">The Parentheses Change Everything</div><div class="cl-t"><code>int *p[5]</code> binds <code>[5]</code> to <code>p</code> first (an array), then applies <code>*</code> to each element. <code>int (*p)[5]</code> forces <code>*</code> to bind to <code>p</code> first (a single pointer), then says it points to a <code>[5]</code>-sized array. Drop the parentheses and the meaning flips entirely.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 23 FUNCTION POINTERS & CALLBACKS -->
+<section id="s23" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">23</span>Advanced Pointers</div><h2 class="dsh2">Function Pointers &amp; Callbacks</h2></div>
+<p>Functions have addresses too. A <strong>function pointer</strong> stores the address of a function, letting you call it indirectly&#8202;&#8212;&#8202;and pass it around like any other value.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Declaring and using a function pointer</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int add(int a, int b) { return a + b; }
+int sub(int a, int b) { return a - b; }
+
+int main()
+{
+    /* Declaration: returns int, takes (int,int) */
+    int (*operation)(int, int);
+
+    operation = add;
+    printf("%d\n", operation(5, 6));    /* 11 */
+    printf("%d\n", (*operation)(5, 6)); /* 11 — also valid syntax */
+
+    operation = sub;
+    printf("%d\n", operation(10, 4));   /* 6  */
+
+    return 0;
+}</code></pre></div>
+<h3 class="sh">Callback Functions</h3>
+<p>A <strong>callback</strong> is a function passed as an argument to another function, which calls it back later. This is the basis of event-driven and interrupt-driven design.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Passing a function pointer as a callback</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">void execute(int (*operation)(int, int))
+{
+    printf("%d\n", operation(5, 10));
+}
+
+int main()
+{
+    execute(add);   /* pass add() as a callback — output: 15 */
+    return 0;
+}</code></pre></div>
+<div class="cl cp"><span class="cl-ic">&#128268;</span><div class="cl-b"><div class="cl-h">Embedded Callback Pattern</div><div class="cl-t">Instead of hard-coding <code>if(button_pressed) { LED_ON(); }</code>, many embedded frameworks register a callback function for &#8220;button pressed&#8221; events. When the interrupt fires, the framework calls whatever function pointer was registered&#8202;&#8212;&#8202;letting application code stay decoupled from driver internals.</div></div></div>
+<div class="cl ci"><span class="cl-ic">&#128161;</span><div class="cl-b"><div class="cl-h">Use typedef to Simplify Function Pointer Syntax</div><div class="cl-t"><code>typedef int (*Operation)(int,int);</code> lets you write <code>Operation op = add;</code> instead of repeating the full function pointer syntax everywhere. Function pointers are used heavily for callbacks, interrupt handlers, menu systems, state machines, and device drivers.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 24 COMMAND-LINE ARGUMENTS -->
+<section id="s24" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">24</span>Advanced Pointers</div><h2 class="dsh2">Command-Line Arguments</h2></div>
+<p>Every C program can receive input from the command line through two special parameters to <code>main()</code>.</p>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; argc and argv</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[])
+{
+    printf("Argument count: %d\n", argc);
+
+    for(int i = 0; i &lt; argc; i++)
+        printf("argv[%d] = %s\n", i, argv[i]);
+
+    return 0;
+}</code></pre></div>
+<div class="owrap"><div class="olbl">Running: ./program hello world</div><div class="obody">Argument count: 3
+argv[0] = ./program
+argv[1] = hello
+argv[2] = world</div></div>
+<div class="tw"><table>
+<thead><tr><th>Parameter</th><th>Type</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>argc</code></td><td><code>int</code></td><td>Argument count &#8212; how many strings were passed, including the program name</td></tr>
+<tr><td><code>argv</code></td><td><code>char *argv[]</code> (= <code>char **argv</code>)</td><td>Argument vector &#8212; an array of pointers to each argument string</td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="div"></div>
+
+<!-- 25 ADVANCED POINTER EXPRESSIONS -->
+<section id="s25" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">25</span>Advanced Pointers</div><h2 class="dsh2">Advanced Pointer Expressions</h2></div>
+<p>Expressions like <code>*ptr++</code> trip up even experienced programmers because they combine dereference and increment, and <strong>precedence determines the order</strong>. Postfix <code>++</code> has higher precedence than <code>*</code>, but the increment still happens <em>after</em> the value is used.</p>
+<div class="tw"><table>
+<thead><tr><th>Expression</th><th>Equivalent to</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr class="hi"><td><code>*ptr++</code></td><td><code>*(ptr++)</code></td><td>Use current value, THEN move pointer forward</td></tr>
+<tr><td><code>(*ptr)++</code></td><td><code>(*ptr)++</code></td><td>Increment the VALUE pointed to; pointer stays put</td></tr>
+<tr><td><code>++*ptr</code></td><td><code>++(*ptr)</code></td><td>Increment the value first, then return new value</td></tr>
+<tr><td><code>*++ptr</code></td><td><code>*(++ptr)</code></td><td>Move pointer forward FIRST, then dereference</td></tr>
+</tbody>
+</table></div>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; *ptr++ traced step by step</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">int arr[] = {10, 20, 30};
+int *ptr = arr;
+
+printf("%d\n", *ptr++);   /* prints 10, THEN ptr moves to arr[1] */
+printf("%d\n", *ptr);     /* prints 20 — ptr already advanced    */</code></pre></div>
+<div class="owrap"><div class="olbl">Output</div><div class="obody">10
+20</div></div>
+<div class="cl cw"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Memorize the Pattern, Not Just the Rule</div><div class="cl-t">Postfix <code>ptr++</code> always evaluates to the <em>old</em> value of <code>ptr</code> in the expression, then updates <code>ptr</code> as a side effect. Since <code>*</code> uses whatever value <code>ptr++</code> evaluates to (the old address), <code>*ptr++</code> always dereferences the <em>current</em> element before moving on.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 26 COMMON MISTAKES -->
+<section id="s26" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">26</span>Review</div><h2 class="dsh2">Common Mistakes</h2></div>
+
+<h3 class="sh">Basics</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Printing address with %d</div><div class="gb-code bad-c">printf("%d", &x);
+/* Wrong specifier — UB on 64-bit */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Cast to (void*), use %p</div><div class="gb-code gd-c">printf("%p", (void *)&x);
+/* Correct */</div></div>
+</div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Confusing ptr with *ptr</div><div class="gb-code bad-c">int *ptr = &x;
+printf("%d", ptr);
+/* prints address, not value */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; *ptr accesses the value</div><div class="gb-code gd-c">int *ptr = &x;
+printf("%d", *ptr);
+/* prints the actual value */</div></div>
+</div>
+
+<h3 class="sh">Arithmetic &amp; Arrays</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Expecting ptr++ to add 1 byte</div><div class="gb-code bad-c">int *p = arr;
+p++;
+/* moves sizeof(int) bytes, not 1! */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Understand it moves by element</div><div class="gb-code gd-c">int *p = arr;
+p++;
+/* advances to the NEXT int element */</div></div>
+</div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Dereferencing out-of-bounds pointer</div><div class="gb-code bad-c">int arr[5];
+int *p = arr + 10;
+/* *p is UB — way past the array */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Stay within array bounds</div><div class="gb-code gd-c">int arr[5];
+int *p = arr + 4;
+/* last valid element — safe */</div></div>
+</div>
+
+<h3 class="sh">Declarations</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; int *p[5] confused with int (*p)[5]</div><div class="gb-code bad-c">int *p[5];   /* array of 5 pointers */
+/* NOT a single pointer to an array! */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Parentheses change meaning entirely</div><div class="gb-code gd-c">int (*p)[5]; /* one pointer to a   */
+             /* 5-element array     */</div></div>
+</div>
+
+<h3 class="sh">Dynamic Memory</h3>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Not checking malloc's return</div><div class="gb-code bad-c">int *p = malloc(100);
+*p = 5;  /* crash if p is NULL */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; Always verify before use</div><div class="gb-code gd-c">int *p = malloc(100);
+if(p != NULL) *p = 5;</div></div>
+</div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Double free</div><div class="gb-code bad-c">free(ptr);
+free(ptr);  /* UB — undefined behaviour */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; NULL after free prevents this</div><div class="gb-code gd-c">free(ptr);
+ptr = NULL;
+free(ptr);  /* safe — freeing NULL is a no-op */</div></div>
+</div>
+<div class="gbg">
+  <div class="gbb"><div class="gb-lbl bad-l">&#10007; Losing the pointer (memory leak)</div><div class="gb-code bad-c">int *ptr = malloc(sizeof(int));
+ptr = NULL;
+/* original address is now lost forever */</div></div>
+  <div class="gbb"><div class="gb-lbl gd-l">&#10003; free before reassigning</div><div class="gb-code gd-c">int *ptr = malloc(sizeof(int));
+free(ptr);
+ptr = NULL;</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- 27 BEST PRACTICES & EMBEDDED USE -->
+<section id="s27" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">27</span>Review</div><h2 class="dsh2">Best Practices &amp; Embedded Applications</h2></div>
+<div class="fgrid">
+  <div class="fcard"><div class="ficon fic">&#9989;</div><h4>Always initialize pointers</h4><p>Use <code>NULL</code> when you don&#8217;t have a valid address yet. Never leave a pointer declared without a value.</p></div>
+  <div class="fcard"><div class="ficon fig">&#9989;</div><h4>Check every allocation</h4><p><code>malloc</code>, <code>calloc</code>, and <code>realloc</code> can all fail. Always test the result against <code>NULL</code> before use.</p></div>
+  <div class="fcard"><div class="ficon fia">&#9989;</div><h4>NULL pointers after free</h4><p>This converts a silent dangling-pointer bug into an immediate, debuggable NULL-dereference crash.</p></div>
+  <div class="fcard"><div class="ficon fip">&#9989;</div><h4>Use sizeof(*ptr), not sizeof(type)</h4><p><code>malloc(n * sizeof(*ptr))</code> stays correct automatically even if you later change the pointer&#8217;s type.</p></div>
+  <div class="fcard"><div class="ficon fic">&#9989;</div><h4>Use const where data shouldn&#8217;t change</h4><p>Mark read-only pointer parameters as <code>const</code>. The compiler then catches accidental modification for you.</p></div>
+  <div class="fcard"><div class="ficon fig">&#9989;</div><h4>Never return local addresses</h4><p>Return dynamic memory, global/static variables, or addresses passed in by the caller&#8202;&#8212;&#8202;never <code>&amp;localVar</code>.</p></div>
+  <div class="fcard"><div class="ficon fia">&#9989;</div><h4>Use typedef for function pointers</h4><p><code>typedef int (*Op)(int,int);</code> makes complex declarations far more readable than the raw syntax.</p></div>
+  <div class="fcard"><div class="ficon fip">&#9989;</div><h4>Prefer static allocation in embedded</h4><p>On resource-constrained MCUs, fixed-size buffers and memory pools avoid fragmentation and non-deterministic allocation time.</p></div>
+</div>
+<h3 class="sh">Embedded Register Access Patterns</h3>
+<div class="cblk"><div class="cbar"><span class="clang">C &#8212; Three real peripheral register patterns</span><button class="cpbtn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-c">/* GPIO output register */
+volatile unsigned int *GPIO = (volatile unsigned int *)0x40021014;
+*GPIO |= (1 &lt;&lt; 5);     /* set bit 5 — turn LED on */
+
+/* UART data register — read incoming byte */
+volatile unsigned char *UART = (volatile unsigned char *)0x40013804;
+char data = *UART;
+
+/* ADC data register — read sensor value */
+volatile unsigned int *ADC = (volatile unsigned int *)0x4001244C;
+unsigned int value = *ADC;
+
+/* Common style: wrap in a macro for readability */
+#define GPIO_ODR (*(volatile unsigned int *)0x40021014)
+GPIO_ODR |= (1 &lt;&lt; 5);</code></pre></div>
+<div class="cl cp"><span class="cl-ic">&#9888;&#65039;</span><div class="cl-b"><div class="cl-h">Why volatile Matters Here</div><div class="cl-t">The <code>volatile</code> keyword tells the compiler that this memory location can change outside the program&#8217;s control (hardware updates it). Without <code>volatile</code>, the compiler might optimize away repeated reads of the register, assuming the value &#8220;can&#8217;t have changed&#8221; since it wasn&#8217;t written by your code&#8202;&#8212;&#8202;a subtle and dangerous embedded bug.</div></div></div>
+</section>
+<div class="div"></div>
+
+<!-- 28 POINTER CHEAT SHEET -->
+<section id="s28" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">28</span>Review</div><h2 class="dsh2">Pointer Cheat Sheet &amp; Memory Tricks</h2></div>
+<div class="cheat tw"><table>
+<thead><tr><th>Expression</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>ptr</code></td><td>The address stored in the pointer</td></tr>
+<tr><td><code>*ptr</code></td><td>The value at that address</td></tr>
+<tr><td><code>&amp;ptr</code></td><td>The address of the pointer variable itself</td></tr>
+<tr><td><code>&amp;x</code></td><td>The address of variable x</td></tr>
+<tr><td><code>ptr++</code> / <code>ptr--</code></td><td>Move to next / previous element (by element size)</td></tr>
+<tr><td><code>*(ptr+i)</code></td><td>Element at index i — same as <code>ptr[i]</code></td></tr>
+<tr><td><code>arr[i]</code></td><td>Same as <code>*(arr+i)</code></td></tr>
+<tr><td><code>*ptr++</code></td><td>Use current value, then move pointer</td></tr>
+<tr><td><code>(*ptr)++</code></td><td>Increment the value pointed to</td></tr>
+<tr><td><code>p2 - p1</code></td><td>Number of elements between two pointers (same array)</td></tr>
+</tbody>
+</table></div>
+<div class="mbox">
+  <div class="mltrs">&amp; vs *</div>
+  <div class="mgrid">
+    <div class="mitm"><span class="ml">&amp;</span><span class="mw">Address Of</span></div>
+    <div class="mitm"><span class="ml">*</span><span class="mw">Value At</span></div>
+  </div>
+  <p class="mph">&#8220;& gives you the address, * gives you what&#8217;s there&#8221;</p>
+</div>
+<h3 class="sh">Complete Comparison Tables</h3>
+<div class="tw"><table>
+<thead><tr><th>Comparison</th><th>Left</th><th>Right</th></tr></thead>
+<tbody>
+<tr><td>Variable vs Pointer</td><td>Stores a value directly</td><td>Stores an address</td></tr>
+<tr><td>malloc vs calloc</td><td>Not zero-initialized</td><td>Zero-initialized</td></tr>
+<tr><td>Pointer vs Array</td><td>Reassignable; doesn&#8217;t own storage</td><td>Fixed-size; owns storage; not assignable</td></tr>
+<tr><td>Array of Pointers vs Pointer to Array</td><td><code>int *p[5]</code> &#8212; 5 pointers</td><td><code>int (*p)[5]</code> &#8212; 1 pointer to array</td></tr>
+<tr><td>Wild vs Dangling Pointer</td><td>Never initialized</td><td>Was valid; memory now released</td></tr>
+</tbody>
+</table></div>
+<h3 class="sh">Pointer Mind Map</h3>
+<div class="diag">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto" role="img" aria-label="Pointer concept mind map">
+  <defs><filter id="ds28a" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter>
+    <marker id="ah28" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#94A3B8"/></marker></defs>
+  <rect width="700" height="280" rx="10" fill="#F8FAFC"/>
+  <g filter="url(#ds28a)"><rect x="280" y="10" width="140" height="38" rx="8" fill="#07101E" stroke="#F43F5E" stroke-width="1.8"/></g>
+  <text x="350" y="34" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="800" fill="#F43F5E">Pointers</text>
+  <line x1="300" y1="48" x2="100" y2="80" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ah28)"/>
+  <line x1="320" y1="48" x2="260" y2="80" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ah28)"/>
+  <line x1="380" y1="48" x2="440" y2="80" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ah28)"/>
+  <line x1="400" y1="48" x2="600" y2="80" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#ah28)"/>
+  <g filter="url(#ds28a)"><rect x="40" y="82" width="130" height="32" rx="7" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.3"/></g>
+  <text x="105" y="103" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#075985">Basics &amp; Arith.</text>
+  <g filter="url(#ds28a)"><rect x="195" y="82" width="130" height="32" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.3"/></g>
+  <text x="260" y="103" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#065F46">Arrays</text>
+  <g filter="url(#ds28a)"><rect x="375" y="82" width="130" height="32" rx="7" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.3"/></g>
+  <text x="440" y="103" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#92400E">Functions</text>
+  <g filter="url(#ds28a)"><rect x="535" y="82" width="130" height="32" rx="7" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.3"/></g>
+  <text x="600" y="103" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="10.5" font-weight="700" fill="#5B21B6">Memory &amp; Safety</text>
+  <!-- leaves -->
+  <text x="105" y="135" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#0284C7">&amp; *  ptr++  ptr+n</text>
+  <text x="260" y="135" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#059669">arr[i]=*(arr+i)</text>
+  <text x="260" y="150" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#059669">pointer traversal</text>
+  <text x="440" y="135" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#B45309">pass / return ptrs</text>
+  <text x="440" y="150" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#B45309">function pointers</text>
+  <text x="600" y="135" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#7C3AED">malloc calloc free</text>
+  <text x="600" y="150" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#7C3AED">NULL wild dangling</text>
+  <text x="350" y="190" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#94A3B8">Every advanced C topic &#8212; structs, linked lists, function callbacks &#8212; builds on these four pillars.</text>
+  <rect x="40" y="210" width="625" height="50" rx="8" fill="#07101E"/>
+  <text x="60" y="232" font-family="Space Grotesk,sans-serif" font-size="11" font-weight="700" fill="#F43F5E">Remember:</text>
+  <text x="60" y="250" font-family="Inter,sans-serif" font-size="10.5" fill="rgba(255,255,255,.55)">A pointer is just a number (an address) with a type attached that tells the compiler how to interpret what&#8217;s there.</text>
+</svg>
+<p class="diag-cap">Four pillars of pointer mastery: basics &amp; arithmetic, arrays, functions, and memory safety.</p>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- 29 INTERVIEW QUESTIONS -->
+<section id="s29" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">29</span>Review</div><h2 class="dsh2">Interview Questions</h2></div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q1</span><div class="iq-q">What is a pointer? Why are pointers important in embedded systems?</div></div>
+  <div class="iq-a">A pointer is a variable that stores the memory address of another variable&#8202;&#8212;&#8202;not the value itself. In embedded systems, pointers are essential because hardware peripherals (GPIO, UART, ADC, timers) are accessed through fixed memory addresses called memory-mapped registers. Without pointers, there would be no way to read or write these registers directly in C.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q2</span><div class="iq-q">What is the difference between ptr and *ptr?</div></div>
+  <div class="iq-a"><code>ptr</code> is the address stored in the pointer variable. <code>*ptr</code> dereferences that address to access the actual value stored there. Confusing the two is one of the most common beginner mistakes&#8202;&#8212;&#8202;printing <code>ptr</code> shows an address, while printing <code>*ptr</code> shows the data.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q3</span><div class="iq-q">Why is pointer arithmetic scaled by the pointed-to type instead of bytes?</div></div>
+  <div class="iq-a">When you write <code>ptr++</code> on an <code>int*</code>, the compiler advances the address by <code>sizeof(int)</code> (typically 4 bytes), not by 1 byte. This is intentional: it lets the pointer move cleanly from one array element to the next regardless of the element&#8217;s size, so <code>ptr+i</code> always lands exactly on element <code>i</code>.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q4</span><div class="iq-q">Difference between malloc(), calloc(), and realloc()?</div></div>
+  <div class="iq-a"><ul><li><code>malloc(size)</code> allocates one block of memory, contents uninitialized (garbage).</li><li><code>calloc(count, size)</code> allocates memory for <code>count</code> elements and zero-initializes every byte.</li><li><code>realloc(ptr, newSize)</code> resizes an existing allocation, preserving its content where possible.</li></ul></div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q5</span><div class="iq-q">What is the difference between a wild pointer and a dangling pointer?</div></div>
+  <div class="iq-a">A <strong>wild pointer</strong> has never been initialized&#8202;&#8212;&#8202;it holds an indeterminate, garbage address from the moment it&#8217;s declared. A <strong>dangling pointer</strong> once held a valid address, but the memory it points to has since been released (function returned, or <code>free()</code> was called). Both are dangerous to dereference, but the fixes differ: always initialize for wild pointers, and set to <code>NULL</code> after release for dangling pointers.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q6</span><div class="iq-q">Why should you never return the address of a local variable?</div></div>
+  <div class="iq-a">A local variable lives in the function&#8217;s stack frame. When the function returns, that stack frame is popped and the memory is reclaimed&#8202;&#8212;&#8202;the variable no longer exists. The returned address still looks like a valid pointer (it&#8217;s just a number), but dereferencing it accesses memory that may now hold completely different data, causing undefined behaviour.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q7</span><div class="iq-q">What is a function pointer? Give a practical use case.</div></div>
+  <div class="iq-a">A function pointer stores the address of a function, allowing it to be called indirectly or passed as an argument. Practical uses include: callback functions (passing a function to be called later), interrupt service routine dispatch tables, state machines (each state maps to a handler function), and generic algorithms like <code>qsort()</code> that accept a custom comparison function.</div>
+</div>
+
+<div class="iqc">
+  <div class="iq-qr"><span class="iq-b">Q8</span><div class="iq-q">Why must volatile be used with memory-mapped hardware registers?</div></div>
+  <div class="iq-a">Without <code>volatile</code>, the compiler may assume a memory location&#8217;s value cannot change unless the program writes to it, and optimize away repeated reads. Hardware registers, however, can change asynchronously (a sensor updates a value, a UART receives a byte). <code>volatile</code> forces the compiler to read the actual memory every single time, preventing it from serving a stale cached value.</div>
+</div>
+
+<h3 class="sh">Frequently Asked Questions</h3>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Why doesn't Java or Python expose raw pointers like C? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">Managed languages hide pointer arithmetic and memory addresses to eliminate entire categories of bugs (buffer overflows, dangling pointers, wild pointers) and provide automatic garbage collection. C exposes pointers directly because it&#8217;s designed for systems programming, where you need precise control over memory layout, hardware register access, and performance&#8202;&#8212;&#8202;trade-offs that managed languages deliberately give up.</div></div>
+</div>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Is arr the same as &amp;arr? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">They produce the same address <em>value</em> but have different <em>types</em>. <code>arr</code> decays to <code>int*</code> (pointer to the first element); <code>&amp;arr</code> has type <code>int(*)[N]</code> (pointer to the whole array). This matters for pointer arithmetic: <code>arr+1</code> moves by one element's size, while <code>&amp;arr+1</code> moves by the entire array's size.</div></div>
+</div>
+<div class="faq" onclick="toggleFAQ(this)">
+  <div class="faq-q">Can I do pointer arithmetic on a void pointer? <span class="faq-v">&#9660;</span></div>
+  <div class="faq-a"><div class="faq-ai">Standard C does not allow arithmetic on <code>void*</code> because the compiler doesn't know the size of the pointed-to type to scale by. Some compilers offer this as a non-standard extension (treating it like <code>char*</code>), but portable code should cast to a concrete type, such as <code>char*</code>, before performing pointer arithmetic.</div></div>
+</div>
+</section>
+<div class="div"></div>
+
+<!-- 30 PRACTICE & SUMMARY -->
+<section id="s30" class="ds">
+<div class="dsh"><div class="dsey"><span class="eyn">30</span>Review</div><h2 class="dsh2">Practice Programs &amp; Chapter Summary</h2></div>
+<div class="pbox"><div class="px-h">&#128994; Easy</div><ul class="pxl">
+  <li>Declare an <code>int</code>, <code>char</code>, and <code>float</code> pointer. Print the address each holds.</li>
+  <li>Print both the address and value of three different variables.</li>
+  <li>Swap two integers using pointers, and verify both variables changed in <code>main()</code>.</li>
+  <li>Allocate memory for a single integer with <code>malloc()</code>, store a value, print it, then free it.</li>
+  <li>Declare a <code>NULL</code> pointer and write an <code>if</code> check before dereferencing it.</li>
+</ul></div>
+<div class="pbox"><div class="px-h">&#128309; Medium</div><ul class="pxl">
+  <li>Traverse and print an array using only pointer arithmetic (no <code>[]</code> operator).</li>
+  <li>Reverse an array in-place using two pointers moving toward each other.</li>
+  <li>Read N integers into a dynamically allocated array (size from user input) using <code>malloc()</code>, then free it.</li>
+  <li>Demonstrate a pointer-to-pointer: declare <code>int x</code>, <code>int *p</code>, <code>int **pp</code>, and print <code>x</code>, <code>*p</code>, and <code>**pp</code>.</li>
+  <li>Resize a dynamic array from 5 to 10 elements using <code>realloc()</code>, using the safe temporary-pointer pattern.</li>
+</ul></div>
+<div class="pbox"><div class="px-h">&#128308; Challenge</div><ul class="pxl">
+  <li>Without using <code>[]</code> anywhere: read 10 integers, store them in an array, and print them in reverse order using only pointer arithmetic.</li>
+  <li>Implement a simple calculator using an array of function pointers indexed by operator choice.</li>
+  <li>Write your own version of <code>strlen()</code> using only pointer traversal (no indexing, no library calls).</li>
+  <li>Predict and explain the output of: <code>int x=10; int *p=&amp;x; int **pp=&amp;p; **pp=50; printf("%d",x);</code> Walk through every memory change.</li>
+  <li>Implement matrix addition for two 3&#215;3 matrices using only pointer arithmetic to access elements.</li>
+</ul></div>
+
+<div class="sbox">
+  <div class="sbox-h">&#9989; What you mastered in Chapter 5</div>
+  <ul class="slist">
+    <li>A pointer stores a memory address, not a value. <code>&amp;</code> gets an address; <code>*</code> dereferences to get the value.</li>
+    <li>Pointer arithmetic is scaled by the pointed-to type&#8202;&#8212;&#8202;<code>ptr+1</code> moves one element forward, not one byte.</li>
+    <li>An array name decays to a pointer to its first element in most expressions; <code>arr[i]</code> ≡ <code>*(arr+i)</code>.</li>
+    <li>Passing a pointer to a function lets it modify the caller&#8217;s original variable&#8202;&#8212;&#8202;the basis of <code>swap()</code> and output parameters.</li>
+    <li>Never return the address of a local variable; it becomes a dangling pointer the moment the function returns.</li>
+    <li>A double pointer (<code>int **</code>) stores the address of another pointer&#8202;&#8212;&#8202;used in dynamic allocation, argv, and linked structures.</li>
+    <li><code>const int *</code> makes the value read-only; <code>int *const</code> makes the pointer itself fixed.</li>
+    <li><code>void *</code> is a generic pointer that must be cast to a concrete type before dereferencing.</li>
+    <li>Always initialize pointers (to a valid address or <code>NULL</code>); set to <code>NULL</code> immediately after <code>free()</code>.</li>
+    <li><code>malloc()</code> allocates uninitialized memory; <code>calloc()</code> zero-initializes; <code>realloc()</code> resizes; <code>free()</code> releases.</li>
+    <li>Always check allocation results for <code>NULL</code> before use; every <code>malloc</code>/<code>calloc</code>/<code>realloc</code> needs exactly one matching <code>free</code>.</li>
+    <li><code>int *p[5]</code> is an array of pointers; <code>int (*p)[5]</code> is a single pointer to an entire array&#8202;&#8212;&#8202;parentheses change everything.</li>
+    <li>Function pointers store the address of a function and enable callbacks, dispatch tables, and state machines.</li>
+    <li>Memory-mapped hardware registers are accessed through <code>volatile</code> pointers&#8202;&#8212;&#8202;the foundation of embedded register-level programming.</li>
+  </ul>
+</div>
+
+<div class="nxbox">
+  <div class="nx-h">&#128218; Chapter 6 &#8212; Structures, Unions, Enumerations &amp; Typedef</div>
+  <div class="nx-s">Building custom composite data types for real-world modeling</div>
+  <div class="nxtps">
+    <div class="nxpill">Structures</div>
+    <div class="nxpill">Nested Structures</div>
+    <div class="nxpill">Arrays of Structures</div>
+    <div class="nxpill">Pointers to Structures</div>
+    <div class="nxpill">Structure Padding &amp; Alignment</div>
+    <div class="nxpill">Unions</div>
+    <div class="nxpill">enum</div>
+    <div class="nxpill">typedef</div>
+    <div class="nxpill">Bit-fields</div>
+    <div class="nxpill">Embedded Examples</div>
+  </div>
+</div>
+</section>
+
+</div><!-- end .ca -->
+
+<nav class="chnav">
+  <a class="chn" href="ch4.html">
+    <span class="chn-ar">&#8592;</span>
+    <div><div class="chn-dir">Previous Chapter</div><div class="chn-t">Chapter 4 &#8212; Functions, Arrays &amp; Strings</div></div>
+  </a>
+  <a class="chn chn-nxt" href="#">
+    <div><div class="chn-dir">Next Chapter</div><div class="chn-t">Chapter 6 &#8212; Structures, Unions &amp; Enums</div></div>
+    <span class="chn-ar">&#8594;</span>
+  </a>
+</nav>
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+<script>
+(function(){
+  const pb = document.getElementById('pgbar');
+  function updPB(){const el=document.documentElement;pb.style.width=Math.min(100,el.scrollTop/(el.scrollHeight-el.clientHeight)*100)+'%';}
+  window.addEventListener('scroll',updPB,{passive:true});
+
+  window.toggleSB=function(){document.getElementById('sb').classList.toggle('open');document.getElementById('ov').classList.toggle('show');};
+
+  window.filterTOC=function(val){const q=val.toLowerCase();document.querySelectorAll('#toc-list a.ta').forEach(el=>{el.style.display=el.textContent.toLowerCase().includes(q)?'':'none';});};
+  document.getElementById('tocSearch').addEventListener('input',function(){filterTOC(this.value);});
+
+  const tocLinks={};
+  document.querySelectorAll('#toc-list a.ta').forEach(a=>{const id=a.getAttribute('href').replace('#','');if(id)tocLinks[id]=a;});
+  const io=new IntersectionObserver(entries=>{entries.forEach(e=>{const a=tocLinks[e.target.id];if(a&&e.isIntersecting){document.querySelectorAll('#toc-list a.active').forEach(x=>x.classList.remove('active'));a.classList.add('active');}});},{rootMargin:'-8% 0px -82% 0px',threshold:0});
+  document.querySelectorAll('section.ds[id]').forEach(s=>io.observe(s));
+
+  window.copyCode=function(btn){const pre=btn.closest('.cblk').querySelector('pre code');if(!pre)return;navigator.clipboard.writeText(pre.innerText).then(()=>{const o=btn.textContent;btn.textContent='Copied!';btn.style.cssText='background:rgba(244,63,94,.22);border-color:#F43F5E;color:#F43F5E';setTimeout(()=>{btn.textContent=o;btn.style.cssText='';},1800);}).catch(()=>{const s=window.getSelection(),r=document.createRange();r.selectNodeContents(pre);s.removeAllRanges();s.addRange(r);});};
+
+  window.toggleFAQ=function(el){const isOpen=el.classList.contains('open');el.parentElement&&el.parentElement.querySelectorAll('.faq.open').forEach(o=>{if(o!==el)o.classList.remove('open');});el.classList.toggle('open',!isOpen);};
+
+  document.querySelectorAll('#toc-list a.ta').forEach(a=>{a.addEventListener('click',()=>{document.getElementById('sb').classList.remove('open');document.getElementById('ov').classList.remove('show');});});
+  document.querySelectorAll('a[href^="#"]').forEach(anchor=>{anchor.addEventListener('click',function(e){const id=this.getAttribute('href');if(id==='#')return;const t=document.querySelector(id);if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-72,behavior:'smooth'});}});});
+})();
+</script>
+
+<script>
+function filterTOC(q){
+ q=q.toLowerCase();
+ const links=[...document.querySelectorAll('#toc-list .ta')];
+ let first=null;
+ links.forEach(a=>{
+  const ok=a.textContent.toLowerCase().includes(q);
+  a.style.display=ok?'':'none';
+  if(ok&&!first) first=a;
+ });
+ window._firstMatch=first;
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const s=document.getElementById('tocSearch');
+ if(s){
+  s.addEventListener('keydown',e=>{if(e.key==='Enter'&&window._firstMatch){location.hash=window._firstMatch.getAttribute('href');}});
+ }
+ const secs=[...document.querySelectorAll('section.ds')];
+ const links=[...document.querySelectorAll('#toc-list .ta')];
+ const map={};links.forEach(a=>map[a.getAttribute('href').slice(1)]=a);
+ const io=new IntersectionObserver(es=>{
+  es.forEach(en=>{
+   if(en.isIntersecting){
+    links.forEach(l=>l.classList.remove('active'));
+    const l=map[en.target.id]; if(l) l.classList.add('active');
+   }
+  });
+ },{rootMargin:'-30% 0px -60% 0px',threshold:0});
+ secs.forEach(s=>io.observe(s));
+});
+</script></body>
+</html>
